@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Šai lapai vajag vairāk atmiņas, nekā Android atļauj kanvai. Mēģiniet mazāku lapu.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Kanvas skatam izmanto jauno Penpot renderēšanas dzinēju (beta). Tas var uzlabot veiktspēju, taču Android var būt nestabils — ja kanva tālummaiņas laikā nedarbojas, šī iespēja jāizslēdz.</string>
+    <string name="back">Atpakaļ</string>
+    <string name="no_connection_to_the_server">Serveris nav sasniedzams. Pārbaudiet savienojumu un servera adresi.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Jāizvēlas, kā lietotne izskatās šajā ierīcē. “Sistēma” seko ierīces iestatījumam.</string>
 </resources>

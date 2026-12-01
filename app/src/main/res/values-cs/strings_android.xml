@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Tato stránka potřebuje víc paměti, než Android plátnu povoluje. Zkuste menší stránku.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Používá nový vykreslovací engine Penpot (beta) pro zobrazení plátna. Může zlepšit výkon, ale v Android může být nestabilní — pokud plátno při přibližování selhává, tuto volbu vypněte.</string>
+    <string name="back">Zpět</string>
+    <string name="no_connection_to_the_server">Server není dostupný. Zkontrolujte připojení a adresu serveru.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Vyberte, jak bude aplikace vypadat na tomto zařízení. „Systém“ se řídí nastavením zařízení.</string>
 </resources>

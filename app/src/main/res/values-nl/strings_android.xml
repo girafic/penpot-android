@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Deze pagina heeft meer geheugen nodig dan Android het canvas toestaat. Probeer een kleinere pagina.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Gebruikt de nieuwe render-engine van Penpot (bèta) voor de canvasweergave. Dit kan de prestaties verbeteren, maar kan instabiel zijn op Android – als het canvas vastloopt tijdens het zoomen, schakel dit dan uit.</string>
+    <string name="back">Terug</string>
+    <string name="no_connection_to_the_server">De server is niet bereikbaar. Controleer je verbinding en het serveradres.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Kies hoe de app er op dit apparaat uitziet. “Systeem” volgt de instelling van je apparaat.</string>
 </resources>

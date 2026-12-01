@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">הדף הזה דורש יותר זיכרון ממה ש־Android מאפשרת למשטח הציור. כדאי לנסות דף קטן יותר.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">משתמש במנוע התיצוג החדש של Penpot (בטא) בתצוגת משטח הציור. הוא עשוי לשפר את הביצועים אך עלול להיות לא יציב ב־Android — אם משטח הציור קורס בזמן התקרבות, יש לכבות את האפשרות הזאת.</string>
+    <string name="back">חזרה</string>
+    <string name="no_connection_to_the_server">לא ניתן להתחבר לשרת. כדאי לבדוק את החיבור ואת כתובת השרת.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">אפשר לבחור איך האפליקציה תיראה במכשיר הזה. “מערכת” פועל לפי ההגדרה של המכשיר שלך.</string>
 </resources>

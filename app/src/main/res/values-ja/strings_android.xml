@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">このページには、Android がキャンバスに許可している以上のメモリが必要です。より小さいページをお試しください。</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">キャンバス表示にPenpotの新しいレンダリングエンジン（ベータ）を使用します。パフォーマンスが向上する場合がありますが、Androidでは不安定になることがあります。ズーム中にキャンバスが正しく表示されない場合は、オフにしてください。</string>
+    <string name="back">戻る</string>
+    <string name="no_connection_to_the_server">サーバーに接続できません。接続状況とサーバーのアドレスを確認してください。</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">このデバイスでのアプリの表示を選択します。「システム」はデバイスの設定に従います。</string>
 </resources>

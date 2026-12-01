@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Halaman ini memerlukan memori lebih besar daripada yang diizinkan Android untuk kanvas. Coba halaman yang lebih kecil.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Menggunakan mesin render baru Penpot (Beta) untuk tampilan kanvas. Dapat meningkatkan performa tetapi mungkin tidak stabil di Android — jika kanvas gagal saat diperbesar, matikan opsi ini.</string>
+    <string name="back">Kembali</string>
+    <string name="no_connection_to_the_server">Server tidak dapat dijangkau. Periksa koneksi Anda dan alamat server.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Pilih tampilan aplikasi di perangkat ini. “Sistem” mengikuti pengaturan perangkat Anda.</string>
 </resources>

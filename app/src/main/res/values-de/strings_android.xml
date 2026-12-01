@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Diese Seite braucht mehr Speicher, als Android dem Canvas erlaubt. Versuchen Sie eine kleinere Seite.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Nutzt Penpots neue Render-Engine (Beta) für die Canvas-Ansicht. Das kann die Leistung verbessern, ist unter Android aber möglicherweise instabil – falls der Canvas beim Zoomen versagt, schalten Sie diese Option aus.</string>
+    <string name="back">Zurück</string>
+    <string name="no_connection_to_the_server">Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und die Serveradresse.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Legen Sie fest, wie die App auf diesem Gerät aussieht. „System“ folgt der Einstellung Ihres Geräts.</string>
 </resources>

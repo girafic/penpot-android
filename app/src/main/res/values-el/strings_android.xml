@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Αυτή η σελίδα χρειάζεται περισσότερη μνήμη από όση επιτρέπει το Android για τον καμβά. Δοκιμάστε μια μικρότερη σελίδα.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Χρησιμοποιεί τη νέα μηχανή rendering του Penpot (Beta) για την προβολή καμβά. Μπορεί να βελτιώσει τις επιδόσεις, αλλά ενδέχεται να είναι ασταθής στο Android — αν ο καμβάς παρουσιάζει σφάλματα κατά τη μεγέθυνση, απενεργοποιήστε την επιλογή.</string>
+    <string name="back">Πίσω</string>
+    <string name="no_connection_to_the_server">Δεν είναι δυνατή η σύνδεση με τον διακομιστή. Ελέγξτε τη σύνδεσή σας και τη διεύθυνση του διακομιστή.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Επιλέξτε πώς θα εμφανίζεται η εφαρμογή σε αυτή τη συσκευή. Το «Σύστημα» ακολουθεί τη ρύθμιση της συσκευής σας.</string>
 </resources>

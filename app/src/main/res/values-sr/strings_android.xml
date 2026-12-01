@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Овој страници треба више меморије него што Android дозвољава платну. Покушајте са мањом страницом.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Користи нови Penpot механизам за рендеровање (бета) за приказ платна. Може побољшати перформансе, али на мобилним уређајима може бити нестабилан — ако платно откаже током зумирања, искључите ову опцију.</string>
+    <string name="back">Назад</string>
+    <string name="no_connection_to_the_server">Сервер није доступан. Проверите везу и адресу сервера.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Изаберите како апликација изгледа на овом уређају. Опција „Према систему“ прати подешавање вашег уређаја.</string>
 </resources>

@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">این صفحه به حافظه‌ای بیش از آنچه Android به بوم اجازه می‌دهد نیاز دارد. یک صفحهٔ کوچک‌تر را امتحان کنید.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">از موتور رندر جدید Penpot (بتا) برای نمای بوم استفاده می‌کند. ممکن است کارایی را بهبود دهد اما روی Android ناپایدار باشد — اگر بوم هنگام بزرگ‌نمایی از کار افتاد، این گزینه را خاموش کنید.</string>
+    <string name="back">بازگشت</string>
+    <string name="no_connection_to_the_server">دسترسی به سرور ممکن نیست. اتصال و نشانی سرور را بررسی کنید.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">ظاهر برنامه را در این دستگاه انتخاب کنید. «سیستم» از تنظیم دستگاه شما پیروی می‌کند.</string>
 </resources>

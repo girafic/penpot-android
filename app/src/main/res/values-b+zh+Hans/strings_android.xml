@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">此页面所需的内存超出了 Android 允许画布使用的范围。请尝试较小的页面。</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">在画布视图中使用 Penpot 的新渲染引擎（测试版）。它可以提升性能，但在 Android 上可能不稳定——如果缩放时画布出错，请关闭此选项。</string>
+    <string name="back">后退</string>
+    <string name="no_connection_to_the_server">无法连接到服务器。请检查网络连接和服务器地址。</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">选择此应用在本设备上的外观。“系统”会跟随你的设备设置。</string>
 </resources>

@@ -80,8 +80,9 @@ there. Names are the English text in snake case, placeholders as `x`
 (`Saved %@ · %@` → `saved_x_x`). Never edit the generated files; re-run the script after
 the iOS catalog changes. Strings only Android needs go in `values/strings_android.xml`
 and need translating into the 34 languages too (Penpot's terminology, German "Sie").
-**Not yet translated:** `back`, `no_connection_to_the_server`,
-`choose_how_the_app_looks_system_follows_your_device`.
+All of them are translated (AI, no native review; `back` is Penpot's `labels.back`). Two
+are the iOS strings with "iOS" made "Android" (`…_android`), derived from the catalog's
+translations.
 
 ## Conventions
 

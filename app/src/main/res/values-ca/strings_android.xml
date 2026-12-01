@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Aquesta pàgina necessita més memòria de la que l’Android permet al llenç. Proveu una pàgina més petita.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Utilitza el nou motor de renderatge del Penpot (Beta) per a la vista del llenç. Pot millorar el rendiment, però pot ser inestable a l’Android — si el llenç falla en fer zoom, desactiveu-lo.</string>
+    <string name="back">Enrere</string>
+    <string name="no_connection_to_the_server">No es pot accedir al servidor. Comproveu la connexió i l’adreça del servidor.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Trieu l’aspecte de l’aplicació en aquest dispositiu. «Sistema» segueix l’ajust del dispositiu.</string>
 </resources>

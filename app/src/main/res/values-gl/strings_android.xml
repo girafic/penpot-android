@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Esta páxina necesita máis memoria da que Android permite ao lenzo. Proba cunha páxina máis pequena.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Usa o novo motor de renderizado de Penpot (Beta) para a vista do lenzo. Pode mellorar o rendemento, pero pode ser inestable en Android: se o lenzo falla ao facer zoom, desactívao.</string>
+    <string name="back">Volver</string>
+    <string name="no_connection_to_the_server">Non se pode acceder ao servidor. Comproba a túa conexión e o enderezo do servidor.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Escolle o aspecto da app neste dispositivo. «Sistema» segue o axuste do teu dispositivo.</string>
 </resources>

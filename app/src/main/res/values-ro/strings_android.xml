@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Această pagină are nevoie de mai multă memorie decât permite Android pentru canvas. Încearcă o pagină mai mică.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Folosește noul motor de randare Penpot (Beta) pentru vizualizarea canvasului. Poate îmbunătăți performanța, dar poate fi instabil pe Android — dacă canvasul nu funcționează corect la zoom, dezactivează opțiunea.</string>
+    <string name="back">Înapoi</string>
+    <string name="no_connection_to_the_server">Serverul nu poate fi accesat. Verifică conexiunea și adresa serverului.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Alege cum arată aplicația pe acest dispozitiv. „Sistem” urmează setarea dispozitivului tău.</string>
 </resources>

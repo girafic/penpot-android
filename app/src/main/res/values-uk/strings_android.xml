@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Цій сторінці потрібно більше пам’яті, ніж Android дозволяє полотну. Спробуйте меншу сторінку.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Використовує новий рушій відмальовування Penpot (бета) для перегляду полотна. Це може покращити продуктивність, але на Android може працювати нестабільно — якщо полотно збоїть під час масштабування, вимкніть цей параметр.</string>
+    <string name="back">Назад</string>
+    <string name="no_connection_to_the_server">Не вдається з’єднатися із сервером. Перевірте з’єднання та адресу сервера.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Виберіть, як застосунок виглядатиме на цьому пристрої. Варіант «Як у системі» відповідає налаштуванню вашого пристрою.</string>
 </resources>

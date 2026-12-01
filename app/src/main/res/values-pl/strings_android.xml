@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Ta strona wymaga więcej pamięci, niż Android przydziela płótnu. Spróbuj mniejszej strony.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Używa nowego silnika renderowania Penpot (beta) do wyświetlania płótna. Może poprawić wydajność, ale bywa niestabilny w Android — jeśli płótno zawodzi podczas powiększania, wyłącz tę opcję.</string>
+    <string name="back">Cofnij</string>
+    <string name="no_connection_to_the_server">Nie można połączyć się z serwerem. Sprawdź połączenie i adres serwera.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Wybierz wygląd aplikacji na tym urządzeniu. „Systemowy” stosuje ustawienie Twojego urządzenia.</string>
 </resources>

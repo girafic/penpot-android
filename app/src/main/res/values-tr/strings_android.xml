@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Bu sayfa, Android\'un tuvale izin verdiğinden daha fazla bellek gerektiriyor. Daha küçük bir sayfa deneyin.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Tuval görünümü için Penpot\'un yeni görselleştirme motorunu (Beta) kullanır. Performansı iyileştirebilir ancak Android\'ta kararsız olabilir — yakınlaştırırken tuval hata verirse bunu kapatın.</string>
+    <string name="back">Geri</string>
+    <string name="no_connection_to_the_server">Sunucuya ulaşılamıyor. Bağlantınızı ve sunucu adresini kontrol edin.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Uygulamanın bu cihazda nasıl görüneceğini seçin. “Sistem”, cihazınızın ayarını izler.</string>
 </resources>

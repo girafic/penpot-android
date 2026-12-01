@@ -3,4 +3,7 @@
 <resources>
     <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Wannan shafi yana buƙatar ƙwaƙwalwa fiye da yadda Android ta yarda wa zanen. Gwada ƙaramin shafi.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Yana amfani da sabon injin zane na Penpot (Beta) don kallon zane. Zai iya inganta aiki amma yana iya rashin daidaito a Android — idan zane ya gaza yayin zuƙowa, kashe wannan.</string>
+    <string name="back">baya</string>
+    <string name="no_connection_to_the_server">Ba a iya kaiwa ga sabar ba. Duba haɗin ka da adireshin sabar.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Zaɓi yadda manhajar za ta bayyana a wannan na\'urar. “Tsarin na\'ura” yana bin saitin na\'urarka.</string>
 </resources>
