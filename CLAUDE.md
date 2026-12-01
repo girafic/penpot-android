@@ -137,7 +137,9 @@ versions, share links), members and invitations, fonts (read from the font's `na
 tables in `FontFileMetadata`, chunked upload), Recently Deleted, the team search. The launch
 screen is the iOS lockup (`Scripts/make-launch-logo.sh`; `drawable/splash_icon.xml` sizes it
 for the system splash, which scales a 108 dp icon box to 192 dp).
-Next: the file's library and tokens, export and import, the file's search, live changes
-(websocket), offline, Penpot links (deep links, "Share → Viewer" as
+Board export (exporter jobs, selection mode, share sheet via FileProvider), .penpot download
+and import, the file's library and tokens (`FileAssetsScreen`), the file's search
+(`FileSearchModel`; a hit opens Inspect on the shape).
+Next: live changes (websocket), offline, Penpot links (deep links, "Share → Viewer" as
 an intent filter, share-link viewer), Penpot's view mode and the live canvas (web views),
 the laser pointer's external display (Presentation API).

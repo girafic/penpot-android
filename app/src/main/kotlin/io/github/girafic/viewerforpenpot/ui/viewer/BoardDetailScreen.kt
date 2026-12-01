@@ -91,6 +91,8 @@ fun BoardDetailScreen(
     onBack: () -> Unit,
     /** A component's main copy, usually a frame inside a board: shown alone. */
     component: Board? = null,
+    /** A shape the file's search found in the board: Inspect opens on it. */
+    inspectShapeID: String? = null,
 ) {
     val appState = ViewerApp.instance.appState
     val page = model.pages.firstOrNull { it.id == pageID }
@@ -106,8 +108,8 @@ fun BoardDetailScreen(
     var placing by remember { mutableStateOf<Pair<Board, Point>?>(null) }
     var listing by remember { mutableStateOf(false) }
     // Penpot's view-mode Inspect: a tap picks the shape under the finger.
-    var inspecting by rememberSaveable { mutableStateOf(false) }
-    var inspectSelection by remember { mutableStateOf("") }
+    var inspecting by rememberSaveable { mutableStateOf(inspectShapeID != null) }
+    var inspectSelection by remember { mutableStateOf(inspectShapeID ?: "") }
     var inspectBoard by remember { mutableStateOf<InspectBoard?>(null) }
     val comments = rememberFileComments(model.fileID, model.teamID, paused = selected != null || placing != null)
     val context = LocalContext.current
@@ -119,8 +121,13 @@ fun BoardDetailScreen(
         if (!inspecting || current == null || renderContext == null) return@LaunchedEffect
         inspectBoard = ViewerApp.instance.boardRenderer.page(current.pageID, renderContext)?.let { InspectBoard.of(it, current.id) }
     }
-    // Another board starts with itself selected.
-    LaunchedEffect(current?.id) { current?.let { inspectSelection = it.id } }
+    // Another board starts with itself selected (the board opened, with what the search found).
+    var openedBoard by remember { mutableStateOf(boardID) }
+    LaunchedEffect(current?.id) {
+        val board = current ?: return@LaunchedEffect
+        if (board.id != openedBoard || inspectShapeID == null) inspectSelection = board.id
+        openedBoard = ""
+    }
 
     PenpotScaffold(
         title = current?.name.orEmpty(),

@@ -71,7 +71,7 @@ object SettingsRoute
 data class SettingsPageRoute(val page: String)
 
 @Serializable
-data class BoardRoute(val fileId: String, val pageId: String, val boardId: String)
+data class BoardRoute(val fileId: String, val pageId: String, val boardId: String, val inspectShapeId: String? = null)
 
 @Serializable
 data class PrototypeRoute(val fileId: String, val pageId: String, val boardId: String? = null)
@@ -192,7 +192,7 @@ fun DashboardFlow() {
             }
             FileViewerScreen(
                 model,
-                onBoard = { board -> nav.navigate(BoardRoute(route.fileId, board.pageID, board.id)) },
+                onBoard = { board, shape -> nav.navigate(BoardRoute(route.fileId, board.pageID, board.id, shape)) },
                 onPlay = { page -> nav.navigate(PrototypeRoute(route.fileId, page.id)) },
                 onCanvas = { page -> nav.navigate(CanvasRoute(route.fileId, page.id)) },
                 onAssets = { nav.navigate(AssetsRoute(route.fileId)) },
@@ -203,7 +203,8 @@ fun DashboardFlow() {
             val route = entry.toRoute<BoardRoute>()
             val model = fileModel(nav, entry, route.fileId) ?: return@composable
             BoardDetailScreen(model, route.boardId, route.pageId,
-                onPlay = { board -> nav.navigate(PrototypeRoute(route.fileId, board.pageID, board.id)) }, onBack = back)
+                onPlay = { board -> nav.navigate(PrototypeRoute(route.fileId, board.pageID, board.id)) }, onBack = back,
+                inspectShapeID = route.inspectShapeId)
         }
         composable<AssetsRoute> { entry ->
             val route = entry.toRoute<AssetsRoute>()

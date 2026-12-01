@@ -1,5 +1,9 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.text.input.ImeAction
+import io.github.girafic.viewerforpenpot.ui.components.PenpotField
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import io.github.girafic.viewerforpenpot.model.FileAssets
@@ -84,7 +88,7 @@ import io.github.girafic.viewerforpenpot.ui.theme.workSans
 @Composable
 fun FileViewerScreen(
     model: FileViewerModel,
-    onBoard: (Board) -> Unit,
+    onBoard: (Board, String?) -> Unit,
     onPlay: (PenpotPageSummary) -> Unit,
     onCanvas: (PenpotPageSummary) -> Unit,
     onAssets: () -> Unit,
@@ -123,6 +127,16 @@ fun FileViewerScreen(
         }
     }
     val selecting = selection
+    // The file's search: texts, layers, boards, pages and components.
+    var query by rememberSaveable { mutableStateOf("") }
+    val search = remember { FileSearchModel() }
+    val searching = query.isNotBlank() && selecting == null
+    LaunchedEffect(searching, model.searchIndex, model.pages) {
+        if (searching) search.prepare(model, model.searchIndex, model.pages)
+    }
+    LaunchedEffect(query, search.version, model.pages, model.assets) {
+        search.run(query, model.pages, model.assets?.components.orEmpty())
+    }
     PenpotScaffold(
         title = model.name,
         // While selecting, the way back ends the selection.
@@ -157,62 +171,75 @@ fun FileViewerScreen(
                 stringResource(R.string.file_is_empty), AppIcon.Board, Modifier.padding(padding),
                 description = stringResource(R.string.this_file_has_no_boards_or_objects_yet_use_penpot_on_your),
             )
-            else -> PullToRefreshBox(model.loading, model::reload, Modifier.padding(padding)) {
-                // The library arrives with the whole file, after the first page: at the top, it
-                // shows, where the grid would otherwise keep its first page in place.
-                val grid = rememberLazyGridState()
-                val hasAssets = model.assets?.isEmpty == false
-                LaunchedEffect(hasAssets) {
-                    if (hasAssets && grid.firstVisibleItemIndex == 0 && grid.firstVisibleItemScrollOffset == 0) grid.scrollToItem(0)
+            else -> Column(Modifier.padding(padding)) {
+                if (selecting == null) {
+                    PenpotField(query, { query = it }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
+                        placeholder = stringResource(R.string.search),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search))
                 }
-                LazyVerticalGrid(
-                    GridCells.Adaptive(160.dp), Modifier.fillMaxSize(), state = grid, contentPadding = PaddingValues(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp),
-                ) {
-                    model.assets?.takeIf { !it.isEmpty && selecting == null }?.let { assets ->
-                        item(key = "assets", span = { GridItemSpan(maxLineSpan) }) { AssetsRow(assets, onAssets) }
+                if (searching) {
+                    FileSearchResultsView(
+                        search, query, model.pages,
+                        boardTile = { board -> BoardCard(board, model.thumbnails[board.id], model, Modifier.clickable { onBoard(board, null) }) },
+                        onBoard = onBoard, onCanvas = onCanvas,
+                    )
+                } else PullToRefreshBox(model.loading, model::reload) {
+                    // The library arrives with the whole file, after the first page: at the top, it
+                    // shows, where the grid would otherwise keep its first page in place.
+                    val grid = rememberLazyGridState()
+                    val hasAssets = model.assets?.isEmpty == false
+                    LaunchedEffect(hasAssets) {
+                        if (hasAssets && grid.firstVisibleItemIndex == 0 && grid.firstVisibleItemScrollOffset == 0) grid.scrollToItem(0)
                     }
-                    for ((index, page) in model.pages.withIndex()) {
-                        item(key = "page-${page.id}", span = { GridItemSpan(maxLineSpan) }) {
-                            PageHeader(
-                                page, { onPlay(page) }, { onCanvas(page) },
-                                onExport = { selection = page.boards.map { it.id }.toSet() },
-                                selection = selecting,
-                                onSelectAll = { all ->
-                                    val ids = page.boards.map { it.id }.toSet()
-                                    selection = selecting.orEmpty().let { if (all) it + ids else it - ids }
-                                },
-                                modifier = Modifier.padding(top = if (index == 0) 0.dp else 12.dp),
-                            )
+                    LazyVerticalGrid(
+                        GridCells.Adaptive(160.dp), Modifier.fillMaxSize(), state = grid, contentPadding = PaddingValues(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        model.assets?.takeIf { !it.isEmpty && selecting == null }?.let { assets ->
+                            item(key = "assets", span = { GridItemSpan(maxLineSpan) }) { AssetsRow(assets, onAssets) }
                         }
-                        if (page.boards.isEmpty()) {
-                            item(key = "empty-${page.id}", span = { GridItemSpan(maxLineSpan) }) {
-                                if (page.canvasObjectCount > 0) CanvasContentCard(page) { onCanvas(page) } else {
-                                    Text(stringResource(R.string.no_boards_on_this_page), style = workSans(TextRole.Footnote),
+                        for ((index, page) in model.pages.withIndex()) {
+                            item(key = "page-${page.id}", span = { GridItemSpan(maxLineSpan) }) {
+                                PageHeader(
+                                    page, { onPlay(page) }, { onCanvas(page) },
+                                    onExport = { selection = page.boards.map { it.id }.toSet() },
+                                    selection = selecting,
+                                    onSelectAll = { all ->
+                                        val ids = page.boards.map { it.id }.toSet()
+                                        selection = selecting.orEmpty().let { if (all) it + ids else it - ids }
+                                    },
+                                    modifier = Modifier.padding(top = if (index == 0) 0.dp else 12.dp),
+                                )
+                            }
+                            if (page.boards.isEmpty()) {
+                                item(key = "empty-${page.id}", span = { GridItemSpan(maxLineSpan) }) {
+                                    if (page.canvasObjectCount > 0) CanvasContentCard(page) { onCanvas(page) } else {
+                                        Text(stringResource(R.string.no_boards_on_this_page), style = workSans(TextRole.Footnote),
+                                            color = Penpot.colors.secondaryText)
+                                    }
+                                }
+                            }
+                            items(page.boards, key = { "${page.id}-${it.id}" }) { board ->
+                                if (selecting != null) {
+                                    BoardCard(board, model.thumbnails[board.id], model, Modifier.clickable { toggle(board) }, selected = board.id in selecting)
+                                } else {
+                                    ContextMenuBox(onClick = { onBoard(board, null) }, menu = { dismiss ->
+                                        MenuItem(stringResource(R.string.export_board_2), AppIcon.Download, { dismiss(); exportTargets = listOf(board) })
+                                        MenuItem(stringResource(R.string.select), AppIcon.Tick, { dismiss(); selection = setOf(board.id) })
+                                    }) {
+                                        BoardCard(board, model.thumbnails[board.id], model)
+                                    }
+                                }
+                            }
+                        }
+                        if (model.showsFirstPageOnly) {
+                            item(key = "loading-more", span = { GridItemSpan(maxLineSpan) }) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                                    verticalAlignment = Alignment.CenterVertically) {
+                                    PencilLoader(Modifier.width(44.dp))
+                                    Text(stringResource(R.string.loading_file), style = workSans(TextRole.Footnote),
                                         color = Penpot.colors.secondaryText)
                                 }
-                            }
-                        }
-                        items(page.boards, key = { "${page.id}-${it.id}" }) { board ->
-                            if (selecting != null) {
-                                BoardCard(board, model.thumbnails[board.id], model, Modifier.clickable { toggle(board) }, selected = board.id in selecting)
-                            } else {
-                                ContextMenuBox(onClick = { onBoard(board) }, menu = { dismiss ->
-                                    MenuItem(stringResource(R.string.export_board_2), AppIcon.Download, { dismiss(); exportTargets = listOf(board) })
-                                    MenuItem(stringResource(R.string.select), AppIcon.Tick, { dismiss(); selection = setOf(board.id) })
-                                }) {
-                                    BoardCard(board, model.thumbnails[board.id], model)
-                                }
-                            }
-                        }
-                    }
-                    if (model.showsFirstPageOnly) {
-                        item(key = "loading-more", span = { GridItemSpan(maxLineSpan) }) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-                                verticalAlignment = Alignment.CenterVertically) {
-                                PencilLoader(Modifier.width(44.dp))
-                                Text(stringResource(R.string.loading_file), style = workSans(TextRole.Footnote),
-                                    color = Penpot.colors.secondaryText)
                             }
                         }
                     }
