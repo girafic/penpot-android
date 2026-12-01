@@ -131,9 +131,13 @@ board detail with pins); the native prototype player (`ui/viewer/prototype`:
 gestures and the pagination, the board strip, comments mode, full screen); the native page
 canvas (`ui/viewer/canvas`: boards and islands in Penpot's paint order on the page's canvas
 color, each tile drawn at the resolution its size on screen needs, names and pins in
-screen space). Comment pins everywhere come from `FileComments` and `MovableCommentPin`.
-Next: Inspect, the file's library and tokens, versions, share links,
-file info, export and import, members, fonts, Recently Deleted, team search, the file's
-search, live changes (websocket), offline, Penpot links (deep links, "Share → Viewer" as
+screen space). Comment pins everywhere come from `FileComments` and `MovableCommentPin`. Inspect
+(`core/inspect`: `InspectCSS`, `InspectBoard`; `ui/viewer/inspect`), the file sheets (info,
+versions, share links), members and invitations, fonts (read from the font's `name`/`OS/2`
+tables in `FontFileMetadata`, chunked upload), Recently Deleted, the team search. The launch
+screen is the iOS lockup (`Scripts/make-launch-logo.sh`; `drawable/splash_icon.xml` sizes it
+for the system splash, which scales a 108 dp icon box to 192 dp).
+Next: the file's library and tokens, export and import, the file's search, live changes
+(websocket), offline, Penpot links (deep links, "Share → Viewer" as
 an intent filter, share-link viewer), Penpot's view mode and the live canvas (web views),
 the laser pointer's external display (Presentation API).

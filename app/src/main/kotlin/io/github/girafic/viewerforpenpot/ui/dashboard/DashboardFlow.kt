@@ -2,6 +2,7 @@ package io.github.girafic.viewerforpenpot.ui.dashboard
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.girafic.viewerforpenpot.ui.comments.CommentsInboxScreen
 import io.github.girafic.viewerforpenpot.ui.settings.AboutScreen
@@ -77,6 +78,18 @@ data class PrototypeRoute(val fileId: String, val pageId: String, val boardId: S
 @Serializable
 data class CanvasRoute(val fileId: String, val pageId: String)
 
+@Serializable
+data class MembersRoute(val teamId: String, val name: String)
+
+@Serializable
+data class DeletedFilesRoute(val teamId: String)
+
+@Serializable
+data class TeamSearchRoute(val teamId: String)
+
+@Serializable
+data class FontsRoute(val teamId: String, val isDefault: Boolean)
+
 fun NavController.openFile(file: FileListItem) =
     navigate(FileRoute(file.id, file.name, file.projectId, file.teamId))
 
@@ -98,18 +111,37 @@ fun DashboardFlow() {
         }
         composable<TeamRoute> { entry ->
             val route = entry.toRoute<TeamRoute>()
+            val teamName = teamName(route.name, route.isDefault)
             TeamScreen(route.teamId, route.name, route.isDefault, onBack = back, navigation = object : TeamNavigation {
                 override fun openFile(file: FileListItem) = nav.openFile(file)
                 override fun openProjects() = nav.navigate(ProjectsRoute(route.teamId))
                 override fun openProject(project: Project) = nav.openProject(project, route.teamId)
-                override fun openMembers() {}
-                override fun openFonts() {}
+                override fun openMembers() = nav.navigate(MembersRoute(route.teamId, teamName))
+                override fun openFonts() = nav.navigate(FontsRoute(route.teamId, route.isDefault))
                 override fun openLibraries() = nav.navigate(LibrariesRoute(route.teamId))
                 override fun openTemplates() = nav.navigate(TemplatesRoute(route.teamId))
-                override fun openDeleted() {}
+                override fun openDeleted() = nav.navigate(DeletedFilesRoute(route.teamId))
                 override fun openRecentFiles() = nav.navigate(RecentFilesRoute(route.teamId))
-                override fun openSearch() {}
+                override fun openSearch() = nav.navigate(TeamSearchRoute(route.teamId))
             })
+        }
+        composable<MembersRoute> { entry ->
+            val route = entry.toRoute<MembersRoute>()
+            MembersScreen(route.teamId, route.name, onBack = back, onTeamLeft = {
+                // Back to the teams, which no longer have this one.
+                nav.popBackStack(TeamsRoute, inclusive = false)
+                ViewModelProvider(nav.getBackStackEntry(TeamsRoute))[TeamsModel::class.java].reload()
+            })
+        }
+        composable<FontsRoute> { entry ->
+            val route = entry.toRoute<FontsRoute>()
+            FontsScreen(route.teamId, route.isDefault, onBack = back)
+        }
+        composable<DeletedFilesRoute> { entry ->
+            DeletedFilesScreen(entry.toRoute<DeletedFilesRoute>().teamId, onBack = back)
+        }
+        composable<TeamSearchRoute> { entry ->
+            TeamSearchScreen(entry.toRoute<TeamSearchRoute>().teamId, onOpen = nav::openFile, onBack = back)
         }
         composable<ProjectsRoute> { entry ->
             val route = entry.toRoute<ProjectsRoute>()

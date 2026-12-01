@@ -80,6 +80,10 @@ class TeamsModel : ViewModel() {
         private set
 
     init {
+        reload()
+    }
+
+    fun reload() {
         viewModelScope.launch { load() }
     }
 

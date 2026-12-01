@@ -1,0 +1,494 @@
+package io.github.girafic.viewerforpenpot.ui.viewer.inspect
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.os.Build
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import io.github.girafic.viewerforpenpot.R
+import io.github.girafic.viewerforpenpot.inspect.InspectBoard
+import io.github.girafic.viewerforpenpot.inspect.InspectCSS
+import io.github.girafic.viewerforpenpot.svg.JSON
+import io.github.girafic.viewerforpenpot.ui.components.AppIcon
+import io.github.girafic.viewerforpenpot.ui.components.MenuItem
+import io.github.girafic.viewerforpenpot.ui.components.PenpotCard
+import io.github.girafic.viewerforpenpot.ui.components.PenpotCardDivider
+import io.github.girafic.viewerforpenpot.ui.components.PenpotIcon
+import io.github.girafic.viewerforpenpot.ui.components.PenpotIconButton
+import io.github.girafic.viewerforpenpot.ui.components.PenpotLabel
+import io.github.girafic.viewerforpenpot.ui.components.PenpotSegmentedPicker
+import io.github.girafic.viewerforpenpot.ui.theme.Penpot
+import io.github.girafic.viewerforpenpot.ui.theme.TextRole
+import io.github.girafic.viewerforpenpot.ui.theme.parseHexColor
+import io.github.girafic.viewerforpenpot.ui.theme.workSans
+import kotlinx.coroutines.delay
+
+private enum class InspectTab { Layers, Info, Code }
+
+/**
+ * Penpot's inspect sidebar (`ui/inspect/right_sidebar.cljs`) for one shape, after the iOS
+ * app's `InspectPanel`: its "Info" tab, the attribute panels in Penpot's order for its type
+ * (`attributes.cljs` `type->options`), and its "Code" tab, the shape's CSS ([InspectCSS]).
+ *
+ * Every row copies what Penpot's copy button beside it copies (`property: value;`), a
+ * section's title copies the whole section. Penpot leaves CSS property names and a few titles
+ * ("Visibility", "Layout", "Font Family", …) untranslated; so does this panel.
+ *
+ * Penpot's layers sidebar is the first tab here ([InspectLayerList]); the path above the
+ * tabs selects a shape's parents too. Either is the way to a group, which is never under a
+ * finger by itself.
+ */
+@Composable
+fun InspectPanel(board: InspectBoard, selectedID: String, onSelect: (String) -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier) {
+    var tab by rememberSaveable { mutableStateOf(InspectTab.Info) }
+    /** The layer list's collapsed shapes, kept while another tab is open. */
+    var collapsed by remember(board.boardID) { mutableStateOf(emptySet<String>()) }
+    var format by rememberSaveable { mutableStateOf(InspectCSS.ColorFormat.Hex) }
+    val context = LocalContext.current
+    val haptics = LocalHapticFeedback.current
+    var copiedCount by remember { mutableIntStateOf(0) }
+    var showsCopied by remember { mutableStateOf(false) }
+    LaunchedEffect(copiedCount) {
+        if (copiedCount == 0) return@LaunchedEffect
+        showsCopied = true
+        delay(1_500)
+        showsCopied = false
+    }
+    val copy: (String) -> Unit = { text ->
+        if (text.isNotEmpty()) {
+            context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("CSS", text))
+            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            // Android 13 and later confirm a copy themselves.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) copiedCount += 1
+        }
+    }
+
+    Box(modifier.background(Penpot.colors.page)) {
+        Column(Modifier.fillMaxSize()) {
+            Header(board, selectedID, onSelect, onClose)
+            Row(Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                PenpotSegmentedPicker(
+                    tab, { tab = it },
+                    listOf(
+                        InspectTab.Layers to stringResource(R.string.layers),
+                        InspectTab.Info to stringResource(R.string.info),
+                        InspectTab.Code to stringResource(R.string.code),
+                    ),
+                    Modifier.weight(1f),
+                )
+                if (tab == InspectTab.Info) ColorFormatMenu(format) { format = it }
+            }
+            when (tab) {
+                InspectTab.Layers -> InspectLayerList(board, selectedID, onSelect, collapsed, { collapsed = it }, onShowInfo = { tab = InspectTab.Info })
+                // Another tab or shape starts at its top.
+                InspectTab.Info -> key(selectedID) {
+                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
+                        Info(board, selectedID, format, copy)
+                    }
+                }
+                InspectTab.Code -> key(selectedID) {
+                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
+                        Code(board, selectedID, copy)
+                    }
+                }
+            }
+        }
+        AnimatedVisibility(showsCopied, Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp), enter = fadeIn(), exit = fadeOut()) {
+            Text(stringResource(R.string.copied_to_clipboard),
+                Modifier.background(Penpot.colors.surface, RoundedCornerShape(50)).padding(horizontal = 14.dp, vertical = 8.dp),
+                style = workSans(TextRole.Footnote, FontWeight.Medium))
+        }
+    }
+}
+
+/** The shape's name and kind, a close button, and the board down to it, each a tap away. */
+@Composable
+private fun Header(board: InspectBoard, selectedID: String, onSelect: (String) -> Unit, onClose: () -> Unit) {
+    Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(board.name(selectedID), Modifier.weight(1f, fill = false), style = workSans(TextRole.Headline),
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(typeName(board, selectedID), style = workSans(TextRole.Caption, FontWeight.Medium), color = Penpot.colors.iconGray, maxLines = 1)
+            Spacer(Modifier.weight(1f))
+            PenpotIconButton(AppIcon.Close, stringResource(R.string.close), onClose)
+        }
+        val path = board.path(selectedID)
+        if (path.size > 1) {
+            val scroll = rememberScrollState()
+            LaunchedEffect(selectedID) { scroll.animateScrollTo(scroll.maxValue) }
+            Row(Modifier.horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                path.forEachIndexed { index, id ->
+                    if (index > 0) PenpotIcon(AppIcon.ChevronRight, null, size = 10.dp, tint = Penpot.colors.tertiaryText)
+                    val selected = id == selectedID
+                    Text(
+                        board.name(id),
+                        if (selected) Modifier else Modifier.clickable { onSelect(id) },
+                        style = workSans(TextRole.Caption, if (selected) FontWeight.SemiBold else FontWeight.Normal),
+                        color = if (selected) Penpot.colors.foreground else Penpot.colors.accent, maxLines = 1,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Penpot's names for what is selected (`inspect.tabs.code.selected.*`). */
+@Composable
+private fun typeName(board: InspectBoard, id: String): String {
+    val shape = board.shape(id).orEmpty()
+    return when (board.type(id)) {
+        "frame" -> stringResource(if (shape["mainInstance"] == true) R.string.component else R.string.board)
+        "group" -> stringResource(if (shape["maskedGroup"] == true) R.string.mask else R.string.group)
+        "rect" -> stringResource(R.string.rectangle)
+        "circle" -> stringResource(R.string.circle)
+        "text" -> stringResource(R.string.text)
+        "image" -> stringResource(R.string.image)
+        "svg-raw", "svgRaw" -> "SVG"
+        else -> stringResource(R.string.path)
+    }
+}
+
+/** Penpot's "Select color space": HEX, RGBA, HSLA. */
+@Composable
+private fun ColorFormatMenu(format: InspectCSS.ColorFormat, onSelect: (InspectCSS.ColorFormat) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val label = stringResource(R.string.select_color_space)
+    Box {
+        Row(
+            Modifier.clickable(onClickLabel = label) { open = true }.padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(format.name.uppercase(), style = workSans(TextRole.Caption, FontWeight.SemiBold), color = Penpot.colors.iconGray)
+            PenpotIcon(AppIcon.ChevronDown, null, size = 12.dp, tint = Penpot.colors.iconGray)
+        }
+        DropdownMenu(open, { open = false }, containerColor = Penpot.colors.page) {
+            for (option in InspectCSS.ColorFormat.entries) {
+                MenuItem(option.name.uppercase(), null, { open = false; onSelect(option) }, checked = option == format)
+            }
+        }
+    }
+}
+
+// Info
+
+/**
+ * Penpot's panels for the shape's type, in its order ([InspectCSS.panels]). Penpot shows none
+ * for images, boolean groups and imported SVG, only their exports, which the app doesn't
+ * have: they get their size and position.
+ */
+@Composable
+private fun Info(board: InspectBoard, id: String, format: InspectCSS.ColorFormat, copy: (String) -> Unit) {
+    val shape = board.shape(id).orEmpty()
+    val objects = board.objects
+    val panels = InspectCSS.panels(board.type(id)).ifEmpty { listOf("geometry") }
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        // Penpot's empty state, while the board itself is selected.
+        if (id == board.boardID) {
+            Text(stringResource(R.string.select_a_shape_board_or_group_to_inspect_their_properties),
+                style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText)
+        }
+        val rows = Rows(format, copy)
+        for (panel in panels) {
+            when (panel) {
+                "visibility" -> rows.CssSection("Visibility", InspectCSS.visibilityProperties, shape, objects)
+                "geometry" -> rows.CssSection(stringResource(R.string.size_and_position), InspectCSS.geometryProperties, shape, objects)
+                "fill" -> Fills(board, id, rows)
+                "stroke" -> Strokes(board, id, rows)
+                "shadow" -> Shadows(board, id, rows)
+                "blur" -> Blurs(board, id, rows)
+                "layout" -> rows.CssSection("Layout", InspectCSS.layoutProperties, shape, objects)
+                "layout-element" -> parentLayout(board, id)?.let { layout ->
+                    rows.CssSection(if (layout == "grid") "Grid element" else "Flex element", InspectCSS.layoutElementProperties, shape, objects)
+                }
+                "text" -> Typography(board, id, rows)
+            }
+        }
+    }
+}
+
+/** The layout of the shape's parent board, if it has one: the shape is its element. */
+private fun parentLayout(board: InspectBoard, id: String): String? {
+    val shape = board.shape(id) ?: return null
+    val parent = shape["parentId"] as? String ?: return null
+    if (parent == id || shape["layoutItemAbsolute"] == true) return null
+    return (board.objects[parent]?.get("layout") as? String)?.takeIf { it.isNotEmpty() }
+}
+
+/** The rows of the Info tab, in the chosen color space, each copying its CSS. */
+private class Rows(val format: InspectCSS.ColorFormat, val copy: (String) -> Unit) {
+    /** A panel of CSS rows, left out when the shape has none of its properties. */
+    @Composable
+    fun CssSection(title: String, properties: List<String>, shape: JSON, objects: Map<String, JSON>) {
+        val rows = properties.mapNotNull { property -> InspectCSS.value(property, shape, objects, format)?.let { property to it } }
+        if (rows.isEmpty()) return
+        Section(title, InspectCSS.declarations(properties, shape, objects, format)) {
+            rows.forEachIndexed { index, (property, value) ->
+                if (index > 0) PenpotCardDivider()
+                ValueRow(InspectCSS.humanized(property), value, InspectCSS.declaration(property, shape, objects, format) ?: value)
+            }
+        }
+    }
+
+    @Composable
+    fun Section(title: String, declarations: String, rows: @Composable () -> Unit) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                PenpotLabel(title, Modifier.weight(1f))
+                if (declarations.isNotEmpty()) {
+                    PenpotIconButton(AppIcon.Copy, stringResource(R.string.copy_to_clipboard), { copy(declarations) }, Modifier.size(32.dp))
+                }
+            }
+            PenpotCard { rows() }
+        }
+    }
+
+    @Composable
+    fun ValueRow(label: String, value: String, copyText: String, swatch: InspectBoard.Paint? = null) {
+        val hint = stringResource(R.string.copy_to_clipboard)
+        Row(
+            Modifier.fillMaxWidth().clickable(onClickLabel = hint) { copy(copyText) }.padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(label, style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText)
+            Spacer(Modifier.weight(1f))
+            if (swatch != null) Swatch(swatch)
+            Text(value, style = workSans(TextRole.Footnote), color = Penpot.colors.foreground, textAlign = TextAlign.End)
+        }
+    }
+
+    /**
+     * Penpot's `color-row`: a swatch and the color in the chosen color space (the hex with
+     * the opacity beside it), a gradient's stops. [copy] is what its copy button copies.
+     */
+    @Composable
+    fun PaintRows(paint: InspectBoard.Paint, copy: String? = null) {
+        when (val kind = paint.kind) {
+            is InspectBoard.Paint.Kind.Color ->
+                ValueRow(stringResource(R.string.color), colorText(kind.hex, paint.opacity),
+                    copy ?: InspectCSS.color(kind.hex, paint.opacity, format), paint)
+            is InspectBoard.Paint.Kind.LinearGradient, is InspectBoard.Paint.Kind.RadialGradient -> {
+                val linear = kind is InspectBoard.Paint.Kind.LinearGradient
+                val stops = (kind as? InspectBoard.Paint.Kind.LinearGradient)?.stops ?: (kind as InspectBoard.Paint.Kind.RadialGradient).stops
+                ValueRow(stringResource(if (linear) R.string.linear_gradient else R.string.radial_gradient), "", copy.orEmpty(), paint)
+                for (stop in stops) {
+                    PenpotCardDivider()
+                    ValueRow("${InspectBoard.trim(stop.offset * 100)}%", colorText(stop.color, stop.opacity),
+                        InspectCSS.color(stop.color, stop.opacity, format),
+                        InspectBoard.Paint(InspectBoard.Paint.Kind.Color(stop.color), stop.opacity))
+                }
+            }
+            is InspectBoard.Paint.Kind.Image ->
+                ValueRow(stringResource(R.string.image), "${kind.name} ${InspectBoard.trim(kind.width)} x ${InspectBoard.trim(kind.height)}",
+                    copy ?: kind.name)
+        }
+    }
+
+    /** HEX: the color and its opacity apart, as Penpot shows them; RGBA, HSLA: the CSS value. */
+    fun colorText(hex: String, opacity: Double): String =
+        if (format == InspectCSS.ColorFormat.Hex) "${hex.uppercase()}  ${InspectBoard.trim(opacity * 100)}%"
+        else InspectCSS.color(hex, opacity, format)
+}
+
+@Composable
+private fun Fills(board: InspectBoard, id: String, rows: Rows) {
+    val fills = board.fills(id)
+    if (fills.isEmpty()) return
+    val objects = board.objects
+    rows.Section(stringResource(R.string.fill), InspectCSS.declarations(listOf("background"), board.shape(id).orEmpty(), objects, rows.format)) {
+        fills.forEachIndexed { index, fill ->
+            if (index > 0) PenpotCardDivider()
+            // `fill-block`: a "Background" row copying the fill as CSS.
+            rows.PaintRows(fill.paint, InspectCSS.declarations(
+                listOf("background", "background-color", "background-image"), mapOf("fills" to listOf(fill.raw)), objects, rows.format,
+            ))
+        }
+    }
+}
+
+@Composable
+private fun Strokes(board: InspectBoard, id: String, rows: Rows) {
+    val strokes = board.strokes(id)
+    if (strokes.isEmpty()) return
+    val objects = board.objects
+    rows.Section(stringResource(R.string.stroke), InspectCSS.declarations(listOf("border"), board.shape(id).orEmpty(), objects, rows.format)) {
+        strokes.forEachIndexed { index, stroke ->
+            if (index > 0) PenpotCardDivider()
+            rows.PaintRows(stroke.paint, InspectCSS.declaration("border-color", stroke.raw, objects, rows.format))
+            // `stroke-block`: style and width, or each side's width where they differ.
+            for (property in InspectCSS.strokeProperties(stroke.raw)) {
+                val value = InspectCSS.value(property, stroke.raw, objects) ?: continue
+                PenpotCardDivider()
+                rows.ValueRow(InspectCSS.humanized(property), value, InspectCSS.declaration(property, stroke.raw, objects) ?: value)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Shadows(board: InspectBoard, id: String, rows: Rows) {
+    val shadows = board.shadows(id)
+    if (shadows.isEmpty()) return
+    val css = InspectCSS.declarations(listOf("box-shadow"), board.shape(id).orEmpty(), board.objects, rows.format)
+    rows.Section(stringResource(R.string.shadow), css) {
+        shadows.forEachIndexed { index, shadow ->
+            if (index > 0) PenpotCardDivider()
+            val values = listOf(shadow.offsetX, shadow.offsetY, shadow.blur, shadow.spread).joinToString(" ") { "${InspectBoard.trim(it)}px" }
+            rows.ValueRow(stringResource(if (shadow.inner) R.string.inner_shadow else R.string.drop_shadow), values, css)
+            PenpotCardDivider()
+            rows.PaintRows(shadow.paint)
+        }
+    }
+}
+
+@Composable
+private fun Blurs(board: InspectBoard, id: String, rows: Rows) {
+    val (layer, background) = board.blurs(id)
+    if (layer == null && background == null) return
+    rows.Section(stringResource(R.string.blur), InspectCSS.declarations(listOf("filter", "backdrop-filter"), board.shape(id).orEmpty(), board.objects)) {
+        if (layer != null) {
+            val value = "${InspectBoard.trim(layer)}px"
+            rows.ValueRow(stringResource(R.string.layer_blur), value, "filter: blur($value);")
+        }
+        if (background != null) {
+            if (layer != null) PenpotCardDivider()
+            val value = "${InspectBoard.trim(background)}px"
+            rows.ValueRow(stringResource(R.string.background_blur), value, "backdrop-filter: blur($value);")
+        }
+    }
+}
+
+/** `text-block`: one card per stretch of the text in one style, then its text. */
+@Composable
+private fun Typography(board: InspectBoard, id: String, rows: Rows) {
+    val runs = board.textRuns(id)
+    if (runs.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        PenpotLabel(stringResource(R.string.typography))
+        for (run in runs) {
+            PenpotCard {
+                val size = "${InspectBoard.trim(run.fontSize)}px"
+                val spacing = "${InspectBoard.trim(run.letterSpacing)}px"
+                rows.ValueRow("Font Family", run.fontName, "font-family: \"${run.fontFamily}\";")
+                PenpotCardDivider()
+                rows.ValueRow("Font Style", run.fontStyle, "font-style: ${run.fontStyle};")
+                PenpotCardDivider()
+                rows.ValueRow("Font Size", size, "font-size: $size;")
+                PenpotCardDivider()
+                rows.ValueRow("Font Weight", run.fontWeight, "font-weight: ${run.fontWeight};")
+                PenpotCardDivider()
+                rows.ValueRow("Line Height", InspectBoard.trim(run.lineHeight), "line-height: ${InspectBoard.trim(run.lineHeight)};")
+                PenpotCardDivider()
+                rows.ValueRow("Letter Spacing", spacing, "letter-spacing: $spacing;")
+                if (run.textDecoration != "none") {
+                    PenpotCardDivider()
+                    val name = stringResource(when (run.textDecoration) {
+                        "underline" -> R.string.underline
+                        "line-through" -> R.string.strikethrough
+                        else -> R.string.none
+                    })
+                    rows.ValueRow("Text Decoration", name, "text-decoration: ${run.textDecoration};")
+                }
+                if (run.textTransform != "none") {
+                    PenpotCardDivider()
+                    val name = stringResource(when (run.textTransform) {
+                        "uppercase" -> R.string.upper_case
+                        "lowercase" -> R.string.lower_case
+                        "capitalize" -> R.string.capitalize
+                        else -> R.string.none
+                    })
+                    rows.ValueRow("Text Transform", name, "text-transform: ${run.textTransform};")
+                }
+                for (paint in run.fills) {
+                    PenpotCardDivider()
+                    rows.PaintRows(paint)
+                }
+                PenpotCardDivider()
+                Text(run.text, Modifier.fillMaxWidth().clickable(onClickLabel = stringResource(R.string.copy_to_clipboard)) { rows.copy(run.text) }
+                    .padding(horizontal = 14.dp, vertical = 10.dp), style = workSans(TextRole.Footnote))
+            }
+        }
+    }
+}
+
+// Code
+
+@Composable
+private fun Code(board: InspectBoard, id: String, copy: (String) -> Unit) {
+    val css = InspectCSS.stylesheet(listOf(id), board.objects, prelude = false)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            PenpotLabel("CSS", Modifier.weight(1f))
+            PenpotIconButton(AppIcon.Copy, stringResource(R.string.copy_to_clipboard), { copy(css) })
+        }
+        SelectionContainer {
+            Text(css, Modifier.fillMaxWidth().background(Penpot.colors.surface, RoundedCornerShape(8.dp)).padding(14.dp),
+                fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = Penpot.colors.foreground)
+        }
+    }
+}
+
+/** A fill's color as a small rounded square; a gradient as itself. */
+@Composable
+private fun Swatch(paint: InspectBoard.Paint) {
+    val shape = RoundedCornerShape(3.dp)
+    val modifier = Modifier.size(16.dp)
+    val brush: Brush = when (val kind = paint.kind) {
+        is InspectBoard.Paint.Kind.Color -> Brush.linearGradient(List(2) { color(kind.hex, paint.opacity) })
+        is InspectBoard.Paint.Kind.LinearGradient -> gradient(kind.stops)
+        is InspectBoard.Paint.Kind.RadialGradient -> gradient(kind.stops)
+        is InspectBoard.Paint.Kind.Image -> Brush.linearGradient(List(2) { Penpot.colors.iconGray })
+    }
+    Box(modifier.background(brush, shape).border(0.5.dp, Penpot.colors.foreground.copy(alpha = 0.2f), shape))
+}
+
+private fun color(hex: String, opacity: Double): Color = (parseHexColor(hex) ?: Color.Transparent).copy(alpha = opacity.toFloat().coerceIn(0f, 1f))
+
+private fun gradient(stops: List<InspectBoard.Paint.Stop>): Brush = when {
+    stops.isEmpty() -> Brush.linearGradient(List(2) { Color.Transparent })
+    stops.size == 1 -> Brush.linearGradient(List(2) { color(stops[0].color, stops[0].opacity) })
+    else -> Brush.horizontalGradient(*stops.map { it.offset.toFloat().coerceIn(0f, 1f) to color(it.color, it.opacity) }.toTypedArray())
+}

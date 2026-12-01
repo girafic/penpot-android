@@ -2,4 +2,6 @@
 <resources>
     <!-- Penpot color-background-primary, behind the first frame. -->
     <color name="page">#FFFFFF</color>
+    <!-- The launch screen's, as the iOS app's LaunchBackground: white, black when dark. -->
+    <color name="launch_background">#FFFFFF</color>
 </resources>

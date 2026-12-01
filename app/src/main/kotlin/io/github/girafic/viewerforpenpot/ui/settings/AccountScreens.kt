@@ -41,6 +41,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import io.github.girafic.viewerforpenpot.R
+import io.github.girafic.viewerforpenpot.ui.components.MessageDialog
 import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.model.PenpotLanguage
 import io.github.girafic.viewerforpenpot.net.AccessToken
@@ -94,17 +95,6 @@ import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 
 private val client get() = ViewerApp.instance.appState.client ?: error("signed out")
-
-/** A one-button message: "Saved", "Error", "Password changed". */
-@Composable
-fun MessageDialog(title: String, message: String, onDismiss: () -> Unit, button: String = stringResource(R.string.ok)) {
-    AlertDialog(
-        onDismissRequest = onDismiss, containerColor = Penpot.colors.page,
-        title = { Text(title, style = workSans(TextRole.Headline)) },
-        text = { Text(message, style = workSans(TextRole.Subheadline), color = Penpot.colors.secondaryText) },
-        confirmButton = { TextButton(onDismiss) { Text(button, color = Penpot.colors.accent) } },
-    )
-}
 
 /**
  * The profile: avatar, display name and account language (saved together: Penpot never

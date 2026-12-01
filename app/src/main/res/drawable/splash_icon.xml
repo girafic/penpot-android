@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The system launch screen's icon (Android 12 and later). The system lays an icon without a
+    background out in a 108 dp square and scales that to 192 dp (SplashscreenContentDrawer's
+    default and final icon sizes), so the launch logo goes in at 104 × 114 dp × 108 / 192: it
+    then shows at its own size, as on iOS, where the app's splash shows it next.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="58.5dp"
+        android:height="64.125dp"
+        android:drawable="@drawable/launch_logo"
+        android:gravity="center" />
+</layer-list>

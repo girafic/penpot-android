@@ -77,6 +77,7 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
         runCatching { http.cache?.evictAll() }
         boardCache.clear()
         outlines.clear()
+        io.github.girafic.viewerforpenpot.ui.dashboard.SearchHistory.clearAll(this)
         SingletonImageLoader.get(this).let { loader ->
             loader.memoryCache?.clear()
             loader.diskCache?.clear()

@@ -21,6 +21,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,7 +60,18 @@ fun FileViewerScreen(
     onCanvas: (PenpotPageSummary) -> Unit,
     onBack: () -> Unit,
 ) {
-    PenpotScaffold(title = model.name, onBack = onBack) { padding ->
+    var showsInfo by remember { mutableStateOf(false) }
+    var showsVersions by remember { mutableStateOf(false) }
+    var showsShareLinks by remember { mutableStateOf(false) }
+    PenpotScaffold(
+        title = model.name,
+        onBack = onBack,
+        actions = {
+            PenpotIconButton(AppIcon.Info, stringResource(R.string.file_info), { showsInfo = true })
+            PenpotIconButton(AppIcon.History, stringResource(R.string.version_history), { showsVersions = true })
+            PenpotIconButton(AppIcon.Share, stringResource(R.string.share_links), { showsShareLinks = true })
+        },
+    ) { padding ->
         val error = model.error
         when {
             model.loading && model.pages.isEmpty() -> LoadingView(Modifier.padding(padding), stringResource(R.string.loading_file))
@@ -100,6 +115,10 @@ fun FileViewerScreen(
             }
         }
     }
+    if (showsInfo) FileInfoSheet(model.fileID, model.name) { showsInfo = false }
+    // A restore bumps the revision and drops the thumbnails: the file loads again.
+    if (showsVersions) VersionsSheet(model.fileID, model.teamID, onRestored = model::reload) { showsVersions = false }
+    if (showsShareLinks) ShareLinksSheet(model.fileID, model.pages.map { it.id }) { showsShareLinks = false }
 }
 
 @Composable

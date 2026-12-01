@@ -97,3 +97,11 @@ data class PenpotColors(
 val Color.isDark: Boolean get() = luminance() < 0.179f
 
 val LocalPenpotColors = staticCompositionLocalOf { PenpotColors.light }
+
+/** A Penpot color (`#rrggbb`, or `#rgb`), or null when it is none. */
+fun parseHexColor(hex: String?): Color? {
+    var value = hex?.trim()?.removePrefix("#") ?: return null
+    if (value.length == 3) value = value.map { "$it$it" }.joinToString("")
+    if (value.length != 6) return null
+    return value.toLongOrNull(16)?.let { Color(0xFF000000 or it) }
+}

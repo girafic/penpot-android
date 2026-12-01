@@ -61,6 +61,19 @@ import io.github.girafic.viewerforpenpot.ui.components.ErrorDialog
 import io.github.girafic.viewerforpenpot.ui.errorMessage
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.key
+import io.github.girafic.viewerforpenpot.inspect.InspectBoard
+import io.github.girafic.viewerforpenpot.svg.Pt
+import io.github.girafic.viewerforpenpot.ui.viewer.inspect.InspectOverlay
+import io.github.girafic.viewerforpenpot.ui.viewer.inspect.InspectPanel
+import io.github.girafic.viewerforpenpot.ui.components.PencilLoader
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.unit.max
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -83,9 +96,22 @@ fun BoardDetailScreen(model: FileViewerModel, boardID: String, pageID: String, o
     var selected by remember { mutableStateOf<CommentThread?>(null) }
     var placing by remember { mutableStateOf<Pair<Board, Point>?>(null) }
     var listing by remember { mutableStateOf(false) }
+    // Penpot's view-mode Inspect: a tap picks the shape under the finger.
+    var inspecting by rememberSaveable { mutableStateOf(false) }
+    var inspectSelection by remember { mutableStateOf("") }
+    var inspectBoard by remember { mutableStateOf<InspectBoard?>(null) }
     val comments = rememberFileComments(model.fileID, model.teamID, paused = selected != null || placing != null)
     val context = LocalContext.current
     val filters = ViewerApp.instance.settings.commentFilters
+    val renderContext = model.renderContext
+    // The page data the board is drawn from, read for its shapes.
+    LaunchedEffect(current?.id, renderContext, inspecting) {
+        inspectBoard = null
+        if (!inspecting || current == null || renderContext == null) return@LaunchedEffect
+        inspectBoard = ViewerApp.instance.boardRenderer.page(current.pageID, renderContext)?.let { InspectBoard.of(it, current.id) }
+    }
+    // Another board starts with itself selected.
+    LaunchedEffect(current?.id) { current?.let { inspectSelection = it.id } }
 
     PenpotScaffold(
         title = current?.name.orEmpty(),
@@ -95,37 +121,69 @@ fun BoardDetailScreen(model: FileViewerModel, boardID: String, pageID: String, o
             PenpotIconButton(
                 if (addMode) AppIcon.Close else AppIcon.AddComment,
                 stringResource(if (addMode) R.string.cancel else R.string.new_comment),
-                { addMode = !addMode },
+                {
+                    addMode = !addMode
+                    if (addMode) inspecting = false
+                },
                 tint = if (addMode) Penpot.colors.accent else Penpot.colors.iconGray,
             )
             IconMenuButton(AppIcon.More, stringResource(R.string.comments)) { dismiss ->
+                MenuItem(stringResource(R.string.inspect), AppIcon.Code, {
+                    dismiss()
+                    inspecting = !inspecting
+                    if (inspecting) {
+                        addMode = false
+                        current?.let { inspectSelection = it.id }
+                    }
+                }, checked = inspecting)
                 MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); listing = true })
             }
         },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding).background(Penpot.colors.surface)) {
-            HorizontalPager(pager, Modifier.fillMaxSize(), userScrollEnabled = !zoomed && !addMode, key = { boards[it].id }) { index ->
-                val board = boards[index]
-                val pins = filters.apply(comments.threads.filter { PinMath.isOn(it, board, pageBoardIDs) }, appState.profile?.id)
-                BoardPage(
-                    board, model, pins,
-                    addMode = addMode,
-                    onPin = { selected = it },
-                    onMove = { thread, position -> comments.move(thread, position, board.id) },
-                    onPlace = { position ->
-                        placing = board to position
-                        addMode = false
-                    },
-                    onZoomChange = { if (index == pager.currentPage) zoomed = it },
-                )
-            }
-            if (addMode) {
-                Text(
-                    stringResource(R.string.tap_the_board_to_place_a_comment),
-                    Modifier.align(Alignment.BottomCenter).padding(16.dp)
-                        .background(Penpot.colors.page, RoundedCornerShape(8.dp)).padding(horizontal = 14.dp, vertical = 8.dp),
-                    style = workSans(TextRole.Footnote),
-                )
+        BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
+            val panelHeight = max(240.dp, maxHeight * 0.45f)
+            Column(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(1f).fillMaxWidth().background(Penpot.colors.surface)) {
+                    HorizontalPager(pager, Modifier.fillMaxSize(), userScrollEnabled = !zoomed && !addMode && !inspecting, key = { boards[it].id }) { index ->
+                        val board = boards[index]
+                        val pins = filters.apply(comments.threads.filter { PinMath.isOn(it, board, pageBoardIDs) }, appState.profile?.id)
+                        BoardPage(
+                            board, model, pins,
+                            addMode = addMode,
+                            onPin = { selected = it },
+                            onMove = { thread, position -> comments.move(thread, position, board.id) },
+                            onPlace = { position ->
+                                placing = board to position
+                                addMode = false
+                            },
+                            onZoomChange = { if (index == pager.currentPage) zoomed = it },
+                            inspect = inspectBoard?.takeIf { inspecting && it.boardID == board.id },
+                            selection = inspectSelection,
+                            onInspect = { inspectSelection = it },
+                        )
+                    }
+                    if (addMode) {
+                        Text(
+                            stringResource(R.string.tap_the_board_to_place_a_comment),
+                            Modifier.align(Alignment.BottomCenter).padding(16.dp)
+                                .background(Penpot.colors.page, RoundedCornerShape(8.dp)).padding(horizontal = 14.dp, vertical = 8.dp),
+                            style = workSans(TextRole.Footnote),
+                        )
+                    }
+                }
+                if (inspecting) {
+                    HorizontalDivider(color = Penpot.colors.foreground.copy(alpha = 0.12f))
+                    // The board keeps the larger part, the panel scrolls.
+                    val inspect = inspectBoard
+                    if (inspect != null && inspect.boardID == current?.id) {
+                        InspectPanel(inspect, inspectSelection.ifEmpty { inspect.boardID }, { inspectSelection = it }, { inspecting = false },
+                            Modifier.fillMaxWidth().height(panelHeight))
+                    } else {
+                        Box(Modifier.fillMaxWidth().height(panelHeight).background(Penpot.colors.page), contentAlignment = Alignment.Center) {
+                            PencilLoader(Modifier.width(44.dp))
+                        }
+                    }
+                }
             }
         }
     }
@@ -163,10 +221,13 @@ private fun BoardPage(
     onMove: (CommentThread, Point) -> Unit,
     onPlace: (Point) -> Unit,
     onZoomChange: (Boolean) -> Unit,
+    inspect: InspectBoard?,
+    selection: String,
+    onInspect: (String) -> Unit,
 ) {
     val context = model.renderContext
     val detail = rememberBoardRender(board, context, RenderKey.Kind.Detail)
-    ZoomableBoard(board, pins, addMode, onPin, onMove, onPlace, onZoomChange, Modifier.padding(16.dp)) {
+    ZoomableBoard(board, pins, addMode, onPin, onMove, onPlace, onZoomChange, inspect, selection, onInspect, Modifier.padding(16.dp)) {
         if (detail != null) {
             Image(detail.asImageBitmap(), board.name, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
         } else {
@@ -180,6 +241,8 @@ private fun BoardPage(
  * The board fitted into the space, pinching and panning (double tap: fit or 3×), with its
  * pins in screen space over it so they keep their size. In [addMode] a tap on the board
  * places a comment there (canvas coordinates); touch and hold moves a pin on the board.
+ * Inspecting ([inspect]), a tap picks the innermost shape under it and the selection's box
+ * and distances show instead of the pins (Penpot's inspect shows no comments).
  */
 @Composable
 private fun ZoomableBoard(
@@ -190,6 +253,9 @@ private fun ZoomableBoard(
     onMove: (CommentThread, Point) -> Unit,
     onPlace: (Point) -> Unit,
     onZoomChange: (Boolean) -> Unit,
+    inspect: InspectBoard?,
+    selection: String,
+    onInspect: (String) -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
@@ -223,11 +289,16 @@ private fun ZoomableBoard(
         Box(
             Modifier
                 .fillMaxSize()
-                .pointerInput(addMode) {
+                .pointerInput(addMode, inspect, width, height) {
                     detectTapGestures(
                         onTap = { tap ->
-                            if (!addMode) return@detectTapGestures
                             val point = toBoard(tap)
+                            if (inspect != null) {
+                                val canvas = Pt(rect.x + point.x * rect.width, rect.y + point.y * rect.height)
+                                onInspect(inspect.shapeAt(canvas) ?: board.id)
+                                return@detectTapGestures
+                            }
+                            if (!addMode) return@detectTapGestures
                             if (point.x in 0f..1f && point.y in 0f..1f) {
                                 onPlace(PinMath.canvasPosition(Point(point.x.toDouble(), point.y.toDouble()), board.selrect))
                             }
@@ -286,7 +357,12 @@ private fun ZoomableBoard(
                         translationY = offset.y
                     },
             ) { content() }
-            for (thread in pins) {
+            if (inspect != null) {
+                InspectOverlay(inspect, selection.ifEmpty { board.id }, toScreen = { point ->
+                    toScreen(Offset(((point.x - rect.x) / rect.width).toFloat(), ((point.y - rect.y) / rect.height).toFloat()))
+                })
+            }
+            for (thread in if (inspect == null) pins else emptyList()) {
                 val position = thread.position ?: continue
                 key(thread.id) {
                     MovableCommentPin(

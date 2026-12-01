@@ -220,3 +220,14 @@ fun IconMenuButton(
         }
     }
 }
+
+/** A one-button message: "Saved", "Error", "Password changed". */
+@Composable
+fun MessageDialog(title: String, message: String, onDismiss: () -> Unit, button: String = stringResource(R.string.ok)) {
+    AlertDialog(
+        onDismissRequest = onDismiss, containerColor = Penpot.colors.page,
+        title = { Text(title, style = workSans(TextRole.Headline)) },
+        text = { Text(message, style = workSans(TextRole.Subheadline), color = Penpot.colors.secondaryText) },
+        confirmButton = { TextButton(onDismiss) { Text(button, color = Penpot.colors.accent) } },
+    )
+}

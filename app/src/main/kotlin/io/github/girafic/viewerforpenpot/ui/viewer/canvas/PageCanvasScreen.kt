@@ -54,6 +54,7 @@ import io.github.girafic.viewerforpenpot.ui.components.PenpotIconButton
 import io.github.girafic.viewerforpenpot.ui.errorMessage
 import io.github.girafic.viewerforpenpot.ui.theme.Penpot
 import io.github.girafic.viewerforpenpot.ui.theme.PenpotTheme
+import io.github.girafic.viewerforpenpot.ui.theme.parseHexColor
 import io.github.girafic.viewerforpenpot.ui.theme.TextRole
 import io.github.girafic.viewerforpenpot.ui.theme.workSans
 import io.github.girafic.viewerforpenpot.ui.viewer.FileViewerModel
@@ -106,7 +107,7 @@ fun PageCanvasScreen(model: FileViewerModel, initialPageID: String, onPlay: (Str
         state.setBounds(tiles.fold(Rect.NULL) { bounds, tile -> bounds.union(tile.rect) })
     }
 
-    val canvasColor = remember(page?.background) { parseColor(page?.background) ?: parseColor(DEFAULT_CANVAS)!! }
+    val canvasColor = remember(page?.background) { parseHexColor(page?.background) ?: parseHexColor(DEFAULT_CANVAS)!! }
     val isDark = canvasColor.luminance() < 0.5f
     CanvasStatusBar(isDark)
     BackHandler(placing) { placing = false }
@@ -208,12 +209,6 @@ fun PageCanvasScreen(model: FileViewerModel, initialPageID: String, onPlay: (Str
 
 /** Penpot's canvas color when a page sets none (`clr/canvas`). */
 private const val DEFAULT_CANVAS = "#E8E9EA"
-
-private fun parseColor(hex: String?): Color? {
-    val value = hex?.trim()?.removePrefix("#") ?: return null
-    if (value.length != 6) return null
-    return value.toLongOrNull(16)?.let { Color(0xFF000000 or it) }
-}
 
 /** The status bar's icons follow the canvas color, not the app's appearance. */
 @Composable
