@@ -1,5 +1,11 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import io.github.girafic.viewerforpenpot.model.FileAssets
+import io.github.girafic.viewerforpenpot.ui.components.PenpotCard
+import io.github.girafic.viewerforpenpot.ui.components.PenpotCardRow
+import java.text.NumberFormat
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -81,6 +87,7 @@ fun FileViewerScreen(
     onBoard: (Board) -> Unit,
     onPlay: (PenpotPageSummary) -> Unit,
     onCanvas: (PenpotPageSummary) -> Unit,
+    onAssets: () -> Unit,
     onBack: () -> Unit,
 ) {
     var showsInfo by remember { mutableStateOf(false) }
@@ -151,10 +158,20 @@ fun FileViewerScreen(
                 description = stringResource(R.string.this_file_has_no_boards_or_objects_yet_use_penpot_on_your),
             )
             else -> PullToRefreshBox(model.loading, model::reload, Modifier.padding(padding)) {
+                // The library arrives with the whole file, after the first page: at the top, it
+                // shows, where the grid would otherwise keep its first page in place.
+                val grid = rememberLazyGridState()
+                val hasAssets = model.assets?.isEmpty == false
+                LaunchedEffect(hasAssets) {
+                    if (hasAssets && grid.firstVisibleItemIndex == 0 && grid.firstVisibleItemScrollOffset == 0) grid.scrollToItem(0)
+                }
                 LazyVerticalGrid(
-                    GridCells.Adaptive(160.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp),
+                    GridCells.Adaptive(160.dp), Modifier.fillMaxSize(), state = grid, contentPadding = PaddingValues(16.dp),
                     horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
+                    model.assets?.takeIf { !it.isEmpty && selecting == null }?.let { assets ->
+                        item(key = "assets", span = { GridItemSpan(maxLineSpan) }) { AssetsRow(assets, onAssets) }
+                    }
                     for ((index, page) in model.pages.withIndex()) {
                         item(key = "page-${page.id}", span = { GridItemSpan(maxLineSpan) }) {
                             PageHeader(
@@ -330,5 +347,30 @@ private fun SelectionMark(isOn: Boolean, modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center,
     ) {
         if (isOn) PenpotIcon(AppIcon.Tick, null, size = 16.dp, tint = colors.page)
+    }
+}
+
+/** The file's library, a tap away, with how much of each it holds. */
+@Composable
+private fun AssetsRow(assets: FileAssets, onOpen: () -> Unit) {
+    PenpotCard {
+        PenpotCardRow(onClick = onOpen, trailing = {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                val format = NumberFormat.getIntegerInstance()
+                for ((icon, count) in listOf(
+                    AppIcon.Component to assets.components.size, AppIcon.Image to assets.media.size,
+                    AppIcon.Swatches to assets.colors.size, AppIcon.Typography to assets.typographies.size,
+                    AppIcon.Tokens to (assets.tokens?.sets?.sumOf { it.tokens.size } ?: 0),
+                )) {
+                    if (count > 0) Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
+                        PenpotIcon(icon, null, size = 13.dp, tint = Penpot.colors.secondaryText)
+                        Text(format.format(count), style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText)
+                    }
+                }
+            }
+        }) {
+            PenpotIcon(AppIcon.Library, null, size = 18.dp, tint = Penpot.colors.foreground)
+            Text(stringResource(R.string.assets), Modifier.padding(start = 12.dp))
+        }
     }
 }

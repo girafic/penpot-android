@@ -288,6 +288,11 @@ data class FileOutline(
     /** The file's name and project, which a link to the file doesn't carry. */
     val name: String? = null,
     val projectID: String? = null,
+    /**
+     * The file's library, only in `get-file`. An outline cached before it was kept has none
+     * and is loaded anew once.
+     */
+    val assets: FileAssets? = null,
 )
 
 // MARK: Comments

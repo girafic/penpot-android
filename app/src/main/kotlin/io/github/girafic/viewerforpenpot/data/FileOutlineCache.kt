@@ -2,6 +2,7 @@ package io.github.girafic.viewerforpenpot.data
 
 import android.content.Context
 import io.github.girafic.viewerforpenpot.model.FileOutline
+import io.github.girafic.viewerforpenpot.model.FileSearchIndex
 import io.github.girafic.viewerforpenpot.net.PenpotJson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -34,6 +35,24 @@ class FileOutlineCache(context: Context) {
         val target = file(server, fileID)
         val temporary = File(directory, target.name + ".tmp")
         temporary.writeText(PenpotJson.encodeToString(Entry.serializer(), entry))
+        temporary.renameTo(target)
+    }
+
+    private fun searchFile(server: HttpUrl, fileID: String) = File(file(server, fileID).path.removeSuffix(".json") + ".search.json")
+
+    /**
+     * The file's search index, kept beside its outline: larger than the outline, and the grid
+     * opens from the outline alone.
+     */
+    suspend fun search(server: HttpUrl, fileID: String): FileSearchIndex? = withContext(Dispatchers.IO) {
+        runCatching { PenpotJson.decodeFromString(FileSearchIndex.serializer(), searchFile(server, fileID).readText()) }.getOrNull()
+    }
+
+    suspend fun storeSearch(index: FileSearchIndex, server: HttpUrl, fileID: String) = withContext(Dispatchers.IO) {
+        directory.mkdirs()
+        val target = searchFile(server, fileID)
+        val temporary = File(directory, target.name + ".tmp")
+        temporary.writeText(PenpotJson.encodeToString(FileSearchIndex.serializer(), index))
         temporary.renameTo(target)
     }
 

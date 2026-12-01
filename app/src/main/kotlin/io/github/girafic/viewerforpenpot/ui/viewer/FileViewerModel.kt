@@ -1,5 +1,10 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import io.github.girafic.viewerforpenpot.model.FileAssets
+import io.github.girafic.viewerforpenpot.model.FileSearchIndex
+import io.github.girafic.viewerforpenpot.model.searchIndex
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -30,6 +35,14 @@ class FileViewerModel(val fileID: String, private val givenName: String, private
 
     /** Board id → Penpot's thumbnail media id. */
     var thumbnails by mutableStateOf<Map<String, String>>(emptyMap())
+        private set
+
+    /** The file's library (components, colors, typographies, graphics, tokens). */
+    var assets by mutableStateOf<FileAssets?>(null)
+        private set
+
+    /** What the file's search finds below the boards; null until loaded (then searched page by page). */
+    var searchIndex by mutableStateOf<FileSearchIndex?>(null)
         private set
 
     /** The file's `revn`: keys the renders of boards without a thumbnail. */
@@ -84,15 +97,22 @@ class FileViewerModel(val fileID: String, private val givenName: String, private
         } else null
         try {
             val thumbs = viewModelScope.async { client.objectThumbnails(fileID) }
-            // An outline cached before the name and project were kept is loaded anew once.
-            val etag = cached?.takeIf { it.outline.name != null }?.etag
+            // An outline cached before the name, project and library were kept is loaded anew once.
+            val etag = cached?.takeIf { it.outline.name != null && it.outline.assets != null }?.etag
             when (val result = client.fileOutline(fileID, etag)) {
-                PenpotClient.FileOutlineResult.NotModified -> {}
+                PenpotClient.FileOutlineResult.NotModified -> {
+                    if (searchIndex == null) searchIndex = app.outlines.search(client.baseURL, fileID)?.takeIf { it.revision == revision }
+                }
                 is PenpotClient.FileOutlineResult.Loaded -> {
                     firstPage?.cancel()
                     val outline = result.outline
                     apply(outline)
-                    result.etag?.let { app.outlines.store(FileOutlineCache.Entry(it, outline), client.baseURL, fileID) }
+                    val index = withContext(Dispatchers.Default) { result.file.searchIndex }
+                    searchIndex = index
+                    result.etag?.let {
+                        app.outlines.store(FileOutlineCache.Entry(it, outline), client.baseURL, fileID)
+                        app.outlines.storeSearch(index, client.baseURL, fileID)
+                    }
                 }
             }
             thumbnails = thumbs.await()
@@ -112,6 +132,7 @@ class FileViewerModel(val fileID: String, private val givenName: String, private
     private fun apply(outline: io.github.girafic.viewerforpenpot.model.FileOutline) {
         pages = outline.pages
         revision = outline.revision
+        assets = outline.assets
         loadedName = outline.name
         showsFirstPageOnly = false
         // A file opened from a link without its team: the team is the project's.

@@ -83,10 +83,19 @@ import kotlin.math.roundToInt
  * with a tap; the file's threads are a menu away.
  */
 @Composable
-fun BoardDetailScreen(model: FileViewerModel, boardID: String, pageID: String, onPlay: (Board) -> Unit, onBack: () -> Unit) {
+fun BoardDetailScreen(
+    model: FileViewerModel,
+    boardID: String,
+    pageID: String,
+    onPlay: (Board) -> Unit,
+    onBack: () -> Unit,
+    /** A component's main copy, usually a frame inside a board: shown alone. */
+    component: Board? = null,
+) {
     val appState = ViewerApp.instance.appState
     val page = model.pages.firstOrNull { it.id == pageID }
-    val boards = page?.boards.orEmpty().ifEmpty { model.pages.flatMap { it.boards }.filter { it.id == boardID } }
+    val boards = if (component != null) listOf(component)
+    else page?.boards.orEmpty().ifEmpty { model.pages.flatMap { it.boards }.filter { it.id == boardID } }
     val pageBoardIDs = page?.boards.orEmpty().map { it.id }.toSet()
     val pager = rememberPagerState(boards.indexOfFirst { it.id == boardID }.coerceAtLeast(0)) { boards.size }
     val scope = rememberCoroutineScope()

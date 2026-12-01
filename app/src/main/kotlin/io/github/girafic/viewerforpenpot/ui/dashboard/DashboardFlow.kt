@@ -26,6 +26,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import io.github.girafic.viewerforpenpot.ui.viewer.prototype.PrototypePlayerScreen
 import io.github.girafic.viewerforpenpot.ui.viewer.canvas.PageCanvasScreen
+import io.github.girafic.viewerforpenpot.ui.viewer.FileAssetsScreen
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.NavBackStackEntry
@@ -77,6 +78,12 @@ data class PrototypeRoute(val fileId: String, val pageId: String, val boardId: S
 
 @Serializable
 data class CanvasRoute(val fileId: String, val pageId: String)
+
+@Serializable
+data class AssetsRoute(val fileId: String)
+
+@Serializable
+data class ComponentRoute(val fileId: String, val componentId: String)
 
 @Serializable
 data class MembersRoute(val teamId: String, val name: String)
@@ -188,6 +195,7 @@ fun DashboardFlow() {
                 onBoard = { board -> nav.navigate(BoardRoute(route.fileId, board.pageID, board.id)) },
                 onPlay = { page -> nav.navigate(PrototypeRoute(route.fileId, page.id)) },
                 onCanvas = { page -> nav.navigate(CanvasRoute(route.fileId, page.id)) },
+                onAssets = { nav.navigate(AssetsRoute(route.fileId)) },
                 onBack = back,
             )
         }
@@ -196,6 +204,22 @@ fun DashboardFlow() {
             val model = fileModel(nav, entry, route.fileId) ?: return@composable
             BoardDetailScreen(model, route.boardId, route.pageId,
                 onPlay = { board -> nav.navigate(PrototypeRoute(route.fileId, board.pageID, board.id)) }, onBack = back)
+        }
+        composable<AssetsRoute> { entry ->
+            val route = entry.toRoute<AssetsRoute>()
+            val model = fileModel(nav, entry, route.fileId) ?: return@composable
+            FileAssetsScreen(model, onComponent = { board ->
+                model.assets?.components?.firstOrNull { it.mainInstance?.id == board.id }?.let {
+                    nav.navigate(ComponentRoute(route.fileId, it.id))
+                }
+            }, onBack = back)
+        }
+        composable<ComponentRoute> { entry ->
+            val route = entry.toRoute<ComponentRoute>()
+            val model = fileModel(nav, entry, route.fileId) ?: return@composable
+            val board = model.assets?.components?.firstOrNull { it.id == route.componentId }?.mainInstance ?: return@composable
+            BoardDetailScreen(model, board.id, board.pageID, component = board,
+                onPlay = { nav.navigate(PrototypeRoute(route.fileId, it.pageID)) }, onBack = back)
         }
         composable<CanvasRoute> { entry ->
             val route = entry.toRoute<CanvasRoute>()
