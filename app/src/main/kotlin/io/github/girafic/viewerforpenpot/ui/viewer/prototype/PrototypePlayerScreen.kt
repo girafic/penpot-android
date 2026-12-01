@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.viewer.prototype
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -28,12 +30,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -51,13 +51,13 @@ import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.model.CommentThread
 import io.github.girafic.viewerforpenpot.model.PinMath
 import io.github.girafic.viewerforpenpot.model.Point
-import io.github.girafic.viewerforpenpot.model.Profile
 import io.github.girafic.viewerforpenpot.net.PenpotError
 import io.github.girafic.viewerforpenpot.prototype.PrototypeModel
 import io.github.girafic.viewerforpenpot.prototype.PrototypeZoom
 import io.github.girafic.viewerforpenpot.ui.comments.CommentThreadListSheet
 import io.github.girafic.viewerforpenpot.ui.comments.CommentThreadSheet
 import io.github.girafic.viewerforpenpot.ui.comments.NewCommentSheet
+import io.github.girafic.viewerforpenpot.ui.comments.rememberFileComments
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
 import io.github.girafic.viewerforpenpot.ui.components.EmptyStateView
 import io.github.girafic.viewerforpenpot.ui.components.ErrorDialog
@@ -73,8 +73,6 @@ import io.github.girafic.viewerforpenpot.ui.theme.TextRole
 import io.github.girafic.viewerforpenpot.ui.theme.workSans
 import io.github.girafic.viewerforpenpot.ui.viewer.FileViewerModel
 import io.github.girafic.viewerforpenpot.ui.viewer.PageSwitcher
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import java.text.NumberFormat
 
 /**
@@ -108,12 +106,10 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
     var fullScreenSafeArea by rememberSaveable { mutableStateOf(false) }
     var showsBoards by rememberSaveable { mutableStateOf(false) }
 
-    var threads by remember { mutableStateOf<List<CommentThread>>(emptyList()) }
-    var profiles by remember { mutableStateOf<Map<String, Profile>>(emptyMap()) }
     var selectedThread by remember { mutableStateOf<CommentThread?>(null) }
     var newComment by remember { mutableStateOf<Pair<Point, String>?>(null) }
     var showsThreadList by remember { mutableStateOf(false) }
-    var commentError by remember { mutableStateOf<String?>(null) }
+    val comments = rememberFileComments(model.fileID, model.teamID, paused = selectedThread != null || newComment != null)
 
     val renderContext = model.renderContext
     SideEffect {
@@ -142,41 +138,6 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
         stage.play(prototype, renderContext, start)
     }
 
-    suspend fun loadThreads() {
-        val client = appState.client ?: return
-        model.teamID?.let { appState.resolveProfileIfNeeded(it) }
-        try {
-            threads = client.commentThreads(model.fileID)
-        } catch (failure: PenpotError.Unauthorized) {
-            appState.logout()
-        } catch (_: Exception) {
-        }
-    }
-    // Penpot sends no comment events: the threads again every 20 seconds.
-    LaunchedEffect(model.fileID) {
-        appState.client?.let { client -> profiles = runCatching { client.commentProfiles(model.fileID) }.getOrDefault(emptyMap()) }
-        while (true) {
-            if (selectedThread == null && newComment == null) loadThreads()
-            delay(20_000)
-        }
-    }
-
-    /** Puts the pin where it was dropped at once, then saves it; on failure only it goes back. */
-    fun moveThread(thread: CommentThread, position: Point, frameID: String) {
-        val client = appState.client ?: return
-        val previous = thread.position
-        threads = threads.map { if (it.id == thread.id) it.copy(position = position) else it }
-        scope.launch {
-            try {
-                client.updateThreadPosition(thread.id, frameID, position)
-                loadThreads()
-            } catch (failure: Exception) {
-                threads = threads.map { if (it.id == thread.id) it.copy(position = previous) else it }
-                if (failure is PenpotError.Unauthorized) appState.logout() else commentError = context.errorMessage(failure)
-            }
-        }
-    }
-
     /** A thread picked from the file's list: its board, with the pins showing, and the thread open. */
     fun showThread(thread: CommentThread) {
         val prototype = prototype
@@ -191,7 +152,7 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
         selectedThread = thread
     }
 
-    val pins = settings.commentFilters.apply(threads.filter { it.pageId == selectedPageID }, appState.profile?.id)
+    val pins = settings.commentFilters.apply(comments.threads.filter { it.pageId == selectedPageID }, appState.profile?.id)
     val startBoard = prototype?.startBoard(startBoardID)
 
     FullScreenSystemBars(isFullScreen, fullScreenSafeArea)
@@ -273,7 +234,7 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                 pins = pins,
                 hint = hint,
                 onSelectThread = { selectedThread = it },
-                onMoveThread = ::moveThread,
+                onMoveThread = comments::move,
                 onShowBoards = { showsBoards = !showsBoards },
                 onExitFullScreen = { isFullScreen = false },
             )
@@ -308,19 +269,18 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
     }
 
     selectedThread?.let { thread ->
-        CommentThreadSheet(model.fileID, thread, onDismiss = { selectedThread = null }, profiles = profiles, teamID = model.teamID,
-            onChange = { scope.launch { loadThreads() } })
+        CommentThreadSheet(model.fileID, thread, onDismiss = { selectedThread = null }, profiles = comments.profiles,
+            teamID = model.teamID, onChange = comments::reload)
     }
     newComment?.let { (position, frameID) ->
         NewCommentSheet(model.fileID, selectedPageID, frameID, position, model.teamID, onDismiss = { newComment = null },
-            onCreated = { scope.launch { loadThreads() } })
+            onCreated = comments::reload)
     }
     if (showsThreadList) {
-        val board = stage.current?.board
-        val rootBoards = prototype?.rootBoardIDs.orEmpty()
         CommentThreadListSheet(
-            threads, profiles,
-            belongsToBoard = { thread -> board != null && PinMath.isOn(thread, board, rootBoards) },
+            comments.threads, comments.profiles,
+            belongsToBoard = { thread -> thread.pageId == selectedPageID },
+            byPage = true,
             onPick = { thread ->
                 showsThreadList = false
                 showThread(thread)
@@ -328,7 +288,7 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
             onDismiss = { showsThreadList = false },
         )
     }
-    ErrorDialog(commentError) { commentError = null }
+    ErrorDialog(comments.moveError?.let { context.errorMessage(it) }) { comments.moveError = null }
 }
 
 /**

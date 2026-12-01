@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.viewer.prototype
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.VectorConverter
@@ -14,8 +16,6 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateCentroid
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
@@ -35,13 +35,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -76,7 +74,7 @@ import io.github.girafic.viewerforpenpot.model.CommentThread
 import io.github.girafic.viewerforpenpot.model.PinMath
 import io.github.girafic.viewerforpenpot.model.Point
 import io.github.girafic.viewerforpenpot.svg.Rect
-import io.github.girafic.viewerforpenpot.ui.comments.CommentPin
+import io.github.girafic.viewerforpenpot.ui.comments.MovableCommentPin
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
 import io.github.girafic.viewerforpenpot.ui.components.PenpotIcon
 import io.github.girafic.viewerforpenpot.ui.theme.Penpot
@@ -333,7 +331,7 @@ private fun Modifier.stageGestures(stage: PrototypeStage, environment: GestureEn
 
 /** The board's threads as pins; touch and hold moves one, the drop point picks its board. */
 @Composable
-private fun BoxScope.Pins(
+private fun Pins(
     stage: PrototypeStage,
     viewport: ViewportState,
     pins: List<CommentThread>,
@@ -342,39 +340,20 @@ private fun BoxScope.Pins(
 ) {
     val model = stage.model ?: return
     val board = viewport.board
-    val pinSize = with(LocalDensity.current) { 30.dp.toPx() }
     for (thread in pins) {
         val position = thread.position ?: continue
         if (!PinMath.isOn(thread, board, model.rootBoardIDs)) continue
         key(thread.id) {
-            var drag by remember { mutableStateOf(Offset.Zero) }
-            val latest by rememberUpdatedState(thread)
-            fun center() = viewport.toScreen(position.x - board.selrect.x, position.y - board.selrect.y)
-            CommentPin(
+            MovableCommentPin(
                 thread,
-                Modifier
-                    .offset {
-                        val point = center() + drag
-                        IntOffset((point.x - pinSize / 2).roundToInt(), (point.y - pinSize / 2).roundToInt())
+                center = { viewport.toScreen(position.x - board.selrect.x, position.y - board.selrect.y) },
+                onTap = { onSelectThread(thread) },
+                onDrop = { dropped ->
+                    val point = viewport.toBoard(dropped)
+                    if (Rect(0.0, 0.0, board.selrect.width, board.selrect.height).contains(point)) {
+                        onMoveThread(thread, Point(point.x + board.selrect.x, point.y + board.selrect.y), board.id)
                     }
-                    .pointerInput(thread.id) { detectTapGestures { onSelectThread(latest) } }
-                    .pointerInput(thread.id) {
-                        detectDragGesturesAfterLongPress(
-                            onDragStart = { drag = Offset.Zero },
-                            onDrag = { change, amount ->
-                                change.consume()
-                                drag += amount
-                            },
-                            onDragEnd = {
-                                val point = viewport.toBoard(center() + drag)
-                                drag = Offset.Zero
-                                if (Rect(0.0, 0.0, board.selrect.width, board.selrect.height).contains(point)) {
-                                    onMoveThread(latest, Point(point.x + board.selrect.x, point.y + board.selrect.y), board.id)
-                                }
-                            },
-                            onDragCancel = { drag = Offset.Zero },
-                        )
-                    },
+                },
             )
         }
     }

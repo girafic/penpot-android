@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -19,13 +21,10 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -44,9 +43,7 @@ import io.github.girafic.viewerforpenpot.model.Board
 import io.github.girafic.viewerforpenpot.model.CommentThread
 import io.github.girafic.viewerforpenpot.model.PinMath
 import io.github.girafic.viewerforpenpot.model.Point
-import io.github.girafic.viewerforpenpot.model.Profile
 import io.github.girafic.viewerforpenpot.render.RenderKey
-import io.github.girafic.viewerforpenpot.ui.comments.CommentPin
 import io.github.girafic.viewerforpenpot.ui.comments.CommentThreadListSheet
 import io.github.girafic.viewerforpenpot.ui.comments.CommentThreadSheet
 import io.github.girafic.viewerforpenpot.ui.comments.NewCommentSheet
@@ -58,7 +55,12 @@ import io.github.girafic.viewerforpenpot.ui.components.PenpotScaffold
 import io.github.girafic.viewerforpenpot.ui.theme.Penpot
 import io.github.girafic.viewerforpenpot.ui.theme.TextRole
 import io.github.girafic.viewerforpenpot.ui.theme.workSans
-import kotlinx.coroutines.delay
+import io.github.girafic.viewerforpenpot.ui.comments.MovableCommentPin
+import io.github.girafic.viewerforpenpot.ui.comments.rememberFileComments
+import io.github.girafic.viewerforpenpot.ui.components.ErrorDialog
+import io.github.girafic.viewerforpenpot.ui.errorMessage
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.key
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -78,24 +80,11 @@ fun BoardDetailScreen(model: FileViewerModel, boardID: String, pageID: String, o
     val current = boards.getOrNull(pager.currentPage)
     var zoomed by remember { mutableStateOf(false) }
     var addMode by remember { mutableStateOf(false) }
-    var threads by remember { mutableStateOf<List<CommentThread>>(emptyList()) }
-    var profiles by remember { mutableStateOf<Map<String, Profile>>(emptyMap()) }
     var selected by remember { mutableStateOf<CommentThread?>(null) }
     var placing by remember { mutableStateOf<Pair<Board, Point>?>(null) }
     var listing by remember { mutableStateOf(false) }
-
-    suspend fun loadThreads() {
-        val client = appState.client ?: return
-        runCatching { client.commentThreads(model.fileID) }.onSuccess { threads = it }
-    }
-    // Penpot sends no comment events: the threads are fetched again while the board is open.
-    LaunchedEffect(model.fileID) {
-        appState.client?.let { client -> profiles = runCatching { client.commentProfiles(model.fileID) }.getOrDefault(emptyMap()) }
-        while (true) {
-            loadThreads()
-            delay(20_000)
-        }
-    }
+    val comments = rememberFileComments(model.fileID, model.teamID, paused = selected != null || placing != null)
+    val context = LocalContext.current
     val filters = ViewerApp.instance.settings.commentFilters
 
     PenpotScaffold(
@@ -117,11 +106,12 @@ fun BoardDetailScreen(model: FileViewerModel, boardID: String, pageID: String, o
         Box(Modifier.fillMaxSize().padding(padding).background(Penpot.colors.surface)) {
             HorizontalPager(pager, Modifier.fillMaxSize(), userScrollEnabled = !zoomed && !addMode, key = { boards[it].id }) { index ->
                 val board = boards[index]
-                val pins = filters.apply(threads.filter { PinMath.isOn(it, board, pageBoardIDs) }, appState.profile?.id)
+                val pins = filters.apply(comments.threads.filter { PinMath.isOn(it, board, pageBoardIDs) }, appState.profile?.id)
                 BoardPage(
                     board, model, pins,
                     addMode = addMode,
                     onPin = { selected = it },
+                    onMove = { thread, position -> comments.move(thread, position, board.id) },
                     onPlace = { position ->
                         placing = board to position
                         addMode = false
@@ -140,17 +130,18 @@ fun BoardDetailScreen(model: FileViewerModel, boardID: String, pageID: String, o
         }
     }
 
+    ErrorDialog(comments.moveError?.let { context.errorMessage(it) }) { comments.moveError = null }
     selected?.let { thread ->
-        CommentThreadSheet(model.fileID, thread, onDismiss = { selected = null }, profiles = profiles, teamID = model.teamID,
-            onChange = { scope.launch { loadThreads() } })
+        CommentThreadSheet(model.fileID, thread, onDismiss = { selected = null }, profiles = comments.profiles,
+            teamID = model.teamID, onChange = comments::reload)
     }
     placing?.let { (board, position) ->
         NewCommentSheet(model.fileID, board.pageID, board.id, position, model.teamID, onDismiss = { placing = null },
-            onCreated = { scope.launch { loadThreads() } })
+            onCreated = comments::reload)
     }
     if (listing && current != null) {
         CommentThreadListSheet(
-            threads, profiles, belongsToBoard = { PinMath.isOn(it, current, pageBoardIDs) },
+            comments.threads, comments.profiles, belongsToBoard = { PinMath.isOn(it, current, pageBoardIDs) },
             onPick = { thread ->
                 listing = false
                 val target = boards.indexOfFirst { PinMath.isOn(thread, it, pageBoardIDs) }
@@ -169,12 +160,13 @@ private fun BoardPage(
     pins: List<CommentThread>,
     addMode: Boolean,
     onPin: (CommentThread) -> Unit,
+    onMove: (CommentThread, Point) -> Unit,
     onPlace: (Point) -> Unit,
     onZoomChange: (Boolean) -> Unit,
 ) {
     val context = model.renderContext
     val detail = rememberBoardRender(board, context, RenderKey.Kind.Detail)
-    ZoomableBoard(board, pins, addMode, onPin, onPlace, onZoomChange, Modifier.padding(16.dp)) {
+    ZoomableBoard(board, pins, addMode, onPin, onMove, onPlace, onZoomChange, Modifier.padding(16.dp)) {
         if (detail != null) {
             Image(detail.asImageBitmap(), board.name, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
         } else {
@@ -187,7 +179,7 @@ private fun BoardPage(
 /**
  * The board fitted into the space, pinching and panning (double tap: fit or 3×), with its
  * pins in screen space over it so they keep their size. In [addMode] a tap on the board
- * places a comment there (canvas coordinates).
+ * places a comment there (canvas coordinates); touch and hold moves a pin on the board.
  */
 @Composable
 private fun ZoomableBoard(
@@ -195,6 +187,7 @@ private fun ZoomableBoard(
     pins: List<CommentThread>,
     addMode: Boolean,
     onPin: (CommentThread) -> Unit,
+    onMove: (CommentThread, Point) -> Unit,
     onPlace: (Point) -> Unit,
     onZoomChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
@@ -293,17 +286,24 @@ private fun ZoomableBoard(
                         translationY = offset.y
                     },
             ) { content() }
-            val pinSize = with(density) { 30.dp.toPx() }
             for (thread in pins) {
                 val position = thread.position ?: continue
-                val normalized = PinMath.normalized(position, board.selrect)
-                val point = toScreen(Offset(normalized.x.toFloat(), normalized.y.toFloat()))
-                CommentPin(
-                    thread,
-                    Modifier
-                        .offset { IntOffset((point.x - pinSize / 2).roundToInt(), (point.y - pinSize / 2).roundToInt()) }
-                        .pointerInput(thread.id) { detectTapGestures { onPin(thread) } },
-                )
+                key(thread.id) {
+                    MovableCommentPin(
+                        thread,
+                        center = {
+                            val normalized = PinMath.normalized(position, board.selrect)
+                            toScreen(Offset(normalized.x.toFloat(), normalized.y.toFloat()))
+                        },
+                        onTap = { onPin(thread) },
+                        onDrop = { dropped ->
+                            val point = toBoard(dropped)
+                            if (point.x in 0f..1f && point.y in 0f..1f) {
+                                onMove(thread, PinMath.canvasPosition(Point(point.x.toDouble(), point.y.toDouble()), board.selrect))
+                            }
+                        },
+                    )
+                }
             }
         }
     }

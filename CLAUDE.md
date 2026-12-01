@@ -128,8 +128,11 @@ overview, projects, files, libraries, recent files, templates); settings; the co
 inbox and threads; the file viewer (outline cache, the on-device renderer, board grid,
 board detail with pins); the native prototype player (`ui/viewer/prototype`:
 `PrototypeModel` in `core`, `PrototypeStage` for what plays, `PrototypeStageView` for the
-gestures and the pagination, the board strip, comments mode, full screen).
-Next: the page canvas, Inspect, the file's library and tokens, versions, share links,
+gestures and the pagination, the board strip, comments mode, full screen); the native page
+canvas (`ui/viewer/canvas`: boards and islands in Penpot's paint order on the page's canvas
+color, each tile drawn at the resolution its size on screen needs, names and pins in
+screen space). Comment pins everywhere come from `FileComments` and `MovableCommentPin`.
+Next: Inspect, the file's library and tokens, versions, share links,
 file info, export and import, members, fonts, Recently Deleted, team search, the file's
 search, live changes (websocket), offline, Penpot links (deep links, "Share → Viewer" as
 an intent filter, share-link viewer), Penpot's view mode and the live canvas (web views),

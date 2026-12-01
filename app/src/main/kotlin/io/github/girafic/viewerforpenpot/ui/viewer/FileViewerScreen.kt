@@ -31,7 +31,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.girafic.viewerforpenpot.R
-import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.model.Board
 import io.github.girafic.viewerforpenpot.model.PenpotPageSummary
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
@@ -50,7 +49,13 @@ import io.github.girafic.viewerforpenpot.ui.theme.workSans
 /** A file's boards, page by page, as a grid of pictures (the iOS app's `FileViewerView`). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FileViewerScreen(model: FileViewerModel, onBoard: (Board) -> Unit, onPlay: (PenpotPageSummary) -> Unit, onBack: () -> Unit) {
+fun FileViewerScreen(
+    model: FileViewerModel,
+    onBoard: (Board) -> Unit,
+    onPlay: (PenpotPageSummary) -> Unit,
+    onCanvas: (PenpotPageSummary) -> Unit,
+    onBack: () -> Unit,
+) {
     PenpotScaffold(title = model.name, onBack = onBack) { padding ->
         val error = model.error
         when {
@@ -67,11 +72,11 @@ fun FileViewerScreen(model: FileViewerModel, onBoard: (Board) -> Unit, onPlay: (
                 ) {
                     for ((index, page) in model.pages.withIndex()) {
                         item(key = "page-${page.id}", span = { GridItemSpan(maxLineSpan) }) {
-                            PageHeader(page, { onPlay(page) }, Modifier.padding(top = if (index == 0) 0.dp else 12.dp))
+                            PageHeader(page, { onPlay(page) }, { onCanvas(page) }, Modifier.padding(top = if (index == 0) 0.dp else 12.dp))
                         }
                         if (page.boards.isEmpty()) {
                             item(key = "empty-${page.id}", span = { GridItemSpan(maxLineSpan) }) {
-                                if (page.canvasObjectCount > 0) CanvasContentCard(page) else {
+                                if (page.canvasObjectCount > 0) CanvasContentCard(page) { onCanvas(page) } else {
                                     Text(stringResource(R.string.no_boards_on_this_page), style = workSans(TextRole.Footnote),
                                         color = Penpot.colors.secondaryText)
                                 }
@@ -98,7 +103,7 @@ fun FileViewerScreen(model: FileViewerModel, onBoard: (Board) -> Unit, onPlay: (
 }
 
 @Composable
-private fun PageHeader(page: PenpotPageSummary, onPlay: () -> Unit, modifier: Modifier = Modifier) {
+private fun PageHeader(page: PenpotPageSummary, onPlay: () -> Unit, onCanvas: () -> Unit, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(page.name, Modifier.weight(1f), style = workSans(TextRole.Title3, FontWeight.Bold), maxLines = 1,
             overflow = TextOverflow.Ellipsis)
@@ -106,6 +111,8 @@ private fun PageHeader(page: PenpotPageSummary, onPlay: () -> Unit, modifier: Mo
             style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
         // As in Penpot, every page with boards plays: one without interactions pages through them.
         if (page.boards.isNotEmpty()) PenpotIconButton(AppIcon.Play, stringResource(R.string.play_prototype), onPlay)
+        // The native canvas shows boards and loose shapes alike.
+        if (page.hasContent) PenpotIconButton(AppIcon.Expand, stringResource(R.string.open_canvas), onCanvas)
     }
 }
 
@@ -126,10 +133,11 @@ private fun BoardCard(board: Board, mediaID: String?, model: FileViewerModel, mo
 
 /** A page whose only content lies on the canvas, outside any board. */
 @Composable
-private fun CanvasContentCard(page: PenpotPageSummary) {
+private fun CanvasContentCard(page: PenpotPageSummary, onOpen: () -> Unit) {
     val colors = Penpot.colors
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).border(1.dp, colors.foreground.copy(alpha = 0.15f), RoundedCornerShape(8.dp))
+            .clickable(onClick = onOpen)
             .padding(vertical = 20.dp, horizontal = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {

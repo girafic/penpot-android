@@ -24,6 +24,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import io.github.girafic.viewerforpenpot.ui.viewer.prototype.PrototypePlayerScreen
+import io.github.girafic.viewerforpenpot.ui.viewer.canvas.PageCanvasScreen
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.NavBackStackEntry
@@ -72,6 +73,9 @@ data class BoardRoute(val fileId: String, val pageId: String, val boardId: Strin
 
 @Serializable
 data class PrototypeRoute(val fileId: String, val pageId: String, val boardId: String? = null)
+
+@Serializable
+data class CanvasRoute(val fileId: String, val pageId: String)
 
 fun NavController.openFile(file: FileListItem) =
     navigate(FileRoute(file.id, file.name, file.projectId, file.teamId))
@@ -151,6 +155,7 @@ fun DashboardFlow() {
                 model,
                 onBoard = { board -> nav.navigate(BoardRoute(route.fileId, board.pageID, board.id)) },
                 onPlay = { page -> nav.navigate(PrototypeRoute(route.fileId, page.id)) },
+                onCanvas = { page -> nav.navigate(CanvasRoute(route.fileId, page.id)) },
                 onBack = back,
             )
         }
@@ -159,6 +164,11 @@ fun DashboardFlow() {
             val model = fileModel(nav, entry, route.fileId) ?: return@composable
             BoardDetailScreen(model, route.boardId, route.pageId,
                 onPlay = { board -> nav.navigate(PrototypeRoute(route.fileId, board.pageID, board.id)) }, onBack = back)
+        }
+        composable<CanvasRoute> { entry ->
+            val route = entry.toRoute<CanvasRoute>()
+            val model = fileModel(nav, entry, route.fileId) ?: return@composable
+            PageCanvasScreen(model, route.pageId, onPlay = { page -> nav.navigate(PrototypeRoute(route.fileId, page)) }, onBack = back)
         }
         composable<PrototypeRoute> { entry ->
             val route = entry.toRoute<PrototypeRoute>()

@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.comments
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -15,11 +17,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -50,6 +50,18 @@ import io.github.girafic.viewerforpenpot.ui.theme.Penpot
 import io.github.girafic.viewerforpenpot.ui.theme.TextRole
 import io.github.girafic.viewerforpenpot.ui.theme.workSans
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
 
 /** A text action in a bar (Post, Save): the accent, the tertiary gray while it can't be used. */
 @Composable
@@ -76,6 +88,52 @@ fun CommentPin(thread: CommentThread, modifier: Modifier = Modifier) {
             Box(Modifier.size(9.dp).align(Alignment.TopEnd).background(Color.Red, CircleShape).border(1.dp, Color.White, CircleShape))
         }
     }
+}
+
+/**
+ * A pin that moves: a tap opens its thread, touch and hold picks it up to drag it (a pan
+ * that merely starts on a pin doesn't move it). [center] is where its thread sits on screen;
+ * [onDrop] gets where it was let go.
+ */
+@Composable
+fun MovableCommentPin(thread: CommentThread, center: () -> Offset, onTap: () -> Unit, onDrop: (Offset) -> Unit) {
+    var drag by remember { mutableStateOf<Offset?>(null) }
+    val haptics = LocalHapticFeedback.current
+    val pinSize = with(LocalDensity.current) { 30.dp.toPx() }
+    val latestTap by rememberUpdatedState(onTap)
+    val latestDrop by rememberUpdatedState(onDrop)
+    CommentPin(
+        thread,
+        Modifier
+            .offset {
+                val point = center() + (drag ?: Offset.Zero)
+                IntOffset((point.x - pinSize / 2).roundToInt(), (point.y - pinSize / 2).roundToInt())
+            }
+            .graphicsLayer {
+                val lifted = if (drag != null) 1.3f else 1f
+                scaleX = lifted
+                scaleY = lifted
+            }
+            .pointerInput(thread.id) { detectTapGestures { latestTap() } }
+            .pointerInput(thread.id) {
+                detectDragGesturesAfterLongPress(
+                    onDragStart = {
+                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        drag = Offset.Zero
+                    },
+                    onDrag = { change, amount ->
+                        change.consume()
+                        drag = (drag ?: Offset.Zero) + amount
+                    },
+                    onDragEnd = {
+                        val point = center() + (drag ?: Offset.Zero)
+                        drag = null
+                        latestDrop(point)
+                    },
+                    onDragCancel = { drag = null },
+                )
+            },
+    )
 }
 
 /** The comment filter menu: the mode and showing resolved threads, kept in the settings. */
@@ -108,6 +166,8 @@ fun CommentThreadListSheet(
     belongsToBoard: (CommentThread) -> Boolean,
     onPick: (CommentThread) -> Unit,
     onDismiss: () -> Unit,
+    /** Grouped by page (the canvas, the player) rather than by board. */
+    byPage: Boolean = false,
 ) {
     val settings = ViewerApp.instance.settings
     val shown = settings.commentFilters.apply(threads, ViewerApp.instance.appState.profile?.id)
@@ -120,7 +180,8 @@ fun CommentThreadListSheet(
         } else {
             LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                for ((title, group) in listOf(R.string.this_board to here, R.string.other_boards to elsewhere)) {
+                val titles = if (byPage) R.string.this_page to R.string.other_pages else R.string.this_board to R.string.other_boards
+                for ((title, group) in listOf(titles.first to here, titles.second to elsewhere)) {
                     if (group.isEmpty()) continue
                     item(key = title) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
