@@ -70,6 +70,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.model.Board
+import io.github.girafic.viewerforpenpot.model.FileListItem
 import io.github.girafic.viewerforpenpot.model.CommentThread
 import io.github.girafic.viewerforpenpot.ui.comments.CommentThreadSheet
 import io.github.girafic.viewerforpenpot.model.PenpotPageSummary
@@ -226,6 +227,9 @@ fun FileViewerScreen(
                         GridCells.Adaptive(160.dp), Modifier.fillMaxSize(), state = grid, contentPadding = PaddingValues(16.dp),
                         horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
+                        if (model.isOffline) {
+                        item(key = "offline", span = { GridItemSpan(maxLineSpan) }) { OfflineNotice(model) }
+                    }
                         if (model.live.peers.isNotEmpty() && selecting == null) {
                         item(key = "peers", span = { GridItemSpan(maxLineSpan) }) { PeersRow(model.live) }
                     }
@@ -281,7 +285,12 @@ fun FileViewerScreen(
             }
         }
     }
-    if (showsInfo) FileInfoSheet(model.fileID, model.name) { showsInfo = false }
+    if (showsInfo) {
+        // The file as "Available Offline" keeps it: its name, project and team from the outline
+        // where a link opened it without them. A share link's file is no account's to keep.
+        val kept = if (model.isShareLink) null else FileListItem(model.fileID, model.name, model.projectID, model.teamID)
+        FileInfoSheet(model.fileID, model.name, kept) { showsInfo = false }
+    }
     // A restore bumps the revision and drops the thumbnails: the file loads again.
     if (showsVersions) VersionsSheet(model.fileID, model.teamID, onRestored = model::reload) { showsVersions = false }
     if (showsShareLinks) ShareLinksSheet(model.fileID, model.pages.map { it.id }) { showsShareLinks = false }
@@ -453,5 +462,24 @@ private fun PeersRow(live: LiveFile) {
             Text(stringResource(R.string.also_in_this_file), style = workSans(TextRole.Caption, FontWeight.SemiBold), color = Penpot.colors.iconGray)
             if (names.isNotEmpty()) Text(names.joinToString(", "), style = workSans(TextRole.Footnote), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
+    }
+}
+
+/** No connection: which copy the grid shows. */
+@Composable
+private fun OfflineNotice(model: FileViewerModel) {
+    val app = ViewerApp.instance
+    val server = model.client?.baseURL?.toString()?.trimEnd('/')
+    val state = server?.let { app.offlineFiles.state(model.fileID, it, app.appState.accountID) }
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+        PenpotIcon(AppIcon.NoConnection, null, tint = Penpot.colors.iconGray)
+        Text(
+            if (state is io.github.girafic.viewerforpenpot.ui.offline.OfflineFiles.State.Saved) {
+                stringResource(R.string.no_connection_this_is_the_copy_saved_x, io.github.girafic.viewerforpenpot.ui.relativeDate(state.manifest.savedAt))
+            } else {
+                stringResource(R.string.no_connection_this_is_the_file_as_it_was_last_loaded)
+            },
+            style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText,
+        )
     }
 }

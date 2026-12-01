@@ -62,6 +62,7 @@ import io.github.girafic.viewerforpenpot.net.setFileShared
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
 import io.github.girafic.viewerforpenpot.ui.components.ConfirmDialog
 import io.github.girafic.viewerforpenpot.ui.components.ContextMenuBox
+import io.github.girafic.viewerforpenpot.ui.offline.OfflineMenuItem
 import io.github.girafic.viewerforpenpot.ui.components.ErrorDialog
 import io.github.girafic.viewerforpenpot.ui.components.MenuItem
 import io.github.girafic.viewerforpenpot.ui.components.TextInputDialog
@@ -169,6 +170,7 @@ fun ColumnScope.FileMenu(file: FileListItem, state: FileActionsState, actions: S
     } else if (FileAction.Publish in actions) {
         MenuItem(stringResource(R.string.add_as_shared_library), AppIcon.Library, pick { state.publish(file) })
     }
+    OfflineMenuItem(file, dismiss)
     if (FileAction.Download in actions) {
         MenuItem(stringResource(R.string.download_penpot_file_penpot), AppIcon.Download, pick { state.download(file) })
     }

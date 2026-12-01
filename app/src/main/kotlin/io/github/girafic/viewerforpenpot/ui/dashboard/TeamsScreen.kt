@@ -48,7 +48,17 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.model.CommentThread
+import io.github.girafic.viewerforpenpot.model.FileListItem
 import io.github.girafic.viewerforpenpot.model.Team
+import io.github.girafic.viewerforpenpot.ui.components.ButtonRole
+import io.github.girafic.viewerforpenpot.ui.components.PenpotButton
+import io.github.girafic.viewerforpenpot.ui.offline.OfflineFileCards
+import io.github.girafic.viewerforpenpot.ui.offline.server
+import io.github.girafic.viewerforpenpot.ui.theme.TextRole
+import io.github.girafic.viewerforpenpot.ui.theme.workSans
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontWeight
 import io.github.girafic.viewerforpenpot.net.PenpotError
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
 import io.github.girafic.viewerforpenpot.ui.components.EmptyStateView
@@ -61,6 +71,16 @@ import io.github.girafic.viewerforpenpot.ui.components.PenpotCardRow
 import io.github.girafic.viewerforpenpot.ui.components.PenpotScaffold
 import io.github.girafic.viewerforpenpot.ui.errorMessage
 import kotlinx.coroutines.launch
+
+/** The server can't be reached: why, and another try. */
+@Composable
+private fun ConnectionNotice(message: String, onRetry: () -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+        PenpotIcon(AppIcon.NoConnection, null, tint = Penpot.colors.iconGray)
+        Text(message, Modifier.weight(1f), style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText)
+        PenpotButton(stringResource(R.string.retry), onRetry, role = ButtonRole.Link)
+    }
+}
 
 /** The default team is stored as "Default" and shown as "Personal Projects", as on the web. */
 @Composable
@@ -97,6 +117,8 @@ class TeamsModel : ViewModel() {
         error = null
         try {
             teams = client.teams()
+            // Online: the copies kept offline catch up (a 304 each when unchanged).
+            ViewerApp.instance.offlineFiles.refresh(client, appState.accountID)
             teams.firstOrNull()?.let { appState.resolveProfileIfNeeded(it.id) }
             // Only the unread badge: a failure here mustn't blank the list.
             unreadThreads = runCatching { client.unreadCommentThreads(teams) }.getOrDefault(emptyList())
@@ -113,8 +135,16 @@ class TeamsModel : ViewModel() {
 /** The dashboard: comments, files kept offline, and the teams (the iOS app's `TeamsView`). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TeamsScreen(onTeam: (Team) -> Unit, onSettings: () -> Unit, onComments: () -> Unit, model: TeamsModel = viewModel()) {
+fun TeamsScreen(
+    onTeam: (Team) -> Unit,
+    onSettings: () -> Unit,
+    onComments: () -> Unit,
+    onOffline: () -> Unit,
+    onOpenFile: (FileListItem) -> Unit,
+    model: TeamsModel = viewModel(),
+) {
     val appState = ViewerApp.instance.appState
+    val offlineFiles = ViewerApp.instance.offlineFiles.files(appState.accountID, appState.client?.server)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var creating by remember { mutableStateOf(false) }
@@ -173,6 +203,16 @@ fun TeamsScreen(onTeam: (Team) -> Unit, onSettings: () -> Unit, onComments: () -
         val error = model.error
         when {
             model.loading && model.teams.isEmpty() -> LoadingView(Modifier.padding(padding), stringResource(R.string.loading_teams))
+            // No server, but files kept offline: those, right away.
+            error != null && model.teams.isEmpty() && offlineFiles.isNotEmpty() -> Column(
+                Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                ConnectionNotice(errorMessage(error)) { scope.launch { model.load() } }
+                Text(stringResource(R.string.available_offline), Modifier.padding(horizontal = 4.dp),
+                    style = workSans(TextRole.Footnote, FontWeight.Medium), color = Penpot.colors.secondaryText)
+                OfflineFileCards(offlineFiles, onOpenFile)
+            }
             error != null && model.teams.isEmpty() ->
                 ErrorStateView(errorMessage(error), Modifier.padding(padding)) { scope.launch { model.load() } }
             model.teams.isEmpty() -> EmptyStateView(stringResource(R.string.no_teams), AppIcon.Teams, Modifier.padding(padding))
@@ -190,6 +230,16 @@ fun TeamsScreen(onTeam: (Team) -> Unit, onSettings: () -> Unit, onComments: () -
                         ) {
                             PenpotIcon(AppIcon.Comments, null, tint = Penpot.colors.iconGray)
                             Text(stringResource(R.string.comments))
+                        }
+                        PenpotCardDivider()
+                        PenpotCardRow(
+                            onClick = onOffline,
+                            trailing = if (offlineFiles.isNotEmpty()) {
+                                { Text("${offlineFiles.size}") }
+                            } else null,
+                        ) {
+                            PenpotIcon(AppIcon.Offline, null, tint = Penpot.colors.iconGray)
+                            Text(stringResource(R.string.offline))
                         }
                     }
                     PenpotCard {

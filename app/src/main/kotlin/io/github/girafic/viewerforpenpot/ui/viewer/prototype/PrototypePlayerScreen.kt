@@ -128,7 +128,8 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
         loadFailed = false
         if (prototype?.pageID != selectedPageID) prototype = null
         try {
-            prototype = PrototypeModel(selectedPageID, client.page(model.fileID, selectedPageID))
+            // At the file's revision: a file kept offline answers from its copy.
+            prototype = PrototypeModel(selectedPageID, client.page(model.fileID, selectedPageID, model.revision))
         } catch (failure: PenpotError.Unauthorized) {
             if (model.isShareLink) loadFailed = true else appState.logout()
         } catch (failure: Exception) {

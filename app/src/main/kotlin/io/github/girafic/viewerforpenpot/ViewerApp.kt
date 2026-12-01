@@ -35,6 +35,15 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
 
     val scope = MainScope()
 
+    lateinit var network: io.github.girafic.viewerforpenpot.data.NetworkStatus
+        private set
+
+    /** Files kept offline, in the app's files (not its caches, which Android may empty). */
+    lateinit var offlineStore: io.github.girafic.viewerforpenpot.offline.OfflineStore
+        private set
+    lateinit var offlineFiles: io.github.girafic.viewerforpenpot.ui.offline.OfflineFiles
+        private set
+
     override fun onCreate() {
         super.onCreate()
         instance = this
@@ -51,8 +60,10 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
             .readTimeout(120, TimeUnit.SECONDS)
             .build()
         settings = AppSettings(this)
-        boardCache = io.github.girafic.viewerforpenpot.render.BoardImageCache(this)
-        boardRenderer = io.github.girafic.viewerforpenpot.render.BoardRenderer(boardCache) { server -> cookies.sessionToken(server) }
+        network = io.github.girafic.viewerforpenpot.data.NetworkStatus(this)
+        offlineStore = io.github.girafic.viewerforpenpot.offline.OfflineStore(File(filesDir, "OfflineFiles"))
+        boardCache = io.github.girafic.viewerforpenpot.render.BoardImageCache(this, offlineStore) { network.isOnline }
+        boardRenderer = io.github.girafic.viewerforpenpot.render.BoardRenderer(boardCache, { server -> cookies.sessionToken(server) }) { network.isOnline }
         outlines = io.github.girafic.viewerforpenpot.data.FileOutlineCache(this)
         accounts = AccountStore(this, SecretStore(this))
         appState = AppState(
@@ -62,7 +73,12 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
             clientHeader = "penpot-android/${BuildConfig.VERSION_NAME}",
             scope = scope,
             deleteLocalData = ::deleteLocalData,
+            offline = offlineStore,
+            isOnline = { network.isOnline },
         )
+        offlineFiles = io.github.girafic.viewerforpenpot.ui.offline.OfflineFiles(offlineStore, network, boardRenderer, boardCache, outlines, scope)
+        // The user's own Log Out: nothing of the account stays, its offline copies included.
+        appState.onForgetAccount = offlineFiles::forget
     }
 
     /** Images (avatars, thumbnails, media) go through the app's client, with its session. */

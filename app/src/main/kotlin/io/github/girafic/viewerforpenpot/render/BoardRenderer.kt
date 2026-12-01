@@ -63,7 +63,12 @@ data class RenderContext(
  * The web views sit in the window under the app's own views ([attach]): detached, Chromium
  * stops drawing them. Everything here runs on the main thread.
  */
-class BoardRenderer(private val cache: BoardImageCache, private val sessionToken: (String) -> String?) {
+class BoardRenderer(
+    private val cache: BoardImageCache,
+    private val sessionToken: (String) -> String?,
+    /** Without a network nothing is drawn: fonts and images come from the server, and a board drawn without them would be cached wrong for its revision. */
+    private val isOnline: () -> Boolean = { true },
+) {
     private class Job(val context: RenderContext, val board: Board?, val drawing: PenpotSVG.Drawing?) {
         val waiters = mutableListOf<CancellableContinuation<Bitmap?>>()
     }
@@ -98,6 +103,7 @@ class BoardRenderer(private val cache: BoardImageCache, private val sessionToken
 
     private suspend fun image(key: RenderKey, job: Job): Bitmap? {
         cache.image(key)?.let { return it }
+        if (!isOnline()) return null
         return withContext(Dispatchers.Main.immediate) {
             suspendCancellableCoroutine { continuation ->
                 val existing = jobs[key]
@@ -276,7 +282,7 @@ class BoardRenderer(private val cache: BoardImageCache, private val sessionToken
             return existing.await()
         }
         val task = scope.async {
-            val json = context.client.pageJSON(context.fileID, pageID)
+            val json = context.client.pageJSON(context.fileID, pageID, context.revision)
             val page = withContext(Dispatchers.Default) { PenpotSVG.Page(json, context.server) }
             page.shareID = context.shareID
             val teamID = context.teamID

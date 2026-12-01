@@ -21,6 +21,8 @@ import io.github.girafic.viewerforpenpot.model.PenpotPage
 import io.github.girafic.viewerforpenpot.model.PenpotPageSummary
 import io.github.girafic.viewerforpenpot.model.SharedFile
 import io.github.girafic.viewerforpenpot.net.PenpotJson
+import io.github.girafic.viewerforpenpot.offline.OfflineStore
+import io.github.girafic.viewerforpenpot.ui.offline.server
 import io.github.girafic.viewerforpenpot.net.PenpotClient
 import io.github.girafic.viewerforpenpot.net.PenpotError
 import io.github.girafic.viewerforpenpot.net.project
@@ -77,6 +79,16 @@ class FileViewerModel(
         private set
     var error by mutableStateOf<Throwable?>(null)
         private set
+    /** The server can't be reached: the grid shows the outline the device had. */
+    var isOffline by mutableStateOf(false)
+        private set
+
+    /** The file's project, from its outline: for "Available Offline" of a file a link opened. */
+    var projectID by mutableStateOf<String?>(null)
+        private set
+
+    /** A copy kept offline was brought up to date for this visit (once: live changes reload the outline often). */
+    private var offlineRefreshed = false
     private var loadedName by mutableStateOf<String?>(null)
     private var loadedTeamID by mutableStateOf<String?>(null)
 
@@ -133,7 +145,11 @@ class FileViewerModel(
         live.start(client)
         loading = true
         error = null
-        val cached = app.outlines.entry(client.baseURL, fileID)
+        // Kept offline: without a network that copy is what the boards were drawn for, and it
+        // stays when the caches are emptied.
+        val kept = withContext(Dispatchers.IO) { app.offlineStore.outline(client.server, fileID) }
+            ?.let { FileOutlineCache.Entry(it.etag, it.outline) }
+        val cached = (if (!app.network.isOnline) kept else null) ?: app.outlines.entry(client.baseURL, fileID) ?: kept
         if (pages.isEmpty() && cached != null) apply(cached.outline)
         val firstPage = if (pages.isEmpty()) viewModelScope.async {
             runCatching { client.firstPage(fileID) }.getOrNull()?.let { page ->
@@ -164,9 +180,19 @@ class FileViewerModel(
                 }
             }
             thumbnails = thumbs.await()
+            isOffline = false
+            // A copy kept offline catches up (a 304 when unchanged).
+            if (!offlineRefreshed) {
+                offlineRefreshed = true
+                app.offlineFiles.refresh(fileID, client, app.appState.accountID)
+            }
         } catch (failure: PenpotError.Unauthorized) {
             app.appState.logout()
         } catch (failure: Exception) {
+            isOffline = OfflineStore.isConnectivityError(failure) && pages.isNotEmpty() && !showsFirstPageOnly
+            if (isOffline && searchIndex == null) {
+                searchIndex = withContext(Dispatchers.IO) { app.offlineStore.search(client.server, fileID) }?.takeIf { it.revision == revision }
+            }
             // A cached outline stays up; a lone first page would pass for the whole file.
             if (showsFirstPageOnly) pages = emptyList()
             error = failure
@@ -243,7 +269,7 @@ class FileViewerModel(
     private suspend fun board(id: String, pageID: String?): Board? {
         pages.asSequence().flatMap { it.boards }.firstOrNull { it.id == id }?.let { return it }
         pageID ?: return null
-        val shape = runCatching { client?.page(fileID, pageID) }.getOrNull()?.objects?.get(id) ?: return null
+        val shape = runCatching { client?.page(fileID, pageID, revision) }.getOrNull()?.objects?.get(id) ?: return null
         val rect = shape.selrect?.takeIf { it.width > 0 && it.height > 0 } ?: return null
         return Board(id, pageID, shape.name.orEmpty(), rect)
     }
@@ -256,7 +282,7 @@ class FileViewerModel(
         link.frameID?.let { return it }
         val index = link.index ?: return null
         page.viewerIndex.entries.firstOrNull { it.value == index }?.let { return it.key }
-        return runCatching { client?.page(fileID, page.id) }.getOrNull()?.viewerFrameIDs()?.getOrNull(index)
+        return runCatching { client?.page(fileID, page.id, revision) }.getOrNull()?.viewerFrameIDs()?.getOrNull(index)
     }
 
     private fun apply(outline: io.github.girafic.viewerforpenpot.model.FileOutline) {
@@ -265,6 +291,7 @@ class FileViewerModel(
         assets = outline.assets
         live.rebase(outline.revision)
         loadedName = outline.name
+        projectID = outline.projectID
         showsFirstPageOnly = false
         // A file opened from a link without its team: the team is the project's.
         val projectID = outline.projectID

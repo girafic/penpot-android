@@ -131,14 +131,23 @@ private fun CountRow(title: String, count: Int?) {
  * servers before Penpot 2.17 have none.
  */
 @Composable
-fun FileInfoSheet(fileID: String, fileName: String, onDismiss: () -> Unit) {
+fun FileInfoSheet(
+    fileID: String,
+    fileName: String,
+    /** The file for its "Available Offline" switch, under whatever the statistics do: it works without a connection. */
+    file: io.github.girafic.viewerforpenpot.model.FileListItem? = null,
+    onDismiss: () -> Unit,
+) {
     val client = ViewerApp.instance.appState.client
     var phase by remember { mutableStateOf<SheetPhase<FileStats>>(SheetPhase.Loading) }
     var attempt by remember { mutableIntStateOf(0) }
     LaunchedEffect(attempt) {
         if (client != null) phase = loadPhase { client.fileStats(fileID) }
     }
-    PenpotSheet(stringResource(R.string.file_info), onDismiss) { padding ->
+    PenpotSheet(
+        stringResource(R.string.file_info), onDismiss,
+        bottomBar = { if (file != null) io.github.girafic.viewerforpenpot.ui.offline.OfflineToggleBar(file) },
+    ) { padding ->
         when (val current = phase) {
             SheetPhase.Loading -> LoadingView(Modifier.padding(padding))
             is SheetPhase.Failed -> ErrorStateView(LocalContext.current.errorMessage(current.error), Modifier.padding(padding)) { attempt += 1 }

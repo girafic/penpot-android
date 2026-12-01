@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import io.github.girafic.viewerforpenpot.ui.offline.OfflineBadge
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -79,6 +80,8 @@ fun FileThumbnail(file: FileListItem, modifier: Modifier = Modifier, badgeSize: 
         if (file.isShared == true) {
             SharedLibraryBadge(badgeSize, Modifier.align(Alignment.TopEnd).padding(6.dp))
         }
+        // Kept offline, or being saved.
+        OfflineBadge(file.id, badgeSize * 0.8f, Modifier.align(Alignment.BottomEnd).padding(6.dp))
     }
 }
 

@@ -74,6 +74,9 @@ data class FileRoute(val fileId: String, val name: String, val projectId: String
 object CommentsRoute
 
 @Serializable
+object OfflineRoute
+
+@Serializable
 object SettingsRoute
 
 @Serializable
@@ -127,7 +130,12 @@ fun DashboardFlow() {
                 onTeam = { team -> nav.navigate(TeamRoute(team.id, team.name, team.isDefault == true)) },
                 onSettings = { nav.navigate(SettingsRoute) },
                 onComments = { nav.navigate(CommentsRoute) },
+                onOffline = { nav.navigate(OfflineRoute) },
+                onOpenFile = nav::openFile,
             )
+        }
+        composable<OfflineRoute> {
+            io.github.girafic.viewerforpenpot.ui.offline.OfflineFilesScreen(onOpen = nav::openFile, onBack = back)
         }
         composable<TeamRoute> { entry ->
             val route = entry.toRoute<TeamRoute>()

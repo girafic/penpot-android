@@ -162,4 +162,14 @@ JavaScript interface. **A web view must have a definite height** (`MATCH_PARENT`
 its content, `vh` (Penpot's `--page-height: 100dvh`) is 0 and the workspace is 0 px tall.
 Debug builds' web views can be inspected: `adb forward tcp:9222
 localabstract:webview_devtools_remote_<pid>`, then the DevTools protocol on `localhost:9222`.
-Next: offline, the laser pointer's external display (Presentation API).
+"Available Offline" (`ui/offline/OfflineFiles`, the copy in `core/offline/OfflineStore`, in
+the app's files, not its caches): the outline, every page and what the screens draw (boards
+as Preview and Detail, islands, the player's boards and fixed layers as Prototype, component
+previews only: a design system's details would be hundreds of MB; asset pictures), named by
+revision and render version. Readers fall back to it: `PenpotClient.pageJSON(revision)`, the
+render cache (`BoardImageCache.image`), the file model's outline. `NetworkStatus` says when
+there is no network; then nothing is drawn. Entry points: the file menu, the info sheet's
+switch, Dashboard → Offline, and the dashboard itself when the server can't be reached.
+Tested with airplane mode (the devenv stays reachable through `adb reverse`, which doesn't go
+over the network: remove it to cut the server off). Plants-app keeps 278 drawings, 89 MB.
+Next: the laser pointer's external display (Presentation API).

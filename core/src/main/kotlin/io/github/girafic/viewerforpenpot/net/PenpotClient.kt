@@ -16,6 +16,7 @@ import io.github.girafic.viewerforpenpot.model.Profile
 import io.github.girafic.viewerforpenpot.model.ProfilesResponse
 import io.github.girafic.viewerforpenpot.model.Project
 import io.github.girafic.viewerforpenpot.model.SharedFile
+import io.github.girafic.viewerforpenpot.offline.OfflineStore
 import io.github.girafic.viewerforpenpot.model.Team
 import io.github.girafic.viewerforpenpot.model.TeamMember
 import kotlinx.coroutines.async
@@ -67,6 +68,10 @@ class PenpotClient(
      * serves a share link's `get-page` and `get-font-variants` only to a session.
      */
     val shared: SharedFile? = null,
+    /** Files kept offline: their pages answer where the server can't ([pageJSON]). */
+    private val offline: OfflineStore? = null,
+    /** Whether the device has a network at all; without one, kept pages answer at once. */
+    private val isOnline: () -> Boolean = { true },
 ) {
     fun commandURL(command: String): HttpUrl =
         baseURL.newBuilder().addPathSegments("api/rpc/command").addPathSegment(command).build()
@@ -260,10 +265,24 @@ class PenpotClient(
         return FileOutlineResult.Loaded(file, response.etag)
     }
 
-    /** One page's raw `get-page` JSON (objects resolved), for the renderer. A share link's from its bundle. */
-    suspend fun pageJSON(fileID: String, pageID: String): ByteArray {
+    /**
+     * One page's raw `get-page` JSON (objects resolved), for the renderer. A share link's from
+     * its bundle. A file kept offline ([OfflineStore]) answers from its copy when that is at
+     * [revision], the file's revision the caller shows, or when the server can't be reached.
+     */
+    suspend fun pageJSON(fileID: String, pageID: String, revision: Int? = null): ByteArray {
         shared?.let { return it.pageJSON(pageID) ?: throw PenpotError.Server(404, null) }
-        return rawQuery("get-page", mapOf("file-id" to fileID, "page-id" to pageID))
+        val server = baseURL.toString().trimEnd('/')
+        if (offline != null) {
+            if (revision != null) offline.page(server, fileID, pageID, revision)?.let { return it }
+            if (!isOnline()) offline.page(server, fileID, pageID, null)?.let { return it }
+        }
+        return try {
+            rawQuery("get-page", mapOf("file-id" to fileID, "page-id" to pageID))
+        } catch (failure: IOException) {
+            if (!OfflineStore.isConnectivityError(failure)) throw failure
+            offline?.page(server, fileID, pageID, null) ?: throw failure
+        }
     }
 
     /**
@@ -282,7 +301,7 @@ class PenpotClient(
             ?: throw PenpotError.InvalidResponse
 
     /** A single resolved page (`get-page`): the server dereferences everything here. */
-    suspend fun page(fileID: String, pageID: String): PenpotPage = decodePage(pageJSON(fileID, pageID))
+    suspend fun page(fileID: String, pageID: String, revision: Int? = null): PenpotPage = decodePage(pageJSON(fileID, pageID, revision))
 
     private fun decodePage(json: ByteArray): PenpotPage = try {
         PenpotPage.decode(parse(json))
@@ -416,8 +435,14 @@ class PenpotClient(
         private val NULL_BODY = "null".toByteArray()
         private val RETRIABLE_MESSAGES = listOf("unexpected end of stream", "connection reset", "stream was reset", "broken pipe")
 
-        fun of(server: String, http: OkHttpClient, clientHeader: String = "penpot-android/0"): PenpotClient =
-            PenpotClient(server.toHttpUrlOrNull() ?: throw PenpotError.InvalidUrl, http, clientHeader)
+        fun of(
+            server: String,
+            http: OkHttpClient,
+            clientHeader: String = "penpot-android/0",
+            offline: OfflineStore? = null,
+            isOnline: () -> Boolean = { true },
+        ): PenpotClient =
+            PenpotClient(server.toHttpUrlOrNull() ?: throw PenpotError.InvalidUrl, http, clientHeader, offline = offline, isOnline = isOnline)
 
         /**
          * The RPC status handling: a 2xx body, anything else a [PenpotError]. A 403 with a

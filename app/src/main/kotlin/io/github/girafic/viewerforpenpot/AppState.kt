@@ -10,6 +10,7 @@ import io.github.girafic.viewerforpenpot.model.Profile
 import io.github.girafic.viewerforpenpot.model.StoredAccount
 import io.github.girafic.viewerforpenpot.net.PenpotClient
 import io.github.girafic.viewerforpenpot.net.PenpotError
+import io.github.girafic.viewerforpenpot.offline.OfflineStore
 import io.github.girafic.viewerforpenpot.net.canRead
 import io.github.girafic.viewerforpenpot.net.sharedFile
 import kotlinx.coroutines.CoroutineScope
@@ -32,6 +33,9 @@ class AppState(
     private val scope: CoroutineScope,
     /** Everything kept about the accounts besides their sessions (caches, web data). */
     private val deleteLocalData: () -> Unit,
+    /** Files kept offline: the clients read their pages where the server can't answer. */
+    private val offline: OfflineStore? = null,
+    private val isOnline: () -> Boolean = { true },
 ) {
     enum class Phase { Loading, Login, Authenticated }
 
@@ -52,7 +56,7 @@ class AppState(
 
     private var profileResolveAttempted = false
 
-    fun clientFor(server: String): PenpotClient = PenpotClient.of(server, http, clientHeader)
+    fun clientFor(server: String): PenpotClient = PenpotClient.of(server, http, clientHeader, offline, isOnline)
 
     fun isSignedIn(account: StoredAccount) = store.isSignedIn(account)
 
