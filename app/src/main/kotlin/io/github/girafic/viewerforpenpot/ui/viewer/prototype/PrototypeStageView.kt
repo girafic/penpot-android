@@ -112,6 +112,8 @@ fun PrototypeStageView(
     onShowBoards: () -> Unit,
     onExitFullScreen: () -> Unit,
     modifier: Modifier = Modifier,
+    /** False on the external display: it only shows what the phone's stage plays. */
+    interactive: Boolean = true,
 ) {
     stage.isRightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
     val fullScreen by rememberUpdatedState(isFullScreen)
@@ -123,7 +125,7 @@ fun PrototypeStageView(
         GestureEnvironment(haptics, scope, swipeVelocity, { fullScreen }, { exitFullScreen() })
     }
     Box(modifier.fillMaxSize().clipToBounds().onSizeChanged(stage::resize)) {
-        Box(Modifier.fillMaxSize().stageGestures(stage, environment)) {
+        Box(Modifier.fillMaxSize().then(if (interactive) Modifier.stageGestures(stage, environment) else Modifier)) {
             for (viewport in stage.layers) {
                 key(viewport) { Viewport(viewport) }
             }

@@ -69,6 +69,19 @@ class AppSettings(context: Context) {
             prefs.edit().putBoolean(KEY_PROTOTYPE_NAVIGATION, value).apply()
         }
 
+    private var prototypeOnExternalDisplayState by mutableStateOf(prefs.getBoolean(KEY_PROTOTYPE_EXTERNAL_DISPLAY, true))
+
+    /**
+     * Whether an external display (a cable, a cast screen) shows the prototype alone while the
+     * player is open. Off, Android mirrors the phone there as usual.
+     */
+    var prototypeOnExternalDisplay: Boolean
+        get() = prototypeOnExternalDisplayState
+        set(value) {
+            prototypeOnExternalDisplayState = value
+            prefs.edit().putBoolean(KEY_PROTOTYPE_EXTERNAL_DISPLAY, value).apply()
+        }
+
     private var webGLRenderingState by mutableStateOf(prefs.getBoolean(KEY_WEBGL_RENDERING, false))
 
     /**
@@ -114,5 +127,6 @@ class AppSettings(context: Context) {
         const val KEY_SHOW_RESOLVED = "showResolvedComments"
         const val KEY_PROTOTYPE_NAVIGATION = "prototypeNavigation"
         const val KEY_WEBGL_RENDERING = "webGLRendering"
+        const val KEY_PROTOTYPE_EXTERNAL_DISPLAY = "prototypeOnExternalDisplay"
     }
 }

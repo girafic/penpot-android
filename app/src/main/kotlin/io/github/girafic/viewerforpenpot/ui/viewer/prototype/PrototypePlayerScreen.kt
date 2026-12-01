@@ -172,6 +172,8 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
     val pins = settings.commentFilters.apply(comments.threads.filter { it.pageId == selectedPageID }, appState.profile?.id)
     val startBoard = prototype?.startBoard(startBoardID)
 
+    // The prototype alone on an external display, following this stage.
+    val hasExternalDisplay = ExternalDisplayMirror(stage, settings.prototypeOnExternalDisplay)
     FullScreenSystemBars(isFullScreen, fullScreenSafeArea)
     BackHandler(isFullScreen) { isFullScreen = false }
     BackHandler(!isFullScreen && stage.isCommenting) { stage.isCommenting = false }
@@ -213,6 +215,12 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                             MenuItem(stringResource(R.string.navigation_buttons), null,
                                 { dismiss(); settings.prototypeNavigation = !settings.prototypeNavigation }, checked = settings.prototypeNavigation)
                             MenuItem(stringResource(R.string.boards), null, { dismiss(); showsBoards = !showsBoards }, checked = showsBoards)
+                            if (hasExternalDisplay) {
+                                MenuItem(stringResource(R.string.show_on_external_display), null, {
+                                    dismiss()
+                                    settings.prototypeOnExternalDisplay = !settings.prototypeOnExternalDisplay
+                                }, checked = settings.prototypeOnExternalDisplay)
+                            }
                             MenuItem(stringResource(R.string.open_in_penpot_s_view_mode), AppIcon.ExternalLink, {
                                 dismiss()
                                 val board = stage.current?.board?.id
@@ -251,7 +259,13 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                 Modifier.weight(1f).fillMaxWidth()
                     .then(if (isFullScreen && fullScreenSafeArea) Modifier.windowInsetsPadding(WindowInsets.safeDrawing) else Modifier),
             ) {
+                // When a display joins: the laser pointer's gesture.
+                val pointerHint = rememberStageHint(
+                    hasExternalDisplay && settings.prototypeOnExternalDisplay,
+                    stringResource(R.string.touch_and_hold_the_prototype_to_point_at_it_on_the_external),
+                )
                 val hint = rememberStageHint(isFullScreen, stringResource(R.string.touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full))
+                    ?: pointerHint
                 PrototypeStageView(
                     stage,
                     showsNavigation = settings.prototypeNavigation,

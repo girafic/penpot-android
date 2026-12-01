@@ -172,4 +172,10 @@ there is no network; then nothing is drawn. Entry points: the file menu, the inf
 switch, Dashboard → Offline, and the dashboard itself when the server can't be reached.
 Tested with airplane mode (the devenv stays reachable through `adb reverse`, which doesn't go
 over the network: remove it to cut the server off). Plants-app keeps 278 drawings, 89 MB.
-Next: the laser pointer's external display (Presentation API).
+The external display (`ExternalDisplay.kt`): a `Presentation` on the first presentation
+display while the player is open (and the ⋮ menu's switch is on) holds a second
+`PrototypeStage`, the phone stage's `mirror`: `MirrorEvent`s (each board with its transition,
+overlays opening and closing) with the phone's bitmaps, the scroll as a fraction, the zoom
+and the laser pointer's board point; it never renders. The emulator gets a display with
+`adb shell settings put global overlay_display_devices 1280x720/240` (`null` removes it).
+Next: translations of the Android-only strings, the Android privacy page, Play Store prep.

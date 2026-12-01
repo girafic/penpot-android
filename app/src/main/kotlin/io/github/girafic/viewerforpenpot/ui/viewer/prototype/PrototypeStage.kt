@@ -55,7 +55,7 @@ class OverlayState(
     val id: String,
     /** Where it opened, in the board's coordinates. */
     val frame: Rect,
-    bitmap: Bitmap,
+    val bitmap: Bitmap,
     val closesOnTapOutside: Boolean,
     val dimsBackground: Boolean,
     /** How it opened; closing by a tap outside plays it backwards. */
@@ -69,6 +69,10 @@ class OverlayState(
     val dx = Animatable(0f)
     val dy = Animatable(0f)
     val alpha = Animatable(1f)
+
+    /** The same overlay for the external display's stage, coming in with [transition]. */
+    fun copy(transition: PrototypeTransition) =
+        OverlayState(id, frame, bitmap, closesOnTapOutside, dimsBackground, transition, isFixed)
 }
 
 /**
@@ -78,9 +82,9 @@ class OverlayState(
  * overlays sit above everything, in the board's coordinates. Positions are in pixels on
  * screen, the board's own units for what is on it.
  */
-class ViewportState(val board: Board, base: Bitmap, fixed: Bitmap?) {
-    val base: ImageBitmap = base.asImageBitmap()
-    val fixed: ImageBitmap? = fixed?.asImageBitmap()
+class ViewportState(val board: Board, val baseBitmap: Bitmap, val fixedBitmap: Bitmap?) {
+    val base: ImageBitmap = baseBitmap.asImageBitmap()
+    val fixed: ImageBitmap? = fixedBitmap?.asImageBitmap()
     val boardWidth = board.selrect.width.toFloat()
     val boardHeight = board.selrect.height.toFloat()
 
@@ -175,6 +179,15 @@ class ViewportState(val board: Board, base: Bitmap, fixed: Bitmap?) {
     fun scrollTo(y: Float) {
         scroll = clamp(Offset(max(0f, (contentWidth - size.width) / 2), y))
     }
+
+    /** How far down the board has scrolled, 0 at the top, 1 at the bottom: the same on any screen. */
+    val scrollFraction: Float
+        get() {
+            val range = contentHeight - size.height
+            return if (range > 0) (scroll.y / range).coerceIn(0f, 1f) else 0f
+        }
+
+    fun scrollToFraction(fraction: Float) = scrollTo(max(0f, contentHeight - size.height) * fraction)
 
     fun scrollBy(delta: Offset) {
         scroll = clamp(scroll + delta)
@@ -303,6 +316,7 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
                 scope.launch { viewport.animateScale(viewport.targetScale(value, density), value, density) }
             }
             layers.filter { it !== current }.forEach { it.apply(value, density) }
+            mirror?.zoom = value
         }
 
     /** Penpot's comments mode: a tap places a comment instead of running the prototype; delays wait. */
@@ -504,6 +518,7 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
             if (remember && old != null) history += old.board.id
             current = viewport
             pointer = null
+            mirror?.follow(MirrorEvent.Show(board, base, fixed, transition, viewport.scrollFraction))
             animate(old, viewport, transition)
             if (old != null) layers.remove(old)
             if (generation != this@PrototypeStage.generation) return@launch
@@ -630,6 +645,7 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
                 transition = PrototypeTransition.of(interaction.animation),
                 isFixed = model.isFixedSource(interaction, shapeID) || (source?.isFixed ?: false),
             )
+            mirror?.follow(MirrorEvent.Open(overlay))
             viewport.present(overlay)
             if (generation != this@PrototypeStage.generation) return@launch
             busy = false
@@ -641,9 +657,91 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
         if (busy || viewport.overlay(id) == null) return
         busy = true
         delayed.remove("${viewport.board.id}/$id")?.forEach { it.cancel() }
+        mirror?.follow(MirrorEvent.Close(id, transition))
         scope.launch {
             viewport.dismiss(id, transition)
             busy = false
+        }
+    }
+
+    // The external display
+
+    /**
+     * What the presenting stage hands its mirror on the external display (the iOS app's
+     * `MirrorEvent`): each board with its transition, overlays opening and closing. The mirror
+     * takes the renders the presenting stage has, so it never draws and keeps no model.
+     */
+    sealed interface MirrorEvent {
+        /** A board coming in with [transition], scrolled to [scroll] (0 the top, 1 the bottom). */
+        class Show(val board: Board, val base: Bitmap, val fixed: Bitmap?, val transition: PrototypeTransition, val scroll: Float) : MirrorEvent
+        class Open(val overlay: OverlayState, val transition: PrototypeTransition = overlay.transition) : MirrorEvent
+        class Close(val id: String, val transition: PrototypeTransition) : MirrorEvent
+    }
+
+    /** The external display's stage, following this one; set, it gets what is on screen now. */
+    var mirror: PrototypeStage? = null
+        set(value) {
+            field = value
+            syncMirror()
+        }
+
+    private val mirrorQueue = ArrayDeque<MirrorEvent>()
+    private var isFollowing = false
+
+    /** Hands the mirror what is on screen now, at once: it came in mid-presentation. */
+    private fun syncMirror() {
+        val mirror = mirror ?: return
+        mirror.zoom = zoom
+        val current = current ?: return
+        if (busy) return
+        mirror.follow(MirrorEvent.Show(current.board, current.baseBitmap, current.fixedBitmap, PrototypeTransition.instant, current.scrollFraction))
+        for (overlay in current.overlays) mirror.follow(MirrorEvent.Open(overlay, PrototypeTransition.instant))
+    }
+
+    /**
+     * Shows what the presenting stage showed, one change after another. A new board replaces
+     * whatever was still waiting: those changes belonged to boards it leaves.
+     */
+    fun follow(event: MirrorEvent) {
+        if (event is MirrorEvent.Show) mirrorQueue.clear()
+        mirrorQueue.addLast(event)
+        drainMirrorQueue()
+    }
+
+    /** The presenting stage's board scrolled. */
+    fun followScroll(fraction: Float) {
+        if (!isFollowing) current?.scrollToFraction(fraction)
+    }
+
+    private fun drainMirrorQueue() {
+        if (isFollowing) return
+        val event = mirrorQueue.removeFirstOrNull() ?: return
+        isFollowing = true
+        scope.launch {
+            try {
+                apply(event)
+            } finally {
+                isFollowing = false
+                drainMirrorQueue()
+            }
+        }
+    }
+
+    private suspend fun apply(event: MirrorEvent) {
+        when (event) {
+            is MirrorEvent.Show -> {
+                val old = current
+                val viewport = ViewportState(event.board, event.base, event.fixed)
+                viewport.resize(size, zoom, density)
+                viewport.scrollToFraction(event.scroll)
+                current = viewport
+                animate(old, viewport, event.transition)
+                if (old != null) layers.remove(old)
+            }
+            is MirrorEvent.Open -> current?.let { viewport ->
+                if (viewport.overlay(event.overlay.id) == null) viewport.present(event.overlay.copy(event.transition))
+            }
+            is MirrorEvent.Close -> current?.dismiss(event.id, event.transition)
         }
     }
 
