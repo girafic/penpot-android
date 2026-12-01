@@ -10,6 +10,9 @@ import androidx.core.os.LocaleListCompat
 /** How the app looks: following the system, or always light or dark. */
 enum class Appearance(val raw: String) { System("system"), Light("light"), Dark("dark") }
 
+/** How file listings show: cards in a grid, or rows. */
+enum class FilesLayout(val raw: String) { Grid("grid"), List("list") }
+
 /** The app's own preferences on this device, observable by Compose. */
 class AppSettings(context: Context) {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
@@ -23,6 +26,17 @@ class AppSettings(context: Context) {
         set(value) {
             appearanceState = value
             prefs.edit().putString(KEY_APPEARANCE, value.raw).apply()
+        }
+
+    private var filesLayoutState by mutableStateOf(
+        FilesLayout.entries.firstOrNull { it.raw == prefs.getString(KEY_FILES_LAYOUT, null) } ?: FilesLayout.Grid,
+    )
+
+    var filesLayout: FilesLayout
+        get() = filesLayoutState
+        set(value) {
+            filesLayoutState = value
+            prefs.edit().putString(KEY_FILES_LAYOUT, value.raw).apply()
         }
 
     /**
@@ -40,5 +54,6 @@ class AppSettings(context: Context) {
 
     private companion object {
         const val KEY_APPEARANCE = "appearance"
+        const val KEY_FILES_LAYOUT = "filesLayout"
     }
 }

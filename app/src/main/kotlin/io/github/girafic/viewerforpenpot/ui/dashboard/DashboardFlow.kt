@@ -1,10 +1,15 @@
 package io.github.girafic.viewerforpenpot.ui.dashboard
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import io.github.girafic.viewerforpenpot.R
+import io.github.girafic.viewerforpenpot.model.FileListItem
+import io.github.girafic.viewerforpenpot.model.Project
 import kotlinx.serialization.Serializable
 
 // The signed-in screens' routes.
@@ -15,17 +20,72 @@ object TeamsRoute
 @Serializable
 data class TeamRoute(val teamId: String, val name: String, val isDefault: Boolean)
 
+@Serializable
+data class ProjectsRoute(val teamId: String)
+
+@Serializable
+data class ProjectFilesRoute(val projectId: String, val teamId: String?, val name: String, val isDefault: Boolean)
+
+@Serializable
+data class LibrariesRoute(val teamId: String)
+
+@Serializable
+data class RecentFilesRoute(val teamId: String)
+
+@Serializable
+data class TemplatesRoute(val teamId: String)
+
+@Serializable
+data class FileRoute(val fileId: String, val name: String, val projectId: String?, val teamId: String?)
+
+fun NavController.openFile(file: FileListItem) =
+    navigate(FileRoute(file.id, file.name, file.projectId, file.teamId))
+
+fun NavController.openProject(project: Project, teamID: String?) =
+    navigate(ProjectFilesRoute(project.id, project.teamId ?: teamID, project.name, project.isDefaultProject))
+
 /** The signed-in app: the dashboard and everything pushed over it. */
 @Composable
 fun DashboardFlow() {
     val nav = rememberNavController()
+    val back: () -> Unit = { nav.popBackStack() }
     NavHost(nav, startDestination = TeamsRoute) {
         composable<TeamsRoute> {
             TeamsScreen(onTeam = { team -> nav.navigate(TeamRoute(team.id, team.name, team.isDefault == true)) })
         }
         composable<TeamRoute> { entry ->
             val route = entry.toRoute<TeamRoute>()
-            TeamScreen(route.teamId, route.name, route.isDefault, onBack = { nav.popBackStack() })
+            TeamScreen(route.teamId, route.name, route.isDefault, onBack = back, navigation = object : TeamNavigation {
+                override fun openFile(file: FileListItem) = nav.openFile(file)
+                override fun openProjects() = nav.navigate(ProjectsRoute(route.teamId))
+                override fun openProject(project: Project) = nav.openProject(project, route.teamId)
+                override fun openMembers() {}
+                override fun openFonts() {}
+                override fun openLibraries() = nav.navigate(LibrariesRoute(route.teamId))
+                override fun openTemplates() = nav.navigate(TemplatesRoute(route.teamId))
+                override fun openDeleted() {}
+                override fun openRecentFiles() = nav.navigate(RecentFilesRoute(route.teamId))
+                override fun openSearch() {}
+            })
         }
+        composable<ProjectsRoute> { entry ->
+            val route = entry.toRoute<ProjectsRoute>()
+            ProjectsScreen(route.teamId, onOpen = { nav.openProject(it, route.teamId) }, onBack = back)
+        }
+        composable<ProjectFilesRoute> { entry ->
+            val route = entry.toRoute<ProjectFilesRoute>()
+            val title = if (route.isDefault) stringResource(R.string.drafts) else route.name
+            ProjectFilesScreen(route.projectId, route.teamId, title, onOpen = nav::openFile, onBack = back)
+        }
+        composable<LibrariesRoute> { entry ->
+            LibrariesScreen(entry.toRoute<LibrariesRoute>().teamId, onOpen = nav::openFile, onBack = back)
+        }
+        composable<RecentFilesRoute> { entry ->
+            RecentFilesScreen(entry.toRoute<RecentFilesRoute>().teamId, onOpen = nav::openFile, onBack = back)
+        }
+        composable<TemplatesRoute> { entry ->
+            TemplatesScreen(entry.toRoute<TemplatesRoute>().teamId, onBack = back)
+        }
+        composable<FileRoute> { }
     }
 }

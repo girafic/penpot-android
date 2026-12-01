@@ -40,6 +40,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import java.io.IOException
 import java.net.SocketTimeoutException
+import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 /** A response read whole: status, headers that matter, body. */
@@ -125,14 +126,45 @@ class PenpotClient(
 
     private fun identified(request: Request) = request.newBuilder().header("x-client", clientHeader).build()
 
-    private suspend fun execute(request: Request): RawResponse = http.newCall(request).await().use { response ->
-        RawResponse(response.code, response.body.bytes(), response.header("ETag"))
-    }
+    private suspend fun execute(request: Request): RawResponse = http.newCall(request).awaitRaw()
 
     private fun isRetriable(error: IOException): Boolean =
         error is SocketTimeoutException || error.message?.let { message ->
             RETRIABLE_MESSAGES.any { message.contains(it, ignoreCase = true) }
         } == true
+
+    // MARK: Server-sent events
+
+    /**
+     * A POST whose answer is a server-sent-events stream (commands declared
+     * `::sse/stream? true`, `restore-deleted-team-files`). The payloads are transit and
+     * aren't read: the call succeeds when the stream ends with `end`, fails on `error`.
+     */
+    suspend fun sseMutation(command: String, params: Map<String, Any?>) {
+        val response = send(postRequest(command, params, accept = "text/event-stream"))
+        checkedStream(response)
+        val events = response.text.lines().filter { it.startsWith("event:") }.map { it.removePrefix("event:").trim() }
+        if ("end" !in events || "error" in events) throw PenpotError.Server(response.status, response.text)
+    }
+
+    /**
+     * An SSE command's `end` payload: `export-binfile` ends with the URL of the file it built.
+     * Penpot transit-encodes payloads, so the raw `data:` string comes back.
+     */
+    suspend fun sseResult(command: String, params: Map<String, Any?>): String {
+        val response = send(postRequest(command, params, accept = "text/event-stream"))
+        checkedStream(response)
+        return sseEndPayload(response.text) ?: throw PenpotError.Server(response.status, response.text)
+    }
+
+    private fun checkedStream(response: RawResponse) {
+        when (response.status) {
+            in 200..299 -> {}
+            401 -> throw PenpotError.Unauthorized
+            403 -> throw PenpotError.Forbidden
+            else -> throw PenpotError.Server(response.status, response.text)
+        }
+    }
 
     // MARK: Auth
 
@@ -383,6 +415,43 @@ class PenpotClient(
         }
 
         /**
+         * The `data:` payload of the stream's closing `end` event, or null when it carried an
+         * `error` event or never ended.
+         */
+        fun sseEndPayload(body: String): String? {
+            var event: String? = null
+            val data = mutableListOf<String>()
+            var payload: String? = null
+            var sawError = false
+            fun commit() {
+                if (event == "error") sawError = true
+                if (event == "end" && data.isNotEmpty()) payload = data.joinToString("\n")
+                event = null
+                data.clear()
+            }
+            for (line in body.split("\n")) {
+                when {
+                    line.isEmpty() -> commit()
+                    line.startsWith("event:") -> event = line.removePrefix("event:").trim()
+                    line.startsWith("data:") -> data += line.removePrefix("data:").trim()
+                }
+            }
+            commit()
+            return if (sawError) null else payload
+        }
+
+        /**
+         * The download URL in an `export-binfile` payload: an absolute URL, transit-wrapped
+         * (`["~#'","https://…"]`), so it is found rather than decoded; a relative
+         * `/assets/by-id/…` path resolves against the server.
+         */
+        fun assetURL(payload: String, baseURL: HttpUrl): HttpUrl? {
+            Regex("""https?://[^\s"'\]\\]+""").find(payload)?.let { return it.value.toHttpUrlOrNull() }
+            Regex("""/assets/by-id/[^\s"'\]\\]+""").find(payload)?.let { return baseURL.resolve(it.value) }
+            return null
+        }
+
+        /**
          * Object thumbnails are keyed `<file-id>/<page-id>/<frame-id>/frame`: re-keyed by the
          * bare frame id (unique within a file). An older bare-id key works too.
          */
@@ -413,12 +482,22 @@ class PenpotClient(
 /** Any JSON at all, or none: for mutations whose answer isn't read. */
 internal val JsonElementOrNull: KSerializer<JsonElement?> = JsonElement.serializer().nullable
 
-/** OkHttp's callback as a suspending call, cancelled with its coroutine. */
-suspend fun Call.await(): Response = suspendCancellableCoroutine { continuation ->
+/**
+ * OkHttp's callback as a suspending call, cancelled with its coroutine. The body is read
+ * in the callback, on OkHttp's thread: read after resuming, it would be read on the
+ * caller's (the main) thread, which Android refuses for a stream still arriving.
+ */
+suspend fun Call.awaitRaw(): RawResponse = suspendCancellableCoroutine { continuation ->
     continuation.invokeOnCancellation { runCatching { cancel() } }
     enqueue(object : Callback {
         override fun onResponse(call: Call, response: Response) {
-            continuation.resume(response) { _, value, _ -> value.close() }
+            val raw = try {
+                response.use { RawResponse(it.code, it.body.bytes(), it.header("ETag")) }
+            } catch (error: IOException) {
+                continuation.resumeWithException(error)
+                return
+            }
+            continuation.resume(raw)
         }
 
         override fun onFailure(call: Call, e: IOException) {
