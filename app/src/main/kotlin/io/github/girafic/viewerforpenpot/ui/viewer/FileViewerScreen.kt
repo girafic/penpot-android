@@ -70,6 +70,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.model.Board
+import io.github.girafic.viewerforpenpot.model.CommentThread
+import io.github.girafic.viewerforpenpot.ui.comments.CommentThreadSheet
 import io.github.girafic.viewerforpenpot.model.PenpotPageSummary
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
 import io.github.girafic.viewerforpenpot.ui.components.PenpotIconButton
@@ -94,7 +96,23 @@ fun FileViewerScreen(
     onCanvas: (PenpotPageSummary) -> Unit,
     onAssets: () -> Unit,
     onBack: () -> Unit,
+    /** The player at a board a link named (the view mode's). */
+    onPlayBoard: (PenpotPageSummary, String?) -> Unit = { page, _ -> onPlay(page) },
 ) {
+    // Where the link the file was opened with leads, once its pages are in.
+    var linkedThread by remember { mutableStateOf<CommentThread?>(null) }
+    LaunchedEffect(model.loading, model.pages) {
+        when (val target = model.followLink()) {
+            is FileViewerModel.LinkTarget.Thread -> linkedThread = target.thread
+            is FileViewerModel.LinkTarget.BoardDetail -> onBoard(target.board, null)
+            is FileViewerModel.LinkTarget.Canvas -> onCanvas(target.page)
+            is FileViewerModel.LinkTarget.Player -> onPlayBoard(target.page, target.boardID)
+            null -> Unit
+        }
+    }
+    linkedThread?.let { thread ->
+        CommentThreadSheet(model.fileID, thread, onDismiss = { linkedThread = null }, teamID = model.teamID)
+    }
     var showsInfo by remember { mutableStateOf(false) }
     var showsVersions by remember { mutableStateOf(false) }
     var showsShareLinks by remember { mutableStateOf(false) }

@@ -15,6 +15,7 @@ import io.github.girafic.viewerforpenpot.model.Point
 import io.github.girafic.viewerforpenpot.model.Profile
 import io.github.girafic.viewerforpenpot.model.ProfilesResponse
 import io.github.girafic.viewerforpenpot.model.Project
+import io.github.girafic.viewerforpenpot.model.SharedFile
 import io.github.girafic.viewerforpenpot.model.Team
 import io.github.girafic.viewerforpenpot.model.TeamMember
 import kotlinx.coroutines.async
@@ -61,6 +62,11 @@ class PenpotClient(
     private val http: OkHttpClient,
     /** Identifies the app to the server (`x-client`): 2.17 can refuse RPCs without one. */
     private val clientHeader: String = "penpot-android/0",
+    /**
+     * What a share link opens ([sharedFile]): its pages and fonts come from here, since Penpot
+     * serves a share link's `get-page` and `get-font-variants` only to a session.
+     */
+    val shared: SharedFile? = null,
 ) {
     fun commandURL(command: String): HttpUrl =
         baseURL.newBuilder().addPathSegments("api/rpc/command").addPathSegment(command).build()
@@ -254,9 +260,11 @@ class PenpotClient(
         return FileOutlineResult.Loaded(file, response.etag)
     }
 
-    /** One page's raw `get-page` JSON (objects resolved), for the renderer. */
-    suspend fun pageJSON(fileID: String, pageID: String): ByteArray =
-        rawQuery("get-page", mapOf("file-id" to fileID, "page-id" to pageID))
+    /** One page's raw `get-page` JSON (objects resolved), for the renderer. A share link's from its bundle. */
+    suspend fun pageJSON(fileID: String, pageID: String): ByteArray {
+        shared?.let { return it.pageJSON(pageID) ?: throw PenpotError.Server(404, null) }
+        return rawQuery("get-page", mapOf("file-id" to fileID, "page-id" to pageID))
+    }
 
     /**
      * The file's first page alone (`get-page` without a page id): a fraction of a second

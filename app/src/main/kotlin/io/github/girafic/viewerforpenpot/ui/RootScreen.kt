@@ -19,6 +19,19 @@ import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.ui.auth.AuthFlow
 import io.github.girafic.viewerforpenpot.ui.dashboard.DashboardFlow
 import io.github.girafic.viewerforpenpot.ui.theme.Penpot
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
+import io.github.girafic.viewerforpenpot.model.PenpotLink
+import io.github.girafic.viewerforpenpot.ui.auth.LoginScreen
+import io.github.girafic.viewerforpenpot.ui.components.ChoiceDialog
+import io.github.girafic.viewerforpenpot.ui.components.FullScreenDialog
+import io.github.girafic.viewerforpenpot.ui.viewer.SharedLinkScreen
 
 /** Login, or the signed-in app keyed on the active account, so a switch rebuilds it. */
 @Composable
@@ -33,6 +46,55 @@ fun RootScreen() {
             AppState.Phase.Login -> AuthFlow()
             AppState.Phase.Authenticated -> key(appState.accountID) { DashboardFlow() }
         }
+        // A share link no account can open the file of: what it shares, over whatever is on
+        // screen, signed in or not.
+        appState.sharedLink?.let { link ->
+            val close = { appState.sharedLink = null }
+            BackHandler(onBack = close)
+            Box(Modifier.fillMaxSize().pointerInput(Unit) {}) {
+                key(link) { SharedLinkScreen(link, onClose = close) }
+            }
+        }
+    }
+    LinkDialogs()
+}
+
+/**
+ * A link to a server none of the accounts is on: add an account there (the link opens with it)
+ * or open the link in the browser.
+ */
+@Composable
+private fun LinkDialogs() {
+    val appState = ViewerApp.instance.appState
+    val uriHandler = LocalUriHandler.current
+    var addingAccountFor by remember { mutableStateOf<PenpotLink?>(null) }
+    appState.unopenableLink?.let { link ->
+        ChoiceDialog(
+            stringResource(R.string.no_account_on_x, link.serverLabel),
+            stringResource(R.string.add_an_account_on_this_server_to_open_the_link_here_or_open),
+            listOf(
+                stringResource(R.string.add_account) to {
+                    appState.pendingLink = link
+                    addingAccountFor = link
+                },
+                stringResource(R.string.open_in_browser) to { runCatching { uriHandler.openUri(link.url) }; Unit },
+            ),
+            onDismiss = { appState.unopenableLink = null },
+        )
+    }
+    addingAccountFor?.let { link ->
+        // The new account is in: its screens take over, and the link with them.
+        val accountID = remember { appState.accountID }
+        LaunchedEffect(appState.accountID) {
+            if (appState.accountID != accountID) addingAccountFor = null
+        }
+        // No account was added: the active account's cookie back, and the link isn't its to open.
+        val close = {
+            addingAccountFor = null
+            appState.restoreActiveCookie()
+            appState.dropLinkOfAnotherServer()
+        }
+        FullScreenDialog(onDismiss = close) { LoginScreen(isAddingAccount = true, server = link.server, onClose = close) }
     }
 }
 

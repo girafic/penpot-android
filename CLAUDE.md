@@ -143,6 +143,14 @@ and import, the file's library and tokens (`FileAssetsScreen`), the file's searc
 Live changes (`PenpotNotifications` websocket, `LiveFile` owned by the file's model: changed
 boards get their own render revision, pages swap in place, presence row). Not yet tested
 against a second session: the devenv needs a second account in the file for that.
-Next: offline, Penpot links (deep links, "Share → Viewer" as
-an intent filter, share-link viewer), Penpot's view mode and the live canvas (web views),
-the laser pointer's external display (Presentation API).
+Penpot links (`PenpotLink` in `core`, every format Penpot makes): `viewerforpenpot://open?url=`
+and "Share → Viewer" are intent filters on `MainActivity` (`singleTask`, `onNewIntent`); the
+dashboard's Open Link sheet; `AppState.open` picks the account (switching, or asks:
+`unopenableLink`, `LinkDialogs` in `RootScreen`); `OpensPendingLink` in `DashboardFlow` pushes
+team and file (`FileRoute.link`), whose model follows it (`FileViewerModel.followLink`: thread,
+board, canvas, player at the view mode's board). A share link no signed-in account can read
+plays in `SharedLinkScreen` over everything: `PenpotClient.sharedFile` (cookie-less, the
+bundle's pages and fonts in `PenpotClient.shared`), no comments. Tested on the emulator with a
+second address for the devenv (`127.0.0.1:3450`, which no account uses).
+Next: offline, Penpot's view mode and the live canvas (web views), the laser pointer's
+external display (Presentation API).

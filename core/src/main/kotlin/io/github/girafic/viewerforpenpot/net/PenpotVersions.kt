@@ -2,10 +2,15 @@ package io.github.girafic.viewerforpenpot.net
 
 import io.github.girafic.viewerforpenpot.model.FileSnapshot
 import io.github.girafic.viewerforpenpot.model.PenpotShareLink
+import io.github.girafic.viewerforpenpot.model.SharedFile
 import io.github.girafic.viewerforpenpot.model.ViewOnlyBundle
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import okhttp3.CookieJar
+import okhttp3.OkHttpClient
 
 // File version history (Penpot ≥ 2.4). Mutation answers changed shape between server versions:
 // they are treated as opaque, and callers fetch the list again after every change, as the web
@@ -77,4 +82,47 @@ suspend fun PenpotClient.deleteShareLink(id: String) = mutate("delete-share-link
 fun PenpotClient.shareURL(fileID: String, pageID: String?, shareID: String): String {
     val page = pageID?.let { "&page-id=$it" }.orEmpty()
     return "${baseURL.toString().trimEnd('/')}/#/view?file-id=$fileID$page&section=interactions&index=0&share-id=$shareID"
+}
+
+// Opening a share link.
+
+/**
+ * A client for what a share link opens ([SharedFile]): its view-only bundle, and the pages that
+ * came as pointers. Fetched without any account's session ([http] without cookies), so the
+ * server answers for the link alone (its pages, libraries trimmed to them) even where a
+ * signed-in account could see more, and the renders never carry that account's cookie.
+ */
+suspend fun PenpotClient.Companion.sharedFile(
+    server: String,
+    http: OkHttpClient,
+    clientHeader: String,
+    fileID: String,
+    shareID: String,
+): PenpotClient {
+    val cookieless = http.newBuilder().cookieJar(CookieJar.NO_COOKIES).build()
+    val loader = of(server, cookieless, clientHeader)
+    val bundle = loader.rawQuery("get-view-only-bundle", mapOf("file-id" to fileID, "share-id" to shareID))
+    val file = withContext(Dispatchers.Default) { SharedFile(bundle, shareID) }
+    for ((pageID, fragmentID) in file.pointerPages) {
+        // Penpot answers `get-file-fragment` without a session for the pages the link shares.
+        // Current servers send the page as `data`, 2.0-era ones as `content`.
+        val fragment = runCatching {
+            loader.queryJson("get-file-fragment", mapOf("file-id" to fileID, "fragment-id" to fragmentID, "share-id" to shareID))
+        }.getOrNull() as? JsonObject ?: continue
+        ((fragment["data"] ?: fragment["content"]) as? JsonObject)?.let { file.resolve(pageID, it) }
+    }
+    return PenpotClient(loader.baseURL, cookieless, clientHeader, file)
+}
+
+/**
+ * Whether the account whose session is [token] may open the file itself, not only what a share
+ * link of it shows: `has-file-libraries`, the lightest call that checks read access. The token
+ * goes in its own `Cookie` header, so it may be any account's, not only the active one's.
+ */
+suspend fun PenpotClient.Companion.canRead(server: String, http: OkHttpClient, clientHeader: String, fileID: String, token: String): Boolean {
+    val client = runCatching { of(server, http.newBuilder().cookieJar(CookieJar.NO_COOKIES).build(), clientHeader) }.getOrNull() ?: return false
+    val request = client.postRequest("has-file-libraries", mapOf("file-id" to fileID)).newBuilder()
+        .header("Cookie", "${PenpotClient.COOKIE_NAME}=$token").build()
+    val status = runCatching { client.send(request).status }.getOrNull() ?: return false
+    return status in 200..299
 }

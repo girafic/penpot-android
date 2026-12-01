@@ -19,7 +19,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 
 /** Every font variant of a team (`get-font-variants`). */
 suspend fun PenpotClient.fontVariants(teamID: String): List<FontVariant> =
-    query("get-font-variants", mapOf("team-id" to teamID), ListSerializer(FontVariant.serializer()))
+    // A share link's come with its bundle: Penpot lists them only to a session.
+    shared?.fonts ?: query("get-font-variants", mapOf("team-id" to teamID), ListSerializer(FontVariant.serializer()))
 
 /** The team's shared libraries (`get-team-shared-files`). */
 suspend fun PenpotClient.sharedLibraries(teamID: String): List<FileListItem> =

@@ -79,6 +79,10 @@ class TeamsModel : ViewModel() {
     var error by mutableStateOf<Throwable?>(null)
         private set
 
+    /** The teams were asked for once (with whatever answer): a pending link can go now. */
+    var loaded by mutableStateOf(false)
+        private set
+
     init {
         reload()
     }
@@ -102,6 +106,7 @@ class TeamsModel : ViewModel() {
             error = failure
         }
         loading = false
+        loaded = true
     }
 }
 
@@ -117,6 +122,7 @@ fun TeamsScreen(onTeam: (Team) -> Unit, onSettings: () -> Unit, onComments: () -
     var deleting by remember { mutableStateOf<Team?>(null) }
     var photoTeam by remember { mutableStateOf<Team?>(null) }
     var actionError by remember { mutableStateOf<String?>(null) }
+    var showsOpenLink by remember { mutableStateOf(false) }
     fun act(action: suspend (io.github.girafic.viewerforpenpot.net.PenpotClient) -> Unit) {
         val client = appState.client ?: return
         scope.launch {
@@ -160,6 +166,7 @@ fun TeamsScreen(onTeam: (Team) -> Unit, onSettings: () -> Unit, onComments: () -
             }
         },
         actions = {
+            PenpotIconButton(AppIcon.ExternalLink, stringResource(R.string.open_link), { showsOpenLink = true })
             PenpotIconButton(AppIcon.Add, stringResource(R.string.new_team), { creating = true })
         },
     ) { padding ->
@@ -242,4 +249,10 @@ fun TeamsScreen(onTeam: (Team) -> Unit, onSettings: () -> Unit, onComments: () -
         )
     }
     ErrorDialog(actionError) { actionError = null }
+    if (showsOpenLink) {
+        OpenLinkSheet(onDismiss = { showsOpenLink = false }) { link ->
+            showsOpenLink = false
+            appState.open(link)
+        }
+    }
 }

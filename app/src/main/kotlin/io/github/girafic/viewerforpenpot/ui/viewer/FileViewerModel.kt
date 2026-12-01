@@ -15,7 +15,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.data.FileOutlineCache
+import io.github.girafic.viewerforpenpot.model.CommentThread
+import io.github.girafic.viewerforpenpot.model.PenpotLink
+import io.github.girafic.viewerforpenpot.model.PenpotPage
 import io.github.girafic.viewerforpenpot.model.PenpotPageSummary
+import io.github.girafic.viewerforpenpot.model.SharedFile
+import io.github.girafic.viewerforpenpot.net.PenpotJson
 import io.github.girafic.viewerforpenpot.net.PenpotClient
 import io.github.girafic.viewerforpenpot.net.PenpotError
 import io.github.girafic.viewerforpenpot.net.project
@@ -29,9 +34,22 @@ import kotlinx.coroutines.launch
  * is only revalidated (a 304 when unchanged); a file opened for the first time shows its
  * first page alone while the whole file loads.
  */
-class FileViewerModel(val fileID: String, private val givenName: String, private val givenTeamID: String?) : ViewModel() {
+class FileViewerModel(
+    val fileID: String,
+    private val givenName: String,
+    private val givenTeamID: String?,
+    /** The link the file was opened with: where to go once its pages are in ([followLink]). */
+    private val link: PenpotLink? = null,
+    /** A share link's client ([PenpotClient.shared]): the file is what the link shares, without an account. */
+    private val sharedClient: PenpotClient? = null,
+) : ViewModel() {
     private val app = ViewerApp.instance
-    private val client: PenpotClient? get() = app.appState.client
+
+    /** The account's client, or a share link's. */
+    val client: PenpotClient? get() = sharedClient ?: app.appState.client
+
+    /** What a share link opens, without an account: no comments, no live changes, no outline cache. */
+    val isShareLink: Boolean get() = sharedClient != null
 
     var pages by mutableStateOf<List<PenpotPageSummary>>(emptyList())
         private set
@@ -73,7 +91,7 @@ class FileViewerModel(val fileID: String, private val givenName: String, private
     val renderContext: RenderContext?
         get() {
             val revision = revision ?: return null
-            return client?.let { RenderContext(it, fileID, revision, teamID) }
+            return client?.let { RenderContext(it, fileID, revision, teamID, it.shared?.shareID) }
         }
 
     /** Live changes and who else has the file open, while the file is on the back stack. */
@@ -108,6 +126,10 @@ class FileViewerModel(val fileID: String, private val givenName: String, private
 
     suspend fun load() {
         val client = client ?: return
+        client.shared?.let { shared ->
+            loadShared(shared)
+            return
+        }
         live.start(client)
         loading = true
         error = null
@@ -153,6 +175,88 @@ class FileViewerModel(val fileID: String, private val givenName: String, private
             showsFirstPageOnly = false
             loading = false
         }
+    }
+
+    /** A share link's file: the pages it shares, from its bundle. */
+    private suspend fun loadShared(shared: SharedFile) {
+        pages = withContext(Dispatchers.Default) {
+            shared.pages.mapNotNull { (id, _) ->
+                val json = shared.pageJSON(id) ?: return@mapNotNull null
+                runCatching { PenpotPageSummary.of(id, PenpotPage.decode(PenpotJson.parseToJsonElement(json.toString(Charsets.UTF_8)))) }.getOrNull()
+            }
+        }
+        revision = shared.revision ?: 0
+        loadedName = shared.name
+        loadedTeamID = shared.teamID
+        loading = false
+    }
+
+    // MARK: Following a link
+
+    /** Where a link leads in the file. */
+    sealed interface LinkTarget {
+        data class Thread(val thread: CommentThread) : LinkTarget
+        data class BoardDetail(val board: Board) : LinkTarget
+        data class Canvas(val page: PenpotPageSummary) : LinkTarget
+        data class Player(val page: PenpotPageSummary, val boardID: String?) : LinkTarget
+    }
+
+    private var linkFollowed = false
+
+    /**
+     * Where the link the file was opened with leads, once its pages are in (once): a comment's
+     * thread, a board (the editor's selection, or the view mode's inspect tab), the player at the
+     * view mode's board, or a page's canvas.
+     */
+    suspend fun followLink(): LinkTarget? {
+        val link = link ?: return null
+        val client = client ?: return null
+        if (linkFollowed || loading || pages.isEmpty() || showsFirstPageOnly) return null
+        linkFollowed = true
+        val page = link.pageID?.let { id -> pages.firstOrNull { it.id == id } }
+
+        link.commentID?.let { commentID ->
+            runCatching { client.commentThreads(fileID) }.getOrNull()?.firstOrNull { it.id == commentID }?.let {
+                return LinkTarget.Thread(it)
+            }
+        }
+        return when (val destination = link.destination) {
+            PenpotLink.Destination.Workspace -> {
+                val board = link.boardIDs.firstOrNull()?.let { board(it, link.pageID) }
+                board?.let(LinkTarget::BoardDetail) ?: page?.let(LinkTarget::Canvas)
+            }
+            is PenpotLink.Destination.Viewer -> if (destination.section == PenpotLink.Section.Inspect) {
+                page ?: return null
+                viewerBoardID(link, page)?.let { board(it, page.id) }?.let(LinkTarget::BoardDetail)
+            } else {
+                val shown = page ?: pages.firstOrNull { it.boards.isNotEmpty() } ?: return null
+                LinkTarget.Player(shown, viewerBoardID(link, shown))
+            }
+            PenpotLink.Destination.Dashboard -> null
+        }
+    }
+
+    /**
+     * A board by id: a root board from the outline, or a frame nested in one (what "Copy link"
+     * makes of a selected inner board) from its page.
+     */
+    private suspend fun board(id: String, pageID: String?): Board? {
+        pages.asSequence().flatMap { it.boards }.firstOrNull { it.id == id }?.let { return it }
+        pageID ?: return null
+        val shape = runCatching { client?.page(fileID, pageID) }.getOrNull()?.objects?.get(id) ?: return null
+        val rect = shape.selrect?.takeIf { it.width > 0 && it.height > 0 } ?: return null
+        return Board(id, pageID, shape.name.orEmpty(), rect)
+    }
+
+    /**
+     * The view mode's board: its `frame-id`, or the frame at its `index` in the view mode's list
+     * ([PenpotPage.viewerFrameIDs]), nested frames counted.
+     */
+    private suspend fun viewerBoardID(link: PenpotLink, page: PenpotPageSummary): String? {
+        link.frameID?.let { return it }
+        val index = link.index ?: return null
+        page.viewerIndex.entries.firstOrNull { it.value == index }?.let { return it.key }
+        return runCatching { client?.page(fileID, page.id) }.getOrNull()?.viewerFrameIDs()?.getOrNull(index)
     }
 
     private fun apply(outline: io.github.girafic.viewerforpenpot.model.FileOutline) {

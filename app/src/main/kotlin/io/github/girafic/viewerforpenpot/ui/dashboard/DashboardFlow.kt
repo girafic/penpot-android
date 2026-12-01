@@ -34,6 +34,13 @@ import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.model.FileListItem
 import io.github.girafic.viewerforpenpot.model.Project
 import kotlinx.serialization.Serializable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import io.github.girafic.viewerforpenpot.AppState
+import io.github.girafic.viewerforpenpot.ViewerApp
+import io.github.girafic.viewerforpenpot.model.PenpotLink
+import io.github.girafic.viewerforpenpot.model.StoredAccount
 
 // The signed-in screens' routes.
 
@@ -58,8 +65,9 @@ data class RecentFilesRoute(val teamId: String)
 @Serializable
 data class TemplatesRoute(val teamId: String)
 
+/** [link]: the Penpot link the file was opened with, followed once its pages are in. */
 @Serializable
-data class FileRoute(val fileId: String, val name: String, val projectId: String?, val teamId: String?)
+data class FileRoute(val fileId: String, val name: String, val projectId: String?, val teamId: String?, val link: String? = null)
 
 @Serializable
 object CommentsRoute
@@ -108,6 +116,7 @@ fun NavController.openProject(project: Project, teamID: String?) =
 fun DashboardFlow() {
     val nav = rememberNavController()
     val back: () -> Unit = { nav.popBackStack() }
+    OpensPendingLink(nav)
     NavHost(nav, startDestination = TeamsRoute) {
         composable<TeamsRoute> {
             TeamsScreen(
@@ -188,7 +197,7 @@ fun DashboardFlow() {
         composable<FileRoute> { entry ->
             val route = entry.toRoute<FileRoute>()
             val model: FileViewerModel = viewModel(key = "file-${route.fileId}") {
-                FileViewerModel(route.fileId, route.name, route.teamId)
+                FileViewerModel(route.fileId, route.name, route.teamId, link = route.link?.let(PenpotLink::of))
             }
             FileViewerScreen(
                 model,
@@ -197,6 +206,7 @@ fun DashboardFlow() {
                 onCanvas = { page -> nav.navigate(CanvasRoute(route.fileId, page.id)) },
                 onAssets = { nav.navigate(AssetsRoute(route.fileId)) },
                 onBack = back,
+                onPlayBoard = { page, board -> nav.navigate(PrototypeRoute(route.fileId, page.id, board)) },
             )
         }
         composable<BoardRoute> { entry ->
@@ -232,6 +242,31 @@ fun DashboardFlow() {
             val model = fileModel(nav, entry, route.fileId) ?: return@composable
             PrototypePlayerScreen(model, route.pageId, route.boardId, onBack = back)
         }
+    }
+}
+
+/**
+ * Opens the link the app was handed ([AppState.open]) once the teams are in: its team, then
+ * its file over it, so going back leads through the team. Only while these screens' account
+ * is the active one and on the link's server: during a switch the next account is set up while
+ * these screens are still there, and they would take the link along when they go.
+ */
+@Composable
+private fun OpensPendingLink(nav: NavHostController) {
+    val appState = ViewerApp.instance.appState
+    val accountID = remember { appState.accountID }
+    val stack by nav.currentBackStack.collectAsState()
+    val teams = stack.firstOrNull { it.destination.hasRoute<TeamsRoute>() }?.let { ViewModelProvider(it)[TeamsModel::class.java] }
+    val link = appState.pendingLink
+    val ready = teams?.loaded == true && appState.phase == AppState.Phase.Authenticated && appState.accountID == accountID
+    LaunchedEffect(link, ready) {
+        if (link == null || teams == null || !ready) return@LaunchedEffect
+        val account = appState.accounts.firstOrNull { it.id == accountID } ?: return@LaunchedEffect
+        if (!StoredAccount.sameServer(account.server, link.server)) return@LaunchedEffect
+        appState.pendingLink = null
+        nav.popBackStack(TeamsRoute, inclusive = false)
+        teams.teams.firstOrNull { it.id == link.teamID }?.let { nav.navigate(TeamRoute(it.id, it.name, it.isDefault == true)) }
+        link.fileID?.let { nav.navigate(FileRoute(it, "", link.projectID, link.teamID, link.url)) }
     }
 }
 

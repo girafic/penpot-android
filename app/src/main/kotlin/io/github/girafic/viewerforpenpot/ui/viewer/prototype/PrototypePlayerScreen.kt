@@ -109,7 +109,8 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
     var selectedThread by remember { mutableStateOf<CommentThread?>(null) }
     var newComment by remember { mutableStateOf<Pair<Point, String>?>(null) }
     var showsThreadList by remember { mutableStateOf(false) }
-    val comments = rememberFileComments(model.fileID, model.teamID, paused = selectedThread != null || newComment != null)
+    // A share link's viewers get no comments: Penpot lets them comment only signed in.
+    val comments = rememberFileComments(model.fileID, model.teamID, paused = selectedThread != null || newComment != null || model.isShareLink)
 
     // The page as it is now when it changed live.
     val renderContext = model.pageRenderContext(selectedPageID)
@@ -120,13 +121,13 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
     }
 
     LaunchedEffect(selectedPageID, attempt) {
-        val client = appState.client ?: return@LaunchedEffect
+        val client = model.client ?: return@LaunchedEffect
         loadFailed = false
         if (prototype?.pageID != selectedPageID) prototype = null
         try {
             prototype = PrototypeModel(selectedPageID, client.page(model.fileID, selectedPageID))
         } catch (failure: PenpotError.Unauthorized) {
-            appState.logout()
+            if (model.isShareLink) loadFailed = true else appState.logout()
         } catch (failure: Exception) {
             if (failure is kotlinx.coroutines.CancellationException) throw failure
             loadFailed = true
@@ -142,7 +143,7 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
     // Someone changed the page: the model and what changed again, in place.
     val liveRevision = model.live.pageRevision(selectedPageID)
     LaunchedEffect(liveRevision) {
-        val client = appState.client ?: return@LaunchedEffect
+        val client = model.client ?: return@LaunchedEffect
         if (liveRevision == null || prototype?.pageID != selectedPageID) return@LaunchedEffect
         val page = runCatching { client.page(model.fileID, selectedPageID) }.getOrNull() ?: return@LaunchedEffect
         val updated = PrototypeModel(selectedPageID, page)
@@ -188,7 +189,7 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                     fallbackTitle = model.name, modifier = Modifier.align(Alignment.Center).padding(horizontal = 104.dp),
                 )
                 Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
-                    PenpotIconButton(
+                    if (!model.isShareLink) PenpotIconButton(
                         AppIcon.Comments, stringResource(R.string.comments), { stage.isCommenting = !stage.isCommenting },
                         tint = if (stage.isCommenting) Penpot.colors.accent else Penpot.colors.iconGray,
                     )
@@ -207,8 +208,10 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                         MenuItem(stringResource(R.string.navigation_buttons), null,
                             { dismiss(); settings.prototypeNavigation = !settings.prototypeNavigation }, checked = settings.prototypeNavigation)
                         MenuItem(stringResource(R.string.boards), null, { dismiss(); showsBoards = !showsBoards }, checked = showsBoards)
-                        MenuDivider()
-                        MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); showsThreadList = true })
+                        if (!model.isShareLink) {
+                            MenuDivider()
+                            MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); showsThreadList = true })
+                        }
                         val flows = prototype?.flows.orEmpty()
                         if (flows.isNotEmpty() && renderContext != null) {
                             MenuDivider()

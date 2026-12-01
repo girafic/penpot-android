@@ -5,10 +5,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.github.girafic.viewerforpenpot.data.AccountStore
 import io.github.girafic.viewerforpenpot.data.SessionCookieJar
+import io.github.girafic.viewerforpenpot.model.PenpotLink
 import io.github.girafic.viewerforpenpot.model.Profile
 import io.github.girafic.viewerforpenpot.model.StoredAccount
 import io.github.girafic.viewerforpenpot.net.PenpotClient
 import io.github.girafic.viewerforpenpot.net.PenpotError
+import io.github.girafic.viewerforpenpot.net.canRead
+import io.github.girafic.viewerforpenpot.net.sharedFile
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
@@ -152,6 +155,81 @@ class AppState(
         val account = store.activeAccount ?: return
         val token = store.authToken ?: return
         cookies.restore(account.server, token)
+    }
+
+    // MARK: Links
+
+    /**
+     * A Penpot link to open ([PenpotLink]): the dashboard takes it once the screens of its
+     * account are up, after an account switch too.
+     */
+    var pendingLink by mutableStateOf<PenpotLink?>(null)
+
+    /** A link to a server none of the accounts is on: the user decides (add one, or the browser). */
+    var unopenableLink by mutableStateOf<PenpotLink?>(null)
+
+    /** A share link no account can open the file of: what it shares, for anyone, over whatever is on screen. */
+    var sharedLink by mutableStateOf<PenpotLink?>(null)
+
+    /**
+     * Opens a Penpot link with the account it belongs to: the active one when it is on the
+     * link's server, else another one there (signed in, preferably), switched to. In the app's
+     * scope: an account switch replaces the screens that asked.
+     */
+    fun open(link: PenpotLink) {
+        scope.launch { route(link) }
+    }
+
+    private suspend fun route(link: PenpotLink) {
+        // Also before `bootstrap()` has run: a link can be what launched the app.
+        val onServer = store.accounts.filter { StoredAccount.sameServer(it.server, link.server) }
+        val other = onServer.firstOrNull(store::isSignedIn) ?: onServer.firstOrNull()
+        when {
+            link.shareID != null -> openShareLink(link, onServer)
+            onServer.any { it.id == store.activeAccountID } -> pendingLink = link
+            other != null -> {
+                pendingLink = link
+                switchAccount(other.id)
+            }
+            else -> unopenableLink = link
+        }
+    }
+
+    /**
+     * A share link plays for anyone who has it, while the file itself opens only for its team.
+     * An account signed in on the link's server that can read the file opens it the usual way
+     * (boards, comments, Inspect), the active one first; else the link's own view, without an
+     * account.
+     */
+    private suspend fun openShareLink(link: PenpotLink, accounts: List<StoredAccount>) {
+        val activeID = store.activeAccountID
+        val fileID = link.fileID
+        if (fileID != null) {
+            for (account in accounts.filter(store::isSignedIn).sortedBy { if (it.id == activeID) 0 else 1 }) {
+                // The active session's cookie may have been renewed since it was stored.
+                val token = (if (account.id == activeID) cookies.sessionToken(account.server) else null)
+                    ?: store.token(account.id) ?: continue
+                if (!PenpotClient.canRead(account.server, http, clientHeader, fileID, token)) continue
+                pendingLink = link
+                if (account.id != activeID) switchAccount(account.id)
+                return
+            }
+        }
+        sharedLink = link
+    }
+
+    /** What a share link opens, fetched without any account's session ([PenpotClient.Companion.sharedFile]). */
+    suspend fun sharedFileClient(link: PenpotLink): PenpotClient {
+        val fileID = link.fileID ?: throw PenpotError.InvalidUrl
+        val shareID = link.shareID ?: throw PenpotError.InvalidUrl
+        return PenpotClient.sharedFile(link.server, http, clientHeader, fileID, shareID)
+    }
+
+    /** No account was added for the link's server: the link isn't the active account's to open. */
+    fun dropLinkOfAnotherServer() {
+        val link = pendingLink ?: return
+        val account = store.activeAccount
+        if (account == null || !StoredAccount.sameServer(account.server, link.server)) pendingLink = null
     }
 
     /** What tells the active account apart from the others; none with a single account. */

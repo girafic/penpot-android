@@ -119,6 +119,26 @@ fun ConfirmDialog(
     )
 }
 
+/**
+ * A question with several answers, stacked as iOS stacks an alert's buttons when there are more
+ * than two; Cancel comes last.
+ */
+@Composable
+fun ChoiceDialog(title: String, message: String?, choices: List<Pair<String, () -> Unit>>, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Penpot.colors.page,
+        title = { Text(title, style = workSans(TextRole.Headline)) },
+        text = message?.let { { Text(it, style = workSans(TextRole.Subheadline), color = Penpot.colors.secondaryText) } },
+        confirmButton = {
+            Column(horizontalAlignment = androidx.compose.ui.Alignment.End) {
+                for ((label, action) in choices) DialogButton(label) { onDismiss(); action() }
+                DialogButton(stringResource(R.string.cancel), onClick = onDismiss)
+            }
+        },
+    )
+}
+
 /** "Something went wrong" with what went wrong. */
 @Composable
 fun ErrorDialog(message: String?, onDismiss: () -> Unit) {

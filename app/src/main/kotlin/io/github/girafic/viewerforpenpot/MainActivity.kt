@@ -1,10 +1,13 @@
 package io.github.girafic.viewerforpenpot
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
+import io.github.girafic.viewerforpenpot.model.PenpotLink
 import io.github.girafic.viewerforpenpot.data.Appearance
 import io.github.girafic.viewerforpenpot.ui.RootScreen
 import io.github.girafic.viewerforpenpot.ui.theme.PenpotTheme
@@ -32,5 +35,30 @@ class MainActivity : AppCompatActivity() {
         content.addView(renderHost, 0, android.widget.FrameLayout.LayoutParams(
             android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT))
         app.boardRenderer.attach(renderHost)
+        // A link that launched the app; a recreated activity had it already.
+        if (savedInstanceState == null) open(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        open(intent)
+    }
+
+    /**
+     * A Penpot link another app handed over: `viewerforpenpot://open?url=`, or shared text with
+     * one in it ("Share → Viewer"), opened with the account it belongs to.
+     */
+    private fun open(intent: Intent?) {
+        val link = when (intent?.action) {
+            Intent.ACTION_VIEW -> intent.dataString?.let { PenpotLink.ofAppURL(it) ?: PenpotLink.of(it) }
+            Intent.ACTION_SEND -> (intent.getStringExtra(Intent.EXTRA_TEXT) ?: intent.getStringExtra(Intent.EXTRA_SUBJECT))
+                ?.let(PenpotLink::ofText)
+            else -> return
+        }
+        if (link == null) {
+            Toast.makeText(this, R.string.this_isn_t_a_link_to_penpot, Toast.LENGTH_LONG).show()
+            return
+        }
+        ViewerApp.instance.appState.open(link)
     }
 }
