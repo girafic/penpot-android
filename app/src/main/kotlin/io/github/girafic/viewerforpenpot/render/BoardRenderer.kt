@@ -258,9 +258,19 @@ class BoardRenderer(private val cache: BoardImageCache, private val sessionToken
         }
     }
 
+    /** The parsed page if it is in memory already, without a request: the page before a live change. */
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    fun cachedPage(pageID: String, context: RenderContext): PenpotSVG.Page? {
+        val task = pages[pageKey(pageID, context)] ?: return null
+        return if (task.isCompleted && !task.isCancelled) runCatching { task.getCompleted() }.getOrNull() else null
+    }
+
+    private fun pageKey(pageID: String, context: RenderContext) =
+        "${context.server}|${context.fileID}|$pageID|${context.revision}|${context.shareID ?: ""}"
+
     /** The parsed page, fetched once for all its boards; the last two stay. */
     private suspend fun loadPage(pageID: String, context: RenderContext): PenpotSVG.Page {
-        val key = "${context.server}|${context.fileID}|$pageID|${context.revision}|${context.shareID ?: ""}"
+        val key = pageKey(pageID, context)
         pages.remove(key)?.let { existing ->
             pages[key] = existing
             return existing.await()

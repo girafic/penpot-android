@@ -140,6 +140,9 @@ for the system splash, which scales a 108 dp icon box to 192 dp).
 Board export (exporter jobs, selection mode, share sheet via FileProvider), .penpot download
 and import, the file's library and tokens (`FileAssetsScreen`), the file's search
 (`FileSearchModel`; a hit opens Inspect on the shape).
-Next: live changes (websocket), offline, Penpot links (deep links, "Share → Viewer" as
+Live changes (`PenpotNotifications` websocket, `LiveFile` owned by the file's model: changed
+boards get their own render revision, pages swap in place, presence row). Not yet tested
+against a second session: the devenv needs a second account in the file for that.
+Next: offline, Penpot links (deep links, "Share → Viewer" as
 an intent filter, share-link viewer), Penpot's view mode and the live canvas (web views),
 the laser pointer's external display (Presentation API).

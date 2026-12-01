@@ -114,7 +114,7 @@ fun BoardDetailScreen(
     val comments = rememberFileComments(model.fileID, model.teamID, paused = selected != null || placing != null)
     val context = LocalContext.current
     val filters = ViewerApp.instance.settings.commentFilters
-    val renderContext = model.renderContext
+    val renderContext = current?.let(model::renderContext)
     // The page data the board is drawn from, read for its shapes.
     LaunchedEffect(current?.id, renderContext, inspecting) {
         inspectBoard = null
@@ -241,14 +241,14 @@ private fun BoardPage(
     selection: String,
     onInspect: (String) -> Unit,
 ) {
-    val context = model.renderContext
+    val context = model.renderContext(board)
     val detail = rememberBoardRender(board, context, RenderKey.Kind.Detail)
     ZoomableBoard(board, pins, addMode, onPin, onMove, onPlace, onZoomChange, inspect, selection, onInspect, Modifier.padding(16.dp)) {
         if (detail != null) {
             Image(detail.asImageBitmap(), board.name, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
         } else {
             // The preview (or Penpot's thumbnail) while the detail renders.
-            BoardImage(board, model.thumbnails[board.id], context, Modifier.fillMaxSize())
+            BoardImage(board, model.thumbnail(board), context, Modifier.fillMaxSize())
         }
     }
 }

@@ -77,6 +77,8 @@ fun PageCanvasScreen(model: FileViewerModel, initialPageID: String, onPlay: (Str
     var pageID by rememberSaveable { mutableStateOf(initialPageID) }
     val page = model.pages.firstOrNull { it.id == pageID }
     val renderContext = model.renderContext
+    // The page as it is now when it changed live: its islands are read again.
+    val pageContext = model.pageRenderContext(pageID)
 
     var placing by remember { mutableStateOf(false) }
     var selectedThread by remember { mutableStateOf<CommentThread?>(null) }
@@ -90,8 +92,8 @@ fun PageCanvasScreen(model: FileViewerModel, initialPageID: String, onPlay: (Str
     val state = remember(pageID) { CanvasViewState(density) }
     var svgPage by remember(pageID) { mutableStateOf<PenpotSVG.Page?>(null) }
     var islandsLoaded by remember(pageID) { mutableStateOf(false) }
-    LaunchedEffect(pageID, renderContext) {
-        val renderContext = renderContext ?: return@LaunchedEffect
+    LaunchedEffect(pageID, pageContext) {
+        val renderContext = pageContext ?: return@LaunchedEffect
         svgPage = app.boardRenderer.page(pageID, renderContext)
         islandsLoaded = true
     }
@@ -143,7 +145,8 @@ fun PageCanvasScreen(model: FileViewerModel, initialPageID: String, onPlay: (Str
         }
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             PageCanvas(
-                state, tiles, svgPage?.layers.orEmpty(), model.thumbnails, renderContext, pins, placing,
+                state, tiles, svgPage?.layers.orEmpty(), model.thumbnails.filterKeys { model.live.revision(it) == null }, renderContext,
+                { tile -> if (tile.islandLayer != null) pageContext else model.renderContext(tile.board) }, pins, placing,
                 onPlaceComment = { position, frameID ->
                     placing = false
                     newComment = position to frameID

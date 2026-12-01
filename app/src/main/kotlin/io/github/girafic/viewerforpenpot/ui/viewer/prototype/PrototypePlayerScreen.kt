@@ -111,7 +111,8 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
     var showsThreadList by remember { mutableStateOf(false) }
     val comments = rememberFileComments(model.fileID, model.teamID, paused = selectedThread != null || newComment != null)
 
-    val renderContext = model.renderContext
+    // The page as it is now when it changed live.
+    val renderContext = model.pageRenderContext(selectedPageID)
     SideEffect {
         stage.zoom = zoom
         stage.onOpenURL = { url -> runCatching { uriHandler.openUri(url) } }
@@ -131,11 +132,22 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
             loadFailed = true
         }
     }
-    LaunchedEffect(prototype, renderContext) {
+    // Played from the start once per page; a live change only redraws in place (below).
+    LaunchedEffect(prototype?.pageID, renderContext != null) {
         val prototype = prototype ?: return@LaunchedEffect
         val renderContext = renderContext ?: return@LaunchedEffect
         val start = prototype.startBoard(startBoardID) ?: return@LaunchedEffect
         stage.play(prototype, renderContext, start)
+    }
+    // Someone changed the page: the model and what changed again, in place.
+    val liveRevision = model.live.pageRevision(selectedPageID)
+    LaunchedEffect(liveRevision) {
+        val client = appState.client ?: return@LaunchedEffect
+        if (liveRevision == null || prototype?.pageID != selectedPageID) return@LaunchedEffect
+        val page = runCatching { client.page(model.fileID, selectedPageID) }.getOrNull() ?: return@LaunchedEffect
+        val updated = PrototypeModel(selectedPageID, page)
+        prototype = updated
+        renderContext?.let { stage.update(updated, it) }
     }
 
     /** A thread picked from the file's list: its board, with the pins showing, and the thread open. */

@@ -1,5 +1,8 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import androidx.compose.runtime.snapshotFlow
+import io.github.girafic.viewerforpenpot.model.Board
+import kotlinx.coroutines.flow.drop
 import io.github.girafic.viewerforpenpot.model.FileAssets
 import io.github.girafic.viewerforpenpot.model.FileSearchIndex
 import io.github.girafic.viewerforpenpot.model.searchIndex
@@ -73,9 +76,31 @@ class FileViewerModel(val fileID: String, private val givenName: String, private
             return client?.let { RenderContext(it, fileID, revision, teamID) }
         }
 
+    /** Live changes and who else has the file open, while the file is on the back stack. */
+    val live = LiveFile(fileID, viewModelScope) { summary ->
+        pages = pages.map { if (it.id == summary.id) summary else it }
+    }
+
     init {
         viewModelScope.launch { load() }
+        // Pages added or moved, a restored version, a reconnect: the file loads again.
+        viewModelScope.launch { snapshotFlow { live.reloadCount }.drop(1).collect { load() } }
     }
+
+    /** What [board] is drawn with: at the revision it changed at live, else the file's. */
+    fun renderContext(board: Board): RenderContext? {
+        val context = renderContext ?: return null
+        return live.revision(board.id)?.let { context.copy(revision = it) } ?: context
+    }
+
+    /** What a page's loose shapes and prototype are drawn with: at its live revision, else the file's. */
+    fun pageRenderContext(pageID: String): RenderContext? {
+        val context = renderContext ?: return null
+        return live.pageRevision(pageID)?.let { context.copy(revision = it) } ?: context
+    }
+
+    /** Penpot's thumbnail of [board], unless the board changed live (then it is stale). */
+    fun thumbnail(board: Board): String? = if (live.revision(board.id) != null) null else thumbnails[board.id]
 
     fun reload() {
         viewModelScope.launch { load() }
@@ -83,6 +108,7 @@ class FileViewerModel(val fileID: String, private val givenName: String, private
 
     suspend fun load() {
         val client = client ?: return
+        live.start(client)
         loading = true
         error = null
         val cached = app.outlines.entry(client.baseURL, fileID)
@@ -133,6 +159,7 @@ class FileViewerModel(val fileID: String, private val givenName: String, private
         pages = outline.pages
         revision = outline.revision
         assets = outline.assets
+        live.rebase(outline.revision)
         loadedName = outline.name
         showsFirstPageOnly = false
         // A file opened from a link without its team: the team is the project's.

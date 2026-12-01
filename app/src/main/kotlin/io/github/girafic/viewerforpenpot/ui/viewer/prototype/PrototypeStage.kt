@@ -346,6 +346,24 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
         show(boardID, PrototypeTransition.instant, preserveScroll = false, remember = false)
     }
 
+    /**
+     * The page changed live: what is drawn at another revision now is drawn again, and the
+     * board on screen shows again in place, its scroll kept. A board that is gone gives way to
+     * the start.
+     */
+    fun update(model: PrototypeModel, context: RenderContext) {
+        if (context != this.context) documents.clear()
+        this.model = model
+        this.context = context
+        val id = current?.board?.id ?: return
+        if (busy) return
+        if (model.board(id) != null) {
+            show(id, PrototypeTransition.instant, preserveScroll = true, remember = false)
+        } else {
+            model.startBoard(null)?.let { show(it, PrototypeTransition.instant, preserveScroll = false, remember = false) }
+        }
+    }
+
     /** The stage's size changed: every board refits in its zoom style. */
     fun resize(size: IntSize) {
         this.size = size

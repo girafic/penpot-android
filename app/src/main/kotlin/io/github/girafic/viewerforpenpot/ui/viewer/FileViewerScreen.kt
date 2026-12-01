@@ -1,5 +1,6 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import io.github.girafic.viewerforpenpot.ui.components.PenpotAvatar
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.text.input.ImeAction
@@ -134,8 +135,8 @@ fun FileViewerScreen(
     LaunchedEffect(searching, model.searchIndex, model.pages) {
         if (searching) search.prepare(model, model.searchIndex, model.pages)
     }
-    LaunchedEffect(query, search.version, model.pages, model.assets) {
-        search.run(query, model.pages, model.assets?.components.orEmpty())
+    LaunchedEffect(query, search.version, model.pages, model.assets, model.live.searchEntries) {
+        search.run(query, model.pages, model.assets?.components.orEmpty(), model.live.searchEntries)
     }
     PenpotScaffold(
         title = model.name,
@@ -180,7 +181,7 @@ fun FileViewerScreen(
                 if (searching) {
                     FileSearchResultsView(
                         search, query, model.pages,
-                        boardTile = { board -> BoardCard(board, model.thumbnails[board.id], model, Modifier.clickable { onBoard(board, null) }) },
+                        boardTile = { board -> BoardCard(board, model.thumbnail(board), model, Modifier.clickable { onBoard(board, null) }) },
                         onBoard = onBoard, onCanvas = onCanvas,
                     )
                 } else PullToRefreshBox(model.loading, model::reload) {
@@ -195,7 +196,10 @@ fun FileViewerScreen(
                         GridCells.Adaptive(160.dp), Modifier.fillMaxSize(), state = grid, contentPadding = PaddingValues(16.dp),
                         horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
-                        model.assets?.takeIf { !it.isEmpty && selecting == null }?.let { assets ->
+                        if (model.live.peers.isNotEmpty() && selecting == null) {
+                        item(key = "peers", span = { GridItemSpan(maxLineSpan) }) { PeersRow(model.live) }
+                    }
+                    model.assets?.takeIf { !it.isEmpty && selecting == null }?.let { assets ->
                             item(key = "assets", span = { GridItemSpan(maxLineSpan) }) { AssetsRow(assets, onAssets) }
                         }
                         for ((index, page) in model.pages.withIndex()) {
@@ -221,13 +225,13 @@ fun FileViewerScreen(
                             }
                             items(page.boards, key = { "${page.id}-${it.id}" }) { board ->
                                 if (selecting != null) {
-                                    BoardCard(board, model.thumbnails[board.id], model, Modifier.clickable { toggle(board) }, selected = board.id in selecting)
+                                    BoardCard(board, model.thumbnail(board), model, Modifier.clickable { toggle(board) }, selected = board.id in selecting)
                                 } else {
                                     ContextMenuBox(onClick = { onBoard(board, null) }, menu = { dismiss ->
                                         MenuItem(stringResource(R.string.export_board_2), AppIcon.Download, { dismiss(); exportTargets = listOf(board) })
                                         MenuItem(stringResource(R.string.select), AppIcon.Tick, { dismiss(); selection = setOf(board.id) })
                                     }) {
-                                        BoardCard(board, model.thumbnails[board.id], model)
+                                        BoardCard(board, model.thumbnail(board), model)
                                     }
                                 }
                             }
@@ -336,7 +340,7 @@ private fun BoardCard(board: Board, mediaID: String?, model: FileViewerModel, mo
     Column(modifier.semantics { if (selected != null) this.selected = selected }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Box {
             BoardImage(
-                board, mediaID, model.renderContext,
+                board, mediaID, model.renderContext(board),
                 Modifier.fillMaxWidth().height(140.dp).clip(shape).background(colors.page)
                     .border(0.5.dp, colors.foreground.copy(alpha = 0.15f), shape).padding(8.dp),
             )
@@ -398,6 +402,26 @@ private fun AssetsRow(assets: FileAssets, onOpen: () -> Unit) {
         }) {
             PenpotIcon(AppIcon.Library, null, size = 18.dp, tint = Penpot.colors.foreground)
             Text(stringResource(R.string.assets), Modifier.padding(start = 12.dp))
+        }
+    }
+}
+
+/** The others who have the file open now, as the avatars in Penpot's workspace header. */
+@Composable
+private fun PeersRow(live: LiveFile) {
+    val people = live.peers.distinctBy { it.profileID }
+    val names = people.mapNotNull { live.profiles[it.profileID]?.displayName }
+    val server = ViewerApp.instance.appState.client?.baseURL?.toString()?.trimEnd('/')
+    Row(Modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy((-6).dp)) {
+            for (peer in people.take(5)) {
+                val profile = live.profiles[peer.profileID]
+                PenpotAvatar(profile?.photoId, server, Modifier.border(2.dp, Penpot.colors.page, CircleShape), size = 26.dp, initials = profile?.displayName)
+            }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Text(stringResource(R.string.also_in_this_file), style = workSans(TextRole.Caption, FontWeight.SemiBold), color = Penpot.colors.iconGray)
+            if (names.isNotEmpty()) Text(names.joinToString(", "), style = workSans(TextRole.Footnote), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

@@ -119,6 +119,8 @@ fun PageCanvas(
     layers: Map<String, Int>,
     thumbnails: Map<String, String>,
     context: RenderContext?,
+    /** What a tile is drawn with: at the revision it changed at live, else [context]'s. */
+    contextFor: (CanvasTile) -> RenderContext?,
     pins: List<CommentThread>,
     placing: Boolean,
     onPlaceComment: (Point, String) -> Unit,
@@ -148,7 +150,7 @@ fun PageCanvas(
     }
     if (context != null) {
         for ((tile, level) in visible) {
-            key(tile.id) { TileLoader(tile, level, thumbnails[tile.id], context, store) }
+            key(tile.id) { contextFor(tile)?.let { TileLoader(tile, level, thumbnails[tile.id], it, store) } }
         }
     }
 

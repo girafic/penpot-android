@@ -136,6 +136,9 @@ class PenpotClient(
 
     private fun identified(request: Request) = request.newBuilder().header("x-client", clientHeader).build()
 
+    /** A websocket on the server, with the session's cookie ([notifications]). */
+    fun webSocket(request: Request, listener: okhttp3.WebSocketListener): okhttp3.WebSocket = http.newWebSocket(identified(request), listener)
+
     private suspend fun execute(request: Request): RawResponse = http.newCall(request).awaitRaw()
 
     private fun isRetriable(error: IOException): Boolean =

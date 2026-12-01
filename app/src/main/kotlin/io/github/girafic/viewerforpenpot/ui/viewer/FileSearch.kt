@@ -114,16 +114,17 @@ class FileSearchModel {
     }
 
     /** Searches for [text], a moment after the last keystroke (the caller's effect restarts on each). */
-    suspend fun run(text: String, pages: List<PenpotPageSummary>, components: List<LibraryComponent>) {
+    suspend fun run(text: String, pages: List<PenpotPageSummary>, components: List<LibraryComponent>, live: Map<String, List<FileSearchIndex.Entry>>) {
         val query = SearchQuery(text.trim())
         if (query.isEmpty) {
             results = null
             return
         }
         delay(120)
-        val key = listOf(version, pages.map { page -> page.id to page.boards.map { it.id to it.name } })
+        val key = listOf(version, live, pages.map { page -> page.id to page.boards.map { it.id to it.name } })
+        // Pages that changed live are searched as they are now.
         val corpus = this.corpus?.takeIf { it.first == key }?.second
-            ?: withContext(Dispatchers.Default) { FileSearchCorpus(pages, entries) }.also { this.corpus = key to it }
+            ?: withContext(Dispatchers.Default) { FileSearchCorpus(pages, entries + live) }.also { this.corpus = key to it }
         results = withContext(Dispatchers.Default) { corpus.search(query, pages, components) }
         resultsQuery = query
     }
