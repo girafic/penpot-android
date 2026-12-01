@@ -1,5 +1,28 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import io.github.girafic.viewerforpenpot.ViewerApp
+import io.github.girafic.viewerforpenpot.net.BoardExportFormat
+import io.github.girafic.viewerforpenpot.net.PenpotError
+import io.github.girafic.viewerforpenpot.net.PenpotExport
+import io.github.girafic.viewerforpenpot.net.exportBoards
+import io.github.girafic.viewerforpenpot.render.RenderContext
+import io.github.girafic.viewerforpenpot.ui.components.ButtonSize
+import io.github.girafic.viewerforpenpot.ui.components.ContextMenuBox
+import io.github.girafic.viewerforpenpot.ui.components.ErrorDialog
+import io.github.girafic.viewerforpenpot.ui.components.MenuItem
+import io.github.girafic.viewerforpenpot.ui.components.PenpotButton
+import kotlinx.coroutines.launch
+import java.util.UUID
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -63,13 +86,60 @@ fun FileViewerScreen(
     var showsInfo by remember { mutableStateOf(false) }
     var showsVersions by remember { mutableStateOf(false) }
     var showsShareLinks by remember { mutableStateOf(false) }
+    /** Boards picked for one export; null while the grid isn't selecting. */
+    var selection by remember { mutableStateOf<Set<String>?>(null) }
+    var exportTargets by remember { mutableStateOf<List<Board>?>(null) }
+    var exporting by remember { mutableStateOf(false) }
+    var exportError by remember { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    BackHandler(selection != null) { selection = null }
+    fun toggle(board: Board) {
+        val current = selection ?: return
+        selection = if (board.id in current) current - board.id else current + board.id
+    }
+    fun export(boards: List<Board>, format: BoardExportFormat, scale: Int) {
+        val renderContext = model.renderContext ?: return
+        exporting = true
+        scope.launch {
+            try {
+                context.shareFiles(exportFiles(model, boards, format, scale, renderContext))
+                selection = null
+            } catch (failure: PenpotError.Unauthorized) {
+                ViewerApp.instance.appState.logout()
+            } catch (failure: Exception) {
+                if (failure is kotlinx.coroutines.CancellationException) throw failure
+                exportError = context.errorMessage(failure)
+            } finally {
+                exporting = false
+            }
+        }
+    }
+    val selecting = selection
     PenpotScaffold(
         title = model.name,
-        onBack = onBack,
+        // While selecting, the way back ends the selection.
+        onBack = if (selecting != null) ({ selection = null }) else onBack,
         actions = {
-            PenpotIconButton(AppIcon.Info, stringResource(R.string.file_info), { showsInfo = true })
-            PenpotIconButton(AppIcon.History, stringResource(R.string.version_history), { showsVersions = true })
-            PenpotIconButton(AppIcon.Share, stringResource(R.string.share_links), { showsShareLinks = true })
+            if (selecting == null) {
+                PenpotIconButton(AppIcon.Info, stringResource(R.string.file_info), { showsInfo = true })
+                PenpotIconButton(AppIcon.History, stringResource(R.string.version_history), { showsVersions = true })
+                PenpotIconButton(AppIcon.Share, stringResource(R.string.share_links), { showsShareLinks = true })
+            }
+        },
+        bottomBar = {
+            if (selecting != null) {
+                Row(
+                    Modifier.fillMaxWidth().background(Penpot.colors.surface).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(pluralStringResource(R.plurals.x_boards, selecting.size, selecting.size), Modifier.weight(1f),
+                        style = workSans(TextRole.Subheadline, FontWeight.Medium))
+                    PenpotButton(stringResource(R.string.export), {
+                        exportTargets = model.pages.flatMap { it.boards }.filter { it.id in selecting }
+                    }, size = ButtonSize.Compact, enabled = selecting.isNotEmpty())
+                }
+            }
         },
     ) { padding ->
         val error = model.error
@@ -87,7 +157,16 @@ fun FileViewerScreen(
                 ) {
                     for ((index, page) in model.pages.withIndex()) {
                         item(key = "page-${page.id}", span = { GridItemSpan(maxLineSpan) }) {
-                            PageHeader(page, { onPlay(page) }, { onCanvas(page) }, Modifier.padding(top = if (index == 0) 0.dp else 12.dp))
+                            PageHeader(
+                                page, { onPlay(page) }, { onCanvas(page) },
+                                onExport = { selection = page.boards.map { it.id }.toSet() },
+                                selection = selecting,
+                                onSelectAll = { all ->
+                                    val ids = page.boards.map { it.id }.toSet()
+                                    selection = selecting.orEmpty().let { if (all) it + ids else it - ids }
+                                },
+                                modifier = Modifier.padding(top = if (index == 0) 0.dp else 12.dp),
+                            )
                         }
                         if (page.boards.isEmpty()) {
                             item(key = "empty-${page.id}", span = { GridItemSpan(maxLineSpan) }) {
@@ -98,7 +177,16 @@ fun FileViewerScreen(
                             }
                         }
                         items(page.boards, key = { "${page.id}-${it.id}" }) { board ->
-                            BoardCard(board, model.thumbnails[board.id], model, Modifier.clickable { onBoard(board) })
+                            if (selecting != null) {
+                                BoardCard(board, model.thumbnails[board.id], model, Modifier.clickable { toggle(board) }, selected = board.id in selecting)
+                            } else {
+                                ContextMenuBox(onClick = { onBoard(board) }, menu = { dismiss ->
+                                    MenuItem(stringResource(R.string.export_board_2), AppIcon.Download, { dismiss(); exportTargets = listOf(board) })
+                                    MenuItem(stringResource(R.string.select), AppIcon.Tick, { dismiss(); selection = setOf(board.id) })
+                                }) {
+                                    BoardCard(board, model.thumbnails[board.id], model)
+                                }
+                            }
                         }
                     }
                     if (model.showsFirstPageOnly) {
@@ -119,15 +207,76 @@ fun FileViewerScreen(
     // A restore bumps the revision and drops the thumbnails: the file loads again.
     if (showsVersions) VersionsSheet(model.fileID, model.teamID, onRestored = model::reload) { showsVersions = false }
     if (showsShareLinks) ShareLinksSheet(model.fileID, model.pages.map { it.id }) { showsShareLinks = false }
+    exportTargets?.let { boards ->
+        ExportBoardSheet(boards, onExport = { format, scale -> export(boards, format, scale) }, onDismiss = { exportTargets = null })
+    }
+    if (exporting) ExportingOverlay()
+    ErrorDialog(exportError) { exportError = null }
+}
+
+/**
+ * The boards through Penpot's exporter: a PDF with a page each, or their images. One job per
+ * page, since the exporter renders a job's boards on the page of its first (`prepare-exports`
+ * groups by type and scale only); Penpot itself only exports one page's selection. Each page
+ * comes as its own file: one board's image, a ZIP of several, a page's PDF. (The iOS app joins
+ * the pages' PDFs; Android has no PDF writer that keeps theirs vectors.) A PDF the exporter
+ * can't make is drawn on the device instead.
+ */
+private suspend fun exportFiles(
+    model: FileViewerModel,
+    boards: List<Board>,
+    format: BoardExportFormat,
+    scale: Int,
+    renderContext: RenderContext,
+): List<ExportedFile> {
+    val appState = ViewerApp.instance.appState
+    val client = renderContext.client
+    model.teamID?.let { appState.resolveProfileIfNeeded(it) }
+    // Only the exporter's progress topic, never checked: any id does for a cold session.
+    val profileID = appState.profile?.id ?: UUID.randomUUID().toString()
+    val name = model.name.ifEmpty { "Penpot" }
+    val groups = boards.groupBy { it.pageID }.values.toList()
+    return try {
+        groups.map { group ->
+            val page = model.pages.firstOrNull { it.id == group.first().pageID }?.name.orEmpty()
+            val jobName = if (groups.size > 1 && page.isNotEmpty()) "$name – $page" else name
+            val items = group.map { PenpotExport.Item(it.pageID, it.id, it.name) }
+            val (data, filename) = client.exportBoards(model.fileID, items, jobName, profileID, format, scale)
+            ExportedFile(data, filename, if (filename.endsWith(".zip")) "application/zip" else format.mimeType)
+        }
+    } catch (failure: Exception) {
+        if (failure is PenpotError.Unauthorized || failure is kotlinx.coroutines.CancellationException || format != BoardExportFormat.Pdf) throw failure
+        val pdf = localPdf(boards, renderContext) ?: throw failure
+        listOf(ExportedFile(pdf, "$name.pdf", format.mimeType))
+    }
 }
 
 @Composable
-private fun PageHeader(page: PenpotPageSummary, onPlay: () -> Unit, onCanvas: () -> Unit, modifier: Modifier = Modifier) {
+private fun PageHeader(
+    page: PenpotPageSummary,
+    onPlay: () -> Unit,
+    onCanvas: () -> Unit,
+    onExport: () -> Unit,
+    selection: Set<String>?,
+    onSelectAll: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(page.name, Modifier.weight(1f), style = workSans(TextRole.Title3, FontWeight.Bold), maxLines = 1,
             overflow = TextOverflow.Ellipsis)
+        if (selection != null) {
+            if (page.boards.isNotEmpty()) {
+                val all = page.boards.all { it.id in selection }
+                TextButton({ onSelectAll(!all) }) {
+                    Text(stringResource(if (all) R.string.deselect_all else R.string.select_all), color = Penpot.colors.accent)
+                }
+            }
+            return@Row
+        }
         Text(pluralStringResource(R.plurals.x_boards, page.boards.size, page.boards.size),
             style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+        // The page's boards, picked for one export.
+        if (page.boards.isNotEmpty()) PenpotIconButton(AppIcon.Download, stringResource(R.string.export_boards), onExport)
         // As in Penpot, every page with boards plays: one without interactions pages through them.
         if (page.boards.isNotEmpty()) PenpotIconButton(AppIcon.Play, stringResource(R.string.play_prototype), onPlay)
         // The native canvas shows boards and loose shapes alike.
@@ -137,15 +286,18 @@ private fun PageHeader(page: PenpotPageSummary, onPlay: () -> Unit, onCanvas: ()
 
 /** A board in the grid: its picture on the page color and its name. */
 @Composable
-private fun BoardCard(board: Board, mediaID: String?, model: FileViewerModel, modifier: Modifier = Modifier) {
+private fun BoardCard(board: Board, mediaID: String?, model: FileViewerModel, modifier: Modifier = Modifier, selected: Boolean? = null) {
     val colors = Penpot.colors
     val shape = RoundedCornerShape(8.dp)
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        BoardImage(
-            board, mediaID, model.renderContext,
-            Modifier.fillMaxWidth().height(140.dp).clip(shape).background(colors.page)
-                .border(0.5.dp, colors.foreground.copy(alpha = 0.15f), shape).padding(8.dp),
-        )
+    Column(modifier.semantics { if (selected != null) this.selected = selected }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box {
+            BoardImage(
+                board, mediaID, model.renderContext,
+                Modifier.fillMaxWidth().height(140.dp).clip(shape).background(colors.page)
+                    .border(0.5.dp, colors.foreground.copy(alpha = 0.15f), shape).padding(8.dp),
+            )
+            if (selected != null) SelectionMark(selected, Modifier.align(Alignment.TopEnd).padding(8.dp))
+        }
         Text(board.name, style = workSans(TextRole.Subheadline), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -165,5 +317,18 @@ private fun CanvasContentCard(page: PenpotPageSummary, onOpen: () -> Unit) {
             style = workSans(TextRole.Subheadline, FontWeight.Medium))
         Text(stringResource(R.string.not_inside_a_board_open_the_canvas_to_view_them), style = workSans(TextRole.Footnote),
             color = colors.secondaryText, textAlign = TextAlign.Center)
+    }
+}
+
+/** The round mark on a board while the grid selects: Penpot's tick on the accent when picked, an empty ring when not. */
+@Composable
+private fun SelectionMark(isOn: Boolean, modifier: Modifier = Modifier) {
+    val colors = Penpot.colors
+    Box(
+        modifier.size(26.dp).background(if (isOn) colors.accent else colors.page.copy(alpha = 0.85f), CircleShape)
+            .border(1.5.dp, if (isOn) colors.accent else colors.iconGray, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (isOn) PenpotIcon(AppIcon.Tick, null, size = 16.dp, tint = colors.page)
     }
 }

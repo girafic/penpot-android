@@ -106,5 +106,5 @@ suspend fun PenpotClient.downloadFontFamilyArchive(fontID: String): Pair<ByteArr
     val uri = (answer?.get("uri") as? JsonPrimitive)?.content
     val url = uri?.let { PenpotClient.assetURL(it, baseURL) } ?: throw PenpotError.InvalidResponse
     val name = (answer["name"] as? JsonPrimitive)?.content ?: "fonts.zip"
-    return PenpotClient.checked(send(Request.Builder().url(url).get().build())) to name
+    return PenpotClient.checked(send(Request.Builder().url(PenpotExport.reachable(url, baseURL)).get().build())) to name
 }

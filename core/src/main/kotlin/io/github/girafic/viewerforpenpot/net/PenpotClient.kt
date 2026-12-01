@@ -108,13 +108,19 @@ class PenpotClient(
      * notices, and in that race the request never reached the server. A brief timeout is
      * treated the same way.
      */
-    suspend fun send(request: Request): RawResponse {
+    suspend fun send(request: Request): RawResponse = send(request, http)
+
+    /** As [send], waiting up to [seconds] for the answer: the exporter renders for minutes. */
+    suspend fun sendSlow(request: Request, seconds: Long): RawResponse =
+        send(request, http.newBuilder().readTimeout(seconds, java.util.concurrent.TimeUnit.SECONDS).build())
+
+    private suspend fun send(request: Request, client: OkHttpClient): RawResponse {
         val identified = identified(request)
         return try {
-            execute(identified)
+            client.newCall(identified).awaitRaw()
         } catch (error: IOException) {
             if (!isRetriable(error)) throw error
-            execute(identified)
+            client.newCall(identified).awaitRaw()
         }
     }
 
@@ -123,6 +129,10 @@ class PenpotClient(
      * timeout could duplicate the server's work.
      */
     suspend fun sendNoRetry(request: Request): RawResponse = execute(identified(request))
+
+    /** As [sendNoRetry], waiting up to [seconds] for the answer (a large import). */
+    suspend fun sendNoRetry(request: Request, seconds: Long): RawResponse =
+        http.newBuilder().readTimeout(seconds, java.util.concurrent.TimeUnit.SECONDS).build().newCall(identified(request)).awaitRaw()
 
     private fun identified(request: Request) = request.newBuilder().header("x-client", clientHeader).build()
 

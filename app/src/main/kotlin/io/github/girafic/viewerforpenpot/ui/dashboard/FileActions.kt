@@ -1,5 +1,34 @@
 package io.github.girafic.viewerforpenpot.ui.dashboard
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import io.github.girafic.viewerforpenpot.net.BinfileExportType
+import io.github.girafic.viewerforpenpot.net.exportBinfile
+import io.github.girafic.viewerforpenpot.net.fetchAuthConfig
+import io.github.girafic.viewerforpenpot.net.hasFileLibraries
+import io.github.girafic.viewerforpenpot.ui.components.PenpotButton
+import io.github.girafic.viewerforpenpot.ui.components.PenpotCard
+import io.github.girafic.viewerforpenpot.ui.components.PenpotCardDivider
+import io.github.girafic.viewerforpenpot.ui.components.PenpotSheet
+import io.github.girafic.viewerforpenpot.ui.theme.Penpot
+import io.github.girafic.viewerforpenpot.ui.theme.TextRole
+import io.github.girafic.viewerforpenpot.ui.theme.workSans
+import io.github.girafic.viewerforpenpot.ui.viewer.ExportedFile
+import io.github.girafic.viewerforpenpot.ui.viewer.ExportingOverlay
+import io.github.girafic.viewerforpenpot.ui.viewer.shareFiles
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,7 +70,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /** What a file's menu offers on a screen. */
-enum class FileAction { Rename, Duplicate, Publish, Unpublish, Move, Delete }
+enum class FileAction { Rename, Duplicate, Publish, Unpublish, Download, Move, Delete }
 
 /**
  * The dialogs and requests behind a file's long-press menu, shared by every file listing:
@@ -59,6 +88,10 @@ class FileActionsState(
     var unpublishing by mutableStateOf<FileListItem?>(null)
     var moving by mutableStateOf<FileListItem?>(null)
     var error by mutableStateOf<String?>(null)
+
+    /** A file whose download waits for what to do with its linked libraries. */
+    var downloadOptions by mutableStateOf<FileListItem?>(null)
+    var exporting by mutableStateOf(false)
 
     fun run(action: suspend () -> Unit) {
         scope.launch {
@@ -84,6 +117,36 @@ class FileActionsState(
     /** Unpublishes it; its assets go into the files that use it. */
     fun unpublish(file: FileListItem) = run { client?.setFileShared(file.id, false) }
     fun delete(file: FileListItem) = run { client?.deleteFile(file.id) }
+
+    /**
+     * The file as a `.penpot` archive, as Penpot's web: what to do with linked libraries is
+     * asked only when the file links any, and asked when that can't be told.
+     */
+    fun download(file: FileListItem) {
+        scope.launch {
+            exporting = true
+            val links = runCatching { client?.hasFileLibraries(file.id) }.getOrNull() ?: true
+            exporting = false
+            if (links) downloadOptions = file else export(file, BinfileExportType.IncludeLibraries)
+        }
+    }
+
+    fun export(file: FileListItem, type: BinfileExportType) {
+        scope.launch {
+            exporting = true
+            try {
+                val data = client?.exportBinfile(file.id, type) ?: return@launch
+                context.shareFiles(listOf(ExportedFile(data, "${file.name}.penpot", "application/octet-stream")))
+            } catch (failure: PenpotError.Unauthorized) {
+                ViewerApp.instance.appState.logout()
+            } catch (failure: Exception) {
+                if (failure is kotlinx.coroutines.CancellationException) throw failure
+                error = context.errorMessage(failure)
+            } finally {
+                exporting = false
+            }
+        }
+    }
 }
 
 @Composable
@@ -105,6 +168,9 @@ fun ColumnScope.FileMenu(file: FileListItem, state: FileActionsState, actions: S
         }
     } else if (FileAction.Publish in actions) {
         MenuItem(stringResource(R.string.add_as_shared_library), AppIcon.Library, pick { state.publish(file) })
+    }
+    if (FileAction.Download in actions) {
+        MenuItem(stringResource(R.string.download_penpot_file_penpot), AppIcon.Download, pick { state.download(file) })
     }
     if (FileAction.Move in actions) MenuItem(stringResource(R.string.move_to_project), AppIcon.Folder, pick { state.moving = file })
     if (FileAction.Delete in actions) {
@@ -149,6 +215,10 @@ fun FileActionDialogs(state: FileActionsState, moveTargets: (suspend (FileListIt
             onDismiss = { state.moving = null },
         )
     }
+    state.downloadOptions?.let { file ->
+        FileDownloadSheet(onExport = { type -> state.export(file, type) }, onDismiss = { state.downloadOptions = null })
+    }
+    if (state.exporting) ExportingOverlay()
     ErrorDialog(state.error) { state.error = null }
 }
 
@@ -186,5 +256,60 @@ fun FilesList(
                 ContextMenuBox(onClick = { onOpen(file) }, menu = itemMenu(file)) { FileRow(file, subtitle = subtitle(file)) }
             }
         }
+    }
+}
+
+/**
+ * Penpot's "Download files" dialog (`ui/exports/files.cljs`): what the `.penpot` archive does
+ * with the file's linked libraries, with the web's options, order and default; "Link matching
+ * libraries on import" only where the server offers it.
+ */
+@Composable
+private fun FileDownloadSheet(onExport: (BinfileExportType) -> Unit, onDismiss: () -> Unit) {
+    var selection by remember { mutableStateOf(BinfileExportType.IncludeLibraries) }
+    var offersLinkLater by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        offersLinkLater = runCatching { ViewerApp.instance.appState.client?.fetchAuthConfig()?.exportLinkLaterEnabled }.getOrNull() == true
+    }
+    val options = BinfileExportType.entries.filter { it != BinfileExportType.LinkLater || offersLinkLater }
+    PenpotSheet(stringResource(R.string.download_files), onDismiss) { padding ->
+        Column(Modifier.padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(stringResource(R.string.what_do_you_want_to_do_with_linked_libraries), style = workSans(TextRole.Body))
+            PenpotCard {
+                options.forEachIndexed { index, option ->
+                    if (index > 0) PenpotCardDivider()
+                    val (title, message) = when (option) {
+                        BinfileExportType.IncludeLibraries -> R.string.export_file_libraries to R.string.files_with_linked_libraries_will_be_included_in_the_export
+                        BinfileExportType.MergeLibraries -> R.string.embed_library_assets_in_the_file to R.string.your_file_will_be_exported_with_library_asset_merged_into
+                        BinfileExportType.DetachLibraries -> R.string.treat_assets_as_basic_objects to R.string.linked_library_assets_won_t_be_included_in_the_file
+                        BinfileExportType.LinkLater -> R.string.link_matching_libraries_on_import to R.string.when_imported_you_ll_be_able_to_link_existing_libraries
+                    }
+                    Row(
+                        Modifier.fillMaxWidth().selectable(selection == option, role = Role.RadioButton) { selection = option }
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        RadioMark(selection == option, Modifier.padding(top = 2.dp))
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(stringResource(title), style = workSans(TextRole.Body, FontWeight.Medium))
+                            Text(stringResource(message), style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText)
+                        }
+                    }
+                }
+            }
+            PenpotButton(stringResource(R.string.continue_text), {
+                onDismiss()
+                onExport(selection)
+            }, fullWidth = true)
+        }
+    }
+}
+
+/** Penpot's radio: an outlined circle with an accent dot when on. */
+@Composable
+private fun RadioMark(isOn: Boolean, modifier: Modifier = Modifier) {
+    val colors = Penpot.colors
+    Box(modifier.size(18.dp).border(1.5.dp, if (isOn) colors.accent else colors.foregroundSecondary, CircleShape), contentAlignment = Alignment.Center) {
+        if (isOn) Box(Modifier.size(8.dp).background(colors.accent, CircleShape))
     }
 }
