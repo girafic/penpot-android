@@ -26,12 +26,20 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
         private set
     lateinit var appState: AppState
         private set
+    lateinit var boardCache: io.github.girafic.viewerforpenpot.render.BoardImageCache
+        private set
+    lateinit var boardRenderer: io.github.girafic.viewerforpenpot.render.BoardRenderer
+        private set
+    lateinit var outlines: io.github.girafic.viewerforpenpot.data.FileOutlineCache
+        private set
 
     val scope = MainScope()
 
     override fun onCreate() {
         super.onCreate()
         instance = this
+        // Board renders draw whole web documents into bitmaps, beyond what is on screen.
+        android.webkit.WebView.enableSlowWholeDocumentDraw()
         cookies = SessionCookieJar()
         http = OkHttpClient.Builder()
             .cookieJar(cookies)
@@ -41,6 +49,9 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
             .readTimeout(120, TimeUnit.SECONDS)
             .build()
         settings = AppSettings(this)
+        boardCache = io.github.girafic.viewerforpenpot.render.BoardImageCache(this)
+        boardRenderer = io.github.girafic.viewerforpenpot.render.BoardRenderer(boardCache) { server -> cookies.sessionToken(server) }
+        outlines = io.github.girafic.viewerforpenpot.data.FileOutlineCache(this)
         accounts = AccountStore(this, SecretStore(this))
         appState = AppState(
             store = accounts,
@@ -64,6 +75,8 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
      */
     private fun deleteLocalData() {
         runCatching { http.cache?.evictAll() }
+        boardCache.clear()
+        outlines.clear()
         SingletonImageLoader.get(this).let { loader ->
             loader.memoryCache?.clear()
             loader.diskCache?.clear()

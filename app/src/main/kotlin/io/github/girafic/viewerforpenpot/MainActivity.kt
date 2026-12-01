@@ -26,5 +26,11 @@ class MainActivity : AppCompatActivity() {
             }
             PenpotTheme(dark = dark) { RootScreen() }
         }
+        // The board renderer's web views live here, behind the app's (opaque) screens.
+        val content = findViewById<android.view.ViewGroup>(android.R.id.content)
+        val renderHost = android.widget.FrameLayout(this)
+        content.addView(renderHost, 0, android.widget.FrameLayout.LayoutParams(
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT))
+        app.boardRenderer.attach(renderHost)
     }
 }

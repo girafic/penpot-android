@@ -1,0 +1,139 @@
+package io.github.girafic.viewerforpenpot.ui.viewer
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import io.github.girafic.viewerforpenpot.R
+import io.github.girafic.viewerforpenpot.ViewerApp
+import io.github.girafic.viewerforpenpot.model.Board
+import io.github.girafic.viewerforpenpot.model.PenpotPageSummary
+import io.github.girafic.viewerforpenpot.ui.components.AppIcon
+import io.github.girafic.viewerforpenpot.ui.components.EmptyStateView
+import io.github.girafic.viewerforpenpot.ui.components.ErrorStateView
+import io.github.girafic.viewerforpenpot.ui.components.LoadingView
+import io.github.girafic.viewerforpenpot.ui.components.PencilLoader
+import io.github.girafic.viewerforpenpot.ui.components.PenpotIcon
+import io.github.girafic.viewerforpenpot.ui.components.PenpotScaffold
+import io.github.girafic.viewerforpenpot.ui.errorMessage
+import io.github.girafic.viewerforpenpot.ui.theme.Penpot
+import io.github.girafic.viewerforpenpot.ui.theme.TextRole
+import io.github.girafic.viewerforpenpot.ui.theme.workSans
+
+/** A file's boards, page by page, as a grid of pictures (the iOS app's `FileViewerView`). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FileViewerScreen(model: FileViewerModel, onBoard: (Board) -> Unit, onBack: () -> Unit) {
+    PenpotScaffold(title = model.name, onBack = onBack) { padding ->
+        val error = model.error
+        when {
+            model.loading && model.pages.isEmpty() -> LoadingView(Modifier.padding(padding), stringResource(R.string.loading_file))
+            error != null && !model.hasContent -> ErrorStateView(errorMessage(error), Modifier.padding(padding)) { model.reload() }
+            !model.hasContent -> EmptyStateView(
+                stringResource(R.string.file_is_empty), AppIcon.Board, Modifier.padding(padding),
+                description = stringResource(R.string.this_file_has_no_boards_or_objects_yet_use_penpot_on_your),
+            )
+            else -> PullToRefreshBox(model.loading, model::reload, Modifier.padding(padding)) {
+                LazyVerticalGrid(
+                    GridCells.Adaptive(160.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    for ((index, page) in model.pages.withIndex()) {
+                        item(key = "page-${page.id}", span = { GridItemSpan(maxLineSpan) }) {
+                            PageHeader(page, Modifier.padding(top = if (index == 0) 0.dp else 12.dp))
+                        }
+                        if (page.boards.isEmpty()) {
+                            item(key = "empty-${page.id}", span = { GridItemSpan(maxLineSpan) }) {
+                                if (page.canvasObjectCount > 0) CanvasContentCard(page) else {
+                                    Text(stringResource(R.string.no_boards_on_this_page), style = workSans(TextRole.Footnote),
+                                        color = Penpot.colors.secondaryText)
+                                }
+                            }
+                        }
+                        items(page.boards, key = { "${page.id}-${it.id}" }) { board ->
+                            BoardCard(board, model.thumbnails[board.id], model, Modifier.clickable { onBoard(board) })
+                        }
+                    }
+                    if (model.showsFirstPageOnly) {
+                        item(key = "loading-more", span = { GridItemSpan(maxLineSpan) }) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                                verticalAlignment = Alignment.CenterVertically) {
+                                PencilLoader(Modifier.width(44.dp))
+                                Text(stringResource(R.string.loading_file), style = workSans(TextRole.Footnote),
+                                    color = Penpot.colors.secondaryText)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PageHeader(page: PenpotPageSummary, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(page.name, Modifier.weight(1f), style = workSans(TextRole.Title3, FontWeight.Bold), maxLines = 1,
+            overflow = TextOverflow.Ellipsis)
+        Text(pluralStringResource(R.plurals.x_boards, page.boards.size, page.boards.size),
+            style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+    }
+}
+
+/** A board in the grid: its picture on the page color and its name. */
+@Composable
+private fun BoardCard(board: Board, mediaID: String?, model: FileViewerModel, modifier: Modifier = Modifier) {
+    val colors = Penpot.colors
+    val shape = RoundedCornerShape(8.dp)
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        BoardImage(
+            board, mediaID, model.renderContext,
+            Modifier.fillMaxWidth().height(140.dp).clip(shape).background(colors.page)
+                .border(0.5.dp, colors.foreground.copy(alpha = 0.15f), shape).padding(8.dp),
+        )
+        Text(board.name, style = workSans(TextRole.Subheadline), maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** A page whose only content lies on the canvas, outside any board. */
+@Composable
+private fun CanvasContentCard(page: PenpotPageSummary) {
+    val colors = Penpot.colors
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).border(1.dp, colors.foreground.copy(alpha = 0.15f), RoundedCornerShape(8.dp))
+            .padding(vertical = 20.dp, horizontal = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        PenpotIcon(AppIcon.Board, null, tint = colors.secondaryText)
+        Text(pluralStringResource(R.plurals.x_objects_on_the_canvas, page.canvasObjectCount, page.canvasObjectCount),
+            style = workSans(TextRole.Subheadline, FontWeight.Medium))
+        Text(stringResource(R.string.not_inside_a_board_open_the_canvas_to_view_them), style = workSans(TextRole.Footnote),
+            color = colors.secondaryText, textAlign = TextAlign.Center)
+    }
+}

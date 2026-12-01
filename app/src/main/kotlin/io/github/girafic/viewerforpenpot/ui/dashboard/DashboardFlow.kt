@@ -1,6 +1,11 @@
 package io.github.girafic.viewerforpenpot.ui.dashboard
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.lifecycle.viewmodel.compose.viewModel
+import io.github.girafic.viewerforpenpot.ui.viewer.BoardDetailScreen
+import io.github.girafic.viewerforpenpot.ui.viewer.FileViewerModel
+import io.github.girafic.viewerforpenpot.ui.viewer.FileViewerScreen
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
@@ -37,6 +42,9 @@ data class TemplatesRoute(val teamId: String)
 
 @Serializable
 data class FileRoute(val fileId: String, val name: String, val projectId: String?, val teamId: String?)
+
+@Serializable
+data class BoardRoute(val fileId: String, val pageId: String, val boardId: String)
 
 fun NavController.openFile(file: FileListItem) =
     navigate(FileRoute(file.id, file.name, file.projectId, file.teamId))
@@ -86,6 +94,21 @@ fun DashboardFlow() {
         composable<TemplatesRoute> { entry ->
             TemplatesScreen(entry.toRoute<TemplatesRoute>().teamId, onBack = back)
         }
-        composable<FileRoute> { }
+        composable<FileRoute> { entry ->
+            val route = entry.toRoute<FileRoute>()
+            val model: FileViewerModel = viewModel(key = "file-${route.fileId}") {
+                FileViewerModel(route.fileId, route.name, route.teamId)
+            }
+            FileViewerScreen(model, onBoard = { board -> nav.navigate(BoardRoute(route.fileId, board.pageID, board.id)) }, onBack = back)
+        }
+        composable<BoardRoute> { entry ->
+            val route = entry.toRoute<BoardRoute>()
+            // The file's model, from the file screen under this one.
+            val owner = remember(entry) { nav.previousBackStackEntry } ?: return@composable
+            val model: FileViewerModel = viewModel(owner, key = "file-${route.fileId}") {
+                FileViewerModel(route.fileId, "", null)
+            }
+            BoardDetailScreen(model, route.boardId, route.pageId, onBack = back)
+        }
     }
 }
