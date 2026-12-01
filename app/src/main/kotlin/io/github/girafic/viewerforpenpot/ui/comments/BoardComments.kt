@@ -1,0 +1,189 @@
+package io.github.girafic.viewerforpenpot.ui.comments
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import io.github.girafic.viewerforpenpot.R
+import io.github.girafic.viewerforpenpot.ViewerApp
+import io.github.girafic.viewerforpenpot.model.CommentFilterMode
+import io.github.girafic.viewerforpenpot.model.CommentMention
+import io.github.girafic.viewerforpenpot.model.CommentThread
+import io.github.girafic.viewerforpenpot.model.Point
+import io.github.girafic.viewerforpenpot.model.Profile
+import io.github.girafic.viewerforpenpot.ui.components.AppIcon
+import io.github.girafic.viewerforpenpot.ui.components.EmptyStateView
+import io.github.girafic.viewerforpenpot.ui.components.IconMenuButton
+import io.github.girafic.viewerforpenpot.ui.components.MenuDivider
+import io.github.girafic.viewerforpenpot.ui.components.MenuItem
+import io.github.girafic.viewerforpenpot.ui.components.PenpotCard
+import io.github.girafic.viewerforpenpot.ui.components.PenpotCardDivider
+import io.github.girafic.viewerforpenpot.ui.components.PenpotIcon
+import io.github.girafic.viewerforpenpot.ui.components.PenpotLabel
+import io.github.girafic.viewerforpenpot.ui.components.PenpotSheet
+import io.github.girafic.viewerforpenpot.ui.errorMessage
+import io.github.girafic.viewerforpenpot.ui.theme.Penpot
+import io.github.girafic.viewerforpenpot.ui.theme.TextRole
+import io.github.girafic.viewerforpenpot.ui.theme.workSans
+import kotlinx.coroutines.launch
+
+/** A text action in a bar (Post, Save): the accent, the tertiary gray while it can't be used. */
+@Composable
+fun BarActionText(text: String, enabled: Boolean) {
+    Text(text, color = if (enabled) Penpot.colors.accent else Penpot.colors.tertiaryText,
+        style = workSans(TextRole.Subheadline, FontWeight.SemiBold))
+}
+
+/** A map-style pin on a board: the accent, gray once resolved, a red dot for unread replies. */
+@Composable
+fun CommentPin(thread: CommentThread, modifier: Modifier = Modifier) {
+    val resolved = thread.isResolved == true
+    Box(modifier.size(30.dp)) {
+        Box(
+            Modifier.size(28.dp).align(Alignment.Center).shadow(2.dp, CircleShape)
+                .background(if (resolved) Color.Gray else Penpot.colors.accent, CircleShape)
+                .border(2.dp, Color.White, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            PenpotIcon(if (resolved) AppIcon.Tick else AppIcon.Comments, null, size = 14.dp,
+                tint = if (resolved) Color.White else Penpot.colors.onAccent)
+        }
+        if (thread.unreadCount > 0) {
+            Box(Modifier.size(9.dp).align(Alignment.TopEnd).background(Color.Red, CircleShape).border(1.dp, Color.White, CircleShape))
+        }
+    }
+}
+
+/** The comment filter menu: the mode and showing resolved threads, kept in the settings. */
+@Composable
+fun CommentFilterMenu() {
+    val settings = ViewerApp.instance.settings
+    val filters = settings.commentFilters
+    IconMenuButton(if (filters.isNarrowing) AppIcon.FilterActive else AppIcon.Filter, stringResource(R.string.filter_comments)) { dismiss ->
+        for ((mode, label) in listOf(
+            CommentFilterMode.All to R.string.all_comments,
+            CommentFilterMode.Yours to R.string.only_yours,
+            CommentFilterMode.Mentions to R.string.mentions,
+        )) {
+            MenuItem(stringResource(label), null, { dismiss(); settings.commentFilters = filters.copy(mode = mode) }, checked = filters.mode == mode)
+        }
+        MenuDivider()
+        MenuItem(stringResource(R.string.show_resolved_comments), null,
+            { dismiss(); settings.commentFilters = filters.copy(showResolved = !filters.showResolved) }, checked = filters.showResolved)
+    }
+}
+
+/**
+ * The file's threads, filtered, this board's first, then the others (the iOS app's
+ * `CommentThreadListSheet`). A pick goes to its board and opens it.
+ */
+@Composable
+fun CommentThreadListSheet(
+    threads: List<CommentThread>,
+    profiles: Map<String, Profile>,
+    belongsToBoard: (CommentThread) -> Boolean,
+    onPick: (CommentThread) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val settings = ViewerApp.instance.settings
+    val shown = settings.commentFilters.apply(threads, ViewerApp.instance.appState.profile?.id)
+        .sortedByDescending { it.seqn ?: 0 }
+    val here = shown.filter(belongsToBoard)
+    val elsewhere = shown.filterNot(belongsToBoard)
+    PenpotSheet(stringResource(R.string.comments_in_this_file), onDismiss, actions = { CommentFilterMenu() }) { padding ->
+        if (shown.isEmpty()) {
+            EmptyStateView(stringResource(R.string.no_comments_match_the_filters), AppIcon.Comments, Modifier.padding(padding))
+        } else {
+            LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                for ((title, group) in listOf(R.string.this_board to here, R.string.other_boards to elsewhere)) {
+                    if (group.isEmpty()) continue
+                    item(key = title) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            PenpotLabel(stringResource(title))
+                            PenpotCard {
+                                group.forEachIndexed { index, thread ->
+                                    if (index > 0) PenpotCardDivider()
+                                    CommentThreadRow(thread, Modifier.clickable { onPick(thread) }.padding(horizontal = 14.dp, vertical = 8.dp),
+                                        fallbackProfile = profiles[thread.ownerId.orEmpty()])
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A new thread at a tapped position: its first comment, with @mentions. */
+@Composable
+fun NewCommentSheet(
+    fileID: String,
+    pageID: String,
+    frameID: String,
+    position: Point,
+    teamID: String?,
+    onDismiss: () -> Unit,
+    onCreated: () -> Unit,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var text by remember { mutableStateOf("") }
+    var mentions by remember { mutableStateOf<List<CommentMention.Pick>>(emptyList()) }
+    var sending by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    val serialized = CommentMention.serialize(text.trim(), mentions)
+    PenpotSheet(
+        stringResource(R.string.new_comment), onDismiss, dismissible = !sending,
+        actions = {
+            TextButton(
+                onClick = {
+                    sending = true
+                    error = null
+                    scope.launch {
+                        try {
+                            ViewerApp.instance.appState.client?.createCommentThread(fileID, pageID, frameID, position, serialized)
+                            onCreated()
+                            onDismiss()
+                        } catch (failure: Exception) {
+                            error = context.errorMessage(failure)
+                        }
+                        sending = false
+                    }
+                },
+                enabled = text.isNotBlank() && !sending && serialized.length <= CommentMention.MAX_CONTENT_LENGTH,
+            ) { BarActionText(stringResource(R.string.post), enabled = text.isNotBlank() && !sending) }
+        },
+    ) { padding ->
+        Column(Modifier.padding(padding).padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            PenpotLabel(stringResource(R.string.comment))
+            MentionComposer(text, { text = it }, mentions, { mentions = it }, teamID, stringResource(R.string.write_a_comment), minLines = 3)
+            error?.let { Text(it, style = workSans(TextRole.Callout), color = Penpot.colors.dangerText) }
+        }
+    }
+}

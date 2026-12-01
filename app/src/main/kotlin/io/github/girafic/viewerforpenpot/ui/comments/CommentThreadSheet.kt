@@ -245,10 +245,10 @@ private fun CommentBubble(comment: Comment, author: String, canModify: Boolean, 
         Modifier.fillMaxWidth().background(colors.surface, RoundedCornerShape(8.dp)).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(author, style = workSans(TextRole.Subheadline, FontWeight.Bold))
-            Spacer(Modifier.weight(1f))
-            Text(relativeDate(comment.createdAt), style = workSans(TextRole.Caption), color = colors.secondaryText)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(author, Modifier.weight(1f), style = workSans(TextRole.Subheadline, FontWeight.Bold), maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            Text(relativeDate(comment.createdAt), style = workSans(TextRole.Caption), color = colors.secondaryText, maxLines = 1)
             if (canModify) {
                 IconMenuButton(AppIcon.More, stringResource(R.string.comment_actions), iconSize = 16.dp) { dismiss ->
                     MenuItem(stringResource(R.string.edit), AppIcon.Edit, { dismiss(); onEdit() })
@@ -281,7 +281,7 @@ private fun EditCommentSheet(initial: String, teamID: String?, onDismiss: () -> 
                     }
                 },
                 enabled = text.isNotBlank() && !saving && serialized.length <= CommentMention.MAX_CONTENT_LENGTH,
-            ) { Text(stringResource(R.string.save), color = Penpot.colors.accent, style = workSans(TextRole.Subheadline, FontWeight.SemiBold)) }
+            ) { BarActionText(stringResource(R.string.save), enabled = text.isNotBlank() && !saving) }
         },
     ) { padding ->
         Column(Modifier.padding(padding).padding(horizontal = 16.dp, vertical = 12.dp)) {

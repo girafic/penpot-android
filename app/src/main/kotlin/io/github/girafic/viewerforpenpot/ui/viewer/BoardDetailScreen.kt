@@ -9,11 +9,17 @@ import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -28,44 +34,148 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import io.github.girafic.viewerforpenpot.R
+import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.model.Board
+import io.github.girafic.viewerforpenpot.model.CommentThread
+import io.github.girafic.viewerforpenpot.model.PinMath
+import io.github.girafic.viewerforpenpot.model.Point
+import io.github.girafic.viewerforpenpot.model.Profile
 import io.github.girafic.viewerforpenpot.render.RenderKey
+import io.github.girafic.viewerforpenpot.ui.comments.CommentPin
+import io.github.girafic.viewerforpenpot.ui.comments.CommentThreadListSheet
+import io.github.girafic.viewerforpenpot.ui.comments.CommentThreadSheet
+import io.github.girafic.viewerforpenpot.ui.comments.NewCommentSheet
+import io.github.girafic.viewerforpenpot.ui.components.AppIcon
+import io.github.girafic.viewerforpenpot.ui.components.IconMenuButton
+import io.github.girafic.viewerforpenpot.ui.components.MenuItem
+import io.github.girafic.viewerforpenpot.ui.components.PenpotIconButton
 import io.github.girafic.viewerforpenpot.ui.components.PenpotScaffold
 import io.github.girafic.viewerforpenpot.ui.theme.Penpot
+import io.github.girafic.viewerforpenpot.ui.theme.TextRole
+import io.github.girafic.viewerforpenpot.ui.theme.workSans
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 /**
- * A board on its own, as large as it goes, with its page's other boards a swipe away (the
- * iOS app's `BoardDetailView`): drawn on the device at detail size, zoomable.
+ * A board on its own, as large as it goes, its page's other boards a swipe away, with the
+ * comment pins over it (the iOS app's `BoardDetailView`). "New Comment" places a comment
+ * with a tap; the file's threads are a menu away.
  */
 @Composable
 fun BoardDetailScreen(model: FileViewerModel, boardID: String, pageID: String, onBack: () -> Unit) {
-    val boards = model.pages.firstOrNull { it.id == pageID }?.boards.orEmpty().ifEmpty {
-        model.pages.flatMap { it.boards }.filter { it.id == boardID }
-    }
+    val appState = ViewerApp.instance.appState
+    val page = model.pages.firstOrNull { it.id == pageID }
+    val boards = page?.boards.orEmpty().ifEmpty { model.pages.flatMap { it.boards }.filter { it.id == boardID } }
+    val pageBoardIDs = page?.boards.orEmpty().map { it.id }.toSet()
     val pager = rememberPagerState(boards.indexOfFirst { it.id == boardID }.coerceAtLeast(0)) { boards.size }
+    val scope = rememberCoroutineScope()
     val current = boards.getOrNull(pager.currentPage)
     var zoomed by remember { mutableStateOf(false) }
-    PenpotScaffold(title = current?.name.orEmpty(), onBack = onBack) { padding ->
-        HorizontalPager(
-            pager, Modifier.fillMaxSize().padding(padding).background(Penpot.colors.surface),
-            userScrollEnabled = !zoomed, key = { boards[it].id },
-        ) { index ->
-            BoardPage(boards[index], model, onZoomChange = { if (index == pager.currentPage) zoomed = it })
+    var addMode by remember { mutableStateOf(false) }
+    var threads by remember { mutableStateOf<List<CommentThread>>(emptyList()) }
+    var profiles by remember { mutableStateOf<Map<String, Profile>>(emptyMap()) }
+    var selected by remember { mutableStateOf<CommentThread?>(null) }
+    var placing by remember { mutableStateOf<Pair<Board, Point>?>(null) }
+    var listing by remember { mutableStateOf(false) }
+
+    suspend fun loadThreads() {
+        val client = appState.client ?: return
+        runCatching { client.commentThreads(model.fileID) }.onSuccess { threads = it }
+    }
+    // Penpot sends no comment events: the threads are fetched again while the board is open.
+    LaunchedEffect(model.fileID) {
+        appState.client?.let { client -> profiles = runCatching { client.commentProfiles(model.fileID) }.getOrDefault(emptyMap()) }
+        while (true) {
+            loadThreads()
+            delay(20_000)
         }
+    }
+    val filters = ViewerApp.instance.settings.commentFilters
+
+    PenpotScaffold(
+        title = current?.name.orEmpty(),
+        onBack = onBack,
+        actions = {
+            PenpotIconButton(
+                if (addMode) AppIcon.Close else AppIcon.AddComment,
+                stringResource(if (addMode) R.string.cancel else R.string.new_comment),
+                { addMode = !addMode },
+                tint = if (addMode) Penpot.colors.accent else Penpot.colors.iconGray,
+            )
+            IconMenuButton(AppIcon.More, stringResource(R.string.comments)) { dismiss ->
+                MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); listing = true })
+            }
+        },
+    ) { padding ->
+        Box(Modifier.fillMaxSize().padding(padding).background(Penpot.colors.surface)) {
+            HorizontalPager(pager, Modifier.fillMaxSize(), userScrollEnabled = !zoomed && !addMode, key = { boards[it].id }) { index ->
+                val board = boards[index]
+                val pins = filters.apply(threads.filter { PinMath.isOn(it, board, pageBoardIDs) }, appState.profile?.id)
+                BoardPage(
+                    board, model, pins,
+                    addMode = addMode,
+                    onPin = { selected = it },
+                    onPlace = { position ->
+                        placing = board to position
+                        addMode = false
+                    },
+                    onZoomChange = { if (index == pager.currentPage) zoomed = it },
+                )
+            }
+            if (addMode) {
+                Text(
+                    stringResource(R.string.tap_the_board_to_place_a_comment),
+                    Modifier.align(Alignment.BottomCenter).padding(16.dp)
+                        .background(Penpot.colors.page, RoundedCornerShape(8.dp)).padding(horizontal = 14.dp, vertical = 8.dp),
+                    style = workSans(TextRole.Footnote),
+                )
+            }
+        }
+    }
+
+    selected?.let { thread ->
+        CommentThreadSheet(model.fileID, thread, onDismiss = { selected = null }, profiles = profiles, teamID = model.teamID,
+            onChange = { scope.launch { loadThreads() } })
+    }
+    placing?.let { (board, position) ->
+        NewCommentSheet(model.fileID, board.pageID, board.id, position, model.teamID, onDismiss = { placing = null },
+            onCreated = { scope.launch { loadThreads() } })
+    }
+    if (listing && current != null) {
+        CommentThreadListSheet(
+            threads, profiles, belongsToBoard = { PinMath.isOn(it, current, pageBoardIDs) },
+            onPick = { thread ->
+                listing = false
+                val target = boards.indexOfFirst { PinMath.isOn(thread, it, pageBoardIDs) }
+                if (target >= 0) scope.launch { pager.scrollToPage(target) }
+                selected = thread
+            },
+            onDismiss = { listing = false },
+        )
     }
 }
 
 @Composable
-private fun BoardPage(board: Board, model: FileViewerModel, onZoomChange: (Boolean) -> Unit) {
+private fun BoardPage(
+    board: Board,
+    model: FileViewerModel,
+    pins: List<CommentThread>,
+    addMode: Boolean,
+    onPin: (CommentThread) -> Unit,
+    onPlace: (Point) -> Unit,
+    onZoomChange: (Boolean) -> Unit,
+) {
     val context = model.renderContext
     val detail = rememberBoardRender(board, context, RenderKey.Kind.Detail)
-    Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
+    ZoomableBoard(board, pins, addMode, onPin, onPlace, onZoomChange, Modifier.padding(16.dp)) {
         if (detail != null) {
-            ZoomableImage(detail.asImageBitmap(), board.name, onZoomChange)
+            Image(detail.asImageBitmap(), board.name, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
         } else {
             // The preview (or Penpot's thumbnail) while the detail renders.
             BoardImage(board, model.thumbnails[board.id], context, Modifier.fillMaxSize())
@@ -74,70 +184,126 @@ private fun BoardPage(board: Board, model: FileViewerModel, onZoomChange: (Boole
 }
 
 /**
- * An image that pinches and pans, and double-taps between fit and 3×. While zoomed it keeps
- * the swipes for itself, so the pager doesn't page.
+ * The board fitted into the space, pinching and panning (double tap: fit or 3×), with its
+ * pins in screen space over it so they keep their size. In [addMode] a tap on the board
+ * places a comment there (canvas coordinates).
  */
 @Composable
-private fun ZoomableImage(bitmap: androidx.compose.ui.graphics.ImageBitmap, description: String, onZoomChange: (Boolean) -> Unit) {
+private fun ZoomableBoard(
+    board: Board,
+    pins: List<CommentThread>,
+    addMode: Boolean,
+    onPin: (CommentThread) -> Unit,
+    onPlace: (Point) -> Unit,
+    onZoomChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
-    var size by remember { mutableStateOf(IntSize.Zero) }
     val scope = rememberCoroutineScope()
-    fun clamp(value: Offset, scale: Float): Offset {
-        val maxX = size.width * (scale - 1) / 2
-        val maxY = size.height * (scale - 1) / 2
-        return Offset(value.x.coerceIn(-maxX, maxX), value.y.coerceIn(-maxY, maxY))
-    }
-    Image(
-        bitmap, description,
-        Modifier
-            .fillMaxSize()
-            .onSizeChanged { size = it }
-            .pointerInput(Unit) {
-                detectTapGestures(onDoubleTap = { tap ->
-                    val target = if (scale > 1.01f) 1f else 3f
-                    val start = scale
-                    val center = Offset(size.width / 2f, size.height / 2f)
-                    val startOffset = offset
-                    val targetOffset = if (target == 1f) Offset.Zero else clamp((center - tap) * (target - 1), target)
-                    scope.launch {
-                        animate(0f, 1f) { progress, _ ->
-                            scale = start + (target - start) * progress
-                            offset = startOffset + (targetOffset - startOffset) * progress
-                        }
-                        onZoomChange(scale > 1.01f)
-                    }
-                })
-            }
-            .pointerInput(Unit) {
-                awaitEachGesture {
-                    awaitFirstDown(requireUnconsumed = false)
-                    do {
-                        val event = awaitPointerEvent()
-                        val zoom = event.calculateZoom()
-                        val pan = event.calculatePan()
-                        val multitouch = event.changes.size > 1
-                        if (multitouch || scale > 1.01f) {
-                            val newScale = (scale * zoom).coerceIn(1f, 8f)
-                            offset = clamp(offset * (newScale / scale) + pan, newScale)
-                            scale = newScale
-                            onZoomChange(scale > 1.01f)
-                            event.changes.forEach { if (it.positionChanged()) it.consume() }
-                        }
-                    } while (event.changes.any { it.pressed })
-                    if (scale <= 1.01f) {
-                        scale = 1f
-                        offset = Offset.Zero
-                        onZoomChange(false)
-                    }
+    val density = LocalDensity.current
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val width = constraints.maxWidth.toFloat()
+        val height = constraints.maxHeight.toFloat()
+        val rect = board.selrect
+        val fit = if (rect.width > 0 && rect.height > 0) minOf(width / rect.width.toFloat(), height / rect.height.toFloat()) else 1f
+        val fittedWidth = rect.width.toFloat() * fit
+        val fittedHeight = rect.height.toFloat() * fit
+        val origin = Offset((width - fittedWidth) / 2, (height - fittedHeight) / 2)
+        val center = Offset(width / 2, height / 2)
+        fun clamp(value: Offset, scale: Float) = Offset(
+            value.x.coerceIn(-width * (scale - 1) / 2, width * (scale - 1) / 2),
+            value.y.coerceIn(-height * (scale - 1) / 2, height * (scale - 1) / 2),
+        )
+        // A point on screen as a point of the board (0…1), and back.
+        fun toBoard(point: Offset): Offset {
+            val unscaled = (point - offset - center) / scale + center
+            return Offset((unscaled.x - origin.x) / fittedWidth, (unscaled.y - origin.y) / fittedHeight)
+        }
+        fun toScreen(normalized: Offset): Offset {
+            val point = Offset(origin.x + normalized.x * fittedWidth, origin.y + normalized.y * fittedHeight)
+            return center + (point - center) * scale + offset
+        }
+
+        Box(
+            Modifier
+                .fillMaxSize()
+                .pointerInput(addMode) {
+                    detectTapGestures(
+                        onTap = { tap ->
+                            if (!addMode) return@detectTapGestures
+                            val point = toBoard(tap)
+                            if (point.x in 0f..1f && point.y in 0f..1f) {
+                                onPlace(PinMath.canvasPosition(Point(point.x.toDouble(), point.y.toDouble()), board.selrect))
+                            }
+                        },
+                        onDoubleTap = { tap ->
+                            val target = if (scale > 1.01f) 1f else 3f
+                            val start = scale
+                            val startOffset = offset
+                            val targetOffset = if (target == 1f) Offset.Zero else clamp((center - tap) * (target - 1), target)
+                            scope.launch {
+                                animate(0f, 1f) { progress, _ ->
+                                    scale = start + (target - start) * progress
+                                    offset = startOffset + (targetOffset - startOffset) * progress
+                                }
+                                onZoomChange(scale > 1.01f)
+                            }
+                        },
+                    )
                 }
+                .pointerInput(Unit) {
+                    awaitEachGesture {
+                        awaitFirstDown(requireUnconsumed = false)
+                        do {
+                            val event = awaitPointerEvent()
+                            val zoom = event.calculateZoom()
+                            val pan = event.calculatePan()
+                            if (event.changes.size > 1 || scale > 1.01f) {
+                                val newScale = (scale * zoom).coerceIn(1f, 8f)
+                                offset = clamp(offset * (newScale / scale) + pan, newScale)
+                                scale = newScale
+                                onZoomChange(scale > 1.01f)
+                                event.changes.forEach { if (it.positionChanged()) it.consume() }
+                            }
+                        } while (event.changes.any { it.pressed })
+                        if (scale <= 1.01f) {
+                            scale = 1f
+                            offset = Offset.Zero
+                            onZoomChange(false)
+                        }
+                    }
+                },
+        ) {
+            Box(
+                Modifier
+                    .offset { IntOffset(origin.x.roundToInt(), origin.y.roundToInt()) }
+                    .size(with(density) { fittedWidth.toDp() }, with(density) { fittedHeight.toDp() })
+                    .graphicsLayer {
+                        // Scaled around the whole space's center, as the pins are.
+                        transformOrigin = androidx.compose.ui.graphics.TransformOrigin(
+                            (center.x - origin.x) / fittedWidth.coerceAtLeast(1f),
+                            (center.y - origin.y) / fittedHeight.coerceAtLeast(1f),
+                        )
+                        scaleX = scale
+                        scaleY = scale
+                        translationX = offset.x
+                        translationY = offset.y
+                    },
+            ) { content() }
+            val pinSize = with(density) { 30.dp.toPx() }
+            for (thread in pins) {
+                val position = thread.position ?: continue
+                val normalized = PinMath.normalized(position, board.selrect)
+                val point = toScreen(Offset(normalized.x.toFloat(), normalized.y.toFloat()))
+                CommentPin(
+                    thread,
+                    Modifier
+                        .offset { IntOffset((point.x - pinSize / 2).roundToInt(), (point.y - pinSize / 2).roundToInt()) }
+                        .pointerInput(thread.id) { detectTapGestures { onPin(thread) } },
+                )
             }
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-                translationX = offset.x
-                translationY = offset.y
-            },
-        contentScale = ContentScale.Fit,
-    )
+        }
+    }
 }

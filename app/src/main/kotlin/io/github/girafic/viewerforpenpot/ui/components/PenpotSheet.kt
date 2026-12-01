@@ -19,6 +19,16 @@ fun FullScreenDialog(onDismiss: () -> Unit, dismissible: Boolean = true, content
             dismissOnBackPress = dismissible, dismissOnClickOutside = false,
         ),
     ) {
+        // The dialog's own window: its status bar icons follow the theme, as the app's do.
+        val view = androidx.compose.ui.platform.LocalView.current
+        androidx.compose.runtime.SideEffect {
+            (view.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window?.let { window ->
+                androidx.core.view.WindowCompat.getInsetsController(window, view).apply {
+                    isAppearanceLightStatusBars = !dark
+                    isAppearanceLightNavigationBars = !dark
+                }
+            }
+        }
         PenpotTheme(dark = dark, content = content)
     }
 }

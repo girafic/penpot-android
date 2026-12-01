@@ -39,6 +39,22 @@ class AppSettings(context: Context) {
             prefs.edit().putString(KEY_FILES_LAYOUT, value.raw).apply()
         }
 
+    private var commentFiltersState by mutableStateOf(
+        io.github.girafic.viewerforpenpot.model.CommentFilters(
+            io.github.girafic.viewerforpenpot.model.CommentFilterMode.entries.firstOrNull { it.name == prefs.getString(KEY_COMMENT_MODE, null) }
+                ?: io.github.girafic.viewerforpenpot.model.CommentFilterMode.All,
+            prefs.getBoolean(KEY_SHOW_RESOLVED, false),
+        ),
+    )
+
+    /** Which comment threads show, kept across boards and launches. */
+    var commentFilters: io.github.girafic.viewerforpenpot.model.CommentFilters
+        get() = commentFiltersState
+        set(value) {
+            commentFiltersState = value
+            prefs.edit().putString(KEY_COMMENT_MODE, value.mode.name).putBoolean(KEY_SHOW_RESOLVED, value.showResolved).apply()
+        }
+
     /**
      * The account language last saved in Profile (Penpot's code, empty for auto-detect):
      * Penpot never returns it, so the app remembers what it sent.
@@ -66,5 +82,7 @@ class AppSettings(context: Context) {
         const val KEY_APPEARANCE = "appearance"
         const val KEY_FILES_LAYOUT = "filesLayout"
         const val KEY_ACCOUNT_LANGUAGE = "accountLanguage"
+        const val KEY_COMMENT_MODE = "commentFilterMode"
+        const val KEY_SHOW_RESOLVED = "showResolvedComments"
     }
 }
