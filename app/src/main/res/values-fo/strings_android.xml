@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android-only strings (values/strings_android.xml), translated. -->
+<resources>
+    <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Hendan síðan tørvar meira minni, enn Android loyvir lørifti. Royn eina minni síðu.</string>
+    <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Brúkar nýggja teknimotorin hjá Penpot (Beta) til løriftið. Hann kann bøta um avrikini, men kann vera óstøðugur á Android — um løriftið svíkur, tá ið tú zoomar, so slekk hetta.</string>
+</resources>

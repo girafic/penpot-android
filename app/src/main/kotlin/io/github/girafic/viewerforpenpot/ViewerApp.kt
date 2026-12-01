@@ -40,6 +40,8 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
         instance = this
         // Board renders draw whole web documents into bitmaps, beyond what is on screen.
         android.webkit.WebView.enableSlowWholeDocumentDraw()
+        // Debug builds' web views can be inspected (chrome://inspect), as the iOS app's are in Safari.
+        if (BuildConfig.DEBUG) android.webkit.WebView.setWebContentsDebuggingEnabled(true)
         cookies = SessionCookieJar()
         http = OkHttpClient.Builder()
             .cookieJar(cookies)

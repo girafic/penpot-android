@@ -27,6 +27,7 @@ import androidx.navigation.toRoute
 import io.github.girafic.viewerforpenpot.ui.viewer.prototype.PrototypePlayerScreen
 import io.github.girafic.viewerforpenpot.ui.viewer.canvas.PageCanvasScreen
 import io.github.girafic.viewerforpenpot.ui.viewer.FileAssetsScreen
+import io.github.girafic.viewerforpenpot.ui.viewer.web.PenpotCanvasScreen
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.NavBackStackEntry
@@ -89,6 +90,9 @@ data class CanvasRoute(val fileId: String, val pageId: String)
 
 @Serializable
 data class AssetsRoute(val fileId: String)
+
+@Serializable
+data class LiveCanvasRoute(val fileId: String, val pageId: String)
 
 @Serializable
 data class ComponentRoute(val fileId: String, val componentId: String)
@@ -207,6 +211,7 @@ fun DashboardFlow() {
                 onAssets = { nav.navigate(AssetsRoute(route.fileId)) },
                 onBack = back,
                 onPlayBoard = { page, board -> nav.navigate(PrototypeRoute(route.fileId, page.id, board)) },
+                onLiveCanvas = { page -> nav.navigate(LiveCanvasRoute(route.fileId, page.id)) },
             )
         }
         composable<BoardRoute> { entry ->
@@ -214,7 +219,8 @@ fun DashboardFlow() {
             val model = fileModel(nav, entry, route.fileId) ?: return@composable
             BoardDetailScreen(model, route.boardId, route.pageId,
                 onPlay = { board -> nav.navigate(PrototypeRoute(route.fileId, board.pageID, board.id)) }, onBack = back,
-                inspectShapeID = route.inspectShapeId)
+                inspectShapeID = route.inspectShapeId,
+                onLiveCanvas = { page -> nav.navigate(LiveCanvasRoute(route.fileId, page)) })
         }
         composable<AssetsRoute> { entry ->
             val route = entry.toRoute<AssetsRoute>()
@@ -235,7 +241,13 @@ fun DashboardFlow() {
         composable<CanvasRoute> { entry ->
             val route = entry.toRoute<CanvasRoute>()
             val model = fileModel(nav, entry, route.fileId) ?: return@composable
-            PageCanvasScreen(model, route.pageId, onPlay = { page -> nav.navigate(PrototypeRoute(route.fileId, page)) }, onBack = back)
+            PageCanvasScreen(model, route.pageId, onPlay = { page -> nav.navigate(PrototypeRoute(route.fileId, page)) }, onBack = back,
+                onLiveCanvas = { page -> nav.navigate(LiveCanvasRoute(route.fileId, page)) })
+        }
+        composable<LiveCanvasRoute> { entry ->
+            val route = entry.toRoute<LiveCanvasRoute>()
+            val model = fileModel(nav, entry, route.fileId) ?: return@composable
+            PenpotCanvasScreen(model, route.pageId, onClose = back)
         }
         composable<PrototypeRoute> { entry ->
             val route = entry.toRoute<PrototypeRoute>()

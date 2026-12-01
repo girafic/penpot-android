@@ -10,4 +10,6 @@
     <string name="back">Back</string>
     <string name="no_connection_to_the_server">Can’t reach the server. Check your connection and the server address.</string>
     <string name="choose_how_the_app_looks_system_follows_your_device">Choose how the app looks on this device. “System” follows your device’s setting.</string>
+    <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">This page needs more memory than Android allows for the canvas. Try a smaller page.</string>
+    <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Uses Penpot’s new render engine (Beta) for the canvas view. It can improve performance but may be unstable on Android — if the canvas fails while zooming, turn this off.</string>
 </resources>

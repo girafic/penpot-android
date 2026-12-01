@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android-only strings (values/strings_android.xml), translated. -->
+<resources>
+    <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Этой странице нужно больше памяти, чем Android выделяет холсту. Попробуйте страницу поменьше.</string>
+    <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Использует новый движок рендеринга Penpot (бета) для отображения холста. Он может повысить производительность, но может работать нестабильно на Android — если холст сбоит при масштабировании, отключите эту функцию.</string>
+</resources>

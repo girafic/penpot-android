@@ -42,6 +42,7 @@ import io.github.girafic.viewerforpenpot.ui.components.MenuItem
 import io.github.girafic.viewerforpenpot.ui.components.PenpotAvatar
 import io.github.girafic.viewerforpenpot.ui.components.PenpotButton
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCard
+import io.github.girafic.viewerforpenpot.ui.components.PenpotSwitch
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCardDivider
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCardRow
 import io.github.girafic.viewerforpenpot.ui.components.PenpotIcon
@@ -195,6 +196,14 @@ fun AppearanceScreen(onBack: () -> Unit) {
                         },
                         role = ButtonRole.Ghost, size = ButtonSize.Compact, fullWidth = true,
                     )
+                }
+            }
+            SettingsSection(stringResource(R.string.canvas),
+                stringResource(R.string.uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android)) {
+                PenpotCard {
+                    PenpotSwitch(settings.webGLRendering, { settings.webGLRendering = it }, Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+                        Text(stringResource(R.string.webgl_rendering), Modifier.weight(1f))
+                    }
                 }
             }
         }

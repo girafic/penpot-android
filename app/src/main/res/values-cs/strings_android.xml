@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android-only strings (values/strings_android.xml), translated. -->
+<resources>
+    <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Tato stránka potřebuje víc paměti, než Android plátnu povoluje. Zkuste menší stránku.</string>
+    <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Používá nový vykreslovací engine Penpot (beta) pro zobrazení plátna. Může zlepšit výkon, ale v Android může být nestabilní — pokud plátno při přibližování selhává, tuto volbu vypněte.</string>
+</resources>

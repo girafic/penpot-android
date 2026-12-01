@@ -48,6 +48,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.ViewerApp
+import io.github.girafic.viewerforpenpot.ui.viewer.web.PenpotViewModeScreen
 import io.github.girafic.viewerforpenpot.model.CommentThread
 import io.github.girafic.viewerforpenpot.model.PinMath
 import io.github.girafic.viewerforpenpot.model.Point
@@ -105,6 +106,8 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
     /** Full screen keeps the prototype clear of the cutout and the system bars' places. */
     var fullScreenSafeArea by rememberSaveable { mutableStateOf(false) }
     var showsBoards by rememberSaveable { mutableStateOf(false) }
+    /** Penpot's own view mode over the player, at the board on screen. */
+    var viewMode by remember { mutableStateOf<Pair<String?, Int>?>(null) }
 
     var selectedThread by remember { mutableStateOf<CommentThread?>(null) }
     var newComment by remember { mutableStateOf<Pair<Point, String>?>(null) }
@@ -172,114 +175,124 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
     BackHandler(isFullScreen) { isFullScreen = false }
     BackHandler(!isFullScreen && stage.isCommenting) { stage.isCommenting = false }
 
-    Column(Modifier.fillMaxSize().background(Penpot.colors.page)) {
-        if (!isFullScreen) {
-            Box(Modifier.fillMaxWidth().statusBarsPadding().height(56.dp).padding(horizontal = 4.dp)) {
-                PenpotIconButton(AppIcon.Close, stringResource(R.string.done), onBack, Modifier.align(Alignment.CenterStart))
-                // The page's name in the middle, as iOS centres its titles, clear of the buttons.
-                PageSwitcher(
-                    model.pages, selectedPageID,
-                    onSelect = { page ->
-                        if (page != selectedPageID) {
-                            // The starting board belonged to the first page; another starts at its flow.
-                            startBoardID = null
-                            selectedPageID = page
-                        }
-                    },
-                    fallbackTitle = model.name, modifier = Modifier.align(Alignment.Center).padding(horizontal = 104.dp),
-                )
-                Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
-                    if (!model.isShareLink) PenpotIconButton(
-                        AppIcon.Comments, stringResource(R.string.comments), { stage.isCommenting = !stage.isCommenting },
-                        tint = if (stage.isCommenting) Penpot.colors.accent else Penpot.colors.iconGray,
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().background(Penpot.colors.page)) {
+            if (!isFullScreen) {
+                Box(Modifier.fillMaxWidth().statusBarsPadding().height(56.dp).padding(horizontal = 4.dp)) {
+                    PenpotIconButton(AppIcon.Close, stringResource(R.string.done), onBack, Modifier.align(Alignment.CenterStart))
+                    // The page's name in the middle, as iOS centres its titles, clear of the buttons.
+                    PageSwitcher(
+                        model.pages, selectedPageID,
+                        onSelect = { page ->
+                            if (page != selectedPageID) {
+                                // The starting board belonged to the first page; another starts at its flow.
+                                startBoardID = null
+                                selectedPageID = page
+                            }
+                        },
+                        fallbackTitle = model.name, modifier = Modifier.align(Alignment.Center).padding(horizontal = 104.dp),
                     )
-                    IconMenuButton(AppIcon.More, stringResource(R.string.prototype_options)) { dismiss ->
-                        val percent = NumberFormat.getPercentInstance().format(1)
-                        for ((value, label) in listOf(
-                            PrototypeZoom.Fit to stringResource(R.string.fit_scale_down_to_fit),
-                            PrototypeZoom.Fill to stringResource(R.string.fill_scale_to_fill),
-                            PrototypeZoom.Actual to percent,
-                        )) {
-                            MenuItem(label, null, { dismiss(); zoom = value }, checked = zoom == value)
-                        }
-                        MenuDivider()
-                        MenuItem(stringResource(R.string.full_screen), null, { dismiss(); fullScreenSafeArea = false; isFullScreen = true })
-                        MenuItem(stringResource(R.string.full_screen_within_safe_area), null, { dismiss(); fullScreenSafeArea = true; isFullScreen = true })
-                        MenuItem(stringResource(R.string.navigation_buttons), null,
-                            { dismiss(); settings.prototypeNavigation = !settings.prototypeNavigation }, checked = settings.prototypeNavigation)
-                        MenuItem(stringResource(R.string.boards), null, { dismiss(); showsBoards = !showsBoards }, checked = showsBoards)
-                        if (!model.isShareLink) {
+                    Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
+                        if (!model.isShareLink) PenpotIconButton(
+                            AppIcon.Comments, stringResource(R.string.comments), { stage.isCommenting = !stage.isCommenting },
+                            tint = if (stage.isCommenting) Penpot.colors.accent else Penpot.colors.iconGray,
+                        )
+                        IconMenuButton(AppIcon.More, stringResource(R.string.prototype_options)) { dismiss ->
+                            val percent = NumberFormat.getPercentInstance().format(1)
+                            for ((value, label) in listOf(
+                                PrototypeZoom.Fit to stringResource(R.string.fit_scale_down_to_fit),
+                                PrototypeZoom.Fill to stringResource(R.string.fill_scale_to_fill),
+                                PrototypeZoom.Actual to percent,
+                            )) {
+                                MenuItem(label, null, { dismiss(); zoom = value }, checked = zoom == value)
+                            }
                             MenuDivider()
-                            MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); showsThreadList = true })
-                        }
-                        val flows = prototype?.flows.orEmpty()
-                        if (flows.isNotEmpty() && renderContext != null) {
-                            MenuDivider()
-                            Text(stringResource(R.string.flow_starts), Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
-                            for (flow in flows) {
-                                MenuItem(flow.name.orEmpty(), AppIcon.Play, {
-                                    dismiss()
-                                    val start = flow.startingFrame
-                                    val current = prototype
-                                    if (start != null && current != null) stage.play(current, renderContext, start)
-                                })
+                            MenuItem(stringResource(R.string.full_screen), null, { dismiss(); fullScreenSafeArea = false; isFullScreen = true })
+                            MenuItem(stringResource(R.string.full_screen_within_safe_area), null, { dismiss(); fullScreenSafeArea = true; isFullScreen = true })
+                            MenuItem(stringResource(R.string.navigation_buttons), null,
+                                { dismiss(); settings.prototypeNavigation = !settings.prototypeNavigation }, checked = settings.prototypeNavigation)
+                            MenuItem(stringResource(R.string.boards), null, { dismiss(); showsBoards = !showsBoards }, checked = showsBoards)
+                            MenuItem(stringResource(R.string.open_in_penpot_s_view_mode), AppIcon.ExternalLink, {
+                                dismiss()
+                                val board = stage.current?.board?.id
+                                viewMode = board to (board?.let { prototype?.page?.viewerFrameIDs()?.indexOf(it)?.takeIf { i -> i >= 0 } } ?: 0)
+                            })
+                            if (!model.isShareLink) {
+                                MenuDivider()
+                                MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); showsThreadList = true })
+                            }
+                            val flows = prototype?.flows.orEmpty()
+                            if (flows.isNotEmpty() && renderContext != null) {
+                                MenuDivider()
+                                Text(stringResource(R.string.flow_starts), Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                    style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+                                for (flow in flows) {
+                                    MenuItem(flow.name.orEmpty(), AppIcon.Play, {
+                                        dismiss()
+                                        val start = flow.startingFrame
+                                        val current = prototype
+                                        if (start != null && current != null) stage.play(current, renderContext, start)
+                                    })
+                                }
                             }
                         }
                     }
                 }
+                if (stage.isCommenting) {
+                    Text(
+                        stringResource(R.string.tap_the_board_to_place_a_comment),
+                        Modifier.fillMaxWidth().background(Penpot.colors.surface).padding(8.dp),
+                        style = workSans(TextRole.Footnote), color = Penpot.colors.foreground, textAlign = TextAlign.Center,
+                    )
+                }
             }
-            if (stage.isCommenting) {
-                Text(
-                    stringResource(R.string.tap_the_board_to_place_a_comment),
-                    Modifier.fillMaxWidth().background(Penpot.colors.surface).padding(8.dp),
-                    style = workSans(TextRole.Footnote), color = Penpot.colors.foreground, textAlign = TextAlign.Center,
+            Box(
+                Modifier.weight(1f).fillMaxWidth()
+                    .then(if (isFullScreen && fullScreenSafeArea) Modifier.windowInsetsPadding(WindowInsets.safeDrawing) else Modifier),
+            ) {
+                val hint = rememberStageHint(isFullScreen, stringResource(R.string.touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full))
+                PrototypeStageView(
+                    stage,
+                    showsNavigation = settings.prototypeNavigation,
+                    isFullScreen = isFullScreen,
+                    pins = pins,
+                    hint = hint,
+                    onSelectThread = { selectedThread = it },
+                    onMoveThread = comments::move,
+                    onShowBoards = { showsBoards = !showsBoards },
+                    onExitFullScreen = { isFullScreen = false },
                 )
+                when {
+                    loadFailed -> ErrorStateView(stringResource(R.string.couldn_t_load_the_presentation)) { attempt += 1 }
+                    // Only for a page with nothing to play at all, never over a board.
+                    prototype != null && startBoard == null -> EmptyStateView(stringResource(R.string.no_boards_on_this_page), AppIcon.Board)
+                    prototype != null && stage.renderFailed && stage.current == null && !stage.isLoading ->
+                        ErrorStateView(stringResource(R.string.couldn_t_load_the_presentation)) {
+                            val current = prototype
+                            if (current != null && renderContext != null && startBoard != null) stage.play(current, renderContext, startBoard)
+                        }
+                }
+                // Never over the middle of the design: a small pencil in the corner the navigation leaves free.
+                val loading = !loadFailed && (prototype == null || renderContext == null || (stage.isLoading && startBoard != null))
+                if (loading) {
+                    Box(
+                        Modifier.align(Alignment.BottomEnd)
+                            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+                            .padding(8.dp).size(56.dp, 38.dp)
+                            .background(Penpot.colors.page, RoundedCornerShape(8.dp))
+                            .border(1.dp, Penpot.colors.surface, RoundedCornerShape(8.dp)),
+                        contentAlignment = Alignment.Center,
+                    ) { PencilLoader(Modifier.width(36.dp)) }
+                }
+            }
+            val boards = prototype?.let { current -> current.viewerBoards.mapNotNull(current::board) }.orEmpty()
+            AnimatedVisibility(showsBoards && boards.isNotEmpty() && !isFullScreen, enter = slideInVertically { it }, exit = slideOutVertically { it }) {
+                PrototypeBoardStrip(boards, stage.current?.board?.id, renderContext, model.thumbnails,
+                    onSelect = stage::go, onClose = { showsBoards = false })
             }
         }
-        Box(
-            Modifier.weight(1f).fillMaxWidth()
-                .then(if (isFullScreen && fullScreenSafeArea) Modifier.windowInsetsPadding(WindowInsets.safeDrawing) else Modifier),
-        ) {
-            val hint = rememberStageHint(isFullScreen, stringResource(R.string.touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full))
-            PrototypeStageView(
-                stage,
-                showsNavigation = settings.prototypeNavigation,
-                isFullScreen = isFullScreen,
-                pins = pins,
-                hint = hint,
-                onSelectThread = { selectedThread = it },
-                onMoveThread = comments::move,
-                onShowBoards = { showsBoards = !showsBoards },
-                onExitFullScreen = { isFullScreen = false },
-            )
-            when {
-                loadFailed -> ErrorStateView(stringResource(R.string.couldn_t_load_the_presentation)) { attempt += 1 }
-                // Only for a page with nothing to play at all, never over a board.
-                prototype != null && startBoard == null -> EmptyStateView(stringResource(R.string.no_boards_on_this_page), AppIcon.Board)
-                prototype != null && stage.renderFailed && stage.current == null && !stage.isLoading ->
-                    ErrorStateView(stringResource(R.string.couldn_t_load_the_presentation)) {
-                        val current = prototype
-                        if (current != null && renderContext != null && startBoard != null) stage.play(current, renderContext, startBoard)
-                    }
-            }
-            // Never over the middle of the design: a small pencil in the corner the navigation leaves free.
-            val loading = !loadFailed && (prototype == null || renderContext == null || (stage.isLoading && startBoard != null))
-            if (loading) {
-                Box(
-                    Modifier.align(Alignment.BottomEnd)
-                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-                        .padding(8.dp).size(56.dp, 38.dp)
-                        .background(Penpot.colors.page, RoundedCornerShape(8.dp))
-                        .border(1.dp, Penpot.colors.surface, RoundedCornerShape(8.dp)),
-                    contentAlignment = Alignment.Center,
-                ) { PencilLoader(Modifier.width(36.dp)) }
-            }
-        }
-        val boards = prototype?.let { current -> current.viewerBoards.mapNotNull(current::board) }.orEmpty()
-        AnimatedVisibility(showsBoards && boards.isNotEmpty() && !isFullScreen, enter = slideInVertically { it }, exit = slideOutVertically { it }) {
-            PrototypeBoardStrip(boards, stage.current?.board?.id, renderContext, model.thumbnails,
-                onSelect = stage::go, onClose = { showsBoards = false })
+        viewMode?.let { (boardID, index) ->
+            PenpotViewModeScreen(model, selectedPageID, boardID, index, onClose = { viewMode = null })
         }
     }
 

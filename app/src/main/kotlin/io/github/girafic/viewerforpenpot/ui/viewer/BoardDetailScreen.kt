@@ -93,6 +93,8 @@ fun BoardDetailScreen(
     component: Board? = null,
     /** A shape the file's search found in the board: Inspect opens on it. */
     inspectShapeID: String? = null,
+    /** Penpot's workspace, view-only, at a page. */
+    onLiveCanvas: (String) -> Unit = {},
 ) {
     val appState = ViewerApp.instance.appState
     val page = model.pages.firstOrNull { it.id == pageID }
@@ -153,6 +155,7 @@ fun BoardDetailScreen(
                     }
                 }, checked = inspecting)
                 MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); listing = true })
+                MenuItem(stringResource(R.string.open_live_canvas), AppIcon.Expand, { dismiss(); onLiveCanvas(current?.pageID ?: pageID) })
             }
         },
     ) { padding ->

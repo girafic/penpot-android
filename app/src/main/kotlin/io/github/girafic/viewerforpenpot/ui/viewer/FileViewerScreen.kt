@@ -98,6 +98,8 @@ fun FileViewerScreen(
     onBack: () -> Unit,
     /** The player at a board a link named (the view mode's). */
     onPlayBoard: (PenpotPageSummary, String?) -> Unit = { page, _ -> onPlay(page) },
+    /** Penpot's workspace, view-only, at a page. */
+    onLiveCanvas: (PenpotPageSummary) -> Unit = {},
 ) {
     // Where the link the file was opened with leads, once its pages are in.
     var linkedThread by remember { mutableStateOf<CommentThread?>(null) }
@@ -186,9 +188,19 @@ fun FileViewerScreen(
         when {
             model.loading && model.pages.isEmpty() -> LoadingView(Modifier.padding(padding), stringResource(R.string.loading_file))
             error != null && !model.hasContent -> ErrorStateView(errorMessage(error), Modifier.padding(padding)) { model.reload() }
+            // The canvas stays reachable, so an empty file (or one whose pages the app can't
+            // read) isn't a dead end.
             !model.hasContent -> EmptyStateView(
                 stringResource(R.string.file_is_empty), AppIcon.Board, Modifier.padding(padding),
                 description = stringResource(R.string.this_file_has_no_boards_or_objects_yet_use_penpot_on_your),
+                actions = model.pages.firstOrNull()?.takeIf { !model.isShareLink }?.let { first ->
+                    {
+                        PenpotButton(onClick = { onLiveCanvas(first) }, size = ButtonSize.Compact) {
+                            PenpotIcon(AppIcon.Expand, null, Modifier.size(16.dp))
+                            Text(stringResource(R.string.open_canvas))
+                        }
+                    }
+                },
             )
             else -> Column(Modifier.padding(padding)) {
                 if (selecting == null) {

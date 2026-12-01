@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android-only strings (values/strings_android.xml), translated. -->
+<resources>
+    <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Diese Seite braucht mehr Speicher, als Android dem Canvas erlaubt. Versuchen Sie eine kleinere Seite.</string>
+    <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Nutzt Penpots neue Render-Engine (Beta) für die Canvas-Ansicht. Das kann die Leistung verbessern, ist unter Android aber möglicherweise instabil – falls der Canvas beim Zoomen versagt, schalten Sie diese Option aus.</string>
+</resources>

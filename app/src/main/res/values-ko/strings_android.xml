@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android-only strings (values/strings_android.xml), translated. -->
+<resources>
+    <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">이 페이지는 Android가 캔버스에 허용하는 것보다 많은 메모리가 필요합니다. 더 작은 페이지를 사용해 보세요.</string>
+    <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">캔버스 보기에 Penpot의 새 렌더 엔진(베타)을 사용합니다. 성능이 향상될 수 있지만 Android에서는 불안정할 수 있습니다 — 확대/축소 중 캔버스에 문제가 생기면 이 옵션을 끄세요.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android-only strings (values/strings_android.xml), translated. -->
+<resources>
+    <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Овој страници треба више меморије него што Android дозвољава платну. Покушајте са мањом страницом.</string>
+    <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Користи нови Penpot механизам за рендеровање (бета) за приказ платна. Може побољшати перформансе, али на мобилним уређајима може бити нестабилан — ако платно откаже током зумирања, искључите ову опцију.</string>
+</resources>

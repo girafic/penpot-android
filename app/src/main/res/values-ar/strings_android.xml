@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android-only strings (values/strings_android.xml), translated. -->
+<resources>
+    <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">تحتاج هذه الصفحة إلى ذاكرة أكثر مما يسمح به Android للوحة القماشية. جرّب صفحة أصغر.</string>
+    <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">يستخدم محرك العرض الجديد في Penpot (تجريبي) لعرض اللوحة القماشية. قد يحسّن الأداء لكنه قد يكون غير مستقر على Android — إذا تعطلت اللوحة القماشية أثناء التكبير، فأوقف هذا الخيار.</string>
+</resources>

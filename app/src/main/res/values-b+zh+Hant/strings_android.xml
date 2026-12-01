@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android-only strings (values/strings_android.xml), translated. -->
+<resources>
+    <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">此頁面所需的記憶體超出 Android 允許畫布使用的範圍。請嘗試較小的頁面。</string>
+    <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">在畫布檢視中使用 Penpot 的新渲染引擎（測試版）。它可提升效能，但在 Android 上可能不穩定——若縮放時畫布出錯，請關閉此選項。</string>
+</resources>

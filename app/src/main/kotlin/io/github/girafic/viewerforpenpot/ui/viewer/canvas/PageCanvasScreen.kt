@@ -69,7 +69,14 @@ import kotlinx.coroutines.launch
  * threads show as pins; "New Comment" places one with a tap, touch and hold moves one.
  */
 @Composable
-fun PageCanvasScreen(model: FileViewerModel, initialPageID: String, onPlay: (String) -> Unit, onBack: () -> Unit) {
+fun PageCanvasScreen(
+    model: FileViewerModel,
+    initialPageID: String,
+    onPlay: (String) -> Unit,
+    onBack: () -> Unit,
+    /** Penpot's workspace, view-only, at a page. */
+    onLiveCanvas: (String) -> Unit = {},
+) {
     val app = ViewerApp.instance
     val appState = app.appState
     val context = LocalContext.current
@@ -139,6 +146,7 @@ fun PageCanvasScreen(model: FileViewerModel, initialPageID: String, onPlay: (Str
                     )
                     IconMenuButton(AppIcon.More, stringResource(R.string.options)) { dismiss ->
                         MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); showsThreadList = true })
+                        MenuItem(stringResource(R.string.open_live_canvas), AppIcon.ExternalLink, { dismiss(); onLiveCanvas(pageID) })
                     }
                 }
             }

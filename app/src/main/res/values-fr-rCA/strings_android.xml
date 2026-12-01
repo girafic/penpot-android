@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android-only strings (values/strings_android.xml), translated. -->
+<resources>
+    <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Cette page nécessite plus de mémoire qu’Android n’en autorise pour le canevas. Essayez une page plus petite.</string>
+    <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Utilise le nouveau moteur de rendu de Penpot (Bêta) pour l’affichage du canevas. Il peut améliorer les performances, mais peut être instable sur Android — si le canevas plante lors du zoom, désactivez cette option.</string>
+</resources>

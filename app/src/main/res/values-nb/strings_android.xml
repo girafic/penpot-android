@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android-only strings (values/strings_android.xml), translated. -->
+<resources>
+    <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">Denne siden trenger mer minne enn Android tillater for lerretet. Prøv en mindre side.</string>
+    <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">Bruker Penpots nye gjengivelsesmotor (beta) for lerretsvisningen. Den kan gi bedre ytelse, men kan være ustabil på Android – hvis lerretet svikter når du zoomer, slår du dette av.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android-only strings (values/strings_android.xml), translated. -->
+<resources>
+    <string name="this_page_needs_more_memory_than_android_allows_for_the_canvas">הדף הזה דורש יותר זיכרון ממה ש־Android מאפשרת למשטח הציור. כדאי לנסות דף קטן יותר.</string>
+    <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_android">משתמש במנוע התיצוג החדש של Penpot (בטא) בתצוגת משטח הציור. הוא עשוי לשפר את הביצועים אך עלול להיות לא יציב ב־Android — אם משטח הציור קורס בזמן התקרבות, יש לכבות את האפשרות הזאת.</string>
+</resources>

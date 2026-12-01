@@ -69,6 +69,20 @@ class AppSettings(context: Context) {
             prefs.edit().putBoolean(KEY_PROTOTYPE_NAVIGATION, value).apply()
         }
 
+    private var webGLRenderingState by mutableStateOf(prefs.getBoolean(KEY_WEBGL_RENDERING, false))
+
+    /**
+     * Whether the live canvas uses Penpot's WebGL renderer (`wasm=true`, Beta). Off by
+     * default: it can outgrow the memory a phone's web view may use, and then the canvas
+     * falls back to the classic renderer for that visit.
+     */
+    var webGLRendering: Boolean
+        get() = webGLRenderingState
+        set(value) {
+            webGLRenderingState = value
+            prefs.edit().putBoolean(KEY_WEBGL_RENDERING, value).apply()
+        }
+
     /**
      * The account language last saved in Profile (Penpot's code, empty for auto-detect):
      * Penpot never returns it, so the app remembers what it sent.
@@ -99,5 +113,6 @@ class AppSettings(context: Context) {
         const val KEY_COMMENT_MODE = "commentFilterMode"
         const val KEY_SHOW_RESOLVED = "showResolvedComments"
         const val KEY_PROTOTYPE_NAVIGATION = "prototypeNavigation"
+        const val KEY_WEBGL_RENDERING = "webGLRendering"
     }
 }

@@ -152,5 +152,14 @@ board, canvas, player at the view mode's board). A share link no signed-in accou
 plays in `SharedLinkScreen` over everything: `PenpotClient.sharedFile` (cookie-less, the
 bundle's pages and fonts in `PenpotClient.shared`), no comments. Tested on the emulator with a
 second address for the devenv (`127.0.0.1:3450`, which no account uses).
-Next: offline, Penpot's view mode and the live canvas (web views), the laser pointer's
-external display (Presentation API).
+Penpot's own web app (`ui/viewer/web`; scripts, CSS and addresses in `core/web/PenpotWeb`):
+the view mode over the player (its ⋮ menu, a share link's too, without the session) and the
+live canvas (`LiveCanvasRoute`: the page canvas' and board detail's ⋮, an empty file's "Open
+canvas"), the workspace view-only by `READ_ONLY_GUARD_JS`, touches as wheel events, the
+WebGL switch in Appearance with a fallback when the renderer dies. Scripts run at document
+start (`WebViewCompat.addDocumentStartJavaScript`) and report through the `PenpotAndroid`
+JavaScript interface. **A web view must have a definite height** (`MATCH_PARENT`): wrapping
+its content, `vh` (Penpot's `--page-height: 100dvh`) is 0 and the workspace is 0 px tall.
+Debug builds' web views can be inspected: `adb forward tcp:9222
+localabstract:webview_devtools_remote_<pid>`, then the DevTools protocol on `localhost:9222`.
+Next: offline, the laser pointer's external display (Presentation API).
