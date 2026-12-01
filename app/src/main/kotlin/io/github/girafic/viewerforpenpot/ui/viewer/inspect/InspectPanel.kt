@@ -148,19 +148,23 @@ fun InspectPanel(board: InspectBoard, selectedID: String, onSelect: (String) -> 
 /** The shape's name and kind, a close button, and the board down to it, each a tap away. */
 @Composable
 private fun Header(board: InspectBoard, selectedID: String, onSelect: (String) -> Unit, onClose: () -> Unit) {
-    Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(board.name(selectedID), Modifier.weight(1f, fill = false), style = workSans(TextRole.Headline),
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(typeName(board, selectedID), style = workSans(TextRole.Caption, FontWeight.Medium), color = Penpot.colors.iconGray, maxLines = 1)
-            Spacer(Modifier.weight(1f))
+    // The X ends where the content below ends: its 20 dp icon 16 dp from the edge, in its 48 dp box.
+    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 2.dp, top = 6.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            // The name and its kind take what is left: a weight beside a spacer's would leave
+            // the X halfway across.
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(board.name(selectedID), Modifier.weight(1f, fill = false), style = workSans(TextRole.Headline),
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(typeName(board, selectedID), style = workSans(TextRole.Caption, FontWeight.Medium), color = Penpot.colors.iconGray, maxLines = 1)
+            }
             PenpotIconButton(AppIcon.Close, stringResource(R.string.close), onClose)
         }
         val path = board.path(selectedID)
         if (path.size > 1) {
             val scroll = rememberScrollState()
             LaunchedEffect(selectedID) { scroll.animateScrollTo(scroll.maxValue) }
-            Row(Modifier.horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(Modifier.padding(end = 14.dp).horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 path.forEachIndexed { index, id ->
                     if (index > 0) PenpotIcon(AppIcon.ChevronRight, null, size = 10.dp, tint = Penpot.colors.tertiaryText)
                     val selected = id == selectedID
