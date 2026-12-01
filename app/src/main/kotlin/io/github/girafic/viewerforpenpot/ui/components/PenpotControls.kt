@@ -139,6 +139,7 @@ fun PenpotIconButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     tint: androidx.compose.ui.graphics.Color = Penpot.colors.iconGray,
+    iconSize: androidx.compose.ui.unit.Dp = 20.dp,
 ) {
     Box(
         modifier
@@ -146,6 +147,6 @@ fun PenpotIconButton(
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        PenpotIcon(icon, contentDescription, size = 20.dp, tint = if (enabled) tint else Penpot.colors.tertiaryText)
+        PenpotIcon(icon, contentDescription, size = iconSize, tint = if (enabled) tint else Penpot.colors.tertiaryText)
     }
 }

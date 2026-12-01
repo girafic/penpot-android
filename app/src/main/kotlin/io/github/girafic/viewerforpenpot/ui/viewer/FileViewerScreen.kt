@@ -361,13 +361,15 @@ private fun PageHeader(
             return@Row
         }
         Text(pluralStringResource(R.plurals.x_boards, page.boards.size, page.boards.size),
-            style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+            Modifier.padding(end = 4.dp), style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+        // As close as the iOS app's: 18 dp icons 8 dp apart, each touch target the full 48 dp tall.
+        val compact = Modifier.width(26.dp)
         // The page's boards, picked for one export.
-        if (page.boards.isNotEmpty()) PenpotIconButton(AppIcon.Download, stringResource(R.string.export_boards), onExport)
+        if (page.boards.isNotEmpty()) PenpotIconButton(AppIcon.Download, stringResource(R.string.export_boards), onExport, compact, iconSize = 18.dp)
         // As in Penpot, every page with boards plays: one without interactions pages through them.
-        if (page.boards.isNotEmpty()) PenpotIconButton(AppIcon.Play, stringResource(R.string.play_prototype), onPlay)
+        if (page.boards.isNotEmpty()) PenpotIconButton(AppIcon.Play, stringResource(R.string.play_prototype), onPlay, compact, iconSize = 18.dp)
         // The native canvas shows boards and loose shapes alike.
-        if (page.hasContent) PenpotIconButton(AppIcon.Expand, stringResource(R.string.open_canvas), onCanvas)
+        if (page.hasContent) PenpotIconButton(AppIcon.Expand, stringResource(R.string.open_canvas), onCanvas, compact, iconSize = 18.dp)
     }
 }
 
