@@ -68,7 +68,7 @@ import kotlin.math.roundToInt
  * with a tap; the file's threads are a menu away.
  */
 @Composable
-fun BoardDetailScreen(model: FileViewerModel, boardID: String, pageID: String, onBack: () -> Unit) {
+fun BoardDetailScreen(model: FileViewerModel, boardID: String, pageID: String, onPlay: (Board) -> Unit, onBack: () -> Unit) {
     val appState = ViewerApp.instance.appState
     val page = model.pages.firstOrNull { it.id == pageID }
     val boards = page?.boards.orEmpty().ifEmpty { model.pages.flatMap { it.boards }.filter { it.id == boardID } }
@@ -102,6 +102,7 @@ fun BoardDetailScreen(model: FileViewerModel, boardID: String, pageID: String, o
         title = current?.name.orEmpty(),
         onBack = onBack,
         actions = {
+            if (!addMode && current != null) PenpotIconButton(AppIcon.Play, stringResource(R.string.play_prototype), { onPlay(current) })
             PenpotIconButton(
                 if (addMode) AppIcon.Close else AppIcon.AddComment,
                 stringResource(if (addMode) R.string.cancel else R.string.new_comment),

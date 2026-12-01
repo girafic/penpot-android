@@ -62,9 +62,12 @@ on focus, label in the foreground color), `PenpotButton` (`ButtonRole` Primary, 
 Ghost, Link, Destructive; filled roles uppercase at display time), `PenpotSwitch`
 (Penpot's 30×18 switch ×1.2, not Material's), `PenpotSegmentedPicker`, `PenpotMenuPicker`,
 `PencilLoader` / `LoadingView` / `EmptyStateView` / `ErrorStateView`, `PenpotAvatar`,
-`PenpotIcon` with `AppIcon`. 8dp radius everywhere. **No Material icons**: every icon is
+`PenpotIcon` with `AppIcon`. 8dp radius everywhere. Small titles are centred (iOS centres
+its inline titles); the dashboard's avatar leads, its actions trail. **No Material icons**: every icon is
 Penpot's, from `Scripts/fetch-penpot-icons.py` (Penpot's SVGs → vector drawables, the iOS
-script's normalization) and `Scripts/penpot-icons-extra/`. `penpot_logo` only for the
+script's normalization) and `Scripts/penpot-icons-extra/`. The script writes path data
+with every number apart: SVG lets an arc's flags run together (`0 01-.6`), which Android's
+path parser reads as one number, and the comments icon came out broken. `penpot_logo` only for the
 default team's avatar. The launcher icon is adaptive (`mipmap-anydpi`), drawn from the iOS
 icon's SVG (`Promo/icon-source/round5-gradient/icon-g2.svg`), with a monochrome layer.
 
@@ -120,10 +123,14 @@ body. Plain http to self-hosted servers is allowed by `network_security_config.x
 ## Progress (port from iOS)
 
 Done: `core` client, models, errors, auth API, accounts; design system, icons, strings,
-launcher icon; login, registration, recovery, account switch on the login form; the
-dashboard's team list; a team's projects (bare).
-Next: the rest of the dashboard (`TeamDashboardView`, project files, file cards with
-thumbnails, recent files, libraries, search, comments inbox, settings), then the file
-viewer (grid, outline cache, the SVG renderer, board detail, canvas, player, Inspect,
-comments), offline, Penpot links (deep links, "Share → Viewer" as an intent filter),
-external display.
+launcher icon; login, registration, recovery, account switch; the dashboard (teams, team
+overview, projects, files, libraries, recent files, templates); settings; the comments
+inbox and threads; the file viewer (outline cache, the on-device renderer, board grid,
+board detail with pins); the native prototype player (`ui/viewer/prototype`:
+`PrototypeModel` in `core`, `PrototypeStage` for what plays, `PrototypeStageView` for the
+gestures and the pagination, the board strip, comments mode, full screen).
+Next: the page canvas, Inspect, the file's library and tokens, versions, share links,
+file info, export and import, members, fonts, Recently Deleted, team search, the file's
+search, live changes (websocket), offline, Penpot links (deep links, "Share → Viewer" as
+an intent filter, share-link viewer), Penpot's view mode and the live canvas (web views),
+the laser pointer's external display (Presentation API).

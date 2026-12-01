@@ -6,14 +6,14 @@
     android:viewportWidth="16"
     android:viewportHeight="16">
     <path
-        android:pathData="M14.667 12a1.333 1.333 0 0 1-1.334 1.333H2.667A1.333 1.333 0 0 1 1.333 12V6a1.333 1.333 0 0 1 1.334-1.333h2L6 2.667h4l1.333 2h2A1.333 1.333 0 0 1 14.667 6z"
+        android:pathData="M14.667 12a1.333 1.333 0 0 1 -1.334 1.333H2.667A1.333 1.333 0 0 1 1.333 12V6a1.333 1.333 0 0 1 1.334 -1.333h2L6 2.667h4l1.333 2h2A1.333 1.333 0 0 1 14.667 6z"
         android:fillColor="#00000000"
         android:strokeColor="#FF000000"
         android:strokeWidth="1.33"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
     <path
-        android:pathData="M5.667,8.667a2.333,2.333 0 1,0 4.666,0a2.333,2.333 0 1,0 -4.666,0Z"
+        android:pathData="M5.667 8.667a2.333 2.333 0 1 0 4.666 0a2.333 2.333 0 1 0 -4.666 0Z"
         android:fillColor="#00000000"
         android:strokeColor="#FF000000"
         android:strokeWidth="1.33"

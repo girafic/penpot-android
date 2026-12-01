@@ -91,6 +91,43 @@ def path_data(element):
     return None
 
 
+NUMBER = re.compile(r"[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?")
+ARGUMENTS = {"m": 2, "l": 2, "h": 1, "v": 1, "c": 6, "s": 4, "q": 4, "t": 2, "a": 7, "z": 0}
+
+
+def normalize_path(d):
+    """Path data with every number apart. SVG lets an arc's two flags run together with
+    what follows (`a5 5 0 01-.6 2.5`: the flags 0 and 1, then -.6); Android's path parser
+    reads `01` as one number, and the arc and all after it come out wrong."""
+    out, command, index, i = [], None, 0, 0
+    while i < len(d):
+        c = d[i]
+        if c.isalpha() and c not in "eE":
+            command, index = c, 0
+            out.append(c)
+            i += 1
+        elif c in " ,\t\r\n":
+            i += 1
+        elif command in ("a", "A") and index % 7 in (3, 4):
+            out.append(c)  # a flag: always a single 0 or 1
+            index += 1
+            i += 1
+        else:
+            match = NUMBER.match(d, i)
+            if not match:
+                raise ValueError(f"unreadable path data at {i}: {d[i:i + 20]!r}")
+            out.append(match.group())
+            index += 1
+            i = match.end()
+    text = ""
+    for token in out:
+        if token.isalpha():
+            text += token
+        else:
+            text += ("" if not text or text[-1].isalpha() else " ") + token
+    return text
+
+
 def style_of(element, inherited):
     style = dict(inherited)
     for attr in STYLE_ATTRS:
@@ -160,7 +197,7 @@ def vector_drawable(svg_text, normalize):
         lines.append(f'    <group android:translateX="{fmt(-vx)}" android:translateY="{fmt(-vy)}">')
         indent = "        "
     for d, s in paths:
-        attrs = [f'android:pathData="{d}"']
+        attrs = [f'android:pathData="{normalize_path(d)}"']
         fill = color(s.get("fill"))
         stroke = color(s.get("stroke"))
         attrs.append(f'android:fillColor="{fill or "#00000000"}"')

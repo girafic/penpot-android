@@ -9,6 +9,10 @@ import kotlin.math.min
 /** A point in canvas units. */
 @Serializable
 data class Pt(val x: Double, val y: Double) {
+    /** IEEE comparison, as CoreGraphics compares points: -0 equals 0. */
+    override fun equals(other: Any?): Boolean = other is Pt && x == other.x && y == other.y
+    override fun hashCode(): Int = 31 * (x + 0.0).hashCode() + (y + 0.0).hashCode()
+
     companion object {
         val zero = Pt(0.0, 0.0)
     }

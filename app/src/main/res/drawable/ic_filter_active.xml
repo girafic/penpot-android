@@ -13,6 +13,6 @@
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
     <path
-        android:pathData="M11.333,3a2,2 0 1,0 4,0a2,2 0 1,0 -4,0Z"
+        android:pathData="M11.333 3a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z"
         android:fillColor="#FF000000" />
 </vector>

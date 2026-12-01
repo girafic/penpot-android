@@ -23,6 +23,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import io.github.girafic.viewerforpenpot.ui.viewer.prototype.PrototypePlayerScreen
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavHostController
+import androidx.navigation.NavBackStackEntry
 import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.model.FileListItem
 import io.github.girafic.viewerforpenpot.model.Project
@@ -65,6 +69,9 @@ data class SettingsPageRoute(val page: String)
 
 @Serializable
 data class BoardRoute(val fileId: String, val pageId: String, val boardId: String)
+
+@Serializable
+data class PrototypeRoute(val fileId: String, val pageId: String, val boardId: String? = null)
 
 fun NavController.openFile(file: FileListItem) =
     navigate(FileRoute(file.id, file.name, file.projectId, file.teamId))
@@ -140,16 +147,34 @@ fun DashboardFlow() {
             val model: FileViewerModel = viewModel(key = "file-${route.fileId}") {
                 FileViewerModel(route.fileId, route.name, route.teamId)
             }
-            FileViewerScreen(model, onBoard = { board -> nav.navigate(BoardRoute(route.fileId, board.pageID, board.id)) }, onBack = back)
+            FileViewerScreen(
+                model,
+                onBoard = { board -> nav.navigate(BoardRoute(route.fileId, board.pageID, board.id)) },
+                onPlay = { page -> nav.navigate(PrototypeRoute(route.fileId, page.id)) },
+                onBack = back,
+            )
         }
         composable<BoardRoute> { entry ->
             val route = entry.toRoute<BoardRoute>()
-            // The file's model, from the file screen under this one.
-            val owner = remember(entry) { nav.previousBackStackEntry } ?: return@composable
-            val model: FileViewerModel = viewModel(owner, key = "file-${route.fileId}") {
-                FileViewerModel(route.fileId, "", null)
-            }
-            BoardDetailScreen(model, route.boardId, route.pageId, onBack = back)
+            val model = fileModel(nav, entry, route.fileId) ?: return@composable
+            BoardDetailScreen(model, route.boardId, route.pageId,
+                onPlay = { board -> nav.navigate(PrototypeRoute(route.fileId, board.pageID, board.id)) }, onBack = back)
+        }
+        composable<PrototypeRoute> { entry ->
+            val route = entry.toRoute<PrototypeRoute>()
+            val model = fileModel(nav, entry, route.fileId) ?: return@composable
+            PrototypePlayerScreen(model, route.pageId, route.boardId, onBack = back)
         }
     }
+}
+
+/** The file's model, kept by the file screen under [entry] (the nearest one of that file). */
+@Composable
+private fun fileModel(nav: NavHostController, entry: NavBackStackEntry, fileId: String): FileViewerModel? {
+    val owner = remember(entry) {
+        nav.currentBackStack.value.lastOrNull { candidate ->
+            candidate.destination.hasRoute<FileRoute>() && candidate.toRoute<FileRoute>().fileId == fileId
+        }
+    } ?: return null
+    return viewModel(owner, key = "file-$fileId") { FileViewerModel(fileId, "", null) }
 }

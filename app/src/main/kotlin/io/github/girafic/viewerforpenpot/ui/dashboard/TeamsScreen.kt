@@ -145,15 +145,18 @@ fun TeamsScreen(onTeam: (Team) -> Unit, onSettings: () -> Unit, onComments: () -
         title = stringResource(R.string.dashboard),
         subtitle = appState.accountSubtitle,
         largeTitle = true,
-        actions = {
-            PenpotIconButton(AppIcon.Add, stringResource(R.string.new_team), { creating = true })
-            Box(Modifier.padding(start = 4.dp, end = 12.dp)) {
+        // The account's avatar leads, as in the iOS app; it opens the settings.
+        leading = {
+            Box(Modifier.padding(start = 12.dp, end = 4.dp)) {
                 PenpotAvatar(
                     appState.profile?.photoId, appState.client?.baseURL?.toString()?.trimEnd('/'),
                     size = 36.dp, initials = appState.profile?.displayName ?: appState.lastEmail,
                     modifier = Modifier.clickable(onClick = onSettings),
                 )
             }
+        },
+        actions = {
+            PenpotIconButton(AppIcon.Add, stringResource(R.string.new_team), { creating = true })
         },
     ) { padding ->
         val error = model.error

@@ -24,6 +24,12 @@ data class RenderKey(
 
         /** For the board detail, sharp when zoomed in. */
         Detail(3200),
+
+        /**
+         * For the prototype player: by the board's width, as a phone screen fills it, so a
+         * long scrolling board stays sharp across the screen.
+         */
+        Prototype(1440),
     }
 
     val fileName: String get() = "${fileID}_${boardID}_${revision}_v${RENDER_VERSION}_${kind.name.lowercase()}.png"

@@ -183,8 +183,13 @@ class BoardRenderer(private val cache: BoardImageCache, private val sessionToken
         if (width <= 0 || height <= 0) return null
         // Pixels per canvas unit: the kind's long side, never past the bitmap budget.
         val longSide = key.kind.longSide.toDouble()
-        val budget = if (key.kind == RenderKey.Kind.Detail) 12_000_000.0 else 2_000_000.0
-        var scale = min(longSide / max(width, height), 4.0)
+        val budget = when (key.kind) {
+            RenderKey.Kind.Preview -> 2_000_000.0
+            RenderKey.Kind.Detail -> 12_000_000.0
+            RenderKey.Kind.Prototype -> 10_000_000.0
+        }
+        val across = if (key.kind == RenderKey.Kind.Prototype) width else max(width, height)
+        var scale = min(longSide / across, 4.0)
         scale = min(scale, sqrt(budget / (width * height)))
         scale = min(scale, 8192 / max(width, height))
         val pixelWidth = max(1, ceil(width * scale).toInt())

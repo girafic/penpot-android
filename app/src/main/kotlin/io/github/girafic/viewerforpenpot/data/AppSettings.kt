@@ -55,6 +55,20 @@ class AppSettings(context: Context) {
             prefs.edit().putString(KEY_COMMENT_MODE, value.mode.name).putBoolean(KEY_SHOW_RESOLVED, value.showResolved).apply()
         }
 
+    private var prototypeNavigationState by mutableStateOf(prefs.getBoolean(KEY_PROTOTYPE_NAVIGATION, true))
+
+    /**
+     * Whether the prototype player shows Penpot's pagination (previous, next, first board,
+     * the counter). Penpot hides it in full screen until the pointer comes near; touch has
+     * no pointer, so the player's menu switches it, everywhere.
+     */
+    var prototypeNavigation: Boolean
+        get() = prototypeNavigationState
+        set(value) {
+            prototypeNavigationState = value
+            prefs.edit().putBoolean(KEY_PROTOTYPE_NAVIGATION, value).apply()
+        }
+
     /**
      * The account language last saved in Profile (Penpot's code, empty for auto-detect):
      * Penpot never returns it, so the app remembers what it sent.
@@ -84,5 +98,6 @@ class AppSettings(context: Context) {
         const val KEY_ACCOUNT_LANGUAGE = "accountLanguage"
         const val KEY_COMMENT_MODE = "commentFilterMode"
         const val KEY_SHOW_RESOLVED = "showResolvedComments"
+        const val KEY_PROTOTYPE_NAVIGATION = "prototypeNavigation"
     }
 }

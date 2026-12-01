@@ -18,7 +18,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -49,6 +49,8 @@ fun PenpotScaffold(
     subtitle: String? = null,
     largeTitle: Boolean = false,
     onBack: (() -> Unit)? = null,
+    /** What sits at the leading edge instead of a back button (the dashboard's avatar). */
+    leading: (@Composable () -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit,
@@ -64,10 +66,13 @@ fun PenpotScaffold(
     val navigation: @Composable () -> Unit = {
         if (onBack != null) {
             PenpotIconButton(AppIcon.ChevronLeft, androidx.compose.ui.res.stringResource(io.github.girafic.viewerforpenpot.R.string.back), onBack)
+        } else {
+            leading?.invoke()
         }
     }
     val titleContent: @Composable () -> Unit = {
-        Column {
+        // A small title is centred, as iOS centres its inline titles; a large one leads.
+        Column(horizontalAlignment = if (largeTitle) Alignment.Start else Alignment.CenterHorizontally) {
             Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (subtitle != null) {
                 Text(subtitle, style = workSans(TextRole.Caption), color = colors.secondaryText, maxLines = 1)
@@ -83,7 +88,7 @@ fun PenpotScaffold(
                 LargeTopAppBar(titleContent, navigationIcon = navigation, actions = actions,
                     colors = barColors, scrollBehavior = scrollBehavior)
             } else {
-                TopAppBar(
+                CenterAlignedTopAppBar(
                     { CompositionLocalProvider(LocalTextStyle provides workSans(TextRole.Headline)) { titleContent() } },
                     navigationIcon = navigation, actions = actions, colors = barColors, scrollBehavior = scrollBehavior,
                 )
