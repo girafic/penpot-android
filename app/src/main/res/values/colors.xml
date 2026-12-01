@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Penpot color-background-primary, behind the first frame. -->
+    <color name="page">#FFFFFF</color>
+</resources>

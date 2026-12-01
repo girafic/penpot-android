@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings of the Android app that the iOS catalog doesn't have (Scripts/import-ios-strings.py
+     writes strings.xml). Translations go in values-<lang>/strings_android.xml. -->
+<resources>
+    <!-- The launcher label, like the iOS app's CFBundleDisplayName; the store name is
+         "Viewer for Penpot". -->
+    <string name="app_name" translatable="false">Viewer</string>
+    <string name="app_title" translatable="false">Viewer for Penpot</string>
+
+    <string name="back">Back</string>
+    <string name="no_connection_to_the_server">Can’t reach the server. Check your connection and the server address.</string>
+    <string name="choose_how_the_app_looks_system_follows_your_device">Choose how the app looks on this device. “System” follows your device’s setting.</string>
+</resources>

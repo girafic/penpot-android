@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app icon (iOS: Promo/icon-source/round5-gradient/icon-g2.svg): the eye drawn as a
+     vector path on the old icon's gradient. The 1024 artwork fills the 72dp visible part of
+     the 108dp adaptive canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1536" android:viewportHeight="1536">
+    <group android:translateX="256" android:translateY="256">
+        <path android:fillColor="#FF000000" android:fillType="evenOdd"
+            android:pathData="M212,540 C392,290 632,290 812,540 C632,790 392,790 212,540 Z M400,540a112,112 0 1,0 224,0a112,112 0 1,0 -224,0Z M466,540a46,46 0 1,0 92,0a46,46 0 1,0 -92,0Z" />
+        <path android:strokeColor="#FF000000" android:strokeWidth="14" android:strokeLineCap="round"
+            android:pathData="M316,352.5 L708,352.5" />
+        <path android:fillColor="#FF000000" android:pathData="M290,352.5a26,26 0 1,0 52,0a26,26 0 1,0 -52,0Z M682,352.5a26,26 0 1,0 52,0a26,26 0 1,0 -52,0Z" />
+        <path android:strokeColor="#FF000000" android:strokeWidth="12" android:pathData="M183,540a29,29 0 1,0 58,0a29,29 0 1,0 -58,0Z" />
+        <path android:strokeColor="#FF000000" android:strokeWidth="12" android:pathData="M783,540a29,29 0 1,0 58,0a29,29 0 1,0 -58,0Z" />
+        <path android:strokeColor="#FF000000" android:strokeWidth="12" android:pathData="M483,352.5a29,29 0 1,0 58,0a29,29 0 1,0 -58,0Z" />
+    </group>
+</vector>

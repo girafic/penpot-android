@@ -1,0 +1,129 @@
+# Viewer for Penpot (Android) — working notes for Claude
+
+The Android version of **Viewer for Penpot**, a native client for browsing, reviewing and
+commenting on Penpot design files. Goal: everything the iOS app does (decided 2026-12-01),
+in Kotlin with Jetpack Compose.
+
+## The iOS app is the reference
+
+`~/DEV/iOS/penpot-ios` (public: github.com/girafic/penpot-ios) is the finished
+app this one ports. **Before porting a feature, read its `CLAUDE.md`**: it records every
+Penpot API gotcha, renderer trap and design decision, each verified the hard way. Port the
+behavior faithfully, and port the matching iOS tests (`Tests/*.swift`) with it.
+
+## Name, identity, repo
+
+- Store name **"Viewer for Penpot"**, launcher label **"Viewer"**, application ID
+  `io.github.girafic.viewerforpenpot` (the iOS bundle ID; never `app.penpot.*`). Own icon
+  (the eye drawn as a vector path, see the iOS notes); Penpot's logo only where Penpot
+  shows it (the default team's avatar). "Penpot" is Kaleidos' trademark; the app is
+  unofficial.
+- Public repo (to be `girafic/penpot-android`, MIT). Commit only as
+  `girafic <1187276+girafic@users.noreply.github.com>` (repo-local config); never the
+  user's real name, email or domain in code, tests, docs or commits. No signing keys,
+  keystore passwords or demo-account credentials in the repo.
+- No links to Penpot's subscription, billing or pricing pages.
+
+## Modules
+
+- **`core`** — plain Kotlin on the JVM, no Android: the API client (`net/`), the models
+  (`model/`) and every port of the iOS app's logic that needs no screen (SVG writer,
+  Inspect CSS, prototype model, pins, links, tokens, search). Tested with JUnit 4 and
+  OkHttp's MockWebServer. Builds and tests without the Android SDK.
+- **`app`** — the Android app (Compose). Included only when an SDK is configured
+  (`ANDROID_HOME` or `sdk.dir` in `local.properties`), see `settings.gradle.kts`.
+
+Package root `io.github.girafic.viewerforpenpot` in both. In `app`:
+- `ViewerApp` (the `Application`): the shared `OkHttpClient` (its `SessionCookieJar`, a
+  50 MB HTTP cache, 120 s read timeout for `get-file`), `AppSettings`, `AccountStore`,
+  `AppState`, Coil's image loader on the same client (avatars and thumbnails need the
+  session).
+- `AppState`: the iOS `AppState` (phase, client, profile, accounts; bootstrap validates
+  with `get-teams`, never `get-profile`; switch, logout with or without local data).
+  Compose state, changed on the main thread.
+- `data/`: `SecretStore` (AES-GCM key in the Android Keystore: the iOS Keychain),
+  `AccountStore` (the iOS `SessionStore`), `SessionCookieJar` (only the active account's
+  `auth-token`; secure only over https), `AppSettings` (appearance; the language is the
+  per-app locale through AppCompat, so `MainActivity` is an `AppCompatActivity`).
+- `ui/`: `RootScreen` (phase → `AuthFlow` or `DashboardFlow`, keyed on the account),
+  `auth/`, `dashboard/` (navigation-compose with `@Serializable` routes), `components/`
+  (the design system), `theme/` (`PenpotColors`, `PenpotTheme`, Work Sans `TextRole`s),
+  `ErrorMessages.kt` (a `PenpotError` in words).
+
+Screens that load hold their state in a `ViewModel` (survives rotation), as Compose
+`mutableStateOf`.
+
+## Design system (`ui/components`): use these, don't hand-roll
+
+The iOS app's, verified against Penpot's CSS (see its CLAUDE.md for the evidence):
+`PenpotScaffold` (page color, top bar with optional subtitle), `PenpotCard` /
+`PenpotCardRow` / `PenpotCardDivider`, `PenpotField` (no border at rest, 1dp accent border
+on focus, label in the foreground color), `PenpotButton` (`ButtonRole` Primary, Secondary,
+Ghost, Link, Destructive; filled roles uppercase at display time), `PenpotSwitch`
+(Penpot's 30×18 switch ×1.2, not Material's), `PenpotSegmentedPicker`, `PenpotMenuPicker`,
+`PencilLoader` / `LoadingView` / `EmptyStateView` / `ErrorStateView`, `PenpotAvatar`,
+`PenpotIcon` with `AppIcon`. 8dp radius everywhere. **No Material icons**: every icon is
+Penpot's, from `Scripts/fetch-penpot-icons.py` (Penpot's SVGs → vector drawables, the iOS
+script's normalization) and `Scripts/penpot-icons-extra/`. `penpot_logo` only for the
+default team's avatar. The launcher icon is adaptive (`mipmap-anydpi`), drawn from the iOS
+icon's SVG (`Promo/icon-source/round5-gradient/icon-g2.svg`), with a monochrome layer.
+
+## Strings
+
+`Scripts/import-ios-strings.py` turns the iOS catalog into `values*/strings.xml` (34
+languages, plurals, `locales_config.xml`, `languages.xml`) and writes
+`Scripts/strings-index.tsv` (resource name → English text): look a string's name up
+there. Names are the English text in snake case, placeholders as `x`
+(`Saved %@ · %@` → `saved_x_x`). Never edit the generated files; re-run the script after
+the iOS catalog changes. Strings only Android needs go in `values/strings_android.xml`
+and need translating into the 34 languages too (Penpot's terminology, German "Sie").
+**Not yet translated:** `back`, `no_connection_to_the_server`,
+`choose_how_the_app_looks_system_follows_your_device`.
+
+## Conventions
+
+- JSON: `PenpotJson` (unknown keys ignored, no naming strategy: responses are camelCase
+  and hold maps keyed by UUIDs). Request params are kebab-case, built from maps
+  (`jsonOf`). Simple API types are `@Serializable` with nullable fields; page and shape
+  data are decoded by hand from `JsonObject` (`PenpotPage.decode`), defensively: one odd
+  field must never sink a whole file, as in the iOS app's `try?` per field.
+- `get-*` commands are GETs (params in the query); everything else is a POST, or 405.
+- Errors are `PenpotError`; their texts live in the app's resources, `ServerMessage`
+  says what a server body means.
+- Texts: the app's strings come from the iOS string catalog (34 languages, Penpot's own
+  terminology); casing for buttons at the display layer, never in the strings.
+
+## Build
+
+```bash
+export JAVA_HOME=/usr/local/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home
+./gradlew :core:test
+```
+
+```bash
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+./gradlew :app:installDebug
+```
+
+Gradle 9.9.3 (wrapper), Kotlin 2.4.21, AGP 9.5.3 (built-in Kotlin: no `kotlin-android`
+plugin), Compose BOM 2026.11.01, minSdk 28, targetSdk 37, compileSdk 37.2 (Compose 1.13
+needs Android 17's minor release 37.1 or later; AGP fetches the platform). Google Play
+requires API 36 or later for new apps since 2026-08-31. Android Studio 2026.2 with the
+SDK in `~/Library/Android/sdk` (`local.properties`, not committed).
+
+Emulator: AVD `Medium_Phone_API_37.0` (arm64). The local Penpot devenv
+(`http://localhost:3450`, demo login on) is reached with
+`adb reverse tcp:3450 tcp:3450` and the "Dev :3450" preset (`localhost`, as on iOS). Not
+via `10.0.2.2:3450`: on this Mac something else (a Caddy) answers there with an empty
+body. Plain http to self-hosted servers is allowed by `network_security_config.xml`.
+
+## Progress (port from iOS)
+
+Done: `core` client, models, errors, auth API, accounts; design system, icons, strings,
+launcher icon; login, registration, recovery, account switch on the login form; the
+dashboard's team list; a team's projects (bare).
+Next: the rest of the dashboard (`TeamDashboardView`, project files, file cards with
+thumbnails, recent files, libraries, search, comments inbox, settings), then the file
+viewer (grid, outline cache, the SVG renderer, board detail, canvas, player, Inspect,
+comments), offline, Penpot links (deep links, "Share → Viewer" as an intent filter),
+external display.

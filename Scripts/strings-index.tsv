@@ -1,0 +1,542 @@
+a_new_photo_may_take_a_moment_to_appear_elsewhere_in_the_app	string	A new photo may take a moment to appear elsewhere in the app.
+a_zip_archive_with_a_file_for_each_board	string	A ZIP archive with a file for each board.
+about	string	About
+access_tokens	string	Access Tokens
+account	string	Account
+account_language	string	Account language
+account_language_changes_the_penpot_website_and_the_emails	string	Account language changes the Penpot website and the emails Penpot sends you — not this app’s language. Penpot doesn’t report your current language to apps, so name and language are saved together.
+account_options	string	Account options
+add_account	string	Add Account
+add_an_account_on_this_server_to_open_the_link_here_or_open	string	Add an account on this server to open the link here, or open it in the browser.
+add_as_shared_library	string	Add as Shared Library
+add_to_project	string	Add to project
+admin	string	Admin
+all	string	All
+all_comments	string	All comments
+all_projects	string	All projects
+all_users	string	All users
+already_installed_skipped	string	Already installed — skipped.
+already_members	string	Already Members
+also_in_this_file	string	Also in this file
+an_account_with_this_email_already_exists	string	An account with this email already exists.
+anyone_with_the_link_can_view_this_file	string	Anyone with the link can view this file.
+app	string	App
+app_language	string	App Language
+appearance	string	Appearance
+application	string	Application
+assets	string	Assets
+at_least_8_characters	string	At least 8 characters.
+at_least_x_characters	string	At least %@ characters.
+at_least_x_characters_2	string	At least %lld characters.
+auto_detect	string	Auto-detect
+autosaved_versions	string	Autosaved versions
+available_offline	string	Available Offline
+background_blur	string	Background blur
+blur	string	Blur
+board	string	Board
+boards	string	Boards
+boolean_groups	string	Boolean groups
+build	string	Build
+cache_cleared	string	Cache cleared.
+can_comment	string	Can comment
+can_inspect_code	string	Can inspect code
+cancel	string	Cancel
+canvas	string	Canvas
+capitalize	string	Capitalize
+change_email	string	Change Email
+change_in_system_settings	string	Change in System Settings
+change_password	string	Change Password
+change_password_2	string	Change password
+change_photo	string	Change Photo
+change_role	string	Change Role
+check_your_email	string	Check your email
+check_your_inbox	string	Check your inbox
+choose_how_the_app_looks_on_this_device_system_follows_your	string	Choose how the app looks on this device. “System” follows your iPhone’s appearance setting.
+circle	string	Circle
+clear	string	Clear
+clear_image_cache	string	Clear image cache
+close	string	Close
+code	string	Code
+collapse	string	Collapse
+collapsed	string	Collapsed
+color	string	Color
+colors	string	Colors
+comment	string	Comment
+comment_actions	string	Comment actions
+comments	string	Comments
+comments_in_this_file	string	Comments in this file
+comments_versions_and_sharing_need_a_connection	string	Comments, versions and sharing need a connection.
+component	string	Component
+components	string	Components
+confirm_new_password	string	Confirm new password
+connected_libraries	string	Connected libraries
+connected_server	string	Connected server
+connecting	string	Connecting…
+contents	string	Contents
+continue_text	string	Continue
+copied_to_clipboard	string	Copied to clipboard
+copy_link	string	Copy link
+copy_this_token_now_for_security_penpot_won_t_show_it_again	string	Copy this token now — for security, Penpot won’t show it again.
+copy_to_clipboard	string	Copy to clipboard
+could_not_read_the_server_response_x	string	Could not read the server response: %@
+couldn_t_add_template	string	Couldn’t add template
+couldn_t_leave_team	string	Couldn’t leave team
+couldn_t_load_the_canvas	string	Couldn't load the canvas.
+couldn_t_load_the_presentation	string	Couldn't load the presentation.
+couldn_t_move	string	Couldn’t move
+couldn_t_read_that_image	string	Couldn’t read that image.
+couldn_t_update_pin	string	Couldn’t update pin
+create	string	Create
+create_a_personal_access_token_to_use_the_penpot_api	string	Create a personal access token to use the Penpot API.
+create_account	string	Create account
+create_token	string	Create Token
+create_token_2	string	Create token
+create_your_account	string	Create your account
+current	string	Current
+current_password	string	Current password
+dark	string	Dark
+dashboard	string	Dashboard
+delete	string	Delete
+delete_account	string	Delete Account
+delete_file	string	Delete File
+delete_font_family	string	Delete Font Family
+delete_forever	string	Delete Forever
+delete_invitation	string	Delete Invitation
+delete_link	string	Delete link
+delete_project	string	Delete Project
+delete_team	string	Delete Team
+delete_this_comment	string	Delete this comment?
+delete_this_thread_and_all_of_its_comments	string	Delete this thread and all of its comments?
+delete_thread	string	Delete Thread
+delete_variant	string	Delete Variant
+delete_version	string	Delete version
+deleted_files_can_be_restored_here_for_a_limited_time	string	Deleted files can be restored here for a limited time.
+deselect_all	string	Deselect All
+details	string	Details
+display_name	string	Display name
+done	string	Done
+download_files	string	Download files
+download_font_family	string	Download Font Family
+download_penpot_file_penpot	string	Download Penpot file (.penpot)
+drafts	string	Drafts
+drop_shadow	string	Drop shadow
+duplicate	string	Duplicate
+e_g_ci_pipeline	string	e.g. CI pipeline
+edit	string	Edit
+edit_comment	string	Edit Comment
+edit_comment_2	string	Edit comment…
+editor	string	Editor
+ellipses	string	Ellipses
+email	string	Email
+email_addresses	string	Email addresses
+email_changed	string	Email changed
+embed_library_assets_in_the_file	string	Embed library assets in the file
+enter_a_name_for_the_new_file	string	Enter a name for the new file.
+enter_a_name_for_the_new_project	string	Enter a name for the new project.
+enter_a_name_for_the_new_team	string	Enter a name for the new team.
+enter_x_to_enable_deletion	string	Enter %@ to enable deletion.
+error	string	Error
+everyone_on_this_list_is_already_a_member	string	Everyone on this list is already a member.
+expand	string	Expand
+expanded	string	Expanded
+expiration	string	Expiration
+expired	string	Expired
+expires_x	string	Expires %@
+export	string	Export
+export_board	string	Export board
+export_board_2	string	Export board…
+export_boards	string	Export boards
+export_file_libraries	string	Export file + libraries
+file_busy	string	File busy
+file_info	string	File info
+file_info_unavailable	string	File info unavailable
+file_is_empty	string	File is empty
+file_name	string	File name
+files_using_this_library	string	Files using this library
+files_with_linked_libraries_will_be_included_in_the_export	string	Files with linked libraries will be included in the export, maintaining their linkage.
+fill	string	Fill
+fill_scale_to_fill	string	Fill - Scale to fill
+filter_comments	string	Filter comments
+filter_results	string	Filter results
+find_files_across_this_team_s_projects_and_drafts	string	Find files across this team's projects and drafts.
+fit_scale_down_to_fit	string	Fit - Scale down to fit
+flow_starts	string	Flow starts
+fonts	string	Fonts
+fonts_uploaded_to_this_team_will_appear_here	string	Fonts uploaded to this team will appear here.
+fonts_you_upload_will_appear_here	string	Fonts you upload will appear here.
+forgot_password	string	Forgot password?
+format	string	Format
+full_name	string	Full name
+full_screen	string	Full screen
+full_screen_within_safe_area	string	Full screen within safe area
+get_link	string	Get link
+go_to_the_first_board	string	Go to the first board
+graphics	string	Graphics
+group	string	Group
+groups	string	Groups
+help_documentation	string	Help & Documentation
+i_accept_the_terms_of_service_and_privacy_policy	string	I accept the Terms of Service and Privacy Policy.
+i_already_have_a_link	string	I already have a link
+i_clicked_the_link_log_in	string	I clicked the link — log in
+if_an_account_exists_for_x_we_ve_emailed_instructions_the	string	If an account exists for %@, we've emailed instructions. The link is valid for 15 minutes.
+image	string	Image
+images	string	Images
+import_penpot_file	string	Import .penpot file…
+importing	string	Importing…
+inactive	string	Inactive
+info	string	Info
+inner_shadow	string	Inner shadow
+inspect	string	Inspect
+invalid_email_address_x	string	Invalid email address: %@
+invalid_server_url	string	Invalid server URL.
+invite_members	string	Invite Members
+language	string	Language
+last_modified	string	Last modified
+layer_blur	string	Layer blur
+layers	string	Layers
+layers_by_type	string	Layers by type
+leave	string	Leave
+leave_team	string	Leave Team
+libraries	string	Libraries
+light	string	Light
+linear_gradient	string	Linear gradient
+link	string	Link
+link_copied	string	Link copied
+link_matching_libraries_on_import	string	Link matching libraries on import
+linked_library_assets_won_t_be_included_in_the_file	string	Linked library assets won’t be included in the file.
+loading	string	Loading…
+loading_comments	string	Loading comments…
+loading_deleted_files	string	Loading deleted files…
+loading_file	string	Loading file…
+loading_files	string	Loading files…
+loading_fonts	string	Loading fonts…
+loading_libraries	string	Loading libraries…
+loading_members	string	Loading members…
+loading_notifications	string	Loading notifications…
+loading_projects	string	Loading projects…
+loading_teams	string	Loading teams…
+loading_templates	string	Loading templates…
+loading_tokens	string	Loading tokens…
+loading_x	string	Loading %@…
+locked_version	string	Locked version
+log_in	string	Log In
+log_in_as_demo_user	string	Log in as demo user
+log_in_instead	string	Log in instead
+log_out	string	Log Out
+log_out_of_this_account	string	Log out of this account?
+lower_case	string	Lower Case
+make_available_offline	string	Make Available Offline
+mark_all_read	string	Mark All Read
+mask	string	Mask
+members	string	Members
+mention_a_team_member	string	Mention a team member
+mentions	string	Mentions
+move_to_project	string	Move to Project
+move_to_team	string	Move to Team
+n_180_days	string	180 days
+n_30_days	string	30 days
+n_60_days	string	60 days
+n_90_days	string	90 days
+name	string	Name
+navigation_buttons	string	Navigation buttons
+never	string	Never
+never_expires	string	Never expires
+new_comment	string	New Comment
+new_comments_on_your_team_s_files_show_up_here	string	New comments on your team's files show up here.
+new_email	string	New email
+new_file	string	New File
+new_password	string	New password
+new_project	string	New Project
+new_team	string	New Team
+new_token	string	New Token
+next	string	Next
+no_access_tokens	string	No access tokens
+no_account_on_x	string	No account on %@
+no_assets	string	No assets
+no_boards_on_this_page	string	No boards on this page
+no_comments_match_the_filters	string	No comments match the filters
+no_connection_this_is_the_copy_saved_x	string	No connection. This is the copy saved %@.
+no_connection_this_is_the_file_as_it_was_last_loaded	string	No connection. This is the file as it was last loaded.
+no_deleted_items	string	No deleted items
+no_destinations_available	string	No destinations available
+no_files	string	No files
+no_fonts	string	No fonts
+no_matches_found_for_x	string	No matches found for “%@”
+no_offline_files	string	No offline files
+no_pending_invitations	string	No pending invitations
+no_projects	string	No projects
+no_results	string	No results
+no_share_links_yet	string	No share links yet.
+no_shared_libraries	string	No shared libraries
+no_teams	string	No teams
+no_templates	string	No templates
+no_unread_comments	string	No unread comments
+no_versions_have_been_saved_for_this_file	string	No versions have been saved for this file.
+none	string	None
+not_a_supported_font_file	string	Not a supported font file.
+not_inside_a_board_open_the_canvas_to_view_them	string	Not inside a board — open the canvas to view them.
+not_saved_completely_saving_continues_when_there_is_a	string	Not saved completely. Saving continues when there is a connection.
+not_verified_yet_click_the_link_in_the_email_first	string	Not verified yet — click the link in the email first.
+notifications	string	Notifications
+offline	string	Offline
+ok	string	OK
+one_pdf_with_a_page_for_each_board	string	One PDF with a page for each board.
+only_mine	string	Only mine
+only_shared_libraries	string	Only shared libraries
+only_team_members	string	Only team members
+only_yours	string	Only yours
+open	string	Open
+open_canvas	string	Open canvas
+open_in_browser	string	Open in Browser
+open_in_penpot_s_view_mode	string	Open in Penpot’s view mode
+open_link	string	Open Link
+open_live_canvas	string	Open live canvas
+open_the_website	string	Open the website
+opens_the_live_canvas	string	Opens the live canvas
+opens_without_a_connection_prototypes_and_inspect_included	string	Opens without a connection, prototypes and Inspect included.
+options	string	Options
+organizations_that_will_be_deleted	string	Organizations that will be deleted
+other_boards	string	Other boards
+other_pages	string	Other pages
+owner	string	Owner
+page	string	Page
+pages	string	Pages
+password	string	Password
+password_changed	string	Password changed
+password_changed_log_in_with_your_new_password	string	Password changed — log in with your new password.
+passwords_don_t_match	string	Passwords don't match.
+paste_a_link_from_penpot_to_a_file_a_board_a_comment_or_a	string	Paste a link from Penpot to a file, a board, a comment or a team.
+paste_the_link_from_the_email	string	Paste the link from the email
+path	string	Path
+paths	string	Paths
+pending_invitations	string	Pending Invitations
+penpot	string	Penpot
+penpot_can_t_start_yet_this_instance_needs_a_setup_step	string	Penpot can't start yet. This instance needs a setup step that comes with the latest version.
+penpot_is_temporarily_unavailable_due_to_a_system_issue	string	Penpot is temporarily unavailable due to a system issue. Please try again shortly.
+penpot_server	string	Penpot server
+penpot_will_email_a_confirmation_link_to_the_new_address	string	Penpot will email a confirmation link to the new address. The change takes effect once you open that link.
+personal_projects	string	Personal Projects
+pin	string	Pin
+pin_as_version	string	Pin as version
+pinned_projects	string	Pinned Projects
+pinned_projects_will_appear_here	string	Pinned projects will appear here
+play_prototype	string	Play prototype
+post	string	Post
+preparing_download	string	Preparing download…
+previous	string	Previous
+privacy_policy	string	Privacy Policy
+profile	string	Profile
+project	string	Project
+project_name	string	Project name
+projects	string	Projects
+prototype_options	string	Prototype options
+radial_gradient	string	Radial gradient
+recent_files	string	Recent Files
+recently_deleted	string	Recently Deleted
+recently_searched	string	Recently searched
+recovery_link	string	Recovery link
+rectangle	string	Rectangle
+rectangles	string	Rectangles
+register_on_the_website	string	Register on the website
+remove	string	Remove
+remove_member	string	Remove Member
+remove_offline_copy	string	Remove Offline Copy
+removes_downloaded_thumbnails_and_avatars_from_this_device	string	Removes downloaded thumbnails and avatars from this device. They re-download when needed.
+rename	string	Rename
+rename_file	string	Rename File
+rename_font_family	string	Rename Font Family
+rename_project	string	Rename Project
+rename_team	string	Rename Team
+rename_version	string	Rename version
+reopen	string	Reopen
+repeat_password	string	Repeat password
+reply	string	Reply…
+request_change	string	Request Change
+request_failed_with_status_x	string	Request failed with status %lld.
+request_failed_x_x	string	Request failed (%lld): %@
+resend_available_in	string	Resend available in
+resend_email	string	Resend email
+resend_invitation	string	Resend Invitation
+reset_filters	string	Reset filters
+reset_to_default	string	Reset to Default
+reset_your_password	string	Reset your password
+resolve	string	Resolve
+resolved	string	Resolved
+restore	string	Restore
+restore_this_version	string	Restore this version?
+retry	string	Retry
+revision	string	Revision
+role	string	Role
+save	string	Save
+save_version	string	Save version
+saved	string	Saved
+saved_x_x	string	Saved %@ · %@
+saves_the_current_state_of_the_file_as_a_named_version	string	Saves the current state of the file as a named version.
+saving	string	Saving…
+saving_x_x	string	Saving… %lld / %lld
+scale	string	Scale
+search	string	Search…
+search_files	string	Search files
+searching	string	Searching…
+searching_for_x	string	Searching for “%@”…
+select	string	Select
+select_a_shape_board_or_group_to_inspect_their_properties	string	Select a shape, board or group to inspect their properties and code
+select_all	string	Select All
+select_color_space	string	Select color space
+select_new_owner	string	Select New Owner
+send	string	Send
+send_recovery_email	string	Send recovery email
+separate_multiple_addresses_with_commas	string	Separate multiple addresses with commas.
+set	string	Set
+sets_this_app_s_language_applied_instantly_to_change_the	string	Sets this app’s language, applied instantly. To change the Penpot website and email language, use Profile › Account language.
+settings	string	Settings
+shadow	string	Shadow
+share	string	Share
+share_links	string	Share links
+shared_libraries_for_this_team_will_appear_here	string	Shared libraries for this team will appear here.
+shared_library	string	Shared Library
+show_all	string	Show All
+show_on_external_display	string	Show on external display
+show_resolved_comments	string	Show resolved comments
+sign_up	string	Sign Up
+signed_out	string	Signed out
+size_and_position	string	Size and position
+something_went_wrong	string	Something went wrong
+sources	string	Sources
+strikethrough	string	Strikethrough
+stroke	string	Stroke
+subscribe_to_penpot_news	string	Subscribe to Penpot news
+svgs	string	SVGs
+switch_account	string	Switch Account
+switch_page_current_x	string	Switch page, current %@
+system	string	System
+tap_the_board_to_place_a_comment	string	Tap the board to place a comment
+tap_the_canvas_to_place_a_comment	string	Tap the canvas to place a comment
+team_invitations	string	Team invitations
+team_name	string	Team name
+teams	string	Teams
+template_added	string	Template added
+templates	string	Templates
+terms_of_service	string	Terms of Service
+text	string	Text
+texts	string	Texts
+that_doesn_t_look_like_a_penpot_link_copy_the_entire_link	string	That doesn't look like a Penpot link — copy the entire link from the email.
+that_link_isn_t_valid_make_sure_you_copied_the_entire_link	string	That link isn't valid — make sure you copied the entire link from the email.
+the_file_s_current_content_will_be_replaced_by_this_version	string	The file's current content will be replaced by this version. Penpot saves an automatic backup of the current state first, so you can restore it from this list.
+the_file_was_modified_while_restoring_try_again	string	The file was modified while restoring. Try again.
+the_invitation_to_x_will_be_deleted	string	The invitation to “%@” will be deleted.
+the_link_expired_resend_the_email	string	The link expired — resend the email.
+the_link_will_stop_working_for_everyone	string	The link will stop working for everyone.
+the_password_can_t_be_your_email_address	string	The password can't be your email address.
+the_passwords_don_t_match	string	The passwords don’t match.
+the_server_blocked_this_request_403	string	The server blocked this request (403).
+the_server_blocked_this_request_please_try_again_or_use_the	string	The server blocked this request. Please try again or use the website.
+the_server_returned_an_unexpected_response	string	The server returned an unexpected response.
+the_team_s_font_limit_has_been_reached	string	The team's font limit has been reached.
+the_upload_was_interrupted_please_try_again	string	The upload was interrupted — please try again.
+the_version_x_will_be_deleted	string	The version “%@” will be deleted.
+theme	string	Theme
+themes	string	Themes
+this_board	string	This board
+this_can_t_be_undone_your_account_subscription_and	string	This can’t be undone. Your account, subscription and organizations will be deleted immediately, and you’ll lose access to your projects and files.
+this_email_address_can_t_receive_our_messages	string	This email address can't receive our messages.
+this_email_domain_is_not_allowed_on_this_server	string	This email domain is not allowed on this server.
+this_file_has_no_boards_or_objects_yet_use_penpot_on_your	string	This file has no boards or objects yet. Use Penpot on your computer to add content.
+this_file_is_not_a_valid_penpot_export	string	This file is not a valid .penpot export.
+this_file_is_too_large_to_present_on_this_device_you_can	string	This file is too large to present on this device. You can still open its boards one by one.
+this_font_file_is_larger_than_30_mb	string	This font file is larger than 30 MB.
+this_isn_t_a_link_to_penpot	string	This isn’t a link to Penpot.
+this_link_has_expired_they_last_15_minutes_request_a_new_one	string	This link has expired (they last 15 minutes). Request a new one.
+this_page	string	This page
+this_page_needs_more_memory_than_ios_allows_for_the_canvas	string	This page needs more memory than iOS allows for the canvas. Try a smaller page.
+this_password_is_too_common_please_choose_a_different_one	string	This password is too common. Please choose a different one.
+this_penpot_server_doesn_t_support_file_statistics_requires	string	This Penpot server doesn't support file statistics (requires Penpot 2.17 or later).
+this_penpot_server_doesn_t_support_version_history_requires	string	This Penpot server doesn't support version history (requires Penpot 2.4 or later).
+this_permanently_deletes_your_penpot_account_and_all_data	string	This permanently deletes your Penpot account and all data in it. This can’t be undone.
+this_project_has_no_files_yet	string	This project has no files yet.
+this_server_does_not_allow_new_registrations	string	This server does not allow new registrations.
+this_server_doesn_t_support_in_app_registration	string	This server doesn't support in-app registration.
+this_server_has_no_export_service_board_export_is	string	This server has no export service. Board export is unavailable here.
+this_server_offers_no_built_in_templates	string	This server offers no built-in templates.
+this_share_link_no_longer_works	string	This share link no longer works.
+this_team_has_no_projects_yet	string	This team has no projects yet.
+thread_actions	string	Thread actions
+tokens	string	Tokens
+tokens_grant_full_api_access_to_your_account_delete_any_you	string	Tokens grant full API access to your account. Delete any you no longer use.
+too_many_failed_attempts_your_account_has_been_locked_for_x	plurals	Too many failed attempts. Your account has been locked for %lld minutes. Please try again later.
+touch_and_hold_a_file_and_choose_make_available_offline_it	string	Touch and hold a file and choose Make Available Offline. It then opens without a connection, prototypes and Inspect included.
+touch_and_hold_a_pin_to_move_it	string	Touch and hold a pin to move it
+touch_and_hold_the_prototype_to_point_at_it_on_the_external	string	Touch and hold the prototype to point at it on the external display.
+touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full	string	Touch and hold with two fingers for 2 seconds to leave full screen.
+transfer	string	Transfer
+transfer_ownership	string	Transfer Ownership
+treat_assets_as_basic_objects	string	Treat assets as basic objects
+try_a_different_search_term	string	Try a different search term.
+try_again	string	Try Again
+type_your_email_to_confirm	string	Type your email to confirm
+typographies	string	Typographies
+typography	string	Typography
+underline	string	Underline
+unknown	string	Unknown
+unpin	string	Unpin
+unpublish	string	Unpublish
+unpublish_library	string	Unpublish Library
+upload_fonts	string	Upload fonts
+uploading	string	Uploading
+uploading_fonts_requires_penpot_2_17_or_newer	string	Uploading fonts requires Penpot 2.17 or newer.
+upper_case	string	Upper Case
+use_at_least_8_characters_including_an_uppercase_letter_a	string	Use at least 8 characters, including an uppercase letter, a lowercase letter, a number and a special character.
+use_at_least_x_characters	string	Use at least %lld characters.
+uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it	string	Uses Penpot’s new render engine (Beta) for the canvas view. It can improve performance but may be unstable on iOS — if the canvas fails while zooming, turn this off.
+verify	string	Verify
+verify_your_email_address_first_check_your_inbox_for_the	string	Verify your email address first — check your inbox for the registration email.
+version	string	Version
+version_history	string	Version history
+version_history_unavailable	string	Version history unavailable
+versions	string	Versions
+view_as_grid	string	View as Grid
+view_as_list	string	View as List
+viewer	string	Viewer
+we_can_t_send_email_to_this_address_contact_your_server	string	We can't send email to this address. Contact your server admin.
+we_sent_a_confirmation_link_to_x_open_it_to_finish_changing	string	We sent a confirmation link to %@. Open it to finish changing your email.
+we_sent_a_verification_link_to_x	string	We sent a verification link to %@.
+webgl_rendering	string	WebGL rendering
+webgl_rendering_needed_more_memory_than_this_device_allows	string	WebGL rendering needed more memory than this device allows, so the canvas switched to standard rendering.
+what_do_you_want_to_do_with_linked_libraries	string	What do you want to do with linked libraries?
+when_imported_you_ll_be_able_to_link_existing_libraries	string	When imported, you’ll be able to link existing libraries with matching names.
+will_be_permanently_deleted_x	string	Will be permanently deleted %@
+write_a_comment	string	Write a comment…
+x	string	#%@
+x_2	string	%@
+x_3	string	“%@”
+x_and_all_its_variants_will_be_removed	string	“%@” and all its variants will be removed.
+x_and_all_of_its_projects_and_files_will_be_deleted	string	“%@” and all of its projects and files will be deleted.
+x_boards	plurals	%lld boards
+x_comments	plurals	%lld comments
+x_couldn_t_be_processed_by_the_server	string	“%@” couldn't be processed by the server.
+x_is_larger_than_30_mb	string	“%@” is larger than 30 MB.
+x_is_not_a_supported_font_format	string	“%@” is not a supported font format.
+x_members	plurals	%lld members
+x_new	string	%@ new
+x_new_2	string	%lld new
+x_objects_on_the_canvas	plurals	%lld objects on the canvas
+x_teams	plurals	%lld teams
+x_was_imported_open_the_project_to_view_it	string	“%@” was imported. Open the project to view it.
+x_will_be_moved_to_the_trash	string	“%@” will be moved to the trash.
+x_will_be_permanently_deleted_this_cannot_be_undone	string	“%@” will be permanently deleted. This cannot be undone.
+x_will_be_removed	string	“%@” will be removed.
+x_will_be_removed_from_the_team	string	“%@” will be removed from the team.
+x_will_become_the_owner_of_this_team_you_will_become_an	string	“%@” will become the owner of this team. You will become an admin.
+x_will_stop_being_a_shared_library	string	“%@” will stop being a shared library.
+you	string	(You)
+you_can_invite_up_to_25_people_at_once	string	You can invite up to 25 people at once.
+you_don_t_have_permission_to_upload_fonts_to_this_team	string	You don't have permission to upload fonts to this team.
+you_own_one_or_more_teams_with_other_members_transfer	string	You own one or more teams with other members. Transfer ownership or remove those members in Penpot, then try again.
+you_will_lose_access_to_x	string	You will lose access to “%@”.
+your_email_is_now_x	string	Your email is now %@.
+your_file_will_be_exported_with_library_asset_merged_into	string	Your file will be exported with library asset merged into the local library.
+your_password_can_t_be_the_same_as_your_email	string	Your password can’t be the same as your email.
+your_password_has_been_updated	string	Your password has been updated.
+your_profile_has_been_updated	string	Your profile has been updated.
+your_session_has_expired_please_log_in_again	string	Your session has expired. Please log in again.
+your_session_has_expired_please_sign_in_again	string	Your session has expired. Please sign in again.

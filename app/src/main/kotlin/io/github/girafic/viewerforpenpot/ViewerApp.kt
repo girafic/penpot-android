@@ -1,0 +1,79 @@
+package io.github.girafic.viewerforpenpot
+
+import android.app.Application
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import io.github.girafic.viewerforpenpot.data.AccountStore
+import io.github.girafic.viewerforpenpot.data.AppSettings
+import io.github.girafic.viewerforpenpot.data.SecretStore
+import io.github.girafic.viewerforpenpot.data.SessionCookieJar
+import kotlinx.coroutines.MainScope
+import okhttp3.Cache
+import okhttp3.OkHttpClient
+import java.io.File
+import java.util.concurrent.TimeUnit
+
+/** The app's long-lived objects, made once per process. */
+class ViewerApp : Application(), SingletonImageLoader.Factory {
+    lateinit var cookies: SessionCookieJar
+        private set
+    lateinit var http: OkHttpClient
+        private set
+    lateinit var settings: AppSettings
+        private set
+    lateinit var accounts: AccountStore
+        private set
+    lateinit var appState: AppState
+        private set
+
+    val scope = MainScope()
+
+    override fun onCreate() {
+        super.onCreate()
+        instance = this
+        cookies = SessionCookieJar()
+        http = OkHttpClient.Builder()
+            .cookieJar(cookies)
+            .cache(Cache(File(cacheDir, "http"), 50L * 1024 * 1024))
+            .connectTimeout(20, TimeUnit.SECONDS)
+            // `get-file` of a design system takes up to a minute.
+            .readTimeout(120, TimeUnit.SECONDS)
+            .build()
+        settings = AppSettings(this)
+        accounts = AccountStore(this, SecretStore(this))
+        appState = AppState(
+            store = accounts,
+            cookies = cookies,
+            http = http,
+            clientHeader = "penpot-android/${BuildConfig.VERSION_NAME}",
+            scope = scope,
+            deleteLocalData = ::deleteLocalData,
+        )
+    }
+
+    /** Images (avatars, thumbnails, media) go through the app's client, with its session. */
+    override fun newImageLoader(context: android.content.Context): ImageLoader =
+        ImageLoader.Builder(context)
+            .components { add(OkHttpNetworkFetcherFactory(callFactory = { http })) }
+            .build()
+
+    /**
+     * Everything kept about the accounts besides their sessions: the caches are shared by
+     * every account, so they all go. The server address and last email stay for the form.
+     */
+    private fun deleteLocalData() {
+        runCatching { http.cache?.evictAll() }
+        SingletonImageLoader.get(this).let { loader ->
+            loader.memoryCache?.clear()
+            loader.diskCache?.clear()
+        }
+        android.webkit.CookieManager.getInstance().removeAllCookies(null)
+        android.webkit.WebStorage.getInstance().deleteAllData()
+    }
+
+    companion object {
+        lateinit var instance: ViewerApp
+            private set
+    }
+}
