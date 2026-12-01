@@ -3,6 +3,16 @@ package io.github.girafic.viewerforpenpot.ui.dashboard
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.github.girafic.viewerforpenpot.ui.settings.AboutScreen
+import io.github.girafic.viewerforpenpot.ui.settings.AccessTokensScreen
+import io.github.girafic.viewerforpenpot.ui.settings.AppearanceScreen
+import io.github.girafic.viewerforpenpot.ui.settings.ChangeEmailScreen
+import io.github.girafic.viewerforpenpot.ui.settings.DeleteAccountScreen
+import io.github.girafic.viewerforpenpot.ui.settings.NotificationsScreen
+import io.github.girafic.viewerforpenpot.ui.settings.PasswordScreen
+import io.github.girafic.viewerforpenpot.ui.settings.ProfileScreen
+import io.github.girafic.viewerforpenpot.ui.settings.SettingsPage
+import io.github.girafic.viewerforpenpot.ui.settings.SettingsScreen
 import io.github.girafic.viewerforpenpot.ui.viewer.BoardDetailScreen
 import io.github.girafic.viewerforpenpot.ui.viewer.FileViewerModel
 import io.github.girafic.viewerforpenpot.ui.viewer.FileViewerScreen
@@ -44,6 +54,12 @@ data class TemplatesRoute(val teamId: String)
 data class FileRoute(val fileId: String, val name: String, val projectId: String?, val teamId: String?)
 
 @Serializable
+object SettingsRoute
+
+@Serializable
+data class SettingsPageRoute(val page: String)
+
+@Serializable
 data class BoardRoute(val fileId: String, val pageId: String, val boardId: String)
 
 fun NavController.openFile(file: FileListItem) =
@@ -59,7 +75,10 @@ fun DashboardFlow() {
     val back: () -> Unit = { nav.popBackStack() }
     NavHost(nav, startDestination = TeamsRoute) {
         composable<TeamsRoute> {
-            TeamsScreen(onTeam = { team -> nav.navigate(TeamRoute(team.id, team.name, team.isDefault == true)) })
+            TeamsScreen(
+                onTeam = { team -> nav.navigate(TeamRoute(team.id, team.name, team.isDefault == true)) },
+                onSettings = { nav.navigate(SettingsRoute) },
+            )
         }
         composable<TeamRoute> { entry ->
             val route = entry.toRoute<TeamRoute>()
@@ -93,6 +112,22 @@ fun DashboardFlow() {
         }
         composable<TemplatesRoute> { entry ->
             TemplatesScreen(entry.toRoute<TemplatesRoute>().teamId, onBack = back)
+        }
+        composable<SettingsRoute> {
+            SettingsScreen(onOpen = { nav.navigate(SettingsPageRoute(it.name)) }, onBack = back)
+        }
+        composable<SettingsPageRoute> { entry ->
+            val open: (SettingsPage) -> Unit = { nav.navigate(SettingsPageRoute(it.name)) }
+            when (SettingsPage.valueOf(entry.toRoute<SettingsPageRoute>().page)) {
+                SettingsPage.Profile -> ProfileScreen(open, back)
+                SettingsPage.Password -> PasswordScreen(back)
+                SettingsPage.Notifications -> NotificationsScreen(back)
+                SettingsPage.AccessTokens -> AccessTokensScreen(back)
+                SettingsPage.Appearance -> AppearanceScreen(back)
+                SettingsPage.About -> AboutScreen(back)
+                SettingsPage.ChangeEmail -> ChangeEmailScreen(back)
+                SettingsPage.DeleteAccount -> DeleteAccountScreen(back)
+            }
         }
         composable<FileRoute> { entry ->
             val route = entry.toRoute<FileRoute>()

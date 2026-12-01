@@ -8,6 +8,21 @@ import androidx.compose.ui.window.DialogProperties
 import io.github.girafic.viewerforpenpot.ui.theme.Penpot
 import io.github.girafic.viewerforpenpot.ui.theme.PenpotTheme
 
+/** A screen-filling dialog in the app's theme, for screens that bring their own bar. */
+@Composable
+fun FullScreenDialog(onDismiss: () -> Unit, dismissible: Boolean = true, content: @Composable () -> Unit) {
+    val dark = Penpot.colors.isDark
+    Dialog(
+        onDismissRequest = { if (dismissible) onDismiss() },
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false, decorFitsSystemWindows = false,
+            dismissOnBackPress = dismissible, dismissOnClickOutside = false,
+        ),
+    ) {
+        PenpotTheme(dark = dark, content = content)
+    }
+}
+
 /**
  * A screen over the current one with its own bar and a way back (the iOS app's sheets):
  * a full-screen dialog in Penpot's page color. [dismissible] false while it is busy.
@@ -21,22 +36,13 @@ fun PenpotSheet(
     bottomBar: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    val dark = Penpot.colors.isDark
-    Dialog(
-        onDismissRequest = { if (dismissible) onDismiss() },
-        properties = DialogProperties(
-            usePlatformDefaultWidth = false, decorFitsSystemWindows = false,
-            dismissOnBackPress = dismissible, dismissOnClickOutside = false,
-        ),
-    ) {
-        PenpotTheme(dark = dark) {
-            PenpotScaffold(
-                title = title,
-                onBack = if (dismissible) onDismiss else null,
-                actions = actions,
-                bottomBar = bottomBar,
-                content = content,
-            )
-        }
+    FullScreenDialog(onDismiss, dismissible) {
+        PenpotScaffold(
+            title = title,
+            onBack = if (dismissible) onDismiss else null,
+            actions = actions,
+            bottomBar = bottomBar,
+            content = content,
+        )
     }
 }

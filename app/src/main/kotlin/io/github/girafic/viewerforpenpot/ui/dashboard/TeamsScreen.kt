@@ -83,7 +83,7 @@ class TeamsModel : ViewModel() {
 /** The dashboard: comments, files kept offline, and the teams (the iOS app's `TeamsView`). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TeamsScreen(onTeam: (Team) -> Unit, model: TeamsModel = viewModel()) {
+fun TeamsScreen(onTeam: (Team) -> Unit, onSettings: () -> Unit, model: TeamsModel = viewModel()) {
     val appState = ViewerApp.instance.appState
     val scope = rememberCoroutineScope()
     PenpotScaffold(
@@ -95,6 +95,7 @@ fun TeamsScreen(onTeam: (Team) -> Unit, model: TeamsModel = viewModel()) {
                 PenpotAvatar(
                     appState.profile?.photoId, appState.client?.baseURL?.toString()?.trimEnd('/'),
                     size = 36.dp, initials = appState.profile?.displayName ?: appState.lastEmail,
+                    modifier = Modifier.clickable(onClick = onSettings),
                 )
             }
         },

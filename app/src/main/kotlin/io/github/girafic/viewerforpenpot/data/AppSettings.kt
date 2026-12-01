@@ -40,6 +40,16 @@ class AppSettings(context: Context) {
         }
 
     /**
+     * The account language last saved in Profile (Penpot's code, empty for auto-detect):
+     * Penpot never returns it, so the app remembers what it sent.
+     */
+    var accountLanguage: String?
+        get() = prefs.getString(KEY_ACCOUNT_LANGUAGE, null)
+        set(value) {
+            prefs.edit().putString(KEY_ACCOUNT_LANGUAGE, value).apply()
+        }
+
+    /**
      * The app's language as a BCP 47 tag, or null for the system's. Android keeps it per app
      * (the system settings show it too); AppCompat stores it on versions before 13.
      */
@@ -55,5 +65,6 @@ class AppSettings(context: Context) {
     private companion object {
         const val KEY_APPEARANCE = "appearance"
         const val KEY_FILES_LAYOUT = "filesLayout"
+        const val KEY_ACCOUNT_LANGUAGE = "accountLanguage"
     }
 }
