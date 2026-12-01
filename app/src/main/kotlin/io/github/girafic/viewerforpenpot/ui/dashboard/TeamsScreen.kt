@@ -1,5 +1,26 @@
 package io.github.girafic.viewerforpenpot.ui.dashboard
 
+import android.graphics.Bitmap
+import android.graphics.ImageDecoder
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.remember
+import io.github.girafic.viewerforpenpot.net.createTeam
+import io.github.girafic.viewerforpenpot.net.deleteTeam
+import io.github.girafic.viewerforpenpot.net.renameTeam
+import io.github.girafic.viewerforpenpot.net.updateTeamPhoto
+import io.github.girafic.viewerforpenpot.ui.components.ConfirmDialog
+import io.github.girafic.viewerforpenpot.ui.components.ContextMenuBox
+import io.github.girafic.viewerforpenpot.ui.components.ErrorDialog
+import io.github.girafic.viewerforpenpot.ui.components.MenuItem
+import io.github.girafic.viewerforpenpot.ui.components.PenpotIcon
+import io.github.girafic.viewerforpenpot.ui.components.PenpotIconButton
+import io.github.girafic.viewerforpenpot.ui.components.TextInputDialog
+import io.github.girafic.viewerforpenpot.ui.theme.Penpot
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -83,15 +104,50 @@ class TeamsModel : ViewModel() {
 /** The dashboard: comments, files kept offline, and the teams (the iOS app's `TeamsView`). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TeamsScreen(onTeam: (Team) -> Unit, onSettings: () -> Unit, model: TeamsModel = viewModel()) {
+fun TeamsScreen(onTeam: (Team) -> Unit, onSettings: () -> Unit, onComments: () -> Unit, model: TeamsModel = viewModel()) {
     val appState = ViewerApp.instance.appState
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    var creating by remember { mutableStateOf(false) }
+    var renaming by remember { mutableStateOf<Team?>(null) }
+    var deleting by remember { mutableStateOf<Team?>(null) }
+    var photoTeam by remember { mutableStateOf<Team?>(null) }
+    var actionError by remember { mutableStateOf<String?>(null) }
+    fun act(action: suspend (io.github.girafic.viewerforpenpot.net.PenpotClient) -> Unit) {
+        val client = appState.client ?: return
+        scope.launch {
+            try {
+                action(client)
+                model.load()
+            } catch (failure: PenpotError.Unauthorized) {
+                appState.logout()
+            } catch (failure: Exception) {
+                actionError = context.errorMessage(failure)
+            }
+        }
+    }
+    // Penpot's team photo: a real image type, re-encoded by the server; admins and owners only.
+    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        val team = photoTeam
+        photoTeam = null
+        if (uri == null || team == null) return@rememberLauncherForActivityResult
+        act { client ->
+            val jpeg = withContext(Dispatchers.IO) {
+                val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, _, _ ->
+                    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                }
+                ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it) }.toByteArray()
+            }
+            client.updateTeamPhoto(team.id, jpeg, "image/jpeg", "team.jpg")
+        }
+    }
     PenpotScaffold(
         title = stringResource(R.string.dashboard),
         subtitle = appState.accountSubtitle,
         largeTitle = true,
         actions = {
-            Box(Modifier.padding(end = 12.dp)) {
+            PenpotIconButton(AppIcon.Add, stringResource(R.string.new_team), { creating = true })
+            Box(Modifier.padding(start = 4.dp, end = 12.dp)) {
                 PenpotAvatar(
                     appState.profile?.photoId, appState.client?.baseURL?.toString()?.trimEnd('/'),
                     size = 36.dp, initials = appState.profile?.displayName ?: appState.lastEmail,
@@ -112,17 +168,45 @@ fun TeamsScreen(onTeam: (Team) -> Unit, onSettings: () -> Unit, model: TeamsMode
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     PenpotCard {
+                        PenpotCardRow(
+                            onClick = onComments,
+                            trailing = if (model.unreadThreads.isNotEmpty()) {
+                                { Text("${model.unreadThreads.size}") }
+                            } else null,
+                        ) {
+                            PenpotIcon(AppIcon.Comments, null, tint = Penpot.colors.iconGray)
+                            Text(stringResource(R.string.comments))
+                        }
+                    }
+                    PenpotCard {
                         model.teams.forEachIndexed { index, team ->
                             if (index > 0) PenpotCardDivider()
-                            PenpotCardRow(onClick = { onTeam(team) }) {
-                                val isDefault = team.isDefault == true
-                                PenpotAvatar(
-                                    team.photoId, appState.client?.baseURL?.toString()?.trimEnd('/'), size = 28.dp,
-                                    fallbackIcon = AppIcon.Teams,
-                                    fallbackAsset = if (isDefault) R.drawable.penpot_logo else null,
-                                    initials = if (isDefault) null else team.name,
-                                )
-                                Text(teamName(team.name, isDefault))
+                            val isDefault = team.isDefault == true
+                            // Rename and delete are hidden for the default team (the server
+                            // refuses both); a photo needs admin or owner rights.
+                            ContextMenuBox(
+                                onClick = { onTeam(team) },
+                                menu = if (isDefault) null else { dismiss ->
+                                    MenuItem(stringResource(R.string.rename), AppIcon.Edit, { dismiss(); renaming = team })
+                                    if (team.permissions?.isAdminOrOwner == true) {
+                                        MenuItem(stringResource(R.string.change_photo), AppIcon.Image, {
+                                            dismiss()
+                                            photoTeam = team
+                                            photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                        })
+                                    }
+                                    MenuItem(stringResource(R.string.delete), AppIcon.Delete, { dismiss(); deleting = team }, destructive = true)
+                                },
+                            ) {
+                                PenpotCardRow(showsChevron = true) {
+                                    PenpotAvatar(
+                                        team.photoId, appState.client?.baseURL?.toString()?.trimEnd('/'), size = 28.dp,
+                                        fallbackIcon = AppIcon.Teams,
+                                        fallbackAsset = if (isDefault) R.drawable.penpot_logo else null,
+                                        initials = if (isDefault) null else team.name,
+                                    )
+                                    Text(teamName(team.name, isDefault))
+                                }
                             }
                         }
                     }
@@ -130,4 +214,25 @@ fun TeamsScreen(onTeam: (Team) -> Unit, onSettings: () -> Unit, model: TeamsMode
             }
         }
     }
+    if (creating) {
+        TextInputDialog(
+            stringResource(R.string.new_team), stringResource(R.string.create),
+            onConfirm = { name -> act { it.createTeam(name) } }, onDismiss = { creating = false },
+            placeholder = stringResource(R.string.team_name), message = stringResource(R.string.enter_a_name_for_the_new_team),
+        )
+    }
+    renaming?.let { team ->
+        TextInputDialog(
+            stringResource(R.string.rename_team), stringResource(R.string.save),
+            onConfirm = { name -> act { it.renameTeam(team.id, name) } }, onDismiss = { renaming = null },
+            initial = team.name, placeholder = stringResource(R.string.name),
+        )
+    }
+    deleting?.let { team ->
+        ConfirmDialog(
+            stringResource(R.string.delete_team), stringResource(R.string.x_and_all_of_its_projects_and_files_will_be_deleted, team.name),
+            stringResource(R.string.delete), onConfirm = { act { it.deleteTeam(team.id) } }, onDismiss = { deleting = null },
+        )
+    }
+    ErrorDialog(actionError) { actionError = null }
 }

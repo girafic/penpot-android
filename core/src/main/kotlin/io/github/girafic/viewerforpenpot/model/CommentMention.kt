@@ -42,4 +42,51 @@ object CommentMention {
         result.append(content, cursor, content.length)
         return result.toString()
     }
+
+    /** Display text and the picks that serialize it again: seeds editing a comment. */
+    fun displayRepresentation(content: String): Pair<String, List<Pick>> {
+        val picks = mutableListOf<Pick>()
+        for (match in matches(content)) {
+            val pick = Pick(match.name, match.id)
+            if (pick !in picks) picks += pick
+        }
+        return displayText(content) to picks
+    }
+
+    /**
+     * Composer text back to wire markup: each pick's `@Name` becomes `@[Name](id)`, longest
+     * names first so "@Ann Lee" isn't half-eaten by a pick named "@Ann". Two members with
+     * the same name are ambiguous; the first pick wins, as on the web.
+     */
+    fun serialize(display: String, mentions: List<Pick>): String {
+        var result = display
+        for (pick in mentions.sortedByDescending { it.name.length }) {
+            if (pick.name.isEmpty()) continue
+            result = result.replace("@${pick.name}", "@[${pick.name}](${pick.id})")
+        }
+        return result
+    }
+}
+
+/** Which threads to show: the web viewer's "All / Only yours / Mentions". */
+enum class CommentFilterMode { All, Yours, Mentions }
+
+/**
+ * Client-side thread filtering with the web client's semantics: resolved threads hidden
+ * unless shown; "yours" means the profile took part (the owner where `participants` is
+ * missing); "mentions" means it was mentioned. Without a profile id those match nothing.
+ */
+data class CommentFilters(val mode: CommentFilterMode = CommentFilterMode.All, val showResolved: Boolean = false) {
+    /** Narrower than the default: the filter icon is the filled one. */
+    val isNarrowing: Boolean get() = mode != CommentFilterMode.All
+
+    fun apply(threads: List<CommentThread>, profileID: String?): List<CommentThread> = threads.filter { thread ->
+        if (!showResolved && thread.isResolved == true) return@filter false
+        when (mode) {
+            CommentFilterMode.All -> true
+            CommentFilterMode.Yours -> profileID != null &&
+                (thread.participants?.contains(profileID) ?: (thread.ownerId == profileID))
+            CommentFilterMode.Mentions -> profileID != null && thread.mentions?.contains(profileID) == true
+        }
+    }
 }

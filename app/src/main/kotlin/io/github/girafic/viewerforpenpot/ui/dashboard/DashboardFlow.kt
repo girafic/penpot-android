@@ -3,6 +3,7 @@ package io.github.girafic.viewerforpenpot.ui.dashboard
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.github.girafic.viewerforpenpot.ui.comments.CommentsInboxScreen
 import io.github.girafic.viewerforpenpot.ui.settings.AboutScreen
 import io.github.girafic.viewerforpenpot.ui.settings.AccessTokensScreen
 import io.github.girafic.viewerforpenpot.ui.settings.AppearanceScreen
@@ -54,6 +55,9 @@ data class TemplatesRoute(val teamId: String)
 data class FileRoute(val fileId: String, val name: String, val projectId: String?, val teamId: String?)
 
 @Serializable
+object CommentsRoute
+
+@Serializable
 object SettingsRoute
 
 @Serializable
@@ -78,6 +82,7 @@ fun DashboardFlow() {
             TeamsScreen(
                 onTeam = { team -> nav.navigate(TeamRoute(team.id, team.name, team.isDefault == true)) },
                 onSettings = { nav.navigate(SettingsRoute) },
+                onComments = { nav.navigate(CommentsRoute) },
             )
         }
         composable<TeamRoute> { entry ->
@@ -113,6 +118,7 @@ fun DashboardFlow() {
         composable<TemplatesRoute> { entry ->
             TemplatesScreen(entry.toRoute<TemplatesRoute>().teamId, onBack = back)
         }
+        composable<CommentsRoute> { CommentsInboxScreen(onBack = back) }
         composable<SettingsRoute> {
             SettingsScreen(onOpen = { nav.navigate(SettingsPageRoute(it.name)) }, onBack = back)
         }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.combinedClickable
@@ -195,4 +196,27 @@ fun PenpotFieldBox(focused: Boolean, content: @Composable () -> Unit) {
             .border(1.dp, if (focused) colors.accent else Color.Transparent, shape)
             .padding(horizontal = 12.dp, vertical = 11.dp),
     ) { content() }
+}
+
+/** An icon button that opens a menu (the iOS app's `Menu` with a ⋮ label). */
+@Composable
+fun IconMenuButton(
+    icon: AppIcon,
+    contentDescription: String,
+    iconSize: androidx.compose.ui.unit.Dp = 20.dp,
+    menu: @Composable ColumnScope.(dismiss: () -> Unit) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        Box(
+            Modifier.size(if (iconSize < 20.dp) 32.dp else 48.dp)
+                .combinedClickable(onClick = { open = true }),
+            contentAlignment = androidx.compose.ui.Alignment.Center,
+        ) {
+            PenpotIcon(icon, contentDescription, size = iconSize, tint = Penpot.colors.iconGray)
+        }
+        DropdownMenu(open, { open = false }, containerColor = Penpot.colors.surface) {
+            menu { open = false }
+        }
+    }
 }
