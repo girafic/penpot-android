@@ -6,6 +6,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.text.input.ImeAction
 import io.github.girafic.viewerforpenpot.ui.components.PenpotField
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import io.github.girafic.viewerforpenpot.model.FileAssets
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCard
@@ -220,8 +221,14 @@ fun FileViewerScreen(
                     // shows, where the grid would otherwise keep its first page in place.
                     val grid = rememberLazyGridState()
                     val hasAssets = model.assets?.isEmpty == false
+                    // By the time the row is in, the grid has kept its first item in place and the
+                    // row sits above it, unseen: unless the user scrolled, the grid goes to the top.
+                    var userScrolled by remember { mutableStateOf(false) }
+                    LaunchedEffect(grid) {
+                        snapshotFlow { grid.isScrollInProgress }.collect { if (it) userScrolled = true }
+                    }
                     LaunchedEffect(hasAssets) {
-                        if (hasAssets && grid.firstVisibleItemIndex == 0 && grid.firstVisibleItemScrollOffset == 0) grid.scrollToItem(0)
+                        if (hasAssets && !userScrolled) grid.scrollToItem(0)
                     }
                     LazyVerticalGrid(
                         GridCells.Adaptive(160.dp), Modifier.fillMaxSize(), state = grid, contentPadding = PaddingValues(16.dp),
