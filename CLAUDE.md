@@ -183,4 +183,8 @@ display while the player is open (and the ⋮ menu's switch is on) holds a secon
 overlays opening and closing) with the phone's bitmaps, the scroll as a fraction, the zoom
 and the laser pointer's board point; it never renders. The emulator gets a display with
 `adb shell settings put global overlay_display_devices 1280x720/240` (`null` removes it).
-Next: translations of the Android-only strings, the Android privacy page, Play Store prep.
+Release (2026-12-02): signed with the upload key from the git-ignored `keystore.properties`
+(the key in `../signing/`), version 1.3.0 (code 1), R8 with resource shrinking, checked on the
+emulator. No app data goes into backups or device transfers (`data_extraction_rules.xml`).
+Store texts and Console answers in `PlayStore/`; the privacy policy (iOS repo `docs/`) covers
+Android. Open: the Play Console account, screenshots, the closed test (12 testers, 14 days).

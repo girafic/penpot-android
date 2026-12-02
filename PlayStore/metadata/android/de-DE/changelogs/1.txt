@@ -1,0 +1,1 @@
+Erste Version für Android, mit allem, was die iPhone-App kann: Zeichenflächen, Arbeitsfläche, Spezifikation, Prototypen, Kommentare, Suche, die Bibliothek einer Datei, Penpot-Links, mehrere Konten und Dateien offline verfügbar.
