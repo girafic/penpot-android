@@ -69,6 +69,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.Placeable
+import androidx.compose.ui.layout.Layout
 import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.model.Board
 import io.github.girafic.viewerforpenpot.model.FileListItem
@@ -432,24 +435,86 @@ private fun SelectionMark(isOn: Boolean, modifier: Modifier = Modifier) {
 /** The file's library, a tap away, with how much of each it holds. */
 @Composable
 private fun AssetsRow(assets: FileAssets, onOpen: () -> Unit) {
+    val counts = listOf(
+        AppIcon.Component to assets.components.size, AppIcon.Image to assets.media.size,
+        AppIcon.Swatches to assets.colors.size, AppIcon.Typography to assets.typographies.size,
+        AppIcon.Tokens to (assets.tokens?.sets?.sumOf { it.tokens.size } ?: 0),
+    ).filter { it.second > 0 }
     PenpotCard {
-        PenpotCardRow(onClick = onOpen, trailing = {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                val format = NumberFormat.getIntegerInstance()
-                for ((icon, count) in listOf(
-                    AppIcon.Component to assets.components.size, AppIcon.Image to assets.media.size,
-                    AppIcon.Swatches to assets.colors.size, AppIcon.Typography to assets.typographies.size,
-                    AppIcon.Tokens to (assets.tokens?.sets?.sumOf { it.tokens.size } ?: 0),
-                )) {
-                    if (count > 0) Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
-                        PenpotIcon(icon, null, size = 13.dp, tint = Penpot.colors.secondaryText)
-                        Text(format.format(count), style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText)
-                    }
+        PenpotCardRow(onClick = onOpen) {
+            AssetsSummary(counts)
+        }
+    }
+}
+
+/**
+ * "Assets" with its counts beside it where they fit, under it otherwise, wrapping between
+ * the counts, never inside one. A design system's counts don't fit beside it on a narrow
+ * phone (Carbon: 4,592 components, 6,466 tokens), and squeezed there the label broke.
+ */
+@Composable
+private fun AssetsSummary(counts: List<Pair<AppIcon, Int>>) {
+    val format = remember { NumberFormat.getIntegerInstance() }
+    Layout(
+        content = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                PenpotIcon(AppIcon.Library, null, size = 18.dp, tint = Penpot.colors.foreground)
+                Text(stringResource(R.string.assets), Modifier.padding(start = 12.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            for ((icon, count) in counts) {
+                Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
+                    PenpotIcon(icon, null, size = 13.dp, tint = Penpot.colors.secondaryText)
+                    Text(format.format(count), style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText,
+                        maxLines = 1, softWrap = false)
                 }
             }
-        }) {
-            PenpotIcon(AppIcon.Library, null, size = 18.dp, tint = Penpot.colors.foreground)
-            Text(stringResource(R.string.assets), Modifier.padding(start = 12.dp))
+        },
+    ) { measurables, constraints ->
+        val label = measurables.first().measure(constraints.copy(minWidth = 0, minHeight = 0))
+        val items = measurables.drop(1).map { it.measure(Constraints()) }
+        val gap = 10.dp.roundToPx()
+        val width = constraints.maxWidth
+        val countsWidth = items.sumOf { it.width } + gap * (items.size - 1).coerceAtLeast(0)
+        if (label.width + 8.dp.roundToPx() + countsWidth <= width) {
+            val height = maxOf(label.height, items.maxOfOrNull { it.height } ?: 0)
+            layout(width, height) {
+                label.place(0, (height - label.height) / 2)
+                var x = width - countsWidth
+                for (item in items) {
+                    item.place(x, (height - item.height) / 2)
+                    x += item.width + gap
+                }
+            }
+        } else {
+            // Under the label's text, in lines that break between counts.
+            val indent = 30.dp.roundToPx()
+            val lines = mutableListOf(mutableListOf<Placeable>())
+            var lineWidth = 0
+            for (item in items) {
+                val line = lines.last()
+                if (line.isNotEmpty() && indent + lineWidth + gap + item.width > width) {
+                    lines += mutableListOf(item)
+                    lineWidth = item.width
+                } else {
+                    lineWidth += (if (line.isEmpty()) 0 else gap) + item.width
+                    line += item
+                }
+            }
+            val lineHeights = lines.map { line -> line.maxOf { it.height } }
+            val top = label.height + 4.dp.roundToPx()
+            val height = top + lineHeights.sum() + 2.dp.roundToPx() * (lines.size - 1)
+            layout(width, height) {
+                label.place(0, 0)
+                var y = top
+                lines.forEachIndexed { index, line ->
+                    var x = indent
+                    for (item in line) {
+                        item.place(x, y + (lineHeights[index] - item.height) / 2)
+                        x += item.width + gap
+                    }
+                    y += lineHeights[index] + 2.dp.roundToPx()
+                }
+            }
         }
     }
 }

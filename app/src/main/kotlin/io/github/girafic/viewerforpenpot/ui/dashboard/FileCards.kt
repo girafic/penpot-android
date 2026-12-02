@@ -112,7 +112,7 @@ fun FileCard(file: FileListItem, modifier: Modifier = Modifier) {
             Text(file.name, style = workSans(TextRole.Subheadline), maxLines = 1, overflow = TextOverflow.Ellipsis)
             val modified = relativeDate(file.modifiedAt)
             if (modified.isNotEmpty()) {
-                Text(modified, style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText, maxLines = 1)
+                Text(modified, style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -127,7 +127,7 @@ fun FileRow(file: FileListItem, modifier: Modifier = Modifier, subtitle: String?
             Text(file.name, style = workSans(TextRole.Subheadline), maxLines = 1, overflow = TextOverflow.Ellipsis)
             val caption = listOfNotNull(subtitle, relativeDate(file.modifiedAt).ifEmpty { null }).joinToString(" · ")
             if (caption.isNotEmpty()) {
-                Text(caption, style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText, maxLines = 1)
+                Text(caption, style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }

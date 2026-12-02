@@ -1,6 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
 import androidx.compose.runtime.snapshotFlow
+import io.github.girafic.viewerforpenpot.model.FileStream
 import io.github.girafic.viewerforpenpot.model.Board
 import kotlinx.coroutines.flow.drop
 import io.github.girafic.viewerforpenpot.model.FileAssets
@@ -20,7 +21,6 @@ import io.github.girafic.viewerforpenpot.model.PenpotLink
 import io.github.girafic.viewerforpenpot.model.PenpotPage
 import io.github.girafic.viewerforpenpot.model.PenpotPageSummary
 import io.github.girafic.viewerforpenpot.model.SharedFile
-import io.github.girafic.viewerforpenpot.net.PenpotJson
 import io.github.girafic.viewerforpenpot.offline.OfflineStore
 import io.github.girafic.viewerforpenpot.ui.offline.server
 import io.github.girafic.viewerforpenpot.net.PenpotClient
@@ -208,7 +208,7 @@ class FileViewerModel(
         pages = withContext(Dispatchers.Default) {
             shared.pages.mapNotNull { (id, _) ->
                 val json = shared.pageJSON(id) ?: return@mapNotNull null
-                runCatching { PenpotPageSummary.of(id, PenpotPage.decode(PenpotJson.parseToJsonElement(json.toString(Charsets.UTF_8)))) }.getOrNull()
+                runCatching { PenpotPageSummary.of(id, FileStream.page(json)) }.getOrNull()
             }
         }
         revision = shared.revision ?: 0

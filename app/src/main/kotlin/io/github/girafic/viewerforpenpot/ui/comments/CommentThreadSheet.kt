@@ -25,6 +25,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -248,7 +249,7 @@ private fun CommentBubble(comment: Comment, author: String, canModify: Boolean, 
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(author, Modifier.weight(1f), style = workSans(TextRole.Subheadline, FontWeight.Bold), maxLines = 1,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-            Text(relativeDate(comment.createdAt), style = workSans(TextRole.Caption), color = colors.secondaryText, maxLines = 1)
+            Text(relativeDate(comment.createdAt), style = workSans(TextRole.Caption), color = colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (canModify) {
                 IconMenuButton(AppIcon.More, stringResource(R.string.comment_actions), iconSize = 16.dp) { dismiss ->
                     MenuItem(stringResource(R.string.edit), AppIcon.Edit, { dismiss(); onEdit() })

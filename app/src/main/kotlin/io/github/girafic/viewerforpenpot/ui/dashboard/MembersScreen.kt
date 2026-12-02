@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -194,10 +195,10 @@ fun MembersScreen(teamID: String, teamName: String, onTeamLeft: () -> Unit, onBa
                                         PenpotAvatar(member.photoId, client?.baseURL?.toString(), size = 36.dp, initials = member.displayName)
                                         Column(Modifier.padding(start = 12.dp).weight(1f)) {
                                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                                Text(member.displayName.orEmpty(), style = workSans(TextRole.Subheadline), maxLines = 1)
+                                                Text(member.displayName.orEmpty(), style = workSans(TextRole.Subheadline), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                                 if (mine) Text(stringResource(R.string.you), style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
                                             }
-                                            member.email?.let { Text(it, style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText, maxLines = 1) }
+                                            member.email?.let { Text(it, style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                                         }
                                     }
                                 }
@@ -239,7 +240,7 @@ fun MembersScreen(teamID: String, teamName: String, onTeamLeft: () -> Unit, onBa
                                                 }
                                             }) {
                                                 Column(Modifier.weight(1f)) {
-                                                    Text(invitation.email, style = workSans(TextRole.Subheadline), maxLines = 1)
+                                                    Text(invitation.email, style = workSans(TextRole.Subheadline), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                                     Text(invitation.teamRole.label(), style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
                                                 }
                                             }

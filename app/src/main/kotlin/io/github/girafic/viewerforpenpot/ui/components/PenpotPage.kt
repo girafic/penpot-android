@@ -75,7 +75,7 @@ fun PenpotScaffold(
         Column(horizontalAlignment = if (largeTitle) Alignment.Start else Alignment.CenterHorizontally) {
             Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (subtitle != null) {
-                Text(subtitle, style = workSans(TextRole.Caption), color = colors.secondaryText, maxLines = 1)
+                Text(subtitle, style = workSans(TextRole.Caption), color = colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }

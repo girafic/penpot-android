@@ -29,7 +29,11 @@ class PenpotFile(
             val index = data?.pagesIndex ?: return emptyList()
             val order = data.pages ?: index.keys.toList()
             return order.mapNotNull { pageID ->
-                (index[pageID] as? PageEntry.Page)?.let { PenpotPageSummary.of(pageID, it.page) }
+                when (val entry = index[pageID]) {
+                    is PageEntry.Page -> PenpotPageSummary.of(pageID, entry.page)
+                    is PageEntry.Digest -> entry.summary
+                    else -> null
+                }
             }
         }
 
@@ -91,6 +95,29 @@ data class FileData(
  */
 sealed interface PageEntry {
     data class Page(val page: PenpotPage) : PageEntry
+
+    /**
+     * A page read as `get-file` streamed in ([FileStream]): what the outline, the search and
+     * the library need of it. Its shapes are let go, so a design system's pages are never
+     * all in memory at once.
+     */
+    data class Digest(
+        val summary: PenpotPageSummary,
+        val search: List<FileSearchIndex.Entry>,
+        /** Each main copy of a component on the page: where it lies. */
+        val mainInstances: Map<String, Selrect>,
+    ) : PageEntry {
+        companion object {
+            fun of(id: String, page: PenpotPage) = Digest(
+                summary = PenpotPageSummary.of(id, page),
+                search = FileSearchIndex.entries(page),
+                mainInstances = page.objects.mapNotNull { (shapeID, shape) ->
+                    shape.selrect?.takeIf { shape.mainInstance == true }?.let { shapeID to it }
+                }.toMap(),
+            )
+        }
+    }
+
     data class Pointer(val fragmentID: String) : PageEntry
     data object Unrecognized : PageEntry
 
@@ -195,11 +222,16 @@ class PenpotPage(
         /** A page, or null when [json] has no `objects` map (then it is no page). */
         fun decodeOrNull(json: JsonObject): PenpotPage? {
             val objects = json.obj("objects") ?: return null
+            return of(json, objects.mapNotNull { (key, value) -> (value as? JsonObject)?.let { key to Shape.decode(it) } }.toMap())
+        }
+
+        /** A page of its decoded [objects] and the rest of its JSON ([json]'s `objects` aren't read). */
+        fun of(json: JsonObject, objects: Map<String, Shape>): PenpotPage {
             val options = json.obj("options")
             return PenpotPage(
                 id = json.string("id"),
                 name = json.string("name"),
-                objects = objects.mapNotNull { (key, value) -> (value as? JsonObject)?.let { key to Shape.decode(it) } }.toMap(),
+                objects = objects,
                 flows = json["flows"]?.let(PrototypeFlow::decodeAll),
                 options = options?.let { PageOptions(it["flows"]?.let(PrototypeFlow::decodeAll), it.string("background")) },
                 background = json.string("background"),

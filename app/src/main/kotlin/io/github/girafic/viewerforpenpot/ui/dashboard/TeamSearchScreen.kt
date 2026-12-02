@@ -25,6 +25,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -211,7 +212,7 @@ fun TeamSearchScreen(teamID: String, onOpen: (FileListItem) -> Unit, onBack: () 
                                         }) {
                                             PenpotCardRow {
                                                 PenpotIcon(AppIcon.Recent, null, size = 16.dp, tint = Penpot.colors.secondaryText)
-                                                Text(entry, Modifier.padding(start = 12.dp), maxLines = 1)
+                                                Text(entry, Modifier.padding(start = 12.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                             }
                                         }
                                     }

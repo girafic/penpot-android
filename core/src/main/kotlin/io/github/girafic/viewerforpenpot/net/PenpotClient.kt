@@ -7,6 +7,7 @@ import io.github.girafic.viewerforpenpot.model.DemoProfile
 import io.github.girafic.viewerforpenpot.model.FileFragment
 import io.github.girafic.viewerforpenpot.model.FileListItem
 import io.github.girafic.viewerforpenpot.model.FileOutline
+import io.github.girafic.viewerforpenpot.model.FileStream
 import io.github.girafic.viewerforpenpot.model.PenpotDate
 import io.github.girafic.viewerforpenpot.model.PenpotFile
 import io.github.girafic.viewerforpenpot.model.PenpotPage
@@ -19,10 +20,13 @@ import io.github.girafic.viewerforpenpot.model.SharedFile
 import io.github.girafic.viewerforpenpot.offline.OfflineStore
 import io.github.girafic.viewerforpenpot.model.Team
 import io.github.girafic.viewerforpenpot.model.TeamMember
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
@@ -247,22 +251,54 @@ class PenpotClient(
      * Deliberately sends **no** `features`: the server then inlines pointer-map and
      * objects-map data. Declaring features makes pages arrive as pointers and the server
      * demand every team feature; the pointer handling is defense in depth.
+     *
+     * The answer is read as it streams in ([FileStream]), off the main thread: read whole,
+     * a design system's file outgrew the app's heap. Should the stream hold something it
+     * can't read (a pointer page), the file is fetched again and read whole.
      */
     suspend fun fileOutline(id: String, ifNoneMatch: String? = null): FileOutlineResult {
-        val request = queryRequest("get-file", mapOf("id" to id)).newBuilder()
+        val request = identified(queryRequest("get-file", mapOf("id" to id)).newBuilder()
             .apply { if (ifNoneMatch != null) header("If-None-Match", ifNoneMatch) }
-            .build()
-        val response = send(request)
-        if (response.status == 304) return FileOutlineResult.NotModified
-        val json = parse(checked(response)) as? JsonObject ?: throw PenpotError.InvalidResponse
-        var file = try {
-            PenpotFile.decode(json)
-        } catch (error: IllegalArgumentException) {
-            throw PenpotError.Decoding(error)
+            .build())
+        val response = try {
+            http.newCall(request).awaitResponse()
+        } catch (error: IOException) {
+            if (!isRetriable(error)) throw error
+            http.newCall(request).awaitResponse()
+        }
+        var etag = response.header("ETag")
+        val streamed = response.use {
+            when (it.code) {
+                304 -> return FileOutlineResult.NotModified
+                in 200..299 -> runInterruptible(Dispatchers.IO) {
+                    try {
+                        FileStream.decode(it.body.byteStream())
+                    } catch (error: IllegalArgumentException) {
+                        null
+                    }
+                }
+                else -> {
+                    checked(RawResponse(it.code, it.body.bytes(), etag))
+                    null
+                }
+            }
+        }
+        var file = streamed ?: run {
+            val whole = send(request.newBuilder().removeHeader("If-None-Match").build())
+            etag = whole.etag
+            val body = checked(whole)
+            withContext(Dispatchers.Default) {
+                val json = parse(body) as? JsonObject ?: throw PenpotError.InvalidResponse
+                try {
+                    PenpotFile.decode(json)
+                } catch (error: IllegalArgumentException) {
+                    throw PenpotError.Decoding(error)
+                }
+            }
         }
         val pointers = file.unresolvedPointerPages
         if (pointers.isNotEmpty()) file = file.resolvingPointerPages(resolvePages(file.id, pointers))
-        return FileOutlineResult.Loaded(file, response.etag)
+        return FileOutlineResult.Loaded(file, etag)
     }
 
     /**
@@ -304,7 +340,7 @@ class PenpotClient(
     suspend fun page(fileID: String, pageID: String, revision: Int? = null): PenpotPage = decodePage(pageJSON(fileID, pageID, revision))
 
     private fun decodePage(json: ByteArray): PenpotPage = try {
-        PenpotPage.decode(parse(json))
+        FileStream.page(json)
     } catch (error: IllegalArgumentException) {
         throw PenpotError.Decoding(error)
     }
@@ -533,6 +569,20 @@ internal val JsonElementOrNull: KSerializer<JsonElement?> = JsonElement.serializ
  * in the callback, on OkHttp's thread: read after resuming, it would be read on the
  * caller's (the main) thread, which Android refuses for a stream still arriving.
  */
+/** The response as soon as its headers are in; its body is the caller's to read and close. */
+suspend fun Call.awaitResponse(): Response = suspendCancellableCoroutine { continuation ->
+    continuation.invokeOnCancellation { runCatching { cancel() } }
+    enqueue(object : Callback {
+        override fun onResponse(call: Call, response: Response) {
+            continuation.resume(response) { _, value, _ -> value.close() }
+        }
+
+        override fun onFailure(call: Call, e: IOException) {
+            continuation.resumeWithException(e)
+        }
+    })
+}
+
 suspend fun Call.awaitRaw(): RawResponse = suspendCancellableCoroutine { continuation ->
     continuation.invokeOnCancellation { runCatching { cancel() } }
     enqueue(object : Callback {

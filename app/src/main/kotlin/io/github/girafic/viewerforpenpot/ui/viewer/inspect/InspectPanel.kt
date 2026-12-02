@@ -156,7 +156,7 @@ private fun Header(board: InspectBoard, selectedID: String, onSelect: (String) -
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(board.name(selectedID), Modifier.weight(1f, fill = false), style = workSans(TextRole.Headline),
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(typeName(board, selectedID), style = workSans(TextRole.Caption, FontWeight.Medium), color = Penpot.colors.iconGray, maxLines = 1)
+                Text(typeName(board, selectedID), style = workSans(TextRole.Caption, FontWeight.Medium), color = Penpot.colors.iconGray, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             PenpotIconButton(AppIcon.Close, stringResource(R.string.close), onClose)
         }

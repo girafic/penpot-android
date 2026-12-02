@@ -91,6 +91,17 @@ translations.
   (`jsonOf`). Simple API types are `@Serializable` with nullable fields; page and shape
   data are decoded by hand from `JsonObject` (`PenpotPage.decode`), defensively: one odd
   field must never sink a whole file, as in the iOS app's `try?` per field.
+- **Large files stream** (`model/FileStream`). A design system's `get-file` is hundreds of
+  MB of JSON (Carbon: 217 MB, 121,000 shapes); read as one string and one `JsonElement`
+  tree it ran out of heap (`OutOfMemoryError` opening Carbon, at 192 MB) where iOS coped.
+  `fileOutline` reads the response as it arrives, off the main thread: one shape is a tree
+  at a time, each page is kept as a `PageEntry.Digest` (summary, search entries, main
+  copies' rects), the library parts stay JSON, the rest is skipped. A pointer page fails
+  the stream; the file is then fetched again and read whole. Single pages
+  (`FileStream.page`, `get-page`, offline, live) and the renderer's plain values
+  (`parsePlainJson`, a page's `objects` shape by shape) read the same way. Drawing a board
+  still needs its whole page, so the app has `largeHeap` (Carbon's 21 MB Date picker page
+  peaked at 329 MB); the 45 MB Dropdown page may still not fit on every phone.
 - `get-*` commands are GETs (params in the query); everything else is a POST, or 405.
 - Penpot 2.20 requires `file-id` with `update-file-snapshot` and `delete-file-snapshot`; older
   servers ignore it (open schemas). Sent, and left out once on a 400 `params-validation`

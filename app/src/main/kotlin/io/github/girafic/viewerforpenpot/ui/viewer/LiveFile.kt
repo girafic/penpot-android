@@ -6,14 +6,13 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import io.github.girafic.viewerforpenpot.model.FileStream
 import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.model.FileSearchIndex
-import io.github.girafic.viewerforpenpot.model.PenpotPage
 import io.github.girafic.viewerforpenpot.model.PenpotPageSummary
 import io.github.girafic.viewerforpenpot.model.Profile
 import io.github.girafic.viewerforpenpot.net.LivePage
 import io.github.girafic.viewerforpenpot.net.PenpotClient
-import io.github.girafic.viewerforpenpot.net.PenpotJson
 import io.github.girafic.viewerforpenpot.net.PenpotNotifications
 import io.github.girafic.viewerforpenpot.net.notifications
 import io.github.girafic.viewerforpenpot.render.RenderContext
@@ -185,7 +184,7 @@ class LiveFile(
         }
         val earlier = fingerprints[pageID] ?: cachedFingerprints(pageID, client)
         val (state, entries) = withContext(Dispatchers.Default) {
-            val page = PenpotPage.decode(PenpotJson.parseToJsonElement(data.toString(Charsets.UTF_8)))
+            val page = FileStream.page(data)
             val plain = PenpotSVG.Page(data, client.baseURL.toString().trimEnd('/')).objects
             LivePage.read(PenpotPageSummary.of(pageID, page), plain, pageID, objects) to FileSearchIndex.entries(page)
         }

@@ -169,7 +169,11 @@ data class FileSearchIndex(
 val PenpotFile.searchIndex: FileSearchIndex
     get() {
         val pages = data?.pagesIndex.orEmpty().mapNotNull { (id, entry) ->
-            (entry as? PageEntry.Page)?.let { id to FileSearchIndex.entries(it.page) }
+            when (entry) {
+                is PageEntry.Page -> id to FileSearchIndex.entries(entry.page)
+                is PageEntry.Digest -> id to entry.search
+                else -> null
+            }
         }
         return FileSearchIndex(revn, pages.toMap())
     }

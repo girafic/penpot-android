@@ -123,7 +123,7 @@ fun AccountLabel(account: StoredAccount, all: List<StoredAccount>, avatarSize: D
                 Text(account.email!!, style = workSans(TextRole.Footnote), color = colors.secondaryText,
                     maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
             }
-            Text(account.serverLabel, style = workSans(TextRole.Footnote), color = colors.secondaryText, maxLines = 1)
+            Text(account.serverLabel, style = workSans(TextRole.Footnote), color = colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (!ViewerApp.instance.appState.isSignedIn(account)) {
                 Text(stringResource(R.string.signed_out), style = workSans(TextRole.Footnote), color = colors.dangerText)
             }

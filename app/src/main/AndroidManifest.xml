@@ -6,8 +6,12 @@
 
     <!-- network_security_config: self-hosted Penpot servers over plain http, as the iOS app
          allows (NSAllowsArbitraryLoads). -->
+    <!-- largeHeap: a design system's page runs to tens of MB of JSON (Carbon's largest:
+         45 MB), and drawing a board needs its whole page; the default heap (192 MB on a
+         phone emulator) ran out where a large heap (512 MB and more) doesn't. -->
     <application
         android:name=".ViewerApp"
+        android:largeHeap="true"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"

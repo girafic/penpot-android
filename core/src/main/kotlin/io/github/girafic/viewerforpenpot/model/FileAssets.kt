@@ -51,7 +51,11 @@ data class FileAssets(
          * From `get-file`'s `data`: the deleted components left out (Penpot keeps them for
          * undo), and each main instance's rect looked up on its page, to draw it from there.
          */
-        fun of(data: FileData, pages: Map<String, PenpotPage>): FileAssets {
+        fun of(data: FileData, pages: Map<String, PenpotPage>): FileAssets =
+            of(data) { pageID, shapeID -> pages[pageID]?.objects?.get(shapeID)?.selrect }
+
+        /** The library, each main copy placed by [mainInstance] (page id, shape id → its rect). */
+        fun of(data: FileData, mainInstance: (String, String) -> Selrect?): FileAssets {
             val raw = data.raw
             return FileAssets(
                 components = lenient(raw, "components", LibraryComponent.serializer())
@@ -59,8 +63,8 @@ data class FileAssets(
                     .map { component ->
                         val pageID = component.mainInstancePage
                         val id = component.mainInstanceId
-                        val shape = if (pageID != null && id != null) pages[pageID]?.objects?.get(id) else null
-                        if (shape != null) component.copy(mainInstanceRect = shape.selrect) else component
+                        val rect = if (pageID != null && id != null) mainInstance(pageID, id) else null
+                        if (rect != null) component.copy(mainInstanceRect = rect) else component
                     }
                     .sortedWith(order),
                 colors = lenient(raw, "colors", LibraryColor.serializer()).sortedWith(order),
@@ -84,8 +88,14 @@ data class FileAssets(
 val PenpotFile.assets: FileAssets?
     get() {
         val data = data ?: return null
-        val resolved = data.pagesIndex.orEmpty().mapNotNull { (id, entry) -> (entry as? PageEntry.Page)?.let { id to it.page } }
-        return FileAssets.of(data, resolved.toMap())
+        val index = data.pagesIndex.orEmpty()
+        return FileAssets.of(data) { pageID, shapeID ->
+            when (val entry = index[pageID]) {
+                is PageEntry.Page -> entry.page.objects[shapeID]?.selrect
+                is PageEntry.Digest -> entry.mainInstances[shapeID]
+                else -> null
+            }
+        }
     }
 
 /** What every asset has: a name, and a group path like "Buttons / Primary". */

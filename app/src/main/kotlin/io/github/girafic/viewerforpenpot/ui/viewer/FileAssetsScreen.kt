@@ -316,7 +316,7 @@ private fun AssetTile(name: String, detail: String?, inset: Int = 10, modifier: 
             contentAlignment = Alignment.Center,
         ) { picture() }
         Text(name, style = workSans(TextRole.Footnote), maxLines = 1, overflow = TextOverflow.Ellipsis)
-        detail?.let { Text(it, style = workSans(TextRole.Caption2), color = Penpot.colors.secondaryText, maxLines = 1) }
+        detail?.let { Text(it, style = workSans(TextRole.Caption2), color = Penpot.colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis) }
     }
 }
 
@@ -406,8 +406,8 @@ private fun TypographyRow(typography: LibraryTypography, context: RenderContext?
         }
         Column(Modifier.padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(typography.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(typography.fontDescription, style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText, maxLines = 1)
-            Text(typography.metricsDescription, style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText, maxLines = 1)
+            Text(typography.fontDescription, style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(typography.metricsDescription, style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

@@ -98,6 +98,24 @@ class PenpotClientTest {
         assertEquals("Café", result.outline.name)
     }
 
+    // A page the stream can't read (a pointer as an array) gets the file again, read whole.
+    @Test
+    fun aPointerPageIsReadWhole() = runTest {
+        val root = "00000000-0000-0000-0000-000000000000"
+        val file = """{"id": "file-1", "name": "F", "revn": 2, "data": {"pages": ["p1"], "pagesIndex": {"p1": ["fragment-1", {}]}}}"""
+        respond(body = file, headers = mapOf("ETag" to "\"etag-1\""))
+        respond(body = file, headers = mapOf("ETag" to "\"etag-1\""))
+        respond(body = """{"data": {"id": "p1", "name": "Page", "objects": {"$root": {"type": "frame"},
+            "b": {"type": "frame", "name": "B", "parentId": "$root", "frameId": "$root",
+                  "selrect": {"x": 0, "y": 0, "width": 1, "height": 1}}}}}""")
+        val result = assertIs<PenpotClient.FileOutlineResult.Loaded>(client.fileOutline("file-1", ifNoneMatch = "\"etag-0\""))
+        assertEquals(listOf("B"), result.outline.pages.single().boards.map { it.name })
+        assertEquals("\"etag-1\"", result.etag)
+        assertEquals("\"etag-0\"", server.takeRequest().headers["If-None-Match"])
+        assertNull(server.takeRequest().headers["If-None-Match"], "The second read asks for the file whatever its ETag.")
+        assertEquals("/api/rpc/command/get-file-fragment", server.takeRequest().url.encodedPath)
+    }
+
     // A server before 2.7 rejects `mentions`: the comment goes again without them.
     @Test
     fun mentionsAreDroppedOnceOnA400() = runTest {

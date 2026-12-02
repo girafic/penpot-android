@@ -26,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -246,7 +247,7 @@ private fun UploadsSection(uploads: MutableList<FontUpload>) {
             for (upload in uploads) {
                 PenpotCardRow {
                     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(upload.filename, style = workSans(TextRole.Subheadline), maxLines = 1)
+                        Text(upload.filename, style = workSans(TextRole.Subheadline), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         upload.metadata?.let { Text(it.summary, style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText) }
                         when (upload.status) {
                             FontUpload.Status.Waiting -> Unit

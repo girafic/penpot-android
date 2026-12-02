@@ -4,16 +4,15 @@ import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import io.github.girafic.viewerforpenpot.model.FileStream
 import io.github.girafic.viewerforpenpot.data.FileOutlineCache
 import io.github.girafic.viewerforpenpot.data.NetworkStatus
 import io.github.girafic.viewerforpenpot.model.Board
 import io.github.girafic.viewerforpenpot.model.FileListItem
 import io.github.girafic.viewerforpenpot.model.FileOutline
-import io.github.girafic.viewerforpenpot.model.PenpotPage
 import io.github.girafic.viewerforpenpot.model.Selrect
 import io.github.girafic.viewerforpenpot.model.searchIndex
 import io.github.girafic.viewerforpenpot.net.PenpotClient
-import io.github.girafic.viewerforpenpot.net.PenpotJson
 import io.github.girafic.viewerforpenpot.net.fontVariants
 import io.github.girafic.viewerforpenpot.net.project
 import io.github.girafic.viewerforpenpot.offline.OfflineStore
@@ -342,7 +341,7 @@ class OfflineFiles(
             // One page at a time: a design system's pages together are hundreds of MB.
             val json = withContext(Dispatchers.IO) { store.page(server, context.fileID, summary.id, context.revision) } ?: continue
             val page = runCatching {
-                withContext(Dispatchers.Default) { PenpotPage.decode(PenpotJson.parseToJsonElement(json.decodeToString())) }
+                withContext(Dispatchers.Default) { FileStream.page(json) }
             }.getOrNull() ?: continue
             val model = PrototypeModel(summary.id, page)
             for (id in playable(model)) {

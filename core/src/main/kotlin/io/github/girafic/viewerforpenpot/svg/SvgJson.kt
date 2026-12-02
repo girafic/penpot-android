@@ -1,5 +1,11 @@
 package io.github.girafic.viewerforpenpot.svg
 
+import kotlinx.serialization.DeserializationStrategy
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.encoding.CompositeDecoder
+import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -7,6 +13,7 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.doubleOrNull
 import java.math.BigDecimal
 import java.util.Locale
@@ -20,8 +27,42 @@ typealias JSON = Map<String, Any?>
 
 private val parser = Json { isLenient = true }
 
-/** A JSON document (bytes) as plain values. */
-fun parsePlainJson(bytes: ByteArray): Any? = parser.parseToJsonElement(bytes.toString(Charsets.UTF_8)).toPlain()
+/**
+ * A JSON document (bytes) as plain values. An object is read as it streams in, its
+ * `objects` (a page's shapes) one shape at a time, each a JSON tree only until it is plain:
+ * a design system's page runs to tens of MB (Carbon's largest: 45 MB), and the whole page
+ * as a string and a tree on top of the plain values outgrew the app's heap. Anything else
+ * (an array at the top) is read whole.
+ */
+@OptIn(ExperimentalSerializationApi::class)
+fun parsePlainJson(bytes: ByteArray): Any? = try {
+    parser.decodeFromStream(PlainObjectReader(streamed = setOf("objects")), bytes.inputStream())
+} catch (error: IllegalArgumentException) {
+    parser.parseToJsonElement(bytes.toString(Charsets.UTF_8)).toPlain()
+}
+
+/** An object's entries as plain values; those under [streamed] keys read entry by entry too. */
+private class PlainObjectReader(private val streamed: Set<String>) : DeserializationStrategy<Map<String, Any?>> {
+    override val descriptor = MapSerializer(String.serializer(), JsonElement.serializer()).descriptor
+
+    override fun deserialize(decoder: Decoder): Map<String, Any?> {
+        val map = LinkedHashMap<String, Any?>()
+        val composite = decoder.beginStructure(descriptor)
+        while (true) {
+            val keyIndex = composite.decodeElementIndex(descriptor)
+            if (keyIndex == CompositeDecoder.DECODE_DONE) break
+            val key = composite.decodeStringElement(descriptor, keyIndex)
+            val valueIndex = composite.decodeElementIndex(descriptor)
+            map[key] = if (key in streamed) {
+                composite.decodeSerializableElement(descriptor, valueIndex, PlainObjectReader(emptySet()))
+            } else {
+                composite.decodeSerializableElement(descriptor, valueIndex, JsonElement.serializer()).toPlain()
+            }
+        }
+        composite.endStructure(descriptor)
+        return map
+    }
+}
 
 fun JsonElement.toPlain(): Any? = when (this) {
     JsonNull -> null
