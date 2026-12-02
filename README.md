@@ -4,7 +4,7 @@ A native Android app to **browse, review and comment on [Penpot](https://penpot.
 design files**: the Android version of
 [Viewer for Penpot for iPhone](https://github.com/girafic/penpot-ios).
 
-**Work in progress.** The app is being ported from the iOS version, feature by feature.
+**In testing.** Every feature of the iPhone app is ported; the app is not on Google Play yet.
 
 **Unofficial.** This app is not made by or affiliated with Kaleidos, the company behind
 Penpot. "Penpot" and its logo are their trademarks.
