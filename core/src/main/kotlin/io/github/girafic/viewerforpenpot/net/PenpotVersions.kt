@@ -56,9 +56,9 @@ suspend fun PenpotClient.deleteFileSnapshot(fileID: String, id: String) =
 
 /**
  * Penpot 2.20 wants the snapshot's file with `update-file-snapshot` and `delete-file-snapshot`
- * (`file-id`, required), while 2.19's closed schemas refuse it as an unknown param (older
- * servers ignore it). So it goes along, and the call is sent once more without it when the
- * server refuses the field.
+ * (`file-id`, required). Older servers' schemas for both are open (2.19 closes only a few,
+ * such as `create-file`'s), so they ignore it. Should a server refuse the field all the same,
+ * the call goes once more without it.
  */
 private suspend fun PenpotClient.snapshotMutation(command: String, fileID: String, params: Map<String, Any?>) {
     try {
@@ -69,7 +69,7 @@ private suspend fun PenpotClient.snapshotMutation(command: String, fileID: Strin
     }
 }
 
-/** A 2.19 server refusing `file-id`: a `params-validation` whose explanation names it. */
+/** A server refusing `file-id`: a `params-validation` whose explanation names it. */
 fun rejectsFileIDField(body: String?): Boolean =
     body != null && "params-validation" in body && "file-id" in body
 

@@ -22,9 +22,9 @@ import kotlin.test.assertTrue
 
 /**
  * Ported from the iOS app's `SnapshotParamsTests`: Penpot 2.20 requires the snapshot's
- * `file-id` with `update-file-snapshot` and `delete-file-snapshot`; 2.19's closed schemas
- * refuse it as an unknown param. The app sends it, and once more without it where the server
- * refuses the field.
+ * `file-id` with `update-file-snapshot` and `delete-file-snapshot`; older servers ignore it
+ * (their schemas for both are open). The app sends it, and once more without it should a
+ * server refuse the field.
  */
 class SnapshotParamsTest {
     private val bodies = mutableListOf<JsonObject>()
@@ -60,7 +60,7 @@ class SnapshotParamsTest {
     }
 
     @Test
-    fun a219ServerGetsTheCallAgainWithoutIt() = runBlocking {
+    fun aRefusingServerGetsTheCallAgainWithoutIt() = runBlocking {
         refusesFileID = true
         client().deleteFileSnapshot("file-1", "snap-1")
         assertEquals(2, bodies.size)
