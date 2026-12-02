@@ -92,6 +92,10 @@ translations.
   data are decoded by hand from `JsonObject` (`PenpotPage.decode`), defensively: one odd
   field must never sink a whole file, as in the iOS app's `try?` per field.
 - `get-*` commands are GETs (params in the query); everything else is a POST, or 405.
+- Penpot 2.20 requires `file-id` with `update-file-snapshot` and `delete-file-snapshot`, which
+  2.19 refuses as an unknown param: sent, and left out once on a 400 `params-validation`
+  naming it (`snapshotMutation`, as in the iOS app). The iOS repo's CLAUDE.md has the other
+  2.20 API notes.
 - Errors are `PenpotError`; their texts live in the app's resources, `ServerMessage`
   says what a server body means.
 - Texts: the app's strings come from the iOS string catalog (34 languages, Penpot's own

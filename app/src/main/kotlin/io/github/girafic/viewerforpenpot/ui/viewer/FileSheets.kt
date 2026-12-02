@@ -381,7 +381,7 @@ fun VersionsSheet(fileID: String, teamID: String?, onRestored: () -> Unit, onDis
                                                             dismiss()
                                                             // The server makes it the user's and clears its expiry.
                                                             act {
-                                                                client?.updateFileSnapshot(snapshot.id, format(dateTime, snapshot.sortKey))
+                                                                client?.updateFileSnapshot(fileID, snapshot.id, format(dateTime, snapshot.sortKey))
                                                                 refetch()
                                                             }
                                                         })
@@ -448,7 +448,7 @@ fun VersionsSheet(fileID: String, teamID: String?, onRestored: () -> Unit, onDis
             onConfirm = {
                 deleting = null
                 act {
-                    client?.deleteFileSnapshot(snapshot.id)
+                    client?.deleteFileSnapshot(fileID, snapshot.id)
                     refetch()
                 }
             },
@@ -462,7 +462,7 @@ fun VersionsSheet(fileID: String, teamID: String?, onRestored: () -> Unit, onDis
                 renaming = null
                 val label = text.trim()
                 if (label.isNotEmpty()) act {
-                    client?.updateFileSnapshot(snapshot.id, label)
+                    client?.updateFileSnapshot(fileID, snapshot.id, label)
                     refetch()
                 }
             },

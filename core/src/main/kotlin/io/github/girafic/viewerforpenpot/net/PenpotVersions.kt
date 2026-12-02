@@ -31,16 +31,16 @@ suspend fun PenpotClient.fileSnapshots(fileID: String): List<FileSnapshot> =
 suspend fun PenpotClient.createFileSnapshot(fileID: String, label: String): String? {
     val answer = mutationJson("create-file-snapshot", mapOf("file-id" to fileID, "label" to label))
     val id = ((answer as? JsonObject)?.get("id") as? JsonPrimitive)?.takeIf { it.isString }?.content ?: return null
-    runCatching { updateFileSnapshot(id, label) }
+    runCatching { updateFileSnapshot(fileID, id, label) }
     return id
 }
 
 /**
- * Renames a version (`update-file-snapshot`; the server finds the file from the id). It also
- * pins an autosave: the server makes it the user's and clears its expiry.
+ * Renames a version (`update-file-snapshot`). It also pins an autosave: the server makes it
+ * the user's and clears its expiry.
  */
-suspend fun PenpotClient.updateFileSnapshot(id: String, label: String) =
-    mutate("update-file-snapshot", mapOf("id" to id, "label" to label))
+suspend fun PenpotClient.updateFileSnapshot(fileID: String, id: String, label: String) =
+    snapshotMutation("update-file-snapshot", fileID, mapOf("id" to id, "label" to label))
 
 /**
  * Replaces the file's content with the snapshot (`restore-file-snapshot`). The server first
@@ -51,7 +51,27 @@ suspend fun PenpotClient.restoreFileSnapshot(fileID: String, id: String) =
     mutate("restore-file-snapshot", mapOf("file-id" to fileID, "id" to id))
 
 /** Deletes a version (`delete-file-snapshot`); autosaves answer 400 `system-snapshots-cant-be-deleted`. */
-suspend fun PenpotClient.deleteFileSnapshot(id: String) = mutate("delete-file-snapshot", mapOf("id" to id))
+suspend fun PenpotClient.deleteFileSnapshot(fileID: String, id: String) =
+    snapshotMutation("delete-file-snapshot", fileID, mapOf("id" to id))
+
+/**
+ * Penpot 2.20 wants the snapshot's file with `update-file-snapshot` and `delete-file-snapshot`
+ * (`file-id`, required), while 2.19's closed schemas refuse it as an unknown param (older
+ * servers ignore it). So it goes along, and the call is sent once more without it when the
+ * server refuses the field.
+ */
+private suspend fun PenpotClient.snapshotMutation(command: String, fileID: String, params: Map<String, Any?>) {
+    try {
+        mutate(command, params + ("file-id" to fileID))
+    } catch (failure: PenpotError.Server) {
+        if (failure.status != 400 || !rejectsFileIDField(failure.body)) throw failure
+        mutate(command, params)
+    }
+}
+
+/** A 2.19 server refusing `file-id`: a `params-validation` whose explanation names it. */
+fun rejectsFileIDField(body: String?): Boolean =
+    body != null && "params-validation" in body && "file-id" in body
 
 // Share links. Penpot has no query listing them: the web app reads them from the view-only
 // bundle, and so does this.
