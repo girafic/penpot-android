@@ -486,8 +486,8 @@ private fun AssetsSummary(counts: List<Pair<AppIcon, Int>>) {
                 }
             }
         } else {
-            // Under the label's text, in lines that break between counts.
-            val indent = 30.dp.roundToPx()
+            // Under the label, from its leading edge, in lines that break between counts.
+            val indent = 0
             val lines = mutableListOf(mutableListOf<Placeable>())
             var lineWidth = 0
             for (item in items) {
