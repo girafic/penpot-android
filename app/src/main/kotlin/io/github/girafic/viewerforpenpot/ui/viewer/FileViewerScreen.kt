@@ -358,7 +358,8 @@ private fun PageHeader(
     modifier: Modifier = Modifier,
 ) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(page.name, Modifier.weight(1f), style = workSans(TextRole.Title3, FontWeight.Bold), maxLines = 1,
+        // Two lines for a long page name, 8 dp clear of the count (iOS: an HStack's spacing).
+        Text(page.name, Modifier.weight(1f).padding(end = 8.dp), style = workSans(TextRole.Title3, FontWeight.Bold), maxLines = 2,
             overflow = TextOverflow.Ellipsis)
         if (selection != null) {
             if (page.boards.isNotEmpty()) {
