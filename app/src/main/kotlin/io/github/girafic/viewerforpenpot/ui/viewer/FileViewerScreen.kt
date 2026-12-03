@@ -448,19 +448,18 @@ private fun AssetsRow(assets: FileAssets, onOpen: () -> Unit) {
 }
 
 /**
- * "Assets" with its counts beside it where they fit, under it otherwise, wrapping between
- * the counts, never inside one. A design system's counts don't fit beside it on a narrow
- * phone (Carbon: 4,592 components, 6,466 tokens), and squeezed there the label broke.
+ * "Assets" with its counts beside it where they fit, under its text otherwise, wrapping
+ * between the counts, never inside one, the icon centred on both lines. A design system's
+ * counts don't fit beside it on a narrow phone (Carbon: 4,592 components, 6,466 tokens),
+ * and squeezed there the label broke.
  */
 @Composable
 private fun AssetsSummary(counts: List<Pair<AppIcon, Int>>) {
     val format = remember { NumberFormat.getIntegerInstance() }
     Layout(
         content = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                PenpotIcon(AppIcon.Library, null, size = 18.dp, tint = Penpot.colors.foreground)
-                Text(stringResource(R.string.assets), Modifier.padding(start = 12.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+            PenpotIcon(AppIcon.Library, null, size = 18.dp, tint = Penpot.colors.foreground)
+            Text(stringResource(R.string.assets), maxLines = 1, overflow = TextOverflow.Ellipsis)
             for ((icon, count) in counts) {
                 Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
                     PenpotIcon(icon, null, size = 13.dp, tint = Penpot.colors.secondaryText)
@@ -470,15 +469,19 @@ private fun AssetsSummary(counts: List<Pair<AppIcon, Int>>) {
             }
         },
     ) { measurables, constraints ->
-        val label = measurables.first().measure(constraints.copy(minWidth = 0, minHeight = 0))
-        val items = measurables.drop(1).map { it.measure(Constraints()) }
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val icon = measurables[0].measure(loose)
+        val indent = icon.width + 12.dp.roundToPx()
+        val title = measurables[1].measure(loose.copy(maxWidth = (loose.maxWidth - indent).coerceAtLeast(0)))
+        val items = measurables.drop(2).map { it.measure(Constraints()) }
         val gap = 10.dp.roundToPx()
         val width = constraints.maxWidth
         val countsWidth = items.sumOf { it.width } + gap * (items.size - 1).coerceAtLeast(0)
-        if (label.width + 8.dp.roundToPx() + countsWidth <= width) {
-            val height = maxOf(label.height, items.maxOfOrNull { it.height } ?: 0)
+        if (indent + title.width + 8.dp.roundToPx() + countsWidth <= width) {
+            val height = maxOf(icon.height, title.height, items.maxOfOrNull { it.height } ?: 0)
             layout(width, height) {
-                label.place(0, (height - label.height) / 2)
+                icon.place(0, (height - icon.height) / 2)
+                title.place(indent, (height - title.height) / 2)
                 var x = width - countsWidth
                 for (item in items) {
                     item.place(x, (height - item.height) / 2)
@@ -486,8 +489,7 @@ private fun AssetsSummary(counts: List<Pair<AppIcon, Int>>) {
                 }
             }
         } else {
-            // Under the label, from its leading edge, in lines that break between counts.
-            val indent = 0
+            // Under the title, in lines that break between counts.
             val lines = mutableListOf(mutableListOf<Placeable>())
             var lineWidth = 0
             for (item in items) {
@@ -500,11 +502,13 @@ private fun AssetsSummary(counts: List<Pair<AppIcon, Int>>) {
                     line += item
                 }
             }
+            val lineGap = 2.dp.roundToPx()
             val lineHeights = lines.map { line -> line.maxOf { it.height } }
-            val top = label.height + 4.dp.roundToPx()
-            val height = top + lineHeights.sum() + 2.dp.roundToPx() * (lines.size - 1)
+            val top = title.height + 4.dp.roundToPx()
+            val height = maxOf(icon.height, top + lineHeights.sum() + lineGap * (lines.size - 1))
             layout(width, height) {
-                label.place(0, 0)
+                icon.place(0, (height - icon.height) / 2)
+                title.place(indent, 0)
                 var y = top
                 lines.forEachIndexed { index, line ->
                     var x = indent
@@ -512,7 +516,7 @@ private fun AssetsSummary(counts: List<Pair<AppIcon, Int>>) {
                         item.place(x, y + (lineHeights[index] - item.height) / 2)
                         x += item.width + gap
                     }
-                    y += lineHeights[index] + 2.dp.roundToPx()
+                    y += lineHeights[index] + lineGap
                 }
             }
         }
