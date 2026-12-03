@@ -96,7 +96,6 @@ import io.github.girafic.viewerforpenpot.ui.theme.Penpot
 import io.github.girafic.viewerforpenpot.ui.theme.TextRole
 import io.github.girafic.viewerforpenpot.ui.theme.workSans
 import kotlinx.coroutines.delay
-import java.text.NumberFormat
 
 private enum class AssetsTab { Assets, Tokens }
 
@@ -219,7 +218,7 @@ fun FileAssetsScreen(model: FileViewerModel, onComponent: (Board) -> Unit, onBac
                                     // Penpot's type names, English in Penpot too.
                                     Row(Modifier.semantics(mergeDescendants = true) { heading() }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Text(group.type.title, style = workSans(TextRole.Headline))
-                                        Text(NumberFormat.getIntegerInstance().format(group.tokens.size), style = workSans(TextRole.Subheadline),
+                                        Text(group.tokens.size.toString(), style = workSans(TextRole.Subheadline),
                                             color = Penpot.colors.secondaryText)
                                     }
                                     PenpotCard {
@@ -265,7 +264,8 @@ private fun AssetSection(title: String, icon: AppIcon, count: Int, open: Boolean
             PenpotIcon(AppIcon.ChevronRight, null, Modifier.rotate(if (open) 90f else 0f), size = 12.dp, tint = Penpot.colors.secondaryText)
             PenpotIcon(icon, null, size = 16.dp, tint = Penpot.colors.foreground)
             Text(title, style = workSans(TextRole.Headline))
-            Text(NumberFormat.getIntegerInstance().format(count), style = workSans(TextRole.Subheadline), color = Penpot.colors.secondaryText)
+            Text(count.toString(), // Unformatted, as in Penpot (`num-assets`).
+                style = workSans(TextRole.Subheadline), color = Penpot.colors.secondaryText)
         }
         if (open) content()
     }

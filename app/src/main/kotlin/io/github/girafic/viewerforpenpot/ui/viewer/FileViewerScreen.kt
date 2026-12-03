@@ -11,7 +11,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import io.github.girafic.viewerforpenpot.model.FileAssets
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCard
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCardRow
-import java.text.NumberFormat
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -455,7 +454,6 @@ private fun AssetsRow(assets: FileAssets, onOpen: () -> Unit) {
  */
 @Composable
 private fun AssetsSummary(counts: List<Pair<AppIcon, Int>>) {
-    val format = remember { NumberFormat.getIntegerInstance() }
     Layout(
         content = {
             PenpotIcon(AppIcon.Library, null, size = 18.dp, tint = Penpot.colors.foreground)
@@ -463,7 +461,8 @@ private fun AssetsSummary(counts: List<Pair<AppIcon, Int>>) {
             for ((icon, count) in counts) {
                 Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
                     PenpotIcon(icon, null, size = 13.dp, tint = Penpot.colors.secondaryText)
-                    Text(format.format(count), style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText,
+                    // Unformatted, as Penpot's assets panel shows them (`num-assets`).
+                    Text(count.toString(), style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText,
                         maxLines = 1, softWrap = false)
                 }
             }
