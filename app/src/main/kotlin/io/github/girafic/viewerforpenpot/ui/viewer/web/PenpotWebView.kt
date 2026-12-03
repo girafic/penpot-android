@@ -77,6 +77,8 @@ fun PenpotWebView(
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
                 settings.setSupportZoom(false)
+                // Penpot draws the design at its own sizes: no system font scale on its text.
+                settings.textZoom = 100
                 settings.builtInZoomControls = false
                 settings.displayZoomControls = false
                 isVerticalScrollBarEnabled = false

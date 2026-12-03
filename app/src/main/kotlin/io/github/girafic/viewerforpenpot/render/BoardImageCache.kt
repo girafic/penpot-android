@@ -46,7 +46,7 @@ data class RenderKey(
          * Raised when the renderer draws differently, so images cached by an older version
          * are drawn again (the iOS app's `renderVersion`).
          */
-        const val RENDER_VERSION = 1
+        const val RENDER_VERSION = 2 // 2: text at 100 % whatever the system font size
     }
 }
 

@@ -306,6 +306,11 @@ class BoardRenderer(
         settings.javaScriptEnabled = true
         settings.loadsImagesAutomatically = true
         settings.blockNetworkImage = false
+        // The design's own sizes, whatever the phone's: a web view scales text by the system
+        // font size (130 % wrapped "Shop all" onto two lines) and raises any text under 8 px.
+        settings.textZoom = 100
+        settings.minimumFontSize = 1
+        settings.minimumLogicalFontSize = 1
         // An opaque web view paints white under the page: boards without a fill, islands and
         // the prototype's fixed layers would show white boxes.
         setBackgroundColor(Color.TRANSPARENT)
