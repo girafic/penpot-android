@@ -6,12 +6,20 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-// The upload key for Google Play, from `keystore.properties` beside this project's root
-// (git-ignored; storeFile, storePassword, keyAlias, keyPassword). The key itself lives outside
-// the repo. Without the file, release builds are unsigned.
-val keystoreProperties = Properties().apply {
-    rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+// Signing keys, each named by a properties file at this project's root (git-ignored; storeFile,
+// storePassword, keyAlias, keyPassword). The keys themselves live outside the repo. Without
+// the file, the builds it signs are unsigned.
+fun signingProperties(name: String) = Properties().apply {
+    rootProject.file(name).takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
+
+// The upload key: signs the bundle for Google Play (`bundleRelease`).
+val keystoreProperties = signingProperties("keystore.properties")
+
+// The app signing key: signs the APK on GitHub (`assembleGithub`). Play signs the app it
+// delivers with the same key (uploaded as Play App Signing's key), so one installs over the
+// other and a tester can move from the APK to Play keeping accounts and offline files.
+val apkSigningProperties = signingProperties("apk-signing.properties")
 
 android {
     namespace = "io.github.girafic.viewerforpenpot"
@@ -32,12 +40,13 @@ android {
     }
 
     signingConfigs {
-        if (!keystoreProperties.isEmpty) {
-            create("release") {
-                storeFile = file(keystoreProperties.getProperty("storeFile"))
-                storePassword = keystoreProperties.getProperty("storePassword")
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
+        for ((name, properties) in listOf("release" to keystoreProperties, "github" to apkSigningProperties)) {
+            if (properties.isEmpty) continue
+            create(name) {
+                storeFile = file(properties.getProperty("storeFile"))
+                storePassword = properties.getProperty("storePassword")
+                keyAlias = properties.getProperty("keyAlias")
+                keyPassword = properties.getProperty("keyPassword")
             }
         }
     }
@@ -48,6 +57,12 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
+        }
+        // The release build as an APK for GitHub, signed with the app signing key.
+        create("github") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.findByName("github")
+            matchingFallbacks += "release"
         }
     }
 

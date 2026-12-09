@@ -196,6 +196,12 @@ and the laser pointer's board point; it never renders. The emulator gets a displ
 `adb shell settings put global overlay_display_devices 1280x720/240` (`null` removes it).
 Release (2026-12-02): signed with the upload key from the git-ignored `keystore.properties`
 (the key in `../signing/`), version 1.3.0 (code 1), R8 with resource shrinking, checked on the
-emulator. No app data goes into backups or device transfers (`data_extraction_rules.xml`).
-Store texts and Console answers in `PlayStore/`; the privacy policy (iOS repo `docs/`) covers
-Android. Open: the Play Console account, screenshots, the closed test (12 testers, 14 days).
+emulator. The APK for GitHub releases is the `github` build type (`assembleGithub`: the
+release build signed with the **app signing key** from `apk-signing.properties`), the key
+Play App Signing gets too, so both install over each other (`PlayStore/README.md`). A
+release APK is checked on the AVD `Release_Test` (no accounts of the user's), never by
+replacing the build on `Medium_Phone_API_37.0`: another signature means uninstalling. No
+app data goes into backups or device transfers (`data_extraction_rules.xml`). Store texts
+and Console answers in `PlayStore/`; the privacy policy (iOS repo `docs/`) covers Android.
+Open: the Play Console account's verification (since 2026-12-08), screenshots, the closed
+test (12 testers, 14 days).

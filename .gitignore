@@ -13,4 +13,5 @@ captures/
 *.keystore
 *.jks
 keystore.properties
+apk-signing.properties
 signing.properties

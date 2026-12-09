@@ -17,9 +17,24 @@ on Android: no AirPlay or Safari, the camera cutout instead of the Dynamic Islan
 - `./gradlew :app:bundleRelease` builds `app/build/outputs/bundle/release/app-release.aab`, the
   bundle Play takes. It is signed with the **upload key** named in `keystore.properties` at the
   repo root (git-ignored). Without that file the bundle is unsigned.
-- The key and a copy of the properties live outside the repo, in `../signing/`. Keep both in a
-  password manager too: Play re-signs the app with its own key (Play App Signing), and a lost
-  upload key can only be reset through Play support.
+- `./gradlew :app:assembleGithub` builds the APK for GitHub releases, signed with the **app
+  signing key** named in `apk-signing.properties` (git-ignored too).
+- Both keys and copies of their properties live outside the repo, in `../signing/`
+  (`viewer-for-penpot-upload.jks`, `viewer-for-penpot-app-signing.jks`). Keep them in a
+  password manager too. A lost upload key can be reset through Play support; a lost app
+  signing key means GitHub builds that no longer install over the earlier ones.
+- **Play App Signing with our own key.** Play signs the app it delivers with the app signing
+  key. Without being told, it makes a key of its own, and the GitHub APK and the Play app
+  would never install over each other. So when the app is created, before the first
+  release: Test and release → App integrity → App signing → choose the signing key →
+  "Export and upload a key from Java keystore", and follow the Console's steps (it gives
+  the PEPK tool, Google's encryption key and the exact command) for
+  `viewer-for-penpot-app-signing.jks`, alias `viewer-for-penpot`. The upload key stays the
+  upload key. App signing key SHA-256:
+  `5E:10:45:FE:E4:13:F1:F3:59:C7:28:B9:DF:43:E4:B7:84:30:39:A8:44:2F:88:3C:F8:F8:F8:B8:A7:E1:F5:72`.
+- **Developer verification** (from 2027 on every certified device, outside Play too): an app
+  is registered by its package name and signing keys. Play registers the apps it signs;
+  with one key for both, the GitHub APK should be covered by the same registration.
 - `versionCode` counts every upload, `versionName` follows the iOS version with the same
   features.
 
