@@ -1,6 +1,16 @@
 package io.github.girafic.viewerforpenpot.ui.components
 
 import androidx.compose.foundation.background
+import io.github.girafic.viewerforpenpot.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -112,4 +122,42 @@ fun PenpotField(
             Text(error, style = workSans(TextRole.Footnote), color = colors.dangerText)
         }
     }
+}
+
+/**
+ * Penpot's password input (`fm/input` of type password, `components/forms.cljs`): a
+ * [PenpotField] with an eye at its end that shows what was typed (Penpot's `shown` icon) and
+ * hides it again (`hide`), 16 dp in the secondary foreground. Every password field of the
+ * app is one, as every one of Penpot's is.
+ */
+@Composable
+fun PenpotPasswordField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    error: String? = null,
+    imeAction: ImeAction = ImeAction.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+) {
+    var revealed by rememberSaveable { mutableStateOf(false) }
+    PenpotField(
+        value, onValueChange, modifier, label = label, error = error,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false, imeAction = imeAction),
+        keyboardActions = keyboardActions,
+        visualTransformation = if (revealed) VisualTransformation.None else PasswordVisualTransformation(),
+        trailing = {
+            Box(
+                // A finger's worth to tap, without making the box taller.
+                Modifier.size(26.dp).clickable { revealed = !revealed },
+                contentAlignment = Alignment.Center,
+            ) {
+                PenpotIcon(
+                    if (revealed) AppIcon.Hide else AppIcon.Shown,
+                    stringResource(if (revealed) R.string.hide else R.string.show),
+                    size = 16.dp, tint = Penpot.colors.foregroundSecondary,
+                )
+            }
+        },
+    )
 }

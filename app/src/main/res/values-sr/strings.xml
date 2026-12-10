@@ -210,6 +210,7 @@
     <string name="group">Група</string>
     <string name="groups">Групе</string>
     <string name="help_documentation">Помоћ и документација</string>
+    <string name="hide">Сакриј</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Прихватам услове коришћења и политику приватности.</string>
     <string name="i_already_have_a_link">Већ имам везу</string>
     <string name="i_clicked_the_link_log_in">Веза је отворена — пријавите се</string>
@@ -426,6 +427,7 @@
     <string name="share_links">Везе за дељење</string>
     <string name="shared_library">Дељена библиотека</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Овде ће се појавити дељене библиотеке овог тима.</string>
+    <string name="show">Прикажи</string>
     <string name="show_all">Прикажи све</string>
     <string name="show_on_external_display">Прикажи на спољном екрану</string>
     <string name="show_resolved_comments">Прикажи решене коментаре</string>

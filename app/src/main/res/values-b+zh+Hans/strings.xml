@@ -200,6 +200,7 @@
     <string name="group">编组</string>
     <string name="groups">编组</string>
     <string name="help_documentation">帮助与文档</string>
+    <string name="hide">隐藏</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">我接受服务条款和隐私政策。</string>
     <string name="i_already_have_a_link">我已有链接</string>
     <string name="i_clicked_the_link_log_in">我已点击链接——登录</string>
@@ -416,6 +417,7 @@
     <string name="share_links">分享链接</string>
     <string name="shared_library">共享库</string>
     <string name="shared_libraries_for_this_team_will_appear_here">此团队的共享库会显示在这里。</string>
+    <string name="show">显示</string>
     <string name="show_all">显示全部</string>
     <string name="show_on_external_display">在外接显示器上显示</string>
     <string name="show_resolved_comments">显示已解决的评论</string>

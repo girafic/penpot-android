@@ -215,6 +215,7 @@
     <string name="group">Skupina</string>
     <string name="groups">Skupiny</string>
     <string name="help_documentation">Nápověda a dokumentace</string>
+    <string name="hide">Skrýt</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Souhlasím se Všeobecnými podmínkami poskytování služeb a Zásadami ochrany osobních údajů.</string>
     <string name="i_already_have_a_link">Už mám odkaz</string>
     <string name="i_clicked_the_link_log_in">Odkaz otevřen — přihlásit se</string>
@@ -431,6 +432,7 @@
     <string name="share_links">Odkazy ke sdílení</string>
     <string name="shared_library">Sdílená knihovna</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Zde se zobrazí sdílené knihovny tohoto týmu.</string>
+    <string name="show">Zobrazit</string>
     <string name="show_all">Zobrazit vše</string>
     <string name="show_on_external_display">Zobrazit na externím displeji</string>
     <string name="show_resolved_comments">Zobrazit vyřešené komentáře</string>

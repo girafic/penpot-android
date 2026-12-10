@@ -205,6 +205,7 @@
     <string name="group">Grup</string>
     <string name="groups">Gruplar</string>
     <string name="help_documentation">Yardım ve belgeler</string>
+    <string name="hide">Gizle</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Hizmet şartlarını ve gizlilik politikasını kabul ediyorum.</string>
     <string name="i_already_have_a_link">Zaten bir bağlantım var</string>
     <string name="i_clicked_the_link_log_in">Bağlantıya tıkladım — oturum aç</string>
@@ -421,6 +422,7 @@
     <string name="share_links">Paylaşım bağlantıları</string>
     <string name="shared_library">Paylaşılan kütüphane</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Bu takımın paylaşılan kütüphaneleri burada görünür.</string>
+    <string name="show">Göster</string>
     <string name="show_all">Tümünü göster</string>
     <string name="show_on_external_display">Harici ekranda göster</string>
     <string name="show_resolved_comments">Çözülen yorumları göster</string>

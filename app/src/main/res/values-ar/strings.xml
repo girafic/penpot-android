@@ -225,6 +225,7 @@
     <string name="group">مجموعة</string>
     <string name="groups">مجموعات</string>
     <string name="help_documentation">المساعدة والوثائق</string>
+    <string name="hide">إخفاء</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">أوافق على شروط الخدمة وسياسة الخصوصية.</string>
     <string name="i_already_have_a_link">لدي رابط بالفعل</string>
     <string name="i_clicked_the_link_log_in">نقرتُ على الرابط — سجّل الدخول</string>
@@ -441,6 +442,7 @@
     <string name="share_links">روابط المشاركة</string>
     <string name="shared_library">مكتبة مشتركة</string>
     <string name="shared_libraries_for_this_team_will_appear_here">ستظهر هنا المكتبات المشتركة لهذا الفريق.</string>
+    <string name="show">العرض</string>
     <string name="show_all">عرض الكل</string>
     <string name="show_on_external_display">العرض على شاشة خارجية</string>
     <string name="show_resolved_comments">إظهار التعليقات التي تم حلها</string>

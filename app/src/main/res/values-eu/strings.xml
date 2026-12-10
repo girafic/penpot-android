@@ -205,6 +205,7 @@
     <string name="group">Taldea</string>
     <string name="groups">Taldeak</string>
     <string name="help_documentation">Laguntza eta dokumentazioa</string>
+    <string name="hide">Ezkutatu</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Zerbitzuaren erabilpen-baldintzak eta pribatutasun politika onartzen ditut.</string>
     <string name="i_already_have_a_link">Badut esteka bat</string>
     <string name="i_clicked_the_link_log_in">Estekan klik egin dut: hasi saioa</string>
@@ -421,6 +422,7 @@
     <string name="share_links">Partekatzeko estekak</string>
     <string name="shared_library">Partekatutako liburutegia</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Talde honen partekatutako liburutegiak hemen agertuko dira.</string>
+    <string name="show">Erakutsi</string>
     <string name="show_all">Erakutsi guztiak</string>
     <string name="show_on_external_display">Erakutsi kanpoko pantailan</string>
     <string name="show_resolved_comments">Erakutsi ebatzitako iruzkinak</string>

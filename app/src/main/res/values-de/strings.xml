@@ -205,6 +205,7 @@
     <string name="group">Gruppe</string>
     <string name="groups">Gruppen</string>
     <string name="help_documentation">Hilfe &amp; Dokumentation</string>
+    <string name="hide">Ausblenden</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Ich akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung.</string>
     <string name="i_already_have_a_link">Ich habe bereits einen Link</string>
     <string name="i_clicked_the_link_log_in">Ich habe auf den Link geklickt – anmelden</string>
@@ -421,6 +422,7 @@
     <string name="share_links">Freigabe-Links</string>
     <string name="shared_library">Geteilte Bibliothek</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Gemeinsam genutzte Bibliotheken dieses Teams werden hier angezeigt.</string>
+    <string name="show">Anzeigen</string>
     <string name="show_all">Alle anzeigen</string>
     <string name="show_on_external_display">Auf externem Bildschirm zeigen</string>
     <string name="show_resolved_comments">Erledigte Kommentare anzeigen</string>

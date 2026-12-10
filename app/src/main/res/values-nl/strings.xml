@@ -205,6 +205,7 @@
     <string name="group">Groep</string>
     <string name="groups">Groepen</string>
     <string name="help_documentation">Help &amp; documentatie</string>
+    <string name="hide">Verbergen</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Ik ga akkoord met de gebruiksvoorwaarden en het privacybeleid.</string>
     <string name="i_already_have_a_link">Ik heb al een link</string>
     <string name="i_clicked_the_link_log_in">Ik heb op de link geklikt – inloggen</string>
@@ -421,6 +422,7 @@
     <string name="share_links">Deellinks</string>
     <string name="shared_library">Gedeelde bibliotheek</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Gedeelde bibliotheken van dit team verschijnen hier.</string>
+    <string name="show">Weergeven</string>
     <string name="show_all">Alles weergeven</string>
     <string name="show_on_external_display">Tonen op extern scherm</string>
     <string name="show_resolved_comments">Verwerkt commentaar tonen</string>

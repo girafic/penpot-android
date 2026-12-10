@@ -205,6 +205,7 @@
     <string name="group">qungiya</string>
     <string name="groups">Rukuni</string>
     <string name="help_documentation">Taimako da takardu</string>
+    <string name="hide">boye</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Na amince da dokokin aiki da matakan kaɗaita.</string>
     <string name="i_already_have_a_link">Ina da hanya tuni</string>
     <string name="i_clicked_the_link_log_in">Na danna hanyar — shiga</string>
@@ -421,6 +422,7 @@
     <string name="share_links">Hanyoyin rabawa</string>
     <string name="shared_library">Rababben ɗakin karatu</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Rababben ɗakin karatu na wannan tawaga za su bayyana a nan.</string>
+    <string name="show">nuna</string>
     <string name="show_all">Nuna duka</string>
     <string name="show_on_external_display">Nuna akan allon waje</string>
     <string name="show_resolved_comments">Nuna sharhohin da aka warware</string>

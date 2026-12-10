@@ -205,6 +205,7 @@
     <string name="group">Grup</string>
     <string name="groups">Grups</string>
     <string name="help_documentation">Ajuda i documentació</string>
+    <string name="hide">Amaga</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Accepto les condicions del servei i la política de privadesa.</string>
     <string name="i_already_have_a_link">Ja tinc un enllaç</string>
     <string name="i_clicked_the_link_log_in">He fet clic a l’enllaç — inicia la sessió</string>
@@ -421,6 +422,7 @@
     <string name="share_links">Enllaços per compartir</string>
     <string name="shared_library">Biblioteca compartida</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Les biblioteques compartides d’aquest equip apareixeran aquí.</string>
+    <string name="show">Mostra</string>
     <string name="show_all">Mostra-ho tot</string>
     <string name="show_on_external_display">Mostra a la pantalla externa</string>
     <string name="show_resolved_comments">Mostra els comentaris resolts</string>

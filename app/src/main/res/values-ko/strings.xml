@@ -200,6 +200,7 @@
     <string name="group">그룹</string>
     <string name="groups">그룹</string>
     <string name="help_documentation">도움말 및 문서</string>
+    <string name="hide">숨기기</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">서비스 이용약관 및 개인정보 처리방침에 동의합니다.</string>
     <string name="i_already_have_a_link">이미 링크가 있습니다</string>
     <string name="i_clicked_the_link_log_in">링크를 클릭했습니다 — 로그인</string>
@@ -416,6 +417,7 @@
     <string name="share_links">공유 링크</string>
     <string name="shared_library">공유 라이브러리</string>
     <string name="shared_libraries_for_this_team_will_appear_here">이 팀의 공유 라이브러리가 여기에 표시됩니다.</string>
+    <string name="show">표시</string>
     <string name="show_all">모두 보기</string>
     <string name="show_on_external_display">외부 디스플레이에 표시</string>
     <string name="show_resolved_comments">해결된 댓글 표시</string>

@@ -58,7 +58,8 @@ Screens that load hold their state in a `ViewModel` (survives rotation), as Comp
 The iOS app's, verified against Penpot's CSS (see its CLAUDE.md for the evidence):
 `PenpotScaffold` (page color, top bar with optional subtitle), `PenpotCard` /
 `PenpotCardRow` / `PenpotCardDivider`, `PenpotField` (no border at rest, 1dp accent border
-on focus, label in the foreground color), `PenpotButton` (`ButtonRole` Primary, Secondary,
+on focus, label in the foreground color), `PenpotPasswordField` (every password input:
+Penpot's eye shows and hides what was typed), `PenpotButton` (`ButtonRole` Primary, Secondary,
 Ghost, Link, Destructive; filled roles uppercase at display time), `PenpotSwitch`
 (Penpot's 30×18 switch ×1.2, not Material's), `PenpotSegmentedPicker`, `PenpotMenuPicker`,
 `PencilLoader` / `LoadingView` / `EmptyStateView` / `ErrorStateView`, `PenpotAvatar`,

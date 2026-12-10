@@ -215,6 +215,7 @@
     <string name="group">Група</string>
     <string name="groups">Групи</string>
     <string name="help_documentation">Довідка й документація</string>
+    <string name="hide">Приховати</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Я приймаю умови користування та політику конфіденційності.</string>
     <string name="i_already_have_a_link">У мене вже є посилання</string>
     <string name="i_clicked_the_link_log_in">Посилання відкрито — увійти</string>
@@ -431,6 +432,7 @@
     <string name="share_links">Посилання для спільного використання</string>
     <string name="shared_library">Спільна бібліотека</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Тут з\'являться спільні бібліотеки цієї команди.</string>
+    <string name="show">Показати</string>
     <string name="show_all">Показати всі</string>
     <string name="show_on_external_display">Показувати на зовнішньому екрані</string>
     <string name="show_resolved_comments">Показувати вирішені коментарі</string>

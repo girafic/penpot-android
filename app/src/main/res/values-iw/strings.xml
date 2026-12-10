@@ -210,6 +210,7 @@
     <string name="group">קבוצה</string>
     <string name="groups">קבוצות</string>
     <string name="help_documentation">עזרה ותיעוד</string>
+    <string name="hide">הסתרה</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">אני מאשר/ת את תנאי השירות ואת מדיניות הפרטיות.</string>
     <string name="i_already_have_a_link">כבר יש לי קישור</string>
     <string name="i_clicked_the_link_log_in">לחצתי על הקישור — כניסה</string>
@@ -426,6 +427,7 @@
     <string name="share_links">קישורי שיתוף</string>
     <string name="shared_library">ספרייה משותפת</string>
     <string name="shared_libraries_for_this_team_will_appear_here">ספריות משותפות של הצוות הזה יופיעו כאן.</string>
+    <string name="show">הצגה</string>
     <string name="show_all">הצגת הכול</string>
     <string name="show_on_external_display">הצגה במסך חיצוני</string>
     <string name="show_resolved_comments">הצגת הערות שנפתרו</string>

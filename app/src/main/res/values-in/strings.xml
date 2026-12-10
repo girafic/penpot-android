@@ -200,6 +200,7 @@
     <string name="group">Grup</string>
     <string name="groups">Kelompok</string>
     <string name="help_documentation">Bantuan &amp; dokumentasi</string>
+    <string name="hide">Sembunyikan</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Saya menerima Kebijakan layanan dan Kebijakan privasi.</string>
     <string name="i_already_have_a_link">Saya sudah punya tautan</string>
     <string name="i_clicked_the_link_log_in">Saya sudah mengeklik tautan — masuk</string>
@@ -416,6 +417,7 @@
     <string name="share_links">Tautan berbagi</string>
     <string name="shared_library">Pustaka terbagi</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Pustaka terbagi untuk tim ini akan muncul di sini.</string>
+    <string name="show">Tampilkan</string>
     <string name="show_all">Tampilkan semua</string>
     <string name="show_on_external_display">Tampilkan di layar eksternal</string>
     <string name="show_resolved_comments">Tampilkan komentar yang telah diselesaikan</string>

@@ -205,6 +205,7 @@
     <string name="group">समूह</string>
     <string name="groups">समूह</string>
     <string name="help_documentation">सहायता और दस्तावेज़</string>
+    <string name="hide">छुपाएँ</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">मुझे सेवा की शर्तें और गोपनीयता नीति स्वीकार हैं।</string>
     <string name="i_already_have_a_link">मेरे पास पहले से एक लिंक है</string>
     <string name="i_clicked_the_link_log_in">मैंने लिंक पर क्लिक कर दिया — लॉग इन करें</string>
@@ -421,6 +422,7 @@
     <string name="share_links">साझा लिंक</string>
     <string name="shared_library">साझा लाइब्रेरी</string>
     <string name="shared_libraries_for_this_team_will_appear_here">इस टीम की साझा लाइब्रेरीज़ यहाँ दिखाई देंगी।</string>
+    <string name="show">दिखाएँ</string>
     <string name="show_all">सभी दिखाएँ</string>
     <string name="show_on_external_display">बाहरी डिस्प्ले पर दिखाएँ</string>
     <string name="show_resolved_comments">सुलझाई गई टिप्पणियाँ दिखाएँ</string>

@@ -205,6 +205,7 @@
     <string name="group">Gruppe</string>
     <string name="groups">Grupper</string>
     <string name="help_documentation">Hjelp og dokumentasjon</string>
+    <string name="hide">Skjul</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Jeg godtar vilkårene for bruk og personvernerklæringen.</string>
     <string name="i_already_have_a_link">Jeg har allerede en lenke</string>
     <string name="i_clicked_the_link_log_in">Jeg har klikket på lenken – logg inn</string>
@@ -421,6 +422,7 @@
     <string name="share_links">Delingslenker</string>
     <string name="shared_library">Delt bibliotek</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Delte biblioteker for dette teamet vises her.</string>
+    <string name="show">Vis</string>
     <string name="show_all">Vis alle</string>
     <string name="show_on_external_display">Vis på ekstern skjerm</string>
     <string name="show_resolved_comments">Vis løste kommentarer</string>

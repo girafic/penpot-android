@@ -200,6 +200,7 @@
     <string name="group">群組</string>
     <string name="groups">群組</string>
     <string name="help_documentation">說明與文件</string>
+    <string name="hide">隱藏</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">我接受服務條款及隱私權政策。</string>
     <string name="i_already_have_a_link">我已有連結</string>
     <string name="i_clicked_the_link_log_in">我已點擊連結——登入</string>
@@ -416,6 +417,7 @@
     <string name="share_links">分享連結</string>
     <string name="shared_library">共享資料庫</string>
     <string name="shared_libraries_for_this_team_will_appear_here">此團隊的共享資料庫會顯示在這裡。</string>
+    <string name="show">顯示</string>
     <string name="show_all">顯示全部</string>
     <string name="show_on_external_display">在外接顯示器上顯示</string>
     <string name="show_resolved_comments">顯示已解決的留言</string>

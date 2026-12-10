@@ -38,7 +38,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.ui.components.MessageDialog
@@ -78,6 +77,7 @@ import io.github.girafic.viewerforpenpot.ui.components.PenpotCard
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCardDivider
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCardRow
 import io.github.girafic.viewerforpenpot.ui.components.PenpotField
+import io.github.girafic.viewerforpenpot.ui.components.PenpotPasswordField
 import io.github.girafic.viewerforpenpot.ui.components.PenpotIcon
 import io.github.girafic.viewerforpenpot.ui.components.PenpotIconButton
 import io.github.girafic.viewerforpenpot.ui.components.PenpotMenuPicker
@@ -360,13 +360,9 @@ fun PasswordScreen(onBack: () -> Unit) {
     }
     PenpotScaffold(title = stringResource(R.string.password), onBack = onBack) { padding ->
         SettingsPageColumn(padding) {
-            val password = KeyboardOptions(keyboardType = KeyboardType.Password)
-            PenpotField(old, { old = it }, label = stringResource(R.string.current_password),
-                visualTransformation = PasswordVisualTransformation(), keyboardOptions = password)
-            PenpotField(new, { new = it }, label = stringResource(R.string.new_password),
-                visualTransformation = PasswordVisualTransformation(), keyboardOptions = password)
-            PenpotField(repeat, { repeat = it }, label = stringResource(R.string.confirm_new_password),
-                visualTransformation = PasswordVisualTransformation(), keyboardOptions = password)
+            PenpotPasswordField(old, { old = it }, label = stringResource(R.string.current_password))
+            PenpotPasswordField(new, { new = it }, label = stringResource(R.string.new_password))
+            PenpotPasswordField(repeat, { repeat = it }, label = stringResource(R.string.confirm_new_password))
             Text(validation ?: stringResource(R.string.at_least_x_characters_2, 8), style = workSans(TextRole.Footnote),
                 color = if (validation != null) Penpot.colors.dangerText else Penpot.colors.secondaryText)
             error?.let { Text(it, style = workSans(TextRole.Callout), color = Penpot.colors.dangerText) }

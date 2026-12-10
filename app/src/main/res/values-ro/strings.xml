@@ -210,6 +210,7 @@
     <string name="group">Grup</string>
     <string name="groups">Grupuri</string>
     <string name="help_documentation">Ajutor și documentație</string>
+    <string name="hide">Ascunde</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Accept Termenii serviciului și Politica de Confidențialitate.</string>
     <string name="i_already_have_a_link">Am deja un link</string>
     <string name="i_clicked_the_link_log_in">Am apăsat pe link — intră în cont</string>
@@ -426,6 +427,7 @@
     <string name="share_links">Linkuri de partajare</string>
     <string name="shared_library">Bibliotecă partajată</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Bibliotecile partajate ale acestei echipe vor apărea aici.</string>
+    <string name="show">Afișează</string>
     <string name="show_all">Afișează tot</string>
     <string name="show_on_external_display">Afișează pe ecranul extern</string>
     <string name="show_resolved_comments">Afișează comentariile rezolvate</string>

@@ -27,7 +27,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.ViewerApp
@@ -47,6 +46,7 @@ import io.github.girafic.viewerforpenpot.ui.components.PenpotCard
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCardDivider
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCardRow
 import io.github.girafic.viewerforpenpot.ui.components.PenpotField
+import io.github.girafic.viewerforpenpot.ui.components.PenpotPasswordField
 import io.github.girafic.viewerforpenpot.ui.components.PenpotScaffold
 import io.github.girafic.viewerforpenpot.ui.components.PenpotSwitch
 import io.github.girafic.viewerforpenpot.ui.errorMessage
@@ -208,11 +208,7 @@ fun RegisterScreen(server: String, config: ServerAuthConfig, onClose: () -> Unit
                     error = if (emailExists) stringResource(R.string.an_account_with_this_email_already_exists) else null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, autoCorrectEnabled = false),
                 )
-                PenpotField(
-                    password, { password = it }, label = stringResource(R.string.password), error = passwordError,
-                    visualTransformation = PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                )
+                PenpotPasswordField(password, { password = it }, label = stringResource(R.string.password), error = passwordError)
                 if (config.requiresTermsCheckbox) {
                     PenpotCard {
                         PenpotSwitch(acceptedTerms, { acceptedTerms = it }, Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
@@ -432,17 +428,13 @@ fun RecoveryScreen(server: String, initialEmail: String, onClose: () -> Unit, on
                 else -> {
                     PenpotField(pasteText, { pasteText = it }, label = stringResource(R.string.recovery_link), singleLine = false,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false))
-                    PenpotField(
+                    PenpotPasswordField(
                         newPassword, { newPassword = it }, label = stringResource(R.string.new_password),
                         error = if (newPassword.isEmpty() || newPassword.length >= 8) null else stringResource(R.string.at_least_8_characters),
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     )
-                    PenpotField(
+                    PenpotPasswordField(
                         repeatPassword, { repeatPassword = it }, label = stringResource(R.string.repeat_password),
                         error = if (repeatPassword.isEmpty() || repeatPassword == newPassword) null else stringResource(R.string.passwords_don_t_match),
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     )
                     BusyPrimaryButton(
                         stringResource(R.string.change_password_2), submitting,

@@ -176,6 +176,7 @@ graphics	string	Graphics
 group	string	Group
 groups	string	Groups
 help_documentation	string	Help & Documentation
+hide	string	Hide
 i_accept_the_terms_of_service_and_privacy_policy	string	I accept the Terms of Service and Privacy Policy.
 i_already_have_a_link	string	I already have a link
 i_clicked_the_link_log_in	string	I clicked the link — log in
@@ -396,6 +397,7 @@ share	string	Share
 share_links	string	Share links
 shared_libraries_for_this_team_will_appear_here	string	Shared libraries for this team will appear here.
 shared_library	string	Shared Library
+show	string	Show
 show_all	string	Show All
 show_on_external_display	string	Show on external display
 show_resolved_comments	string	Show resolved comments

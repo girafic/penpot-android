@@ -200,6 +200,7 @@
     <string name="group">グループ</string>
     <string name="groups">グループ</string>
     <string name="help_documentation">ヘルプとドキュメント</string>
+    <string name="hide">非表示</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">利用規約とプライバシーポリシーに同意します。</string>
     <string name="i_already_have_a_link">すでにリンクがあります</string>
     <string name="i_clicked_the_link_log_in">リンクをクリックしました — ログイン</string>
@@ -416,6 +417,7 @@
     <string name="share_links">共有リンク</string>
     <string name="shared_library">共有ライブラリ</string>
     <string name="shared_libraries_for_this_team_will_appear_here">このチームの共有ライブラリはここに表示されます。</string>
+    <string name="show">表示</string>
     <string name="show_all">すべて表示</string>
     <string name="show_on_external_display">外部ディスプレイに表示</string>
     <string name="show_resolved_comments">解決済みのコメントを表示</string>

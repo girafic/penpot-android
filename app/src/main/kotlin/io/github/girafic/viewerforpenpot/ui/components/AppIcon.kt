@@ -38,6 +38,8 @@ enum class AppIcon(@DrawableRes val res: Int) {
     Mention(R.drawable.ic_at), Search(R.drawable.ic_search), Code(R.drawable.ic_code),
     Component(R.drawable.ic_component), BoardsThumbnail(R.drawable.ic_boards_thumbnail),
     Swatches(R.drawable.ic_swatches), Typography(R.drawable.ic_text_palette), Tokens(R.drawable.ic_tokens),
+    // A password field's eye: show what was typed, hide it again.
+    Shown(R.drawable.ic_shown), Hide(R.drawable.ic_hide),
     Offline(R.drawable.ic_download_circle), NoConnection(R.drawable.ic_cloud_off),
     // Penpot's shape icons, for the Inspect mode's layers (`util/shape_icon.cljs`).
     FlexHorizontal(R.drawable.ic_flex_horizontal), FlexVertical(R.drawable.ic_flex_vertical),

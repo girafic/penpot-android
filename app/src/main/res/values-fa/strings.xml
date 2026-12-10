@@ -205,6 +205,7 @@
     <string name="group">گروه</string>
     <string name="groups">گروه‌ها</string>
     <string name="help_documentation">راهنما و مستندات</string>
+    <string name="hide">پنهان کردن</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">شرایط استفاده از خدمات و سیاست حفظ حریم‌خصوصی را می‌پذیرم.</string>
     <string name="i_already_have_a_link">از قبل لینک دارم</string>
     <string name="i_clicked_the_link_log_in">روی لینک کلیک کردم — ورود</string>
@@ -421,6 +422,7 @@
     <string name="share_links">لینک‌های اشتراک‌گذاری</string>
     <string name="shared_library">کتابخانهٔ اشتراکی</string>
     <string name="shared_libraries_for_this_team_will_appear_here">کتابخانه‌های مشترک این تیم اینجا نمایش داده می‌شوند.</string>
+    <string name="show">نمایش</string>
     <string name="show_all">نمایش همه</string>
     <string name="show_on_external_display">نمایش در نمایشگر خارجی</string>
     <string name="show_resolved_comments">نمایش نظرات حل‌شده</string>

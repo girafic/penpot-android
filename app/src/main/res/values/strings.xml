@@ -207,6 +207,7 @@
     <string name="group">Group</string>
     <string name="groups">Groups</string>
     <string name="help_documentation">Help &amp; Documentation</string>
+    <string name="hide">Hide</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">I accept the Terms of Service and Privacy Policy.</string>
     <string name="i_already_have_a_link">I already have a link</string>
     <string name="i_clicked_the_link_log_in">I clicked the link — log in</string>
@@ -424,6 +425,7 @@
     <string name="share_links">Share links</string>
     <string name="shared_library">Shared Library</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Shared libraries for this team will appear here.</string>
+    <string name="show">Show</string>
     <string name="show_all">Show All</string>
     <string name="show_on_external_display">Show on external display</string>
     <string name="show_resolved_comments">Show resolved comments</string>

@@ -35,7 +35,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.ViewerApp
@@ -52,6 +51,7 @@ import io.github.girafic.viewerforpenpot.ui.components.PenpotCard
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCardDivider
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCardRow
 import io.github.girafic.viewerforpenpot.ui.components.PenpotField
+import io.github.girafic.viewerforpenpot.ui.components.PenpotPasswordField
 import io.github.girafic.viewerforpenpot.ui.components.PenpotLabel
 import io.github.girafic.viewerforpenpot.ui.components.PenpotMenuPicker
 import io.github.girafic.viewerforpenpot.ui.components.PenpotScaffold
@@ -173,11 +173,9 @@ fun LoginScreen(
                     email, { email = it }, label = stringResource(R.string.email),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, autoCorrectEnabled = false, imeAction = ImeAction.Next),
                 )
-                PenpotField(
+                PenpotPasswordField(
                     password, { password = it }, label = stringResource(R.string.password),
-                    visualTransformation = PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Go),
-                    keyboardActions = KeyboardActions(onGo = { if (canSubmit) submit() }),
+                    imeAction = ImeAction.Go, keyboardActions = KeyboardActions(onGo = { if (canSubmit) submit() }),
                 )
             }
             // A login failure is rarely about one field (credentials, server, Cloudflare): a banner.

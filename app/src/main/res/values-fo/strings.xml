@@ -205,6 +205,7 @@
     <string name="group">Bólkur</string>
     <string name="groups">Bólkar</string>
     <string name="help_documentation">Hjálp og skjalfesting</string>
+    <string name="hide">Fjal</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Eg góðtaki treytirnar og privat politikkin.</string>
     <string name="i_already_have_a_link">Eg havi longu eitt leinki</string>
     <string name="i_clicked_the_link_log_in">Eg havi trýst á leinkið — rita inn</string>
@@ -421,6 +422,7 @@
     <string name="share_links">Deilingarleinki</string>
     <string name="shared_library">Deilt savn</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Deild søvn hjá hesum toyminum verða víst her.</string>
+    <string name="show">Vís</string>
     <string name="show_all">Vís alt</string>
     <string name="show_on_external_display">Vís á uttanhýsis skermi</string>
     <string name="show_resolved_comments">Vís avgreiddar viðmerkingar</string>

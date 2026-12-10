@@ -205,6 +205,7 @@
     <string name="group">Ομάδα</string>
     <string name="groups">Ομάδες</string>
     <string name="help_documentation">Βοήθεια και τεκμηρίωση</string>
+    <string name="hide">Κρύβω</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Αποδέχομαι τους Όρους χρήσης και την Πολιτική απορρήτου.</string>
     <string name="i_already_have_a_link">Έχω ήδη σύνδεσμο</string>
     <string name="i_clicked_the_link_log_in">Πάτησα τον σύνδεσμο — σύνδεση</string>
@@ -421,6 +422,7 @@
     <string name="share_links">Σύνδεσμοι κοινής χρήσης</string>
     <string name="shared_library">Κοινόχρηστη βιβλιοθήκη</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Οι κοινόχρηστες βιβλιοθήκες αυτής της ομάδας θα εμφανίζονται εδώ.</string>
+    <string name="show">προβολή</string>
     <string name="show_all">Εμφάνιση όλων</string>
     <string name="show_on_external_display">Εμφάνιση σε εξωτερική οθόνη</string>
     <string name="show_resolved_comments">Εμφάνιση επιλυμένων σχολίων</string>
