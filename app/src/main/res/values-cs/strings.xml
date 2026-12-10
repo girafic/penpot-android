@@ -50,6 +50,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Přidejte účet na tomto serveru a otevřete odkaz zde, nebo jej otevřete v prohlížeči.</string>
     <string name="add_as_shared_library">Přidat jako sdílenou knihovnu</string>
     <string name="add_to_project">Přidat do projektu</string>
+    <string name="added_since_this_version">Přidána od této verze</string>
     <string name="admin">Správce</string>
     <string name="all">Vše</string>
     <string name="all_comments">Všechny komentáře</string>
@@ -69,12 +70,14 @@
     <string name="at_least_x_characters_2">Minimálně %1$d znaků.</string>
     <string name="at_least_8_characters">Minimálně 8 znaků.</string>
     <string name="auto_detect">Automaticky</string>
+    <string name="autosaved_x">Automaticky uložené %1$s</string>
     <string name="autosaved_versions">Automaticky uložené verze</string>
     <string name="available_offline">Dostupné offline</string>
     <string name="background_blur">Rozostření pozadí</string>
     <string name="blur">Rozostření</string>
     <string name="board">Tabule</string>
     <string name="boards">Tabule</string>
+    <string name="boards_added_since_this_version">Tabule přidané od této verze</string>
     <string name="boolean_groups">Booleovské skupiny</string>
     <string name="build">Sestavení</string>
     <string name="cache_cleared">Mezipaměť vymazána.</string>
@@ -89,6 +92,8 @@
     <string name="change_role">Změnit roli</string>
     <string name="change_in_system_settings">Změnit v nastavení systému</string>
     <string name="change_password_2">Změnit heslo</string>
+    <string name="changed">Změněna</string>
+    <string name="changed_since_this_version">Změněna od této verze</string>
     <string name="check_your_email">Zkontrolujte e-mail</string>
     <string name="check_your_inbox">Zkontrolujte doručenou poštu</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Vyberte, jak bude aplikace vypadat na tomto zařízení. „Systém“ se řídí nastavením vzhledu vašeho iPhonu.</string>
@@ -106,6 +111,7 @@
     <string name="comments">Komentáře</string>
     <string name="comments_in_this_file">Komentáře v tomto souboru</string>
     <string name="comments_versions_and_sharing_need_a_connection">Komentáře, verze a sdílení potřebují připojení.</string>
+    <string name="compare">Porovnat</string>
     <string name="component">Komponenta</string>
     <string name="components">Komponenty</string>
     <string name="confirm_new_password">Potvrďte nové heslo</string>
@@ -134,6 +140,7 @@
     <string name="create_your_account">Vytvořte si účet</string>
     <string name="current">Aktuální</string>
     <string name="current_password">Současné heslo</string>
+    <string name="current_version">Aktuální verze</string>
     <string name="dark">Tmavé</string>
     <string name="dashboard">Menu</string>
     <string name="delete">Smazat</string>
@@ -150,7 +157,9 @@
     <string name="delete_this_comment">Smazat tento komentář?</string>
     <string name="delete_this_thread_and_all_of_its_comments">Smazat toto vlákno a všechny jeho komentáře?</string>
     <string name="delete_version">Smazat verzi</string>
+    <string name="deleted">Smazána</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">Smazané soubory zde lze po omezenou dobu obnovit.</string>
+    <string name="deleted_since_this_version">Smazána od této verze</string>
     <string name="deselect_all">Zrušit výběr</string>
     <string name="details">Podrobnosti</string>
     <string name="display_name">Zobrazované jméno</string>
@@ -178,6 +187,7 @@
     <string name="enter_a_name_for_the_new_team">Zadejte název nového týmu.</string>
     <string name="error">Chyba</string>
     <string name="everyone_on_this_list_is_already_a_member">Všichni na tomto seznamu už jsou členy.</string>
+    <string name="exit">Ukončit</string>
     <string name="expand">Rozbalit</string>
     <string name="expanded">Rozbaleno</string>
     <string name="expiration">Platnost</string>
@@ -294,6 +304,7 @@
     <string name="no_account_on_x">Žádný účet na %1$s</string>
     <string name="no_assets">Žádné zdroje</string>
     <string name="no_boards_on_this_page">Na této stránce nejsou žádné tabule</string>
+    <string name="no_changes_since_this_version">Od této verze beze změn</string>
     <string name="no_comments_match_the_filters">Filtrům neodpovídají žádné komentáře</string>
     <string name="no_connection_this_is_the_copy_saved_x">Žádné připojení. Toto je kopie uložená %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Žádné připojení. Toto je soubor tak, jak byl naposledy načten.</string>
@@ -362,6 +373,9 @@
     <string name="play_prototype">Přehrát prototyp</string>
     <string name="post">Odeslat</string>
     <string name="preparing_download">Příprava stahování…</string>
+    <string name="preview_unavailable">Náhled není k dispozici</string>
+    <string name="preview_version">Náhled verze</string>
+    <string name="previewing_version_x">Náhled verze: %1$s</string>
     <string name="previous">Předchozí</string>
     <string name="privacy_policy">Zásady ochrany osobních údajů</string>
     <string name="profile">Profil</string>
@@ -481,6 +495,7 @@
     <string name="the_version_x_will_be_deleted">Verze „%1$s“ bude smazána.</string>
     <string name="theme">Téma</string>
     <string name="themes">Motivy</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">Tento server Penpot nemůže zobrazit starší verze (vyžaduje Penpot 2.16 nebo novější).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Tento server Penpot nepodporuje statistiky souborů (vyžaduje Penpot 2.17 nebo novější).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Tento server Penpot nepodporuje historii verzí (vyžaduje Penpot 2.4 nebo novější).</string>
     <string name="this_board">Tato tabule</string>
@@ -504,6 +519,7 @@
     <string name="this_server_offers_no_built_in_templates">Tento server nenabízí žádné vestavěné šablony.</string>
     <string name="this_share_link_no_longer_works">Tento odkaz ke sdílení už nefunguje.</string>
     <string name="this_team_has_no_projects_yet">Tento tým zatím nemá žádné projekty.</string>
+    <string name="this_version">Tato verze</string>
     <string name="thread_actions">Akce vlákna</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Chcete-li získat přístup k tomuto souboru, můžete požádat vlastníka týmu.</string>
     <string name="tokens">Tokeny</string>

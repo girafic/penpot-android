@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import io.github.girafic.viewerforpenpot.render.RenderContext
+import io.github.girafic.viewerforpenpot.model.Board
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
@@ -233,7 +235,14 @@ private fun layerTypeName(type: String): String = when (type) {
  * before Penpot 2.4 have none. [onRestored] reloads the file.
  */
 @Composable
-fun VersionsSheet(fileID: String, teamID: String?, onRestored: () -> Unit, onDismiss: () -> Unit) {
+fun VersionsSheet(
+    fileID: String,
+    teamID: String?,
+    onRestored: () -> Unit,
+    /** What a board of the file now is drawn with: a version's preview compares with it. */
+    currentContext: (Board) -> RenderContext? = { null },
+    onDismiss: () -> Unit,
+) {
     val appState = ViewerApp.instance.appState
     val client = appState.client
     val context = LocalContext.current
@@ -251,6 +260,7 @@ fun VersionsSheet(fileID: String, teamID: String?, onRestored: () -> Unit, onDis
     var renaming by remember { mutableStateOf<FileSnapshot?>(null) }
     var retrying by remember { mutableStateOf<FileSnapshot?>(null) }
     var actionError by remember { mutableStateOf<String?>(null) }
+    var previewing by remember { mutableStateOf<FileSnapshot?>(null) }
     var expandedDays by remember { mutableStateOf(emptySet<String>()) }
     val dateTime = remember(locale) { DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(locale) }
     val date = remember(locale) { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale) }
@@ -290,7 +300,29 @@ fun VersionsSheet(fileID: String, teamID: String?, onRestored: () -> Unit, onDis
             }
         }
     }
+    fun restoreNow(snapshot: FileSnapshot) {
+        scope.launch {
+            try {
+                client?.restoreFileSnapshot(fileID, snapshot.id)
+                // The sheet stays: the backup of the state before shows up as a new autosave.
+                refetch()
+                onRestored()
+            } catch (failure: PenpotError) {
+                when {
+                    failure is PenpotError.Unauthorized -> appState.logout()
+                    failure.serverErrorCode == "file-modified" || failure.serverErrorCode == "file-locked" -> retrying = snapshot
+                    else -> actionError = context.errorMessage(failure)
+                }
+            } catch (failure: Exception) {
+                if (failure is kotlinx.coroutines.CancellationException) throw failure
+                actionError = context.errorMessage(failure)
+            }
+        }
+    }
     fun displayName(snapshot: FileSnapshot) = snapshot.label?.takeIf { it.isNotEmpty() } ?: relativeDate(snapshot.createdAt, locale)
+    /** What Penpot's preview banner calls a version: its name, or "Autosaved" and the date. */
+    fun previewTitle(snapshot: FileSnapshot) =
+        if (snapshot.isUserVersion) displayName(snapshot) else context.getString(R.string.autosaved_x, format(dateTime, snapshot.sortKey))
 
     PenpotSheet(stringResource(R.string.versions), onDismiss) { padding ->
         when (val current = phase) {
@@ -336,16 +368,17 @@ fun VersionsSheet(fileID: String, teamID: String?, onRestored: () -> Unit, onDis
                                         val author = members[snapshot.profileId.orEmpty()]
                                         val lockedByOther = snapshot.lockedBy != null && snapshot.lockedBy != appState.profile?.id
                                         ContextMenuBox(
-                                            onClick = {},
-                                            menu = if (!canEdit) null else { dismiss ->
-                                                MenuItem(stringResource(R.string.restore), AppIcon.Restore, { dismiss(); restoring = snapshot })
-                                                MenuItem(stringResource(R.string.rename_version), AppIcon.Edit, { dismiss(); renaming = snapshot })
-                                                if (!lockedByOther) {
+                                            onClick = { previewing = snapshot },
+                                            menu = { dismiss ->
+                                                MenuItem(stringResource(R.string.preview_version), AppIcon.Shown, { dismiss(); previewing = snapshot })
+                                                if (canEdit) MenuItem(stringResource(R.string.restore), AppIcon.Restore, { dismiss(); restoring = snapshot })
+                                                if (canEdit) MenuItem(stringResource(R.string.rename_version), AppIcon.Edit, { dismiss(); renaming = snapshot })
+                                                if (canEdit && !lockedByOther) {
                                                     MenuItem(stringResource(R.string.delete), AppIcon.Delete, { dismiss(); deleting = snapshot }, destructive = true)
                                                 }
                                             },
                                         ) {
-                                            PenpotCardRow(trailing = {
+                                            PenpotCardRow(showsChevron = true, trailing = {
                                                 if (snapshot.lockedBy != null) {
                                                     PenpotIcon(AppIcon.Lock, stringResource(R.string.locked_version), size = 14.dp, tint = Penpot.colors.secondaryText)
                                                 }
@@ -374,10 +407,11 @@ fun VersionsSheet(fileID: String, teamID: String?, onRestored: () -> Unit, onDis
                                         if (expanded) {
                                             for (snapshot in group.items) {
                                                 ContextMenuBox(
-                                                    onClick = {},
-                                                    menu = if (!canEdit) null else { dismiss ->
-                                                        MenuItem(stringResource(R.string.restore), AppIcon.Restore, { dismiss(); restoring = snapshot })
-                                                        MenuItem(stringResource(R.string.pin_as_version), AppIcon.Pin, {
+                                                    onClick = { previewing = snapshot },
+                                                    menu = { dismiss ->
+                                                        MenuItem(stringResource(R.string.preview_version), AppIcon.Shown, { dismiss(); previewing = snapshot })
+                                                        if (canEdit) MenuItem(stringResource(R.string.restore), AppIcon.Restore, { dismiss(); restoring = snapshot })
+                                                        if (canEdit) MenuItem(stringResource(R.string.pin_as_version), AppIcon.Pin, {
                                                             dismiss()
                                                             // The server makes it the user's and clears its expiry.
                                                             act {
@@ -403,29 +437,21 @@ fun VersionsSheet(fileID: String, teamID: String?, onRestored: () -> Unit, onDis
         }
     }
 
+    previewing?.let { snapshot ->
+        VersionPreview(
+            fileID, teamID, snapshot, previewTitle(snapshot), currentContext, canRestore = canEdit,
+            // The preview asked already: straight to the restore.
+            onRestore = { restoreNow(snapshot) },
+            onDismiss = { previewing = null },
+        )
+    }
     restoring?.let { snapshot ->
         ConfirmDialog(
             stringResource(R.string.restore_this_version), stringResource(R.string.the_file_s_current_content_will_be_replaced_by_this_version),
             stringResource(R.string.restore),
             onConfirm = {
                 restoring = null
-                scope.launch {
-                    try {
-                        client?.restoreFileSnapshot(fileID, snapshot.id)
-                        // The sheet stays: the backup of the state before shows up as a new autosave.
-                        refetch()
-                        onRestored()
-                    } catch (failure: PenpotError) {
-                        when {
-                            failure is PenpotError.Unauthorized -> appState.logout()
-                            failure.serverErrorCode == "file-modified" || failure.serverErrorCode == "file-locked" -> retrying = snapshot
-                            else -> actionError = context.errorMessage(failure)
-                        }
-                    } catch (failure: Exception) {
-                        if (failure is kotlinx.coroutines.CancellationException) throw failure
-                        actionError = context.errorMessage(failure)
-                    }
-                }
+                restoreNow(snapshot)
             },
             onDismiss = { restoring = null },
         )

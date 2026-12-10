@@ -45,6 +45,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">הוסיפו חשבון בשרת הזה כדי לפתוח את הקישור כאן, או פתחו אותו בדפדפן.</string>
     <string name="add_as_shared_library">הוספת ספרייה משותפת</string>
     <string name="add_to_project">הוספה למיזם</string>
+    <string name="added_since_this_version">נוסף מאז גרסה זו</string>
     <string name="admin">ניהול</string>
     <string name="all">הכול</string>
     <string name="all_comments">כל ההערות</string>
@@ -64,12 +65,14 @@
     <string name="at_least_x_characters_2">%1$d תווים לפחות.</string>
     <string name="at_least_8_characters">8 תווים לפחות.</string>
     <string name="auto_detect">זיהוי אוטומטי</string>
+    <string name="autosaved_x">%1$s נשמר אוטומטית</string>
     <string name="autosaved_versions">גרסאות שנשמרו אוטומטית</string>
     <string name="available_offline">זמין במצב לא מקוון</string>
     <string name="background_blur">טשטוש רקע</string>
     <string name="blur">טשטוש</string>
     <string name="board">לוח</string>
     <string name="boards">לוחות</string>
+    <string name="boards_added_since_this_version">לוחות שנוספו מאז גרסה זו</string>
     <string name="boolean_groups">קבוצות בוליאניות</string>
     <string name="build">בנייה</string>
     <string name="cache_cleared">המטמון נוקה.</string>
@@ -84,6 +87,8 @@
     <string name="change_role">שינוי תפקיד</string>
     <string name="change_in_system_settings">שינוי בהגדרות המערכת</string>
     <string name="change_password_2">החלפת סיסמה</string>
+    <string name="changed">השתנה</string>
+    <string name="changed_since_this_version">השתנה מאז גרסה זו</string>
     <string name="check_your_email">נא לבדוק את תיבת הדוא״ל שלך</string>
     <string name="check_your_inbox">נא לבדוק את תיבת הדואר הנכנס</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">אפשר לבחור איך האפליקציה תיראה במכשיר הזה. “מערכת” פועל לפי הגדרת המראה של ה־iPhone שלך.</string>
@@ -101,6 +106,7 @@
     <string name="comments">הערות</string>
     <string name="comments_in_this_file">הערות בקובץ הזה</string>
     <string name="comments_versions_and_sharing_need_a_connection">הערות, גרסאות ושיתוף דורשים חיבור.</string>
+    <string name="compare">השוואה</string>
     <string name="component">רכיב</string>
     <string name="components">רכיבים</string>
     <string name="confirm_new_password">אישור הסיסמה החדשה</string>
@@ -129,6 +135,7 @@
     <string name="create_your_account">יצירת החשבון שלך</string>
     <string name="current">נוכחי</string>
     <string name="current_password">הסיסמה הנוכחית</string>
+    <string name="current_version">הגרסה הנוכחית</string>
     <string name="dark">כהה</string>
     <string name="dashboard">לוח בקרה</string>
     <string name="delete">מחיקה</string>
@@ -145,7 +152,9 @@
     <string name="delete_this_comment">למחוק את ההערה הזאת?</string>
     <string name="delete_this_thread_and_all_of_its_comments">למחוק את השרשור הזה ואת כל ההערות שבו?</string>
     <string name="delete_version">מחיקת גרסה</string>
+    <string name="deleted">נמחק</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">אפשר לשחזר כאן קבצים שנמחקו למשך זמן מוגבל.</string>
+    <string name="deleted_since_this_version">נמחק מאז גרסה זו</string>
     <string name="deselect_all">ביטול הבחירה</string>
     <string name="details">פרטים</string>
     <string name="display_name">שם תצוגה</string>
@@ -173,6 +182,7 @@
     <string name="enter_a_name_for_the_new_team">יש להזין שם לצוות החדש.</string>
     <string name="error">שגיאה</string>
     <string name="everyone_on_this_list_is_already_a_member">כל מי שברשימה כבר חבר בצוות.</string>
+    <string name="exit">יציאה</string>
     <string name="expand">הרחבה</string>
     <string name="expanded">מורחב</string>
     <string name="expiration">תפוגה</string>
@@ -289,6 +299,7 @@
     <string name="no_account_on_x">אין חשבון ב־%1$s</string>
     <string name="no_assets">אין נכסים</string>
     <string name="no_boards_on_this_page">אין לוחות בעמוד הזה</string>
+    <string name="no_changes_since_this_version">אין שינויים מאז גרסה זו</string>
     <string name="no_comments_match_the_filters">אין הערות שתואמות למסננים</string>
     <string name="no_connection_this_is_the_copy_saved_x">אין חיבור. זהו העותק שנשמר %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">אין חיבור. זהו הקובץ כפי שנטען בפעם האחרונה.</string>
@@ -357,6 +368,9 @@
     <string name="play_prototype">הפעלת אבטיפוס</string>
     <string name="post">פרסום</string>
     <string name="preparing_download">הכנת ההורדה…</string>
+    <string name="preview_unavailable">התצוגה המקדימה אינה זמינה</string>
+    <string name="preview_version">תצוגה מקדימה של הגרסה</string>
+    <string name="previewing_version_x">תצוגה מקדימה של הגרסה: %1$s</string>
     <string name="previous">הקודמת</string>
     <string name="privacy_policy">מדיניות פרטיות</string>
     <string name="profile">פרופיל</string>
@@ -476,6 +490,7 @@
     <string name="the_version_x_will_be_deleted">הגרסה “%1$s” תימחק.</string>
     <string name="theme">ערכת עיצוב</string>
     <string name="themes">ערכות עיצוב</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">שרת Penpot זה אינו יכול להציג גרסאות קודמות (נדרש Penpot 2.16 ואילך).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">שרת ה־Penpot הזה לא תומך בסטטיסטיקות קבצים (נדרש Penpot 2.17 ומעלה).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">שרת ה־Penpot הזה לא תומך בהיסטוריית גרסאות (נדרש Penpot 2.4 ומעלה).</string>
     <string name="this_board">הלוח הזה</string>
@@ -499,6 +514,7 @@
     <string name="this_server_offers_no_built_in_templates">השרת הזה לא מציע תבניות מובנות.</string>
     <string name="this_share_link_no_longer_works">קישור השיתוף הזה כבר לא עובד.</string>
     <string name="this_team_has_no_projects_yet">אין עדיין מיזמים בצוות הזה.</string>
+    <string name="this_version">גרסה זו</string>
     <string name="thread_actions">פעולות על שרשור</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">כדי לגשת לקובץ הזה, אפשר לבקש מבעלי הקבוצה.</string>
     <string name="tokens">טוקנים</string>

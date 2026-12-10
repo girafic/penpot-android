@@ -40,6 +40,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Legg eina kontu afturat á hesum ambætara fyri at lata leinkið upp her, ella lat tað upp í kagaranum.</string>
     <string name="add_as_shared_library">Legg afturat sum deilt savn</string>
     <string name="add_to_project">Legg afturat verkætlan</string>
+    <string name="added_since_this_version">Lagt afturat síðan hesa útgávuna</string>
     <string name="admin">Umsitari</string>
     <string name="all">Øll</string>
     <string name="all_comments">Allar viðmerkingar</string>
@@ -59,12 +60,14 @@
     <string name="at_least_x_characters_2">Minst %1$d stavir.</string>
     <string name="at_least_8_characters">Minst 8 stavir.</string>
     <string name="auto_detect">Sjálvvirkandi</string>
+    <string name="autosaved_x">Sjálvgoymt %1$s</string>
     <string name="autosaved_versions">Sjálvgoymdar útgávur</string>
     <string name="available_offline">Tøkt offline</string>
     <string name="background_blur">Bakgrundsóskýrleiki</string>
     <string name="blur">Óskýrleiki</string>
     <string name="board">Borð</string>
     <string name="boards">Borð</string>
+    <string name="boards_added_since_this_version">Borð løgd afturat síðan hesa útgávuna</string>
     <string name="boolean_groups">Boolskir bólkar</string>
     <string name="build">Bygging</string>
     <string name="cache_cleared">Fyribilsgoymslan er tømd.</string>
@@ -79,6 +82,8 @@
     <string name="change_role">Broyt leiklut</string>
     <string name="change_in_system_settings">Broyt í kervisstillingunum</string>
     <string name="change_password_2">Broyt loyniorð</string>
+    <string name="changed">Broytt</string>
+    <string name="changed_since_this_version">Broytt síðan hesa útgávuna</string>
     <string name="check_your_email">Hygg í teldupostin</string>
     <string name="check_your_inbox">Hygg í postkassan</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Vel, hvussu appin sær út á hesum tólinum. „Kervi“ fylgir útsjóndarstillingini á tínum iPhone.</string>
@@ -96,6 +101,7 @@
     <string name="comments">Viðmerkingar</string>
     <string name="comments_in_this_file">Viðmerkingar í hesi fíluni</string>
     <string name="comments_versions_and_sharing_need_a_connection">Viðmerkingar, útgávur og deiling krevja samband.</string>
+    <string name="compare">Samanber</string>
     <string name="component">Komponentur</string>
     <string name="components">Komponentar</string>
     <string name="confirm_new_password">Vátta nýtt loyniorð</string>
@@ -124,6 +130,7 @@
     <string name="create_your_account">Stovna tína konto</string>
     <string name="current">Núverandi</string>
     <string name="current_password">Núverandi loyniorð</string>
+    <string name="current_version">Núverandi útgáva</string>
     <string name="dark">Myrkt</string>
     <string name="dashboard">Yvirlit</string>
     <string name="delete">Strika</string>
@@ -140,7 +147,9 @@
     <string name="delete_this_comment">Strika hesa viðmerkingina?</string>
     <string name="delete_this_thread_and_all_of_its_comments">Strika henda tráðin og allar viðmerkingar hansara?</string>
     <string name="delete_version">Strika útgávu</string>
+    <string name="deleted">Strikað</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">Strikaðar fílur kunnu endurstovnast her í eina avmarkaða tíð.</string>
+    <string name="deleted_since_this_version">Strikað síðan hesa útgávuna</string>
     <string name="deselect_all">Strika val</string>
     <string name="details">Smálutir</string>
     <string name="display_name">Víst navn</string>
@@ -168,6 +177,7 @@
     <string name="enter_a_name_for_the_new_team">Skriva eitt navn til nýggja toymið.</string>
     <string name="error">Villa</string>
     <string name="everyone_on_this_list_is_already_a_member">Øll á hesum listanum eru longu limir.</string>
+    <string name="exit">Far út</string>
     <string name="expand">Fald út</string>
     <string name="expanded">Útbreitt</string>
     <string name="expiration">Gildistíð</string>
@@ -284,6 +294,7 @@
     <string name="no_account_on_x">Eingin konta á %1$s</string>
     <string name="no_assets">Eingi tilfeingi</string>
     <string name="no_boards_on_this_page">Eingi borð á hesi síðuni</string>
+    <string name="no_changes_since_this_version">Ongar broytingar síðan hesa útgávuna</string>
     <string name="no_comments_match_the_filters">Ongar viðmerkingar samsvara við síurnar</string>
     <string name="no_connection_this_is_the_copy_saved_x">Einki samband. Hetta er avritið, sum varð goymt %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Einki samband. Hetta er fílan, sum hon seinast varð innlisin.</string>
@@ -352,6 +363,9 @@
     <string name="play_prototype">Spæl frumsnið</string>
     <string name="post">Send</string>
     <string name="preparing_download">Ger niðurtøkuna klára…</string>
+    <string name="preview_unavailable">Undanvísing ikki tøk</string>
+    <string name="preview_version">Undanvís útgávu</string>
+    <string name="previewing_version_x">Undanvísing av útgávu: %1$s</string>
     <string name="previous">Undanfarna</string>
     <string name="privacy_policy">Privat politikkur</string>
     <string name="profile">Vangamynd</string>
@@ -471,6 +485,7 @@
     <string name="the_version_x_will_be_deleted">Útgávan „%1$s“ verður strikað.</string>
     <string name="theme">Tema</string>
     <string name="themes">Tema</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">Henda Penpot-ambætarin kann ikki vísa eldri útgávur (krevur Penpot 2.16 ella nýggjari).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Hesin Penpot-ambætarin stuðlar ikki fíluhagtølum (krevur Penpot 2.17 ella nýggjari).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Hesin Penpot-ambætarin stuðlar ikki útgávusøgu (krevur Penpot 2.4 ella nýggjari).</string>
     <string name="this_board">Hetta borðið</string>
@@ -494,6 +509,7 @@
     <string name="this_server_offers_no_built_in_templates">Hesin ambætarin hevur ongar innbygdar skabelónir.</string>
     <string name="this_share_link_no_longer_works">Hetta deilingarleinkið virkar ikki longur.</string>
     <string name="this_team_has_no_projects_yet">Hetta toymið hevur ongar verkætlanir enn.</string>
+    <string name="this_version">Henda útgávan</string>
     <string name="thread_actions">Atgerðir fyri tráð</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Fyri at fáa atgongd til hesa fíluna kanst tú spyrja eigaran av liðnum.</string>
     <string name="tokens">Tekin</string>

@@ -40,6 +40,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Voeg een account op deze server toe om de link hier te openen, of open hem in de browser.</string>
     <string name="add_as_shared_library">Toevoegen als gedeelde bibliotheek</string>
     <string name="add_to_project">Aan project toevoegen</string>
+    <string name="added_since_this_version">Toegevoegd sinds deze versie</string>
     <string name="admin">Admin</string>
     <string name="all">Alles</string>
     <string name="all_comments">Alle commentaar</string>
@@ -59,12 +60,14 @@
     <string name="at_least_x_characters_2">Minimaal %1$d tekens.</string>
     <string name="at_least_8_characters">Minimaal 8 tekens.</string>
     <string name="auto_detect">Automatisch</string>
+    <string name="autosaved_x">Autom. opgeslagen %1$s</string>
     <string name="autosaved_versions">Automatisch opgeslagen versies</string>
     <string name="available_offline">Offline beschikbaar</string>
     <string name="background_blur">Achtergrondvervaging</string>
     <string name="blur">Vervagen</string>
     <string name="board">Bord</string>
     <string name="boards">Borden</string>
+    <string name="boards_added_since_this_version">Borden toegevoegd sinds deze versie</string>
     <string name="boolean_groups">Booleaanse groepen</string>
     <string name="build">Build</string>
     <string name="cache_cleared">Cache gewist.</string>
@@ -79,6 +82,8 @@
     <string name="change_role">Rol wijzigen</string>
     <string name="change_in_system_settings">Wijzigen in systeeminstellingen</string>
     <string name="change_password_2">Verander wachtwoord</string>
+    <string name="changed">Gewijzigd</string>
+    <string name="changed_since_this_version">Gewijzigd sinds deze versie</string>
     <string name="check_your_email">Controleer je e-mail</string>
     <string name="check_your_inbox">Controleer je inbox</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Kies hoe de app er op dit apparaat uitziet. “Systeem” volgt de weergave-instelling van je iPhone.</string>
@@ -96,6 +101,7 @@
     <string name="comments">Commentaar</string>
     <string name="comments_in_this_file">Commentaar in dit bestand</string>
     <string name="comments_versions_and_sharing_need_a_connection">Commentaar, versies en delen hebben een verbinding nodig.</string>
+    <string name="compare">Vergelijken</string>
     <string name="component">Component</string>
     <string name="components">Componenten</string>
     <string name="confirm_new_password">Nieuw wachtwoord bevestigen</string>
@@ -124,6 +130,7 @@
     <string name="create_your_account">Maak je account aan</string>
     <string name="current">Huidige</string>
     <string name="current_password">Huidig wachtwoord</string>
+    <string name="current_version">Huidige versie</string>
     <string name="dark">Donker</string>
     <string name="dashboard">Dashboard</string>
     <string name="delete">Verwijderen</string>
@@ -140,7 +147,9 @@
     <string name="delete_this_comment">Dit commentaar verwijderen?</string>
     <string name="delete_this_thread_and_all_of_its_comments">Deze thread en al het bijbehorende commentaar verwijderen?</string>
     <string name="delete_version">Versie verwijderen</string>
+    <string name="deleted">Verwijderd</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">Verwijderde bestanden kunnen hier een beperkte tijd worden hersteld.</string>
+    <string name="deleted_since_this_version">Verwijderd sinds deze versie</string>
     <string name="deselect_all">Selectie opheffen</string>
     <string name="details">Details</string>
     <string name="display_name">Weergavenaam</string>
@@ -168,6 +177,7 @@
     <string name="enter_a_name_for_the_new_team">Voer een naam in voor het nieuwe team.</string>
     <string name="error">Fout</string>
     <string name="everyone_on_this_list_is_already_a_member">Iedereen op deze lijst is al lid.</string>
+    <string name="exit">Sluiten</string>
     <string name="expand">Uitbreiden</string>
     <string name="expanded">Uitgevouwen</string>
     <string name="expiration">Vervaldatum</string>
@@ -284,6 +294,7 @@
     <string name="no_account_on_x">Geen account op %1$s</string>
     <string name="no_assets">Geen assets</string>
     <string name="no_boards_on_this_page">Geen borden op deze pagina</string>
+    <string name="no_changes_since_this_version">Geen wijzigingen sinds deze versie</string>
     <string name="no_comments_match_the_filters">Geen commentaar dat aan de filters voldoet</string>
     <string name="no_connection_this_is_the_copy_saved_x">Geen verbinding. Dit is de kopie, opgeslagen %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Geen verbinding. Dit is het bestand zoals het het laatst is geladen.</string>
@@ -352,6 +363,9 @@
     <string name="play_prototype">Prototype afspelen</string>
     <string name="post">Verzenden</string>
     <string name="preparing_download">Download voorbereiden…</string>
+    <string name="preview_unavailable">Voorvertoning niet beschikbaar</string>
+    <string name="preview_version">Voorvertoning van versie</string>
+    <string name="previewing_version_x">Voorvertoning van versie: %1$s</string>
     <string name="previous">Vorige</string>
     <string name="privacy_policy">Privacybeleid</string>
     <string name="profile">Profiel</string>
@@ -471,6 +485,7 @@
     <string name="the_version_x_will_be_deleted">De versie “%1$s” wordt verwijderd.</string>
     <string name="theme">Thema</string>
     <string name="themes">Thema\'s</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">Deze Penpot-server kan eerdere versies niet tonen (vereist Penpot 2.16 of nieuwer).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Deze Penpot-server ondersteunt geen bestandsstatistieken (vereist Penpot 2.17 of hoger).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Deze Penpot-server ondersteunt geen versie-geschiedenis (vereist Penpot 2.4 of hoger).</string>
     <string name="this_board">Dit bord</string>
@@ -494,6 +509,7 @@
     <string name="this_server_offers_no_built_in_templates">Deze server biedt geen ingebouwde sjablonen.</string>
     <string name="this_share_link_no_longer_works">Deze deellink werkt niet meer.</string>
     <string name="this_team_has_no_projects_yet">Dit team heeft nog geen projecten.</string>
+    <string name="this_version">Deze versie</string>
     <string name="thread_actions">Threadacties</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Je kunt de eigenaar van het team om toegang tot dit bestand vragen.</string>
     <string name="tokens">Tokens</string>

@@ -108,6 +108,11 @@ translations.
   servers ignore it (open schemas). Sent, and left out once on a 400 `params-validation`
   naming it (`snapshotMutation`, as in the iOS app). The iOS repo's CLAUDE.md has the other
   2.20 API notes.
+- A version opens read-only from the versions sheet (`VersionPreview`, Penpot's "Preview
+  version"): `get-file-snapshot` (≥ 2.16) → `FileVersion`, its boards drawn on the device
+  through `RenderContext.version` (cached as `<file>@<snapshot>`, revision 0), marked by
+  `VersionComparison` against `get-page` now (the live changes' fingerprints), and a board
+  opens the before/after divider (`VersionCompare`). As in the iOS app.
 - Errors are `PenpotError`; their texts live in the app's resources, `ServerMessage`
   says what a server body means.
 - Texts: the app's strings come from the iOS string catalog (34 languages, Penpot's own

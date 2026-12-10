@@ -45,6 +45,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Pievienojiet kontu šajā serverī, lai atvērtu saiti šeit, vai atveriet to pārlūkā.</string>
     <string name="add_as_shared_library">Pievienot kā koplietojamu bibliotēku</string>
     <string name="add_to_project">Pievienot projektam</string>
+    <string name="added_since_this_version">Pievienota kopš šīs versijas</string>
     <string name="admin">Pārvaldnieks</string>
     <string name="all">Visi</string>
     <string name="all_comments">Visi komentāri</string>
@@ -64,12 +65,14 @@
     <string name="at_least_x_characters_2">Vismaz %1$d rakstzīmes.</string>
     <string name="at_least_8_characters">Vismaz 8 rakstzīmes.</string>
     <string name="auto_detect">Noteikt automātiski</string>
+    <string name="autosaved_x">Automātiski saglabāts %1$s</string>
     <string name="autosaved_versions">Automātiski saglabātās versijas</string>
     <string name="available_offline">Pieejams bezsaistē</string>
     <string name="background_blur">Fona izplūdums</string>
     <string name="blur">Izplūdums</string>
     <string name="board">Plātne</string>
     <string name="boards">Plātnes</string>
+    <string name="boards_added_since_this_version">Kopš šīs versijas pievienotās plātnes</string>
     <string name="boolean_groups">Būla kopas</string>
     <string name="build">Būvējums</string>
     <string name="cache_cleared">Kešatmiņa notīrīta.</string>
@@ -84,6 +87,8 @@
     <string name="change_role">Mainīt lomu</string>
     <string name="change_in_system_settings">Mainīt sistēmas iestatījumos</string>
     <string name="change_password_2">Mainīt paroli</string>
+    <string name="changed">Mainīta</string>
+    <string name="changed_since_this_version">Mainīta kopš šīs versijas</string>
     <string name="check_your_email">Jāpārbauda e-pasts</string>
     <string name="check_your_inbox">Jāpārbauda iesūtne</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Jāizvēlas, kā lietotne izskatās šajā ierīcē. “Sistēma” seko iPhone izskata iestatījumam.</string>
@@ -101,6 +106,7 @@
     <string name="comments">Komentāri</string>
     <string name="comments_in_this_file">Komentāri šajā datnē</string>
     <string name="comments_versions_and_sharing_need_a_connection">Komentāriem, versijām un kopīgošanai vajag savienojumu.</string>
+    <string name="compare">Salīdzināt</string>
     <string name="component">Sastāvdaļa</string>
     <string name="components">Sastāvdaļas</string>
     <string name="confirm_new_password">Apstiprināt jauno paroli</string>
@@ -129,6 +135,7 @@
     <string name="create_your_account">Izveidot kontu</string>
     <string name="current">Pašreizējā</string>
     <string name="current_password">Pašreizējā parole</string>
+    <string name="current_version">Pašreizējā versija</string>
     <string name="dark">Tumšs</string>
     <string name="dashboard">Pārskata panelis</string>
     <string name="delete">Dzēst</string>
@@ -145,7 +152,9 @@
     <string name="delete_this_comment">Vai dzēst šo komentāru?</string>
     <string name="delete_this_thread_and_all_of_its_comments">Vai dzēst šo pavedienu un visus tā komentārus?</string>
     <string name="delete_version">Dzēst versiju</string>
+    <string name="deleted">Dzēsta</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">Izdzēstās datnes šeit var atjaunot ierobežotu laiku.</string>
+    <string name="deleted_since_this_version">Dzēsta kopš šīs versijas</string>
     <string name="deselect_all">Noņemt atlasi</string>
     <string name="details">Informācija</string>
     <string name="display_name">Attēlojamais vārds</string>
@@ -173,6 +182,7 @@
     <string name="enter_a_name_for_the_new_team">Jāievada jaunās komandas nosaukums.</string>
     <string name="error">Kļūda</string>
     <string name="everyone_on_this_list_is_already_a_member">Visi šajā sarakstā jau ir dalībnieki.</string>
+    <string name="exit">Iziet</string>
     <string name="expand">Izvērst</string>
     <string name="expanded">Izvērsts</string>
     <string name="expiration">Derīguma termiņš</string>
@@ -289,6 +299,7 @@
     <string name="no_account_on_x">Nav konta serverī %1$s</string>
     <string name="no_assets">Nav resursu</string>
     <string name="no_boards_on_this_page">Šajā lapā nav plātņu</string>
+    <string name="no_changes_since_this_version">Kopš šīs versijas nav izmaiņu</string>
     <string name="no_comments_match_the_filters">Neviens komentārs neatbilst atlasei</string>
     <string name="no_connection_this_is_the_copy_saved_x">Nav savienojuma. Šī ir kopija, kas saglabāta %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Nav savienojuma. Šis ir fails tāds, kāds tas tika ielādēts pēdējo reizi.</string>
@@ -357,6 +368,9 @@
     <string name="play_prototype">Atskaņot prototipu</string>
     <string name="post">Ieraksts</string>
     <string name="preparing_download">Sagatavo lejupielādi…</string>
+    <string name="preview_unavailable">Priekšskatījums nav pieejams</string>
+    <string name="preview_version">Priekšskatīt versiju</string>
+    <string name="previewing_version_x">Versijas priekšskatījums: %1$s</string>
     <string name="previous">Iepriekšējais</string>
     <string name="privacy_policy">Privātuma politika</string>
     <string name="profile">Profils</string>
@@ -476,6 +490,7 @@
     <string name="the_version_x_will_be_deleted">Versija “%1$s” tiks izdzēsta.</string>
     <string name="theme">Izskats</string>
     <string name="themes">Izskati</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">Šis Penpot serveris nevar parādīt iepriekšējās versijas (nepieciešams Penpot 2.16 vai jaunāks).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Šis Penpot serveris neatbalsta datņu statistiku (nepieciešams Penpot 2.17 vai jaunāks).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Šis Penpot serveris neatbalsta versiju vēsturi (nepieciešams Penpot 2.4 vai jaunāks).</string>
     <string name="this_board">Šī plātne</string>
@@ -499,6 +514,7 @@
     <string name="this_server_offers_no_built_in_templates">Šis serveris nepiedāvā iebūvētas veidnes.</string>
     <string name="this_share_link_no_longer_works">Šī kopīgošanas saite vairs nedarbojas.</string>
     <string name="this_team_has_no_projects_yet">Šai komandai vēl nav projektu.</string>
+    <string name="this_version">Šī versija</string>
     <string name="thread_actions">Pavediena darbības</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Lai piekļūtu šai datnei, jāvaicā komandas īpašniekam.</string>
     <string name="tokens">Marķieri</string>

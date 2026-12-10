@@ -60,6 +60,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">أضف حسابًا على هذا الخادم لفتح الرابط هنا، أو افتحه في المتصفح.</string>
     <string name="add_as_shared_library">أضف كمكتبة مشتركة</string>
     <string name="add_to_project">أضف إلى مشروع</string>
+    <string name="added_since_this_version">أُضيف منذ هذا الإصدار</string>
     <string name="admin">مشرف</string>
     <string name="all">الكل</string>
     <string name="all_comments">كل التعليقات</string>
@@ -79,12 +80,14 @@
     <string name="at_least_x_characters_2">%1$d أحرف على الأقل.</string>
     <string name="at_least_8_characters">8 أحرف على الأقل.</string>
     <string name="auto_detect">اكتشاف تلقائي</string>
+    <string name="autosaved_x">حُفظ تلقائيًا %1$s</string>
     <string name="autosaved_versions">الإصدارات المحفوظة تلقائيًا</string>
     <string name="available_offline">متاح بلا اتصال</string>
     <string name="background_blur">تمويه الخلفية</string>
     <string name="blur">تمويه</string>
     <string name="board">لوح الرسم</string>
     <string name="boards">لوحات</string>
+    <string name="boards_added_since_this_version">ألواح الرسم المضافة منذ هذا الإصدار</string>
     <string name="boolean_groups">مجموعات منطقية</string>
     <string name="build">البنية</string>
     <string name="cache_cleared">تم مسح ذاكرة التخزين المؤقت.</string>
@@ -99,6 +102,8 @@
     <string name="change_role">غيّر الدور</string>
     <string name="change_in_system_settings">غيّرها من إعدادات النظام</string>
     <string name="change_password_2">غيّر كلمة السر</string>
+    <string name="changed">تغيّر</string>
+    <string name="changed_since_this_version">تغيّر منذ هذا الإصدار</string>
     <string name="check_your_email">راجع بريدك الإلكتروني</string>
     <string name="check_your_inbox">راجع بريدك الوارد</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">اختر مظهر التطبيق على هذا الجهاز. يتبع خيار «النظام» إعداد المظهر في iPhone.</string>
@@ -116,6 +121,7 @@
     <string name="comments">تعليقات</string>
     <string name="comments_in_this_file">التعليقات في هذا الملف</string>
     <string name="comments_versions_and_sharing_need_a_connection">تحتاج التعليقات والإصدارات والمشاركة إلى اتصال.</string>
+    <string name="compare">مقارنة</string>
     <string name="component">مكون</string>
     <string name="components">عناصر</string>
     <string name="confirm_new_password">أكّد كلمة السر الجديدة</string>
@@ -144,6 +150,7 @@
     <string name="create_your_account">أنشئ حسابك</string>
     <string name="current">الحالي</string>
     <string name="current_password">كلمة السر الحالية</string>
+    <string name="current_version">الإصدار الحالي</string>
     <string name="dark">داكن</string>
     <string name="dashboard">لوحة التحكم</string>
     <string name="delete">حذف</string>
@@ -160,7 +167,9 @@
     <string name="delete_this_comment">هل تريد حذف هذا التعليق؟</string>
     <string name="delete_this_thread_and_all_of_its_comments">هل تريد حذف هذا الموضوع وجميع تعليقاته؟</string>
     <string name="delete_version">احذف الإصدار</string>
+    <string name="deleted">محذوف</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">يمكن استعادة الملفات المحذوفة من هنا لفترة محدودة.</string>
+    <string name="deleted_since_this_version">حُذف منذ هذا الإصدار</string>
     <string name="deselect_all">إلغاء تحديد الكل</string>
     <string name="details">التفاصيل</string>
     <string name="display_name">الاسم المعروض</string>
@@ -188,6 +197,7 @@
     <string name="enter_a_name_for_the_new_team">أدخل اسمًا للفريق الجديد.</string>
     <string name="error">خطأ</string>
     <string name="everyone_on_this_list_is_already_a_member">كل من في هذه القائمة عضو بالفعل.</string>
+    <string name="exit">خروج</string>
     <string name="expand">توسيع</string>
     <string name="expanded">موسَّع</string>
     <string name="expiration">انتهاء الصلاحية</string>
@@ -304,6 +314,7 @@
     <string name="no_account_on_x">لا يوجد حساب على %1$s</string>
     <string name="no_assets">لا توجد أصول</string>
     <string name="no_boards_on_this_page">لا توجد لوحات في هذه الصفحة</string>
+    <string name="no_changes_since_this_version">لا تغييرات منذ هذا الإصدار</string>
     <string name="no_comments_match_the_filters">لا توجد تعليقات تطابق عوامل التصفية</string>
     <string name="no_connection_this_is_the_copy_saved_x">لا يوجد اتصال. هذه هي النسخة المحفوظة %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">لا يوجد اتصال. هذا هو الملف كما حُمّل آخر مرة.</string>
@@ -372,6 +383,9 @@
     <string name="play_prototype">شغّل النموذج المبدئي</string>
     <string name="post">نشر</string>
     <string name="preparing_download">جارٍ تجهيز التنزيل…</string>
+    <string name="preview_unavailable">المعاينة غير متاحة</string>
+    <string name="preview_version">معاينة الإصدار</string>
+    <string name="previewing_version_x">معاينة الإصدار: %1$s</string>
     <string name="previous">السابق</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="profile">الملف الشخصي</string>
@@ -491,6 +505,7 @@
     <string name="the_version_x_will_be_deleted">سيتم حذف الإصدار «%1$s».</string>
     <string name="theme">السمة</string>
     <string name="themes">السمات</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">لا يستطيع خادم Penpot هذا عرض الإصدارات السابقة (يتطلب Penpot 2.16 أو أحدث).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">خادم Penpot هذا لا يدعم إحصاءات الملفات (يتطلب Penpot 2.17 أو أحدث).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">خادم Penpot هذا لا يدعم سجل الإصدارات (يتطلب Penpot 2.4 أو أحدث).</string>
     <string name="this_board">هذه اللوحة</string>
@@ -514,6 +529,7 @@
     <string name="this_server_offers_no_built_in_templates">لا يوفر هذا الخادم قوالب مدمجة.</string>
     <string name="this_share_link_no_longer_works">رابط المشاركة هذا لم يعد يعمل.</string>
     <string name="this_team_has_no_projects_yet">لا يحتوي هذا الفريق على مشاريع بعد.</string>
+    <string name="this_version">هذا الإصدار</string>
     <string name="thread_actions">إجراءات الموضوع</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">للوصول إلى هذا الملف، يمكنك أن تطلب ذلك من مالك الفريق.</string>
     <string name="tokens">الرموز المميزة</string>

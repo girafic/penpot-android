@@ -42,6 +42,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Add an account on this server to open the link here, or open it in the browser.</string>
     <string name="add_as_shared_library">Add as Shared Library</string>
     <string name="add_to_project">Add to project</string>
+    <string name="added_since_this_version">Added since this version</string>
     <string name="admin">Admin</string>
     <string name="all">All</string>
     <string name="all_comments">All comments</string>
@@ -61,12 +62,14 @@
     <string name="at_least_x_characters_2">At least %1$d characters.</string>
     <string name="at_least_8_characters">At least 8 characters.</string>
     <string name="auto_detect">Auto-detect</string>
+    <string name="autosaved_x">Autosaved %1$s</string>
     <string name="autosaved_versions">Autosaved versions</string>
     <string name="available_offline">Available Offline</string>
     <string name="background_blur">Background blur</string>
     <string name="blur">Blur</string>
     <string name="board">Board</string>
     <string name="boards">Boards</string>
+    <string name="boards_added_since_this_version">Boards added since this version</string>
     <string name="boolean_groups">Boolean groups</string>
     <string name="build">Build</string>
     <string name="cache_cleared">Cache cleared.</string>
@@ -81,6 +84,8 @@
     <string name="change_role">Change Role</string>
     <string name="change_in_system_settings">Change in System Settings</string>
     <string name="change_password_2">Change password</string>
+    <string name="changed">Changed</string>
+    <string name="changed_since_this_version">Changed since this version</string>
     <string name="check_your_email">Check your email</string>
     <string name="check_your_inbox">Check your inbox</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Choose how the app looks on this device. “System” follows your iPhone’s appearance setting.</string>
@@ -98,6 +103,7 @@
     <string name="comments">Comments</string>
     <string name="comments_in_this_file">Comments in this file</string>
     <string name="comments_versions_and_sharing_need_a_connection">Comments, versions and sharing need a connection.</string>
+    <string name="compare">Compare</string>
     <string name="component">Component</string>
     <string name="components">Components</string>
     <string name="confirm_new_password">Confirm new password</string>
@@ -126,6 +132,7 @@
     <string name="create_your_account">Create your account</string>
     <string name="current">Current</string>
     <string name="current_password">Current password</string>
+    <string name="current_version">Current version</string>
     <string name="dark">Dark</string>
     <string name="dashboard">Dashboard</string>
     <string name="delete">Delete</string>
@@ -142,7 +149,9 @@
     <string name="delete_this_comment">Delete this comment?</string>
     <string name="delete_this_thread_and_all_of_its_comments">Delete this thread and all of its comments?</string>
     <string name="delete_version">Delete version</string>
+    <string name="deleted">Deleted</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">Deleted files can be restored here for a limited time.</string>
+    <string name="deleted_since_this_version">Deleted since this version</string>
     <string name="deselect_all">Deselect All</string>
     <string name="details">Details</string>
     <string name="display_name">Display name</string>
@@ -170,6 +179,7 @@
     <string name="enter_a_name_for_the_new_team">Enter a name for the new team.</string>
     <string name="error">Error</string>
     <string name="everyone_on_this_list_is_already_a_member">Everyone on this list is already a member.</string>
+    <string name="exit">Exit</string>
     <string name="expand">Expand</string>
     <string name="expanded">Expanded</string>
     <string name="expiration">Expiration</string>
@@ -286,6 +296,7 @@
     <string name="no_account_on_x">No account on %1$s</string>
     <string name="no_assets">No assets</string>
     <string name="no_boards_on_this_page">No boards on this page</string>
+    <string name="no_changes_since_this_version">No changes since this version</string>
     <string name="no_comments_match_the_filters">No comments match the filters</string>
     <string name="no_connection_this_is_the_copy_saved_x">No connection. This is the copy saved %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">No connection. This is the file as it was last loaded.</string>
@@ -355,6 +366,9 @@
     <string name="play_prototype">Play prototype</string>
     <string name="post">Post</string>
     <string name="preparing_download">Preparing download…</string>
+    <string name="preview_unavailable">Preview unavailable</string>
+    <string name="preview_version">Preview version</string>
+    <string name="previewing_version_x">Previewing version: %1$s</string>
     <string name="previous">Previous</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="profile">Profile</string>
@@ -474,6 +488,7 @@
     <string name="the_version_x_will_be_deleted">The version “%1$s” will be deleted.</string>
     <string name="theme">Theme</string>
     <string name="themes">Themes</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">This Penpot server can\'t show earlier versions (requires Penpot 2.16 or later).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">This Penpot server doesn\'t support file statistics (requires Penpot 2.17 or later).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">This Penpot server doesn\'t support version history (requires Penpot 2.4 or later).</string>
     <string name="this_board">This board</string>
@@ -497,6 +512,7 @@
     <string name="this_server_offers_no_built_in_templates">This server offers no built-in templates.</string>
     <string name="this_share_link_no_longer_works">This share link no longer works.</string>
     <string name="this_team_has_no_projects_yet">This team has no projects yet.</string>
+    <string name="this_version">This version</string>
     <string name="thread_actions">Thread actions</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">To access this file, you can ask the team owner.</string>
     <string name="tokens">Tokens</string>

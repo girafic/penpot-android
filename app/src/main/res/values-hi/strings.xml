@@ -40,6 +40,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">लिंक यहाँ खोलने के लिए इस सर्वर पर एक खाता जोड़ें, या इसे ब्राउज़र में खोलें।</string>
     <string name="add_as_shared_library">साझी लाइब्रेरी के रूप में जोड़ें</string>
     <string name="add_to_project">प्रोजेक्ट में जोड़ें</string>
+    <string name="added_since_this_version">इस संस्करण के बाद जोड़ा गया</string>
     <string name="admin">प्रशासक</string>
     <string name="all">सभी</string>
     <string name="all_comments">सभी टिप्पणियाँ</string>
@@ -59,12 +60,14 @@
     <string name="at_least_x_characters_2">कम से कम %1$d अक्षर।</string>
     <string name="at_least_8_characters">कम से कम 8 अक्षर।</string>
     <string name="auto_detect">स्वत: पहचानें</string>
+    <string name="autosaved_x">स्वत: सहेजा गया %1$s</string>
     <string name="autosaved_versions">स्वतः सहेजे गए संस्करण</string>
     <string name="available_offline">ऑफ़लाइन उपलब्ध</string>
     <string name="background_blur">बैकग्राउंड ब्लर</string>
     <string name="blur">धुंधला</string>
     <string name="board">बोर्ड</string>
     <string name="boards">बोर्ड्स</string>
+    <string name="boards_added_since_this_version">इस संस्करण के बाद जोड़े गए बोर्ड</string>
     <string name="boolean_groups">बूलियन समूह</string>
     <string name="build">बिल्ड</string>
     <string name="cache_cleared">कैश साफ़ हो गया।</string>
@@ -79,6 +82,8 @@
     <string name="change_role">भूमिका बदलें</string>
     <string name="change_in_system_settings">सिस्टम सेटिंग्स में बदलें</string>
     <string name="change_password_2">पासवर्ड बदलें</string>
+    <string name="changed">बदला गया</string>
+    <string name="changed_since_this_version">इस संस्करण के बाद बदला गया</string>
     <string name="check_your_email">अपने ईमेल की जाँच करें</string>
     <string name="check_your_inbox">अपना इनबॉक्स देखें</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">चुनें कि इस डिवाइस पर ऐप कैसा दिखे। “सिस्टम” आपके iPhone की दिखावट सेटिंग का पालन करता है।</string>
@@ -96,6 +101,7 @@
     <string name="comments">टिप्पणियाँ</string>
     <string name="comments_in_this_file">इस फ़ाइल की टिप्पणियाँ</string>
     <string name="comments_versions_and_sharing_need_a_connection">टिप्पणियों, संस्करणों और साझा करने के लिए कनेक्शन चाहिए।</string>
+    <string name="compare">तुलना करें</string>
     <string name="component">घटक</string>
     <string name="components">घटकों</string>
     <string name="confirm_new_password">नए पासवर्ड की पुष्टि करें</string>
@@ -124,6 +130,7 @@
     <string name="create_your_account">अपना खाता बनाएं</string>
     <string name="current">वर्तमान</string>
     <string name="current_password">वर्तमान पासवर्ड</string>
+    <string name="current_version">वर्तमान संस्करण</string>
     <string name="dark">डार्क</string>
     <string name="dashboard">डैशबोर्ड</string>
     <string name="delete">मिटाना</string>
@@ -140,7 +147,9 @@
     <string name="delete_this_comment">यह टिप्पणी हटाएँ?</string>
     <string name="delete_this_thread_and_all_of_its_comments">यह थ्रेड और इसकी सभी टिप्पणियाँ हटाएँ?</string>
     <string name="delete_version">संस्करण हटाएँ</string>
+    <string name="deleted">हटाया गया</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">हटाई गई फ़ाइलें यहाँ सीमित समय तक पुनर्स्थापित की जा सकती हैं।</string>
+    <string name="deleted_since_this_version">इस संस्करण के बाद हटाया गया</string>
     <string name="deselect_all">सभी का चयन हटाएं</string>
     <string name="details">विवरण</string>
     <string name="display_name">प्रदर्शित नाम</string>
@@ -168,6 +177,7 @@
     <string name="enter_a_name_for_the_new_team">नई टीम के लिए नाम दर्ज करें।</string>
     <string name="error">त्रुटि</string>
     <string name="everyone_on_this_list_is_already_a_member">इस सूची में सभी पहले से सदस्य हैं।</string>
+    <string name="exit">बाहर निकलें</string>
     <string name="expand">विस्तृत करें</string>
     <string name="expanded">विस्तारित</string>
     <string name="expiration">समाप्ति</string>
@@ -284,6 +294,7 @@
     <string name="no_account_on_x">%1$s पर कोई खाता नहीं</string>
     <string name="no_assets">कोई एसेट नहीं</string>
     <string name="no_boards_on_this_page">इस पृष्ठ पर कोई बोर्ड नहीं</string>
+    <string name="no_changes_since_this_version">इस संस्करण के बाद कोई बदलाव नहीं</string>
     <string name="no_comments_match_the_filters">कोई टिप्पणी फिल्टर से मेल नहीं खाती</string>
     <string name="no_connection_this_is_the_copy_saved_x">कोई कनेक्शन नहीं। यह %1$s सहेजी गई कॉपी है।</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">कोई कनेक्शन नहीं। यह फ़ाइल वैसी है जैसी पिछली बार लोड हुई थी।</string>
@@ -352,6 +363,9 @@
     <string name="play_prototype">प्रोटोटाइप चलाएँ</string>
     <string name="post">पोस्ट करें</string>
     <string name="preparing_download">डाउनलोड तैयार हो रहा है…</string>
+    <string name="preview_unavailable">पूर्वावलोकन उपलब्ध नहीं</string>
+    <string name="preview_version">संस्करण का पूर्वावलोकन</string>
+    <string name="previewing_version_x">संस्करण का पूर्वावलोकन: %1$s</string>
     <string name="previous">पिछला</string>
     <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="profile">प्रोफ़ाइल</string>
@@ -471,6 +485,7 @@
     <string name="the_version_x_will_be_deleted">संस्करण “%1$s” हटा दिया जाएगा।</string>
     <string name="theme">थीम</string>
     <string name="themes">थीम्स</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">यह Penpot सर्वर पुराने संस्करण नहीं दिखा सकता (Penpot 2.16 या बाद का आवश्यक है)।</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">यह Penpot सर्वर फ़ाइल आँकड़ों का समर्थन नहीं करता (Penpot 2.17 या बाद का संस्करण आवश्यक है)।</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">यह Penpot सर्वर संस्करण इतिहास का समर्थन नहीं करता (Penpot 2.4 या बाद का संस्करण आवश्यक है)।</string>
     <string name="this_board">यह बोर्ड</string>
@@ -494,6 +509,7 @@
     <string name="this_server_offers_no_built_in_templates">यह सर्वर कोई अंतर्निहित टेम्पलेट नहीं देता।</string>
     <string name="this_share_link_no_longer_works">यह साझा लिंक अब काम नहीं करता।</string>
     <string name="this_team_has_no_projects_yet">इस टीम में अभी कोई प्रोजेक्ट नहीं है।</string>
+    <string name="this_version">यह संस्करण</string>
     <string name="thread_actions">थ्रेड क्रियाएँ</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">इस फ़ाइल तक पहुँचने के लिए, आप टीम के स्वामी से पूछ सकते हैं।</string>
     <string name="tokens">टोकन</string>

@@ -45,6 +45,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Aggiungi un account su questo server per aprire il link qui, oppure aprilo nel browser.</string>
     <string name="add_as_shared_library">Aggiungi come libreria condivisa</string>
     <string name="add_to_project">Aggiungi al progetto</string>
+    <string name="added_since_this_version">Aggiunta da questa versione</string>
     <string name="admin">Amministratore</string>
     <string name="all">Tutti</string>
     <string name="all_comments">Tutti i commenti</string>
@@ -64,12 +65,14 @@
     <string name="at_least_x_characters_2">Almeno %1$d caratteri.</string>
     <string name="at_least_8_characters">Almeno 8 caratteri.</string>
     <string name="auto_detect">Rilevamento automatico</string>
+    <string name="autosaved_x">Salvataggio automatico %1$s</string>
     <string name="autosaved_versions">Versioni salvate automaticamente</string>
     <string name="available_offline">Disponibile offline</string>
     <string name="background_blur">Sfocatura dello sfondo</string>
     <string name="blur">Sfocatura</string>
     <string name="board">Tavola da disegno</string>
     <string name="boards">Tavole da disegno</string>
+    <string name="boards_added_since_this_version">Tavole da disegno aggiunte da questa versione</string>
     <string name="boolean_groups">Gruppi booleani</string>
     <string name="build">Build</string>
     <string name="cache_cleared">Cache svuotata.</string>
@@ -84,6 +87,8 @@
     <string name="change_role">Cambia ruolo</string>
     <string name="change_in_system_settings">Modifica in Impostazioni di sistema</string>
     <string name="change_password_2">Cambia password</string>
+    <string name="changed">Modificata</string>
+    <string name="changed_since_this_version">Modificata da questa versione</string>
     <string name="check_your_email">Controlla la tua e-mail</string>
     <string name="check_your_inbox">Controlla la posta in arrivo</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Scegli l\'aspetto dell\'app su questo dispositivo. «Sistema» segue l\'impostazione di aspetto del tuo iPhone.</string>
@@ -101,6 +106,7 @@
     <string name="comments">Commenti</string>
     <string name="comments_in_this_file">Commenti in questo file</string>
     <string name="comments_versions_and_sharing_need_a_connection">Commenti, versioni e condivisione richiedono una connessione.</string>
+    <string name="compare">Confronta</string>
     <string name="component">Componente</string>
     <string name="components">Componenti</string>
     <string name="confirm_new_password">Conferma nuova password</string>
@@ -129,6 +135,7 @@
     <string name="create_your_account">Crea il tuo account</string>
     <string name="current">Attuale</string>
     <string name="current_password">Password attuale</string>
+    <string name="current_version">Versione attuale</string>
     <string name="dark">Scuro</string>
     <string name="dashboard">Pannello di controllo</string>
     <string name="delete">Elimina</string>
@@ -145,7 +152,9 @@
     <string name="delete_this_comment">Eliminare questo commento?</string>
     <string name="delete_this_thread_and_all_of_its_comments">Eliminare questo thread e tutti i suoi commenti?</string>
     <string name="delete_version">Elimina versione</string>
+    <string name="deleted">Eliminata</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">I file eliminati possono essere ripristinati da qui per un periodo limitato.</string>
+    <string name="deleted_since_this_version">Eliminata da questa versione</string>
     <string name="deselect_all">Deseleziona tutto</string>
     <string name="details">Dettagli</string>
     <string name="display_name">Nome visualizzato</string>
@@ -173,6 +182,7 @@
     <string name="enter_a_name_for_the_new_team">Inserisci un nome per il nuovo team.</string>
     <string name="error">Errore</string>
     <string name="everyone_on_this_list_is_already_a_member">Tutte le persone in questo elenco sono già membri.</string>
+    <string name="exit">Esci</string>
     <string name="expand">Espandi</string>
     <string name="expanded">Espanso</string>
     <string name="expiration">Scadenza</string>
@@ -289,6 +299,7 @@
     <string name="no_account_on_x">Nessun account su %1$s</string>
     <string name="no_assets">Nessuna risorsa</string>
     <string name="no_boards_on_this_page">Nessuna tavola da disegno in questa pagina</string>
+    <string name="no_changes_since_this_version">Nessuna modifica da questa versione</string>
     <string name="no_comments_match_the_filters">Nessun commento corrisponde ai filtri</string>
     <string name="no_connection_this_is_the_copy_saved_x">Nessuna connessione. Questa è la copia salvata %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Nessuna connessione. Questo è il file com’era all’ultimo caricamento.</string>
@@ -357,6 +368,9 @@
     <string name="play_prototype">Riproduci prototipo</string>
     <string name="post">Pubblica</string>
     <string name="preparing_download">Preparazione del download…</string>
+    <string name="preview_unavailable">Anteprima non disponibile</string>
+    <string name="preview_version">Anteprima versione</string>
+    <string name="previewing_version_x">Anteprima della versione: %1$s</string>
     <string name="previous">Precedente</string>
     <string name="privacy_policy">Informativa sulla privacy</string>
     <string name="profile">Profilo</string>
@@ -476,6 +490,7 @@
     <string name="the_version_x_will_be_deleted">La versione «%1$s» verrà eliminata.</string>
     <string name="theme">Tema</string>
     <string name="themes">Temi</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">Questo server Penpot non può mostrare le versioni precedenti (richiede Penpot 2.16 o successivo).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Questo server Penpot non supporta le statistiche dei file (richiede Penpot 2.17 o successivo).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Questo server Penpot non supporta la cronologia delle versioni (richiede Penpot 2.4 o successivo).</string>
     <string name="this_board">Questa tavola da disegno</string>
@@ -499,6 +514,7 @@
     <string name="this_server_offers_no_built_in_templates">Questo server non offre modelli integrati.</string>
     <string name="this_share_link_no_longer_works">Questo link di condivisione non funziona più.</string>
     <string name="this_team_has_no_projects_yet">Questo team non ha ancora progetti.</string>
+    <string name="this_version">Questa versione</string>
     <string name="thread_actions">Azioni thread</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Per accedere a questo file, puoi chiedere al proprietario del team.</string>
     <string name="tokens">Token</string>

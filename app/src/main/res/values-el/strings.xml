@@ -40,6 +40,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Προσθέστε έναν λογαριασμό σε αυτόν τον διακομιστή για να ανοίξετε τον σύνδεσμο εδώ ή ανοίξτε τον στο πρόγραμμα περιήγησης.</string>
     <string name="add_as_shared_library">Προσθήκη ως κοινόχρηστη βιβλιοθήκη</string>
     <string name="add_to_project">Προσθήκη σε έργο</string>
+    <string name="added_since_this_version">Προστέθηκε μετά από αυτή την έκδοση</string>
     <string name="admin">Διαχειριστής</string>
     <string name="all">Όλα</string>
     <string name="all_comments">Όλα τα σχόλια</string>
@@ -59,12 +60,14 @@
     <string name="at_least_x_characters_2">Τουλάχιστον %1$d χαρακτήρες.</string>
     <string name="at_least_8_characters">Τουλάχιστον 8 χαρακτήρες.</string>
     <string name="auto_detect">Αυτόματος εντοπισμός</string>
+    <string name="autosaved_x">Αυτόματη αποθήκευση %1$s</string>
     <string name="autosaved_versions">Αυτόματα αποθηκευμένες εκδόσεις</string>
     <string name="available_offline">Διαθέσιμο εκτός σύνδεσης</string>
     <string name="background_blur">Θόλωση φόντου</string>
     <string name="blur">Θόλωση</string>
     <string name="board">Τραπέζι εργασίας</string>
     <string name="boards">Τραπέζια εργασίας</string>
+    <string name="boards_added_since_this_version">Τραπέζια εργασίας που προστέθηκαν μετά από αυτή την έκδοση</string>
     <string name="boolean_groups">Ομάδες Boolean</string>
     <string name="build">Build</string>
     <string name="cache_cleared">Η προσωρινή μνήμη εκκαθαρίστηκε.</string>
@@ -79,6 +82,8 @@
     <string name="change_role">Αλλαγή ρόλου</string>
     <string name="change_in_system_settings">Αλλαγή στις Ρυθμίσεις</string>
     <string name="change_password_2">Αλλαγή κωδικού</string>
+    <string name="changed">Άλλαξε</string>
+    <string name="changed_since_this_version">Άλλαξε μετά από αυτή την έκδοση</string>
     <string name="check_your_email">Ελέγξτε το email σας</string>
     <string name="check_your_inbox">Ελέγξτε τα εισερχόμενά σας</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Επιλέξτε πώς θα εμφανίζεται η εφαρμογή σε αυτή τη συσκευή. Το «Σύστημα» ακολουθεί τη ρύθμιση εμφάνισης του iPhone σας.</string>
@@ -96,6 +101,7 @@
     <string name="comments">Σχόλια</string>
     <string name="comments_in_this_file">Σχόλια σε αυτό το αρχείο</string>
     <string name="comments_versions_and_sharing_need_a_connection">Τα σχόλια, οι εκδόσεις και η κοινή χρήση χρειάζονται σύνδεση.</string>
+    <string name="compare">Σύγκριση</string>
     <string name="component">Στοιχείο</string>
     <string name="components">Συστατικά</string>
     <string name="confirm_new_password">Επιβεβαίωση νέου κωδικού πρόσβασης</string>
@@ -124,6 +130,7 @@
     <string name="create_your_account">Δημιουργήστε τον λογαριασμό σας</string>
     <string name="current">Τρέχον</string>
     <string name="current_password">Τρέχων κωδικός πρόσβασης</string>
+    <string name="current_version">Τρέχουσα έκδοση</string>
     <string name="dark">Σκούρο</string>
     <string name="dashboard">Πίνακας</string>
     <string name="delete">Διαγραφή</string>
@@ -140,7 +147,9 @@
     <string name="delete_this_comment">Διαγραφή αυτού του σχολίου;</string>
     <string name="delete_this_thread_and_all_of_its_comments">Διαγραφή αυτού του νήματος και όλων των σχολίων του;</string>
     <string name="delete_version">Διαγραφή έκδοσης</string>
+    <string name="deleted">Διαγράφηκε</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">Τα διαγραμμένα αρχεία μπορούν να επαναφερθούν από εδώ για περιορισμένο χρόνο.</string>
+    <string name="deleted_since_this_version">Διαγράφηκε μετά από αυτή την έκδοση</string>
     <string name="deselect_all">Αποεπιλογή όλων</string>
     <string name="details">Λεπτομέρειες</string>
     <string name="display_name">Εμφανιζόμενο όνομα</string>
@@ -168,6 +177,7 @@
     <string name="enter_a_name_for_the_new_team">Εισαγάγετε ένα όνομα για τη νέα ομάδα.</string>
     <string name="error">Σφάλμα</string>
     <string name="everyone_on_this_list_is_already_a_member">Όλοι σε αυτή τη λίστα είναι ήδη μέλη.</string>
+    <string name="exit">Έξοδος</string>
     <string name="expand">Ανάπτυξη</string>
     <string name="expanded">Αναπτυγμένο</string>
     <string name="expiration">Λήξη</string>
@@ -284,6 +294,7 @@
     <string name="no_account_on_x">Κανένας λογαριασμός στο %1$s</string>
     <string name="no_assets">Δεν υπάρχουν στοιχεία</string>
     <string name="no_boards_on_this_page">Δεν υπάρχουν τραπέζια εργασίας σε αυτή τη σελίδα</string>
+    <string name="no_changes_since_this_version">Καμία αλλαγή μετά από αυτή την έκδοση</string>
     <string name="no_comments_match_the_filters">Κανένα σχόλιο δεν ταιριάζει με τα φίλτρα</string>
     <string name="no_connection_this_is_the_copy_saved_x">Χωρίς σύνδεση. Αυτό είναι το αντίγραφο που αποθηκεύτηκε %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Χωρίς σύνδεση. Αυτό είναι το αρχείο όπως φορτώθηκε την τελευταία φορά.</string>
@@ -352,6 +363,9 @@
     <string name="play_prototype">Αναπαραγωγή πρωτοτύπου</string>
     <string name="post">Δημοσίευση</string>
     <string name="preparing_download">Προετοιμασία λήψης…</string>
+    <string name="preview_unavailable">Η προεπισκόπηση δεν είναι διαθέσιμη</string>
+    <string name="preview_version">Προεπισκόπηση έκδοσης</string>
+    <string name="previewing_version_x">Προεπισκόπηση έκδοσης: %1$s</string>
     <string name="previous">Προηγούμενο</string>
     <string name="privacy_policy">Πολιτική απορρήτου</string>
     <string name="profile">Προφίλ</string>
@@ -471,6 +485,7 @@
     <string name="the_version_x_will_be_deleted">Η έκδοση «%1$s» θα διαγραφεί.</string>
     <string name="theme">Θέμα</string>
     <string name="themes">Θέματα</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">Αυτός ο διακομιστής Penpot δεν μπορεί να εμφανίσει παλαιότερες εκδόσεις (απαιτείται Penpot 2.16 ή νεότερο).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Αυτός ο διακομιστής Penpot δεν υποστηρίζει στατιστικά αρχείων (απαιτείται Penpot 2.17 ή νεότερο).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Αυτός ο διακομιστής Penpot δεν υποστηρίζει ιστορικό εκδόσεων (απαιτείται Penpot 2.4 ή νεότερο).</string>
     <string name="this_board">Αυτό το τραπέζι εργασίας</string>
@@ -494,6 +509,7 @@
     <string name="this_server_offers_no_built_in_templates">Αυτός ο διακομιστής δεν προσφέρει ενσωματωμένα πρότυπα.</string>
     <string name="this_share_link_no_longer_works">Αυτός ο σύνδεσμος κοινής χρήσης δεν λειτουργεί πια.</string>
     <string name="this_team_has_no_projects_yet">Αυτή η ομάδα δεν έχει ακόμη έργα.</string>
+    <string name="this_version">Αυτή η έκδοση</string>
     <string name="thread_actions">Ενέργειες νήματος</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Για να αποκτήσετε πρόσβαση σε αυτό το αρχείο, μπορείτε να ρωτήσετε τον κάτοχο της ομάδας.</string>
     <string name="tokens">Tokens</string>

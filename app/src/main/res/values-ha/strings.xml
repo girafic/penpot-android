@@ -40,6 +40,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Ƙara asusu a wannan sabar don buɗe hanyar haɗin a nan, ko buɗe shi a cikin burauza.</string>
     <string name="add_as_shared_library">Ƙara a matsayin rababben ɗakin karatu</string>
     <string name="add_to_project">Ƙara zuwa aiki</string>
+    <string name="added_since_this_version">An ƙara tun wannan siga</string>
     <string name="admin">Shugaba</string>
     <string name="all">Duk</string>
     <string name="all_comments">Duk sharhohi</string>
@@ -59,12 +60,14 @@
     <string name="at_least_x_characters_2">Aƙalla alamomi %1$d.</string>
     <string name="at_least_8_characters">Aƙalla a sami alamomi 8.</string>
     <string name="auto_detect">Gano kai tsaye</string>
+    <string name="autosaved_x">An ajiye kai tsaye %1$s</string>
     <string name="autosaved_versions">Sigogin da aka ajiye kai tsaye</string>
     <string name="available_offline">Akwai ba tare da intanet ba</string>
     <string name="background_blur">Dushewar bango</string>
     <string name="blur">Dushewa</string>
     <string name="board">hukuma</string>
     <string name="boards">Allo</string>
+    <string name="boards_added_since_this_version">Hukumomin da aka ƙara tun wannan siga</string>
     <string name="boolean_groups">Rukunin Boolean</string>
     <string name="build">Gini</string>
     <string name="cache_cleared">An share ma\'ajiyar wucin gadi.</string>
@@ -79,6 +82,8 @@
     <string name="change_role">Canza matsayi</string>
     <string name="change_in_system_settings">Canza a saitunan na\'ura</string>
     <string name="change_password_2">Sauya lambar tsaro</string>
+    <string name="changed">An canza</string>
+    <string name="changed_since_this_version">An canza tun wannan siga</string>
     <string name="check_your_email">Duba imel ɗinka</string>
     <string name="check_your_inbox">Duba akwatin saƙonka</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Zaɓi yadda manhajar za ta bayyana a wannan na\'urar. “Tsarin na\'ura” yana bin saitin kamannin iPhone ɗinka.</string>
@@ -96,6 +101,7 @@
     <string name="comments">Sharhohi</string>
     <string name="comments_in_this_file">Sharhohi a wannan kundi</string>
     <string name="comments_versions_and_sharing_need_a_connection">Sharhohi, sigogi da rabawa suna buƙatar haɗi.</string>
+    <string name="compare">Kwatanta</string>
     <string name="component">bangare</string>
     <string name="components">Ɓangarori</string>
     <string name="confirm_new_password">Tabbatar da sabuwar lambar tsaro</string>
@@ -124,6 +130,7 @@
     <string name="create_your_account">Ƙirƙiri asusunka</string>
     <string name="current">Na yanzu</string>
     <string name="current_password">Lambar tsaro ta yanzu</string>
+    <string name="current_version">Sigar yanzu</string>
     <string name="dark">Duhu</string>
     <string name="dashboard">Dashbod</string>
     <string name="delete">Goge</string>
@@ -140,7 +147,9 @@
     <string name="delete_this_comment">A goge wannan sharhi?</string>
     <string name="delete_this_thread_and_all_of_its_comments">A goge wannan rubutu da duk sharhohinsa?</string>
     <string name="delete_version">Goge siga</string>
+    <string name="deleted">An goge</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">Ana iya maido da kundayen da aka goge a nan na ɗan lokaci.</string>
+    <string name="deleted_since_this_version">An goge tun wannan siga</string>
     <string name="deselect_all">Cire zaɓin duka</string>
     <string name="details">Cikakkun bayanai</string>
     <string name="display_name">Sunan nunawa</string>
@@ -168,6 +177,7 @@
     <string name="enter_a_name_for_the_new_team">Shigar da suna don sabuwar tawagar.</string>
     <string name="error">Kuskure</string>
     <string name="everyone_on_this_list_is_already_a_member">Duk wanda ke cikin wannan jerin ya riga ya zama mamba.</string>
+    <string name="exit">Fita</string>
     <string name="expand">Buɗe</string>
     <string name="expanded">An buɗe</string>
     <string name="expiration">Lokacin ƙarewa</string>
@@ -284,6 +294,7 @@
     <string name="no_account_on_x">Babu asusu a %1$s</string>
     <string name="no_assets">Babu kadarori</string>
     <string name="no_boards_on_this_page">Babu alluna a wannan shafi</string>
+    <string name="no_changes_since_this_version">Babu canji tun wannan siga</string>
     <string name="no_comments_match_the_filters">Babu sharhin da ya dace da abubuwan tacewa</string>
     <string name="no_connection_this_is_the_copy_saved_x">Babu haɗi. Wannan shi ne kwafin da aka adana %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Babu haɗi. Wannan shi ne fayil kamar yadda aka loda shi na ƙarshe.</string>
@@ -352,6 +363,9 @@
     <string name="play_prototype">Kunna samfur</string>
     <string name="post">Aika</string>
     <string name="preparing_download">Ana shirya saukewa…</string>
+    <string name="preview_unavailable">Ba a samun samfoti</string>
+    <string name="preview_version">Samfotin siga</string>
+    <string name="previewing_version_x">Ana samfotin siga: %1$s</string>
     <string name="previous">can baya</string>
     <string name="privacy_policy">Matakan kaɗaita</string>
     <string name="profile">Bayanan martaba</string>
@@ -471,6 +485,7 @@
     <string name="the_version_x_will_be_deleted">Za a goge sigar “%1$s”.</string>
     <string name="theme">Jigo</string>
     <string name="themes">Jigogi</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">Wannan sabar Penpot ba za ta iya nuna sigogin baya ba (tana buƙatar Penpot 2.16 ko sabo).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Wannan sabar Penpot ba ta tallafa wa ƙididdigar kundi ba (tana buƙatar Penpot 2.17 ko sama da haka).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Wannan sabar Penpot ba ta tallafa wa tarihin siga ba (tana buƙatar Penpot 2.4 ko sama da haka).</string>
     <string name="this_board">Wannan allo</string>
@@ -494,6 +509,7 @@
     <string name="this_server_offers_no_built_in_templates">Wannan sabar ba ta bayar da samfura na ciki ba.</string>
     <string name="this_share_link_no_longer_works">Wannan hanyar rabawa ba ta aiki kuma.</string>
     <string name="this_team_has_no_projects_yet">Wannan tawaga ba ta da ayyuka tukuna.</string>
+    <string name="this_version">Wannan siga</string>
     <string name="thread_actions">Zaɓuɓɓukan rubutu</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Don samun damar shiga wannan fayil, za ka iya tambayar mai ƙungiyar.</string>
     <string name="tokens">Alamomi</string>

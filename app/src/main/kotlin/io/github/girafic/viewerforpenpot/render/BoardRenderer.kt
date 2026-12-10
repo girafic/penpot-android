@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.render
 
+import io.github.girafic.viewerforpenpot.net.PenpotError
+import io.github.girafic.viewerforpenpot.model.FileVersion
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -44,10 +46,19 @@ data class RenderContext(
     val teamID: String? = null,
     /** A share link's id, for the images of a page it shares. */
     val shareID: String? = null,
+    /**
+     * A version of the file ([FileVersion]): its boards are drawn from its pages, cached apart
+     * from the file's, at revision 0 (a version never changes).
+     */
+    val version: FileVersion? = null,
 ) {
     val server: String get() = client.baseURL.toString().trimEnd('/')
 
-    fun key(id: String, kind: RenderKey.Kind) = RenderKey(server, fileID, id, revision ?: 0, kind)
+    /** The name the renders are cached under: a version's apart from the file's. */
+    val cacheFileID: String get() = version?.let { "$fileID@${it.id}" } ?: fileID
+
+    fun key(id: String, kind: RenderKey.Kind) =
+        RenderKey(server, cacheFileID, id, if (version != null) 0 else revision ?: 0, kind)
 }
 
 /**
@@ -272,7 +283,7 @@ class BoardRenderer(
     }
 
     private fun pageKey(pageID: String, context: RenderContext) =
-        "${context.server}|${context.fileID}|$pageID|${context.revision}|${context.shareID ?: ""}"
+        "${context.server}|${context.cacheFileID}|$pageID|${context.revision}|${context.shareID ?: ""}"
 
     /** The parsed page, fetched once for all its boards; the last two stay. */
     private suspend fun loadPage(pageID: String, context: RenderContext): PenpotSVG.Page {
@@ -282,7 +293,12 @@ class BoardRenderer(
             return existing.await()
         }
         val task = scope.async {
-            val json = context.client.pageJSON(context.fileID, pageID, context.revision)
+            val version = context.version
+            val json = if (version != null) {
+                version.pageJSON[pageID] ?: throw PenpotError.Server(404, null)
+            } else {
+                context.client.pageJSON(context.fileID, pageID, context.revision)
+            }
             val page = withContext(Dispatchers.Default) { PenpotSVG.Page(json, context.server) }
             page.shareID = context.shareID
             val teamID = context.teamID

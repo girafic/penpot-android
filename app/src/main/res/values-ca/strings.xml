@@ -40,6 +40,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Afegeix un compte en aquest servidor per obrir l’enllaç aquí, o obre’l al navegador.</string>
     <string name="add_as_shared_library">Afegeix com a biblioteca compartida</string>
     <string name="add_to_project">Afegeix al projecte</string>
+    <string name="added_since_this_version">Afegit des d’aquesta versió</string>
     <string name="admin">Administració</string>
     <string name="all">Tots</string>
     <string name="all_comments">Tots els comentaris</string>
@@ -59,12 +60,14 @@
     <string name="at_least_x_characters_2">Com a mínim %1$d caràcters.</string>
     <string name="at_least_8_characters">Com a mínim 8 caràcters.</string>
     <string name="auto_detect">Detecció automàtica</string>
+    <string name="autosaved_x">Autodesat %1$s</string>
     <string name="autosaved_versions">Versions d’autodesat</string>
     <string name="available_offline">Disponible fora de línia</string>
     <string name="background_blur">Difuminat del fons</string>
     <string name="blur">Difuminat</string>
     <string name="board">Tauler</string>
     <string name="boards">Taulers</string>
+    <string name="boards_added_since_this_version">Taulers afegits des d’aquesta versió</string>
     <string name="boolean_groups">Grups booleans</string>
     <string name="build">Compilació</string>
     <string name="cache_cleared">S’ha buidat la memòria cau.</string>
@@ -79,6 +82,8 @@
     <string name="change_role">Canvia el rol</string>
     <string name="change_in_system_settings">Canvia-ho a Configuració</string>
     <string name="change_password_2">Canvia la contrasenya</string>
+    <string name="changed">Modificat</string>
+    <string name="changed_since_this_version">Modificat des d’aquesta versió</string>
     <string name="check_your_email">Comproveu el correu</string>
     <string name="check_your_inbox">Reviseu la safata d’entrada</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Trieu l’aspecte de l’aplicació en aquest dispositiu. «Sistema» segueix l’ajust d’aparença de l’iPhone.</string>
@@ -96,6 +101,7 @@
     <string name="comments">Comentaris</string>
     <string name="comments_in_this_file">Comentaris d’aquest fitxer</string>
     <string name="comments_versions_and_sharing_need_a_connection">Els comentaris, les versions i la compartició necessiten connexió.</string>
+    <string name="compare">Compara</string>
     <string name="component">Component</string>
     <string name="components">Components</string>
     <string name="confirm_new_password">Confirmeu la contrasenya nova</string>
@@ -124,6 +130,7 @@
     <string name="create_your_account">Creeu el vostre compte</string>
     <string name="current">Actual</string>
     <string name="current_password">Contrasenya actual</string>
+    <string name="current_version">Versió actual</string>
     <string name="dark">Fosc</string>
     <string name="dashboard">Tauler</string>
     <string name="delete">Elimina</string>
@@ -140,7 +147,9 @@
     <string name="delete_this_comment">Voleu eliminar aquest comentari?</string>
     <string name="delete_this_thread_and_all_of_its_comments">Voleu eliminar aquest fil i tots els seus comentaris?</string>
     <string name="delete_version">Elimina la versió</string>
+    <string name="deleted">Suprimit</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">Els fitxers eliminats es poden restaurar aquí durant un temps limitat.</string>
+    <string name="deleted_since_this_version">Suprimit des d’aquesta versió</string>
     <string name="deselect_all">Desselecciona-ho tot</string>
     <string name="details">Detalls</string>
     <string name="display_name">Nom visible</string>
@@ -168,6 +177,7 @@
     <string name="enter_a_name_for_the_new_team">Escriviu un nom per a l’equip nou.</string>
     <string name="error">Error</string>
     <string name="everyone_on_this_list_is_already_a_member">Tothom d’aquesta llista ja n’és membre.</string>
+    <string name="exit">Surt</string>
     <string name="expand">Desplega</string>
     <string name="expanded">Desplegat</string>
     <string name="expiration">Caducitat</string>
@@ -284,6 +294,7 @@
     <string name="no_account_on_x">Cap compte a %1$s</string>
     <string name="no_assets">No hi ha recursos</string>
     <string name="no_boards_on_this_page">No hi ha taulers en aquesta pàgina</string>
+    <string name="no_changes_since_this_version">Cap canvi des d’aquesta versió</string>
     <string name="no_comments_match_the_filters">Cap comentari no coincideix amb els filtres</string>
     <string name="no_connection_this_is_the_copy_saved_x">Sense connexió. Aquesta és la còpia desada %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Sense connexió. Aquest és el fitxer tal com es va carregar l’última vegada.</string>
@@ -352,6 +363,9 @@
     <string name="play_prototype">Reprodueix el prototip</string>
     <string name="post">Publica</string>
     <string name="preparing_download">S’està preparant la baixada…</string>
+    <string name="preview_unavailable">La previsualització no està disponible</string>
+    <string name="preview_version">Previsualitza la versió</string>
+    <string name="previewing_version_x">Previsualització de la versió: %1$s</string>
     <string name="previous">Anterior</string>
     <string name="privacy_policy">Política de privadesa</string>
     <string name="profile">Perfil</string>
@@ -471,6 +485,7 @@
     <string name="the_version_x_will_be_deleted">S’eliminarà la versió «%1$s».</string>
     <string name="theme">Tema</string>
     <string name="themes">Temes</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">Aquest servidor de Penpot no pot mostrar versions anteriors (cal Penpot 2.16 o posterior).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Aquest servidor del Penpot no admet estadístiques de fitxers (cal el Penpot 2.17 o posterior).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Aquest servidor del Penpot no admet l’historial de versions (cal el Penpot 2.4 o posterior).</string>
     <string name="this_board">Aquest tauler</string>
@@ -494,6 +509,7 @@
     <string name="this_server_offers_no_built_in_templates">Aquest servidor no ofereix plantilles integrades.</string>
     <string name="this_share_link_no_longer_works">Aquest enllaç per compartir ja no funciona.</string>
     <string name="this_team_has_no_projects_yet">Aquest equip encara no té projectes.</string>
+    <string name="this_version">Aquesta versió</string>
     <string name="thread_actions">Accions del fil</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Per a accedir a aquest fitxer, podeu demanar-ho al propietari de l\'equip.</string>
     <string name="tokens">Tokens</string>

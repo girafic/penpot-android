@@ -1,6 +1,7 @@
 package io.github.girafic.viewerforpenpot.net
 
 import io.github.girafic.viewerforpenpot.model.FileSnapshot
+import io.github.girafic.viewerforpenpot.model.FileVersion
 import io.github.girafic.viewerforpenpot.model.PenpotShareLink
 import io.github.girafic.viewerforpenpot.model.SharedFile
 import io.github.girafic.viewerforpenpot.model.ViewOnlyBundle
@@ -21,6 +22,17 @@ import okhttp3.OkHttpClient
 suspend fun PenpotClient.fileSnapshots(fileID: String): List<FileSnapshot> =
     query("get-file-snapshots", mapOf("file-id" to fileID), ListSerializer(FileSnapshot.serializer()))
         .sortedByDescending { it.sortKey }
+
+/**
+ * A version's content for a read-only preview (`get-file-snapshot`, Penpot ≥ 2.16): the file as
+ * it was, its pointers materialized by the server, as Penpot's own "Preview version" loads it.
+ * Older servers don't know the command ([PenpotError.isUnknownCommand]). A version of a big file
+ * is as big as the file.
+ */
+suspend fun PenpotClient.fileVersion(fileID: String, snapshotID: String): FileVersion {
+    val bytes = rawQuery("get-file-snapshot", mapOf("file-id" to fileID, "id" to snapshotID))
+    return withContext(Dispatchers.Default) { FileVersion.read(snapshotID, bytes) }
+}
 
 /**
  * Saves the file's current state as a named version (`create-file-snapshot`). 2.7 stamps a

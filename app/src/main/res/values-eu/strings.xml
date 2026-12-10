@@ -40,6 +40,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Gehitu kontu bat zerbitzari honetan esteka hemen irekitzeko, edo ireki nabigatzailean.</string>
     <string name="add_as_shared_library">Gehitu partekatutako liburutegi bezala</string>
     <string name="add_to_project">Gehitu proiektura</string>
+    <string name="added_since_this_version">Bertsio honetatik gehitua</string>
     <string name="admin">Kudeaketa</string>
     <string name="all">Guztia</string>
     <string name="all_comments">Iruzkin guztiak</string>
@@ -59,12 +60,14 @@
     <string name="at_least_x_characters_2">Gutxienez %1$d karaktere.</string>
     <string name="at_least_8_characters">Gutxienez 8 karaktere.</string>
     <string name="auto_detect">Detekzio automatikoa</string>
+    <string name="autosaved_x">Automatikoki gordea %1$s</string>
     <string name="autosaved_versions">Automatikoki gordetako bertsioak</string>
     <string name="available_offline">Lineaz kanpo erabilgarri</string>
     <string name="background_blur">Atzeko planoaren lausotzea</string>
     <string name="blur">Lausotzea</string>
     <string name="board">Mahaigaina</string>
     <string name="boards">Arbelak</string>
+    <string name="boards_added_since_this_version">Bertsio honetatik gehitutako mahaigainak</string>
     <string name="boolean_groups">Talde boolearrak</string>
     <string name="build">Konpilazioa</string>
     <string name="cache_cleared">Cachea garbitu da.</string>
@@ -79,6 +82,8 @@
     <string name="change_role">Aldatu rola</string>
     <string name="change_in_system_settings">Aldatu sistemaren ezarpenetan</string>
     <string name="change_password_2">Aldatu pasahitza</string>
+    <string name="changed">Aldatua</string>
+    <string name="changed_since_this_version">Bertsio honetatik aldatua</string>
     <string name="check_your_email">Begiratu zure eposta</string>
     <string name="check_your_inbox">Begiratu zure sarrera-ontzia</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Aukeratu aplikazioak gailu honetan izango duen itxura. «Sistema» aukerak zure iPhonearen itxura-ezarpenari jarraitzen dio.</string>
@@ -96,6 +101,7 @@
     <string name="comments">Iruzkinak</string>
     <string name="comments_in_this_file">Fitxategi honetako iruzkinak</string>
     <string name="comments_versions_and_sharing_need_a_connection">Iruzkinek, bertsioek eta partekatzeak konexioa behar dute.</string>
+    <string name="compare">Konparatu</string>
     <string name="component">Osagaia</string>
     <string name="components">Osagaiak</string>
     <string name="confirm_new_password">Berretsi pasahitz berria</string>
@@ -124,6 +130,7 @@
     <string name="create_your_account">Sortu zure kontua</string>
     <string name="current">Unekoa</string>
     <string name="current_password">Uneko pasahitza</string>
+    <string name="current_version">Uneko bertsioa</string>
     <string name="dark">Iluna</string>
     <string name="dashboard">Lanlekua</string>
     <string name="delete">Ezabatu</string>
@@ -140,7 +147,9 @@
     <string name="delete_this_comment">Ezabatu iruzkin hau?</string>
     <string name="delete_this_thread_and_all_of_its_comments">Ezabatu hari hau eta bere iruzkin guztiak?</string>
     <string name="delete_version">Ezabatu bertsioa</string>
+    <string name="deleted">Ezabatua</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">Ezabatutako fitxategiak hemen leheneratu daitezke denbora mugatu batez.</string>
+    <string name="deleted_since_this_version">Bertsio honetatik ezabatua</string>
     <string name="deselect_all">Desautatu guztia</string>
     <string name="details">Xehetasunak</string>
     <string name="display_name">Bistaratzeko izena</string>
@@ -168,6 +177,7 @@
     <string name="enter_a_name_for_the_new_team">Idatzi talde berriaren izena.</string>
     <string name="error">Errorea</string>
     <string name="everyone_on_this_list_is_already_a_member">Zerrenda honetako guztiak kideak dira jada.</string>
+    <string name="exit">Irten</string>
     <string name="expand">Zabaldu</string>
     <string name="expanded">Zabalduta</string>
     <string name="expiration">Iraungitzea</string>
@@ -284,6 +294,7 @@
     <string name="no_account_on_x">Ez dago konturik %1$s zerbitzarian</string>
     <string name="no_assets">Ez dago baliabiderik</string>
     <string name="no_boards_on_this_page">Ez dago arbelik orrialde honetan</string>
+    <string name="no_changes_since_this_version">Aldaketarik ez bertsio honetatik</string>
     <string name="no_comments_match_the_filters">Ez dago iragazkiekin bat datorren iruzkinik</string>
     <string name="no_connection_this_is_the_copy_saved_x">Konexiorik ez. Hau %1$s gordetako kopia da.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Konexiorik ez. Hau azken aldiz kargatu zen bezalako fitxategia da.</string>
@@ -352,6 +363,9 @@
     <string name="play_prototype">Erreproduzitu prototipoa</string>
     <string name="post">Argitaratu</string>
     <string name="preparing_download">Deskarga prestatzen…</string>
+    <string name="preview_unavailable">Aurrebista ez dago erabilgarri</string>
+    <string name="preview_version">Aurreikusi bertsioa</string>
+    <string name="previewing_version_x">Bertsioaren aurrebista: %1$s</string>
     <string name="previous">Aurrekoa</string>
     <string name="privacy_policy">Pribatutasun politika</string>
     <string name="profile">Profila</string>
@@ -471,6 +485,7 @@
     <string name="the_version_x_will_be_deleted">«%1$s» bertsioa ezabatuko da.</string>
     <string name="theme">Gaia</string>
     <string name="themes">Gaiak</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">Penpot zerbitzari honek ezin ditu aurreko bertsioak erakutsi (Penpot 2.16 edo berriagoa behar da).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Penpot zerbitzari honek ez ditu fitxategien estatistikak onartzen (Penpot 2.17 edo berriagoa behar da).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Penpot zerbitzari honek ez du bertsioen historikoa onartzen (Penpot 2.4 edo berriagoa behar da).</string>
     <string name="this_board">Arbel hau</string>
@@ -494,6 +509,7 @@
     <string name="this_server_offers_no_built_in_templates">Zerbitzari honek ez du txantiloi integraturik eskaintzen.</string>
     <string name="this_share_link_no_longer_works">Partekatzeko esteka honek ez du gehiago funtzionatzen.</string>
     <string name="this_team_has_no_projects_yet">Talde honek ez du proiekturik oraindik.</string>
+    <string name="this_version">Bertsio hau</string>
     <string name="thread_actions">Hariaren ekintzak</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Fitxategi honetara sartzeko, taldearen jabeari eska diezaiokezu.</string>
     <string name="tokens">Tokenak</string>

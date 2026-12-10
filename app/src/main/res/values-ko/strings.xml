@@ -35,6 +35,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">이 서버에 계정을 추가하면 여기에서 링크를 열 수 있습니다. 브라우저에서 열 수도 있습니다.</string>
     <string name="add_as_shared_library">공유 라이브러리로 추가</string>
     <string name="add_to_project">프로젝트에 추가</string>
+    <string name="added_since_this_version">이 버전 이후 추가됨</string>
     <string name="admin">관리자(Admin)</string>
     <string name="all">전체</string>
     <string name="all_comments">모든 댓글</string>
@@ -54,12 +55,14 @@
     <string name="at_least_x_characters_2">최소 %1$d자 이상.</string>
     <string name="at_least_8_characters">최소 8자 이상.</string>
     <string name="auto_detect">자동 감지</string>
+    <string name="autosaved_x">자동 저장됨 %1$s</string>
     <string name="autosaved_versions">자동 저장 버전</string>
     <string name="available_offline">오프라인으로 사용 가능</string>
     <string name="background_blur">배경 흐림</string>
     <string name="blur">블러</string>
     <string name="board">보드</string>
     <string name="boards">보드</string>
+    <string name="boards_added_since_this_version">이 버전 이후 추가된 보드</string>
     <string name="boolean_groups">불리언 그룹</string>
     <string name="build">빌드</string>
     <string name="cache_cleared">캐시를 지웠습니다.</string>
@@ -74,6 +77,8 @@
     <string name="change_role">역할 변경</string>
     <string name="change_in_system_settings">시스템 설정에서 변경</string>
     <string name="change_password_2">비밀번호 변경</string>
+    <string name="changed">변경됨</string>
+    <string name="changed_since_this_version">이 버전 이후 변경됨</string>
     <string name="check_your_email">이메일을 확인하세요</string>
     <string name="check_your_inbox">받은편지함을 확인하세요</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">이 기기에서 앱이 표시되는 방식을 선택하세요. “시스템”은 iPhone의 모양 설정을 따릅니다.</string>
@@ -91,6 +96,7 @@
     <string name="comments">댓글</string>
     <string name="comments_in_this_file">이 파일의 댓글</string>
     <string name="comments_versions_and_sharing_need_a_connection">댓글, 버전, 공유에는 연결이 필요합니다.</string>
+    <string name="compare">비교</string>
     <string name="component">컴포넌트</string>
     <string name="components">컴포넌트</string>
     <string name="confirm_new_password">새 비밀번호 확인</string>
@@ -119,6 +125,7 @@
     <string name="create_your_account">계정 만들기</string>
     <string name="current">현재</string>
     <string name="current_password">현재 비밀번호</string>
+    <string name="current_version">현재 버전</string>
     <string name="dark">다크</string>
     <string name="dashboard">대시보드</string>
     <string name="delete">삭제</string>
@@ -135,7 +142,9 @@
     <string name="delete_this_comment">이 댓글을 삭제하시겠습니까?</string>
     <string name="delete_this_thread_and_all_of_its_comments">이 스레드와 모든 댓글을 삭제하시겠습니까?</string>
     <string name="delete_version">버전 삭제</string>
+    <string name="deleted">삭제됨</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">삭제된 파일은 일정 기간 동안 여기에서 복원할 수 있습니다.</string>
+    <string name="deleted_since_this_version">이 버전 이후 삭제됨</string>
     <string name="deselect_all">전체 선택 해제</string>
     <string name="details">세부정보</string>
     <string name="display_name">표시 이름</string>
@@ -163,6 +172,7 @@
     <string name="enter_a_name_for_the_new_team">새 팀의 이름을 입력하세요.</string>
     <string name="error">오류</string>
     <string name="everyone_on_this_list_is_already_a_member">목록에 있는 모든 사람이 이미 구성원입니다.</string>
+    <string name="exit">나가기</string>
     <string name="expand">펼치기</string>
     <string name="expanded">펼침</string>
     <string name="expiration">만료</string>
@@ -279,6 +289,7 @@
     <string name="no_account_on_x">%1$s에 계정 없음</string>
     <string name="no_assets">에셋 없음</string>
     <string name="no_boards_on_this_page">이 페이지에 보드가 없습니다</string>
+    <string name="no_changes_since_this_version">이 버전 이후 변경 사항 없음</string>
     <string name="no_comments_match_the_filters">필터와 일치하는 댓글이 없습니다</string>
     <string name="no_connection_this_is_the_copy_saved_x">연결되지 않았습니다. %1$s 저장된 사본입니다.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">연결되지 않았습니다. 마지막으로 불러왔을 때의 파일입니다.</string>
@@ -347,6 +358,9 @@
     <string name="play_prototype">프로토타입 재생</string>
     <string name="post">게시</string>
     <string name="preparing_download">다운로드 준비 중…</string>
+    <string name="preview_unavailable">미리보기를 사용할 수 없음</string>
+    <string name="preview_version">버전 미리보기</string>
+    <string name="previewing_version_x">버전 미리보기: %1$s</string>
     <string name="previous">이전</string>
     <string name="privacy_policy">개인정보 처리방침</string>
     <string name="profile">프로필</string>
@@ -466,6 +480,7 @@
     <string name="the_version_x_will_be_deleted">“%1$s” 버전이 삭제됩니다.</string>
     <string name="theme">테마</string>
     <string name="themes">테마</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">이 Penpot 서버에서는 이전 버전을 표시할 수 없습니다(Penpot 2.16 이상 필요).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">이 Penpot 서버는 파일 통계를 지원하지 않습니다(Penpot 2.17 이상 필요).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">이 Penpot 서버는 버전 히스토리를 지원하지 않습니다(Penpot 2.4 이상 필요).</string>
     <string name="this_board">이 보드</string>
@@ -489,6 +504,7 @@
     <string name="this_server_offers_no_built_in_templates">이 서버는 기본 제공 템플릿을 제공하지 않습니다.</string>
     <string name="this_share_link_no_longer_works">이 공유 링크는 더 이상 작동하지 않습니다.</string>
     <string name="this_team_has_no_projects_yet">이 팀에는 아직 프로젝트가 없습니다.</string>
+    <string name="this_version">이 버전</string>
     <string name="thread_actions">스레드 동작</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">이 파일에 접근하려면 팀 소유자에게 문의하세요.</string>
     <string name="tokens">토큰</string>

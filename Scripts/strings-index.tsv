@@ -10,6 +10,7 @@ add_account	string	Add Account
 add_an_account_on_this_server_to_open_the_link_here_or_open	string	Add an account on this server to open the link here, or open it in the browser.
 add_as_shared_library	string	Add as Shared Library
 add_to_project	string	Add to project
+added_since_this_version	string	Added since this version
 admin	string	Admin
 all	string	All
 all_comments	string	All comments
@@ -30,11 +31,13 @@ at_least_x_characters	string	At least %@ characters.
 at_least_x_characters_2	string	At least %lld characters.
 auto_detect	string	Auto-detect
 autosaved_versions	string	Autosaved versions
+autosaved_x	string	Autosaved %@
 available_offline	string	Available Offline
 background_blur	string	Background blur
 blur	string	Blur
 board	string	Board
 boards	string	Boards
+boards_added_since_this_version	string	Boards added since this version
 boolean_groups	string	Boolean groups
 build	string	Build
 cache_cleared	string	Cache cleared.
@@ -49,6 +52,8 @@ change_password	string	Change Password
 change_password_2	string	Change password
 change_photo	string	Change Photo
 change_role	string	Change Role
+changed	string	Changed
+changed_since_this_version	string	Changed since this version
 check_your_email	string	Check your email
 check_your_inbox	string	Check your inbox
 choose_how_the_app_looks_on_this_device_system_follows_your	string	Choose how the app looks on this device. “System” follows your iPhone’s appearance setting.
@@ -66,6 +71,7 @@ comment_actions	string	Comment actions
 comments	string	Comments
 comments_in_this_file	string	Comments in this file
 comments_versions_and_sharing_need_a_connection	string	Comments, versions and sharing need a connection.
+compare	string	Compare
 component	string	Component
 components	string	Components
 confirm_new_password	string	Confirm new password
@@ -94,6 +100,7 @@ create_token_2	string	Create token
 create_your_account	string	Create your account
 current	string	Current
 current_password	string	Current password
+current_version	string	Current version
 dark	string	Dark
 dashboard	string	Dashboard
 delete	string	Delete
@@ -110,7 +117,9 @@ delete_this_thread_and_all_of_its_comments	string	Delete this thread and all of 
 delete_thread	string	Delete Thread
 delete_variant	string	Delete Variant
 delete_version	string	Delete version
+deleted	string	Deleted
 deleted_files_can_be_restored_here_for_a_limited_time	string	Deleted files can be restored here for a limited time.
+deleted_since_this_version	string	Deleted since this version
 deselect_all	string	Deselect All
 details	string	Details
 display_name	string	Display name
@@ -139,6 +148,7 @@ enter_a_name_for_the_new_team	string	Enter a name for the new team.
 enter_x_to_enable_deletion	string	Enter %@ to enable deletion.
 error	string	Error
 everyone_on_this_list_is_already_a_member	string	Everyone on this list is already a member.
+exit	string	Exit
 expand	string	Expand
 expanded	string	Expanded
 expiration	string	Expiration
@@ -259,6 +269,7 @@ no_access_tokens	string	No access tokens
 no_account_on_x	string	No account on %@
 no_assets	string	No assets
 no_boards_on_this_page	string	No boards on this page
+no_changes_since_this_version	string	No changes since this version
 no_comments_match_the_filters	string	No comments match the filters
 no_connection_this_is_the_copy_saved_x	string	No connection. This is the copy saved %@.
 no_connection_this_is_the_file_as_it_was_last_loaded	string	No connection. This is the file as it was last loaded.
@@ -328,6 +339,9 @@ pinned_projects_will_appear_here	string	Pinned projects will appear here
 play_prototype	string	Play prototype
 post	string	Post
 preparing_download	string	Preparing download…
+preview_unavailable	string	Preview unavailable
+preview_version	string	Preview version
+previewing_version_x	string	Previewing version: %@
 previous	string	Previous
 privacy_policy	string	Privacy Policy
 profile	string	Profile
@@ -460,6 +474,7 @@ this_link_has_expired_they_last_15_minutes_request_a_new_one	string	This link ha
 this_page	string	This page
 this_page_needs_more_memory_than_ios_allows_for_the_canvas	string	This page needs more memory than iOS allows for the canvas. Try a smaller page.
 this_password_is_too_common_please_choose_a_different_one	string	This password is too common. Please choose a different one.
+this_penpot_server_can_t_show_earlier_versions_requires	string	This Penpot server can't show earlier versions (requires Penpot 2.16 or later).
 this_penpot_server_doesn_t_support_file_statistics_requires	string	This Penpot server doesn't support file statistics (requires Penpot 2.17 or later).
 this_penpot_server_doesn_t_support_version_history_requires	string	This Penpot server doesn't support version history (requires Penpot 2.4 or later).
 this_permanently_deletes_your_penpot_account_and_all_data	string	This permanently deletes your Penpot account and all data in it. This can’t be undone.
@@ -470,6 +485,7 @@ this_server_has_no_export_service_board_export_is	string	This server has no expo
 this_server_offers_no_built_in_templates	string	This server offers no built-in templates.
 this_share_link_no_longer_works	string	This share link no longer works.
 this_team_has_no_projects_yet	string	This team has no projects yet.
+this_version	string	This version
 thread_actions	string	Thread actions
 to_access_this_file_you_can_ask_the_team_owner	string	To access this file, you can ask the team owner.
 tokens	string	Tokens

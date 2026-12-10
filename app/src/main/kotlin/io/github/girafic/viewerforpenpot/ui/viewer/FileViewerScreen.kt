@@ -304,7 +304,7 @@ fun FileViewerScreen(
         FileInfoSheet(model.fileID, model.name, kept) { showsInfo = false }
     }
     // A restore bumps the revision and drops the thumbnails: the file loads again.
-    if (showsVersions) VersionsSheet(model.fileID, model.teamID, onRestored = model::reload) { showsVersions = false }
+    if (showsVersions) VersionsSheet(model.fileID, model.teamID, onRestored = model::reload, currentContext = model::renderContext) { showsVersions = false }
     if (showsShareLinks) ShareLinksSheet(model.fileID, model.pages.map { it.id }) { showsShareLinks = false }
     exportTargets?.let { boards ->
         ExportBoardSheet(boards, onExport = { format, scale -> export(boards, format, scale) }, onDismiss = { exportTargets = null })

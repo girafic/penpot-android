@@ -35,6 +35,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">在此服务器上添加账户即可在这里打开链接，也可以在浏览器中打开。</string>
     <string name="add_as_shared_library">添加为共享库</string>
     <string name="add_to_project">添加到项目</string>
+    <string name="added_since_this_version">此版本之后添加</string>
     <string name="admin">管理员</string>
     <string name="all">全部</string>
     <string name="all_comments">所有评论</string>
@@ -54,12 +55,14 @@
     <string name="at_least_x_characters_2">至少 %1$d 个字符</string>
     <string name="at_least_8_characters">至少 8 个字符</string>
     <string name="auto_detect">自动检测</string>
+    <string name="autosaved_x">自动保存 %1$s</string>
     <string name="autosaved_versions">自动保存的版本</string>
     <string name="available_offline">离线可用</string>
     <string name="background_blur">背景模糊</string>
     <string name="blur">模糊</string>
     <string name="board">画板</string>
     <string name="boards">画板</string>
+    <string name="boards_added_since_this_version">此版本之后添加的画板</string>
     <string name="boolean_groups">布尔编组</string>
     <string name="build">构建版本</string>
     <string name="cache_cleared">缓存已清除。</string>
@@ -74,6 +77,8 @@
     <string name="change_role">更改角色</string>
     <string name="change_in_system_settings">在系统设置中更改</string>
     <string name="change_password_2">修改密码</string>
+    <string name="changed">已更改</string>
+    <string name="changed_since_this_version">此版本之后已更改</string>
     <string name="check_your_email">请检查你的邮箱</string>
     <string name="check_your_inbox">请查看你的收件箱</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">选择此应用在本设备上的外观。“系统”会跟随你的 iPhone 外观设置。</string>
@@ -91,6 +96,7 @@
     <string name="comments">评论</string>
     <string name="comments_in_this_file">此文件中的评论</string>
     <string name="comments_versions_and_sharing_need_a_connection">评论、版本和分享需要连接。</string>
+    <string name="compare">比较</string>
     <string name="component">组件</string>
     <string name="components">组件</string>
     <string name="confirm_new_password">确认新密码</string>
@@ -119,6 +125,7 @@
     <string name="create_your_account">创建你的账号</string>
     <string name="current">当前</string>
     <string name="current_password">当前密码</string>
+    <string name="current_version">当前版本</string>
     <string name="dark">深色</string>
     <string name="dashboard">仪表板</string>
     <string name="delete">删除</string>
@@ -135,7 +142,9 @@
     <string name="delete_this_comment">删除此评论？</string>
     <string name="delete_this_thread_and_all_of_its_comments">删除此讨论串及其所有评论？</string>
     <string name="delete_version">删除版本</string>
+    <string name="deleted">已删除</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">已删除的文件可在有限时间内从此处还原。</string>
+    <string name="deleted_since_this_version">此版本之后已删除</string>
     <string name="deselect_all">取消全选</string>
     <string name="details">详细信息</string>
     <string name="display_name">显示名称</string>
@@ -163,6 +172,7 @@
     <string name="enter_a_name_for_the_new_team">请输入新团队的名称。</string>
     <string name="error">错误</string>
     <string name="everyone_on_this_list_is_already_a_member">此列表中的所有人都已是成员。</string>
+    <string name="exit">退出</string>
     <string name="expand">展开</string>
     <string name="expanded">已展开</string>
     <string name="expiration">有效期</string>
@@ -279,6 +289,7 @@
     <string name="no_account_on_x">%1$s 上没有账户</string>
     <string name="no_assets">没有资源</string>
     <string name="no_boards_on_this_page">此页面上没有画板</string>
+    <string name="no_changes_since_this_version">此版本之后没有更改</string>
     <string name="no_comments_match_the_filters">没有符合筛选条件的评论</string>
     <string name="no_connection_this_is_the_copy_saved_x">无连接。这是%1$s保存的副本。</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">无连接。这是上次加载时的文件。</string>
@@ -347,6 +358,9 @@
     <string name="play_prototype">播放原型</string>
     <string name="post">发帖</string>
     <string name="preparing_download">正在准备下载…</string>
+    <string name="preview_unavailable">预览不可用</string>
+    <string name="preview_version">预览版本</string>
+    <string name="previewing_version_x">正在预览版本：%1$s</string>
     <string name="previous">前一项</string>
     <string name="privacy_policy">隐私政策</string>
     <string name="profile">个人资料</string>
@@ -466,6 +480,7 @@
     <string name="the_version_x_will_be_deleted">版本“%1$s”将被删除。</string>
     <string name="theme">主题</string>
     <string name="themes">主题</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">此 Penpot 服务器无法显示早期版本（需要 Penpot 2.16 或更高版本）。</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">此 Penpot 服务器不支持文件统计（需要 Penpot 2.17 或更高版本）。</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">此 Penpot 服务器不支持版本历史（需要 Penpot 2.4 或更高版本）。</string>
     <string name="this_board">此画板</string>
@@ -489,6 +504,7 @@
     <string name="this_server_offers_no_built_in_templates">此服务器不提供内置模板。</string>
     <string name="this_share_link_no_longer_works">此分享链接已失效。</string>
     <string name="this_team_has_no_projects_yet">此团队还没有项目。</string>
+    <string name="this_version">此版本</string>
     <string name="thread_actions">讨论串操作</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">要访问此文件，你可以向团队所有者申请。</string>
     <string name="tokens">令牌</string>

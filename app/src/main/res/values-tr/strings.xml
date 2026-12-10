@@ -40,6 +40,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Bağlantıyı burada açmak için bu sunucuya bir hesap ekleyin veya tarayıcıda açın.</string>
     <string name="add_as_shared_library">Paylaşılan Kütüphane olarak ekle</string>
     <string name="add_to_project">Projeye ekle</string>
+    <string name="added_since_this_version">Bu sürümden sonra eklendi</string>
     <string name="admin">Yönetici</string>
     <string name="all">Hepsi</string>
     <string name="all_comments">Tüm yorumlar</string>
@@ -59,12 +60,14 @@
     <string name="at_least_x_characters_2">En az %1$d karakter.</string>
     <string name="at_least_8_characters">En az 8 karakter.</string>
     <string name="auto_detect">Otomatik algıla</string>
+    <string name="autosaved_x">%1$s otomatik kaydedildi</string>
     <string name="autosaved_versions">Otomatik kaydedilen sürümler</string>
     <string name="available_offline">Çevrimdışı kullanılabilir</string>
     <string name="background_blur">Arka plan bulanıklığı</string>
     <string name="blur">Bulanıklık</string>
     <string name="board">Çalışma yüzeyi</string>
     <string name="boards">Çalışma yüzeyleri</string>
+    <string name="boards_added_since_this_version">Bu sürümden sonra eklenen çalışma yüzeyleri</string>
     <string name="boolean_groups">Boole grupları</string>
     <string name="build">Derleme</string>
     <string name="cache_cleared">Önbellek temizlendi.</string>
@@ -79,6 +82,8 @@
     <string name="change_role">Rolü değiştir</string>
     <string name="change_in_system_settings">Sistem ayarlarında değiştir</string>
     <string name="change_password_2">Parola değiştir</string>
+    <string name="changed">Değişti</string>
+    <string name="changed_since_this_version">Bu sürümden sonra değişti</string>
     <string name="check_your_email">E-posta kutunuza bakın</string>
     <string name="check_your_inbox">Gelen kutunuzu kontrol edin</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Uygulamanın bu cihazda nasıl görüneceğini seçin. “Sistem”, iPhone\'unuzun görünüm ayarını izler.</string>
@@ -96,6 +101,7 @@
     <string name="comments">Yorumlar</string>
     <string name="comments_in_this_file">Bu dosyadaki yorumlar</string>
     <string name="comments_versions_and_sharing_need_a_connection">Yorumlar, sürümler ve paylaşım için bağlantı gerekir.</string>
+    <string name="compare">Karşılaştır</string>
     <string name="component">Bileşen</string>
     <string name="components">Bileşenler</string>
     <string name="confirm_new_password">Yeni parolayı onayla</string>
@@ -124,6 +130,7 @@
     <string name="create_your_account">Hesabınızı oluşturun</string>
     <string name="current">Geçerli</string>
     <string name="current_password">Mevcut parola</string>
+    <string name="current_version">Geçerli sürüm</string>
     <string name="dark">Koyu</string>
     <string name="dashboard">Denetim paneli</string>
     <string name="delete">Sil</string>
@@ -140,7 +147,9 @@
     <string name="delete_this_comment">Bu yorum silinsin mi?</string>
     <string name="delete_this_thread_and_all_of_its_comments">Bu mesaj dizisi ve tüm yorumları silinsin mi?</string>
     <string name="delete_version">Sürümü sil</string>
+    <string name="deleted">Silindi</string>
     <string name="deleted_files_can_be_restored_here_for_a_limited_time">Silinen dosyalar sınırlı bir süre boyunca buradan geri yüklenebilir.</string>
+    <string name="deleted_since_this_version">Bu sürümden sonra silindi</string>
     <string name="deselect_all">Tüm seçimi kaldır</string>
     <string name="details">Ayrıntılar</string>
     <string name="display_name">Görünen ad</string>
@@ -168,6 +177,7 @@
     <string name="enter_a_name_for_the_new_team">Yeni takım için bir ad girin.</string>
     <string name="error">Hata</string>
     <string name="everyone_on_this_list_is_already_a_member">Bu listedeki herkes zaten üye.</string>
+    <string name="exit">Çıkış</string>
     <string name="expand">Genişlet</string>
     <string name="expanded">Genişletildi</string>
     <string name="expiration">Sona erme süresi</string>
@@ -284,6 +294,7 @@
     <string name="no_account_on_x">%1$s üzerinde hesap yok</string>
     <string name="no_assets">Varlık yok</string>
     <string name="no_boards_on_this_page">Bu sayfada çalışma yüzeyi yok</string>
+    <string name="no_changes_since_this_version">Bu sürümden sonra değişiklik yok</string>
     <string name="no_comments_match_the_filters">Filtrelerle eşleşen yorum yok</string>
     <string name="no_connection_this_is_the_copy_saved_x">Bağlantı yok. Bu, %1$s kaydedilen kopya.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Bağlantı yok. Bu, dosyanın son yüklendiği hâli.</string>
@@ -352,6 +363,9 @@
     <string name="play_prototype">Prototipi oynat</string>
     <string name="post">Gönder</string>
     <string name="preparing_download">İndirme hazırlanıyor…</string>
+    <string name="preview_unavailable">Ön izleme kullanılamıyor</string>
+    <string name="preview_version">Sürümü ön izle</string>
+    <string name="previewing_version_x">Ön izlenen sürüm: %1$s</string>
     <string name="previous">Önceki</string>
     <string name="privacy_policy">Gizlilik politikası</string>
     <string name="profile">Profil</string>
@@ -471,6 +485,7 @@
     <string name="the_version_x_will_be_deleted">“%1$s” sürümü silinecek.</string>
     <string name="theme">Tema</string>
     <string name="themes">Temalar</string>
+    <string name="this_penpot_server_can_t_show_earlier_versions_requires">Bu Penpot sunucusu önceki sürümleri gösteremiyor (Penpot 2.16 veya üstü gerekir).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Bu Penpot sunucusu dosya istatistiklerini desteklemiyor (Penpot 2.17 veya üstü gerekir).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Bu Penpot sunucusu sürüm geçmişini desteklemiyor (Penpot 2.4 veya üstü gerekir).</string>
     <string name="this_board">Bu çalışma yüzeyi</string>
@@ -494,6 +509,7 @@
     <string name="this_server_offers_no_built_in_templates">Bu sunucu yerleşik şablon sunmuyor.</string>
     <string name="this_share_link_no_longer_works">Bu paylaşım bağlantısı artık çalışmıyor.</string>
     <string name="this_team_has_no_projects_yet">Bu takımda henüz proje yok.</string>
+    <string name="this_version">Bu sürüm</string>
     <string name="thread_actions">Mesaj dizisi eylemleri</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Bu dosyaya erişimi takım sahibinden isteyebilirsiniz.</string>
     <string name="tokens">Token\'lar</string>
