@@ -196,7 +196,7 @@ overlays opening and closing) with the phone's bitmaps, the scroll as a fraction
 and the laser pointer's board point; it never renders. The emulator gets a display with
 `adb shell settings put global overlay_display_devices 1280x720/240` (`null` removes it).
 Release (2026-12-02): signed with the upload key from the git-ignored `keystore.properties`
-(the key in `../signing/`), version 1.3.0 (code 1), R8 with resource shrinking, checked on the
+(the key in `../signing/`), version 1.3.0 (code 1; 1.3.1 is code 2), R8 with resource shrinking, checked on the
 emulator. The APK for GitHub releases is the `github` build type (`assembleGithub`: the
 release build signed with the **app signing key** from `apk-signing.properties`), the key
 Play App Signing gets too, so both install over each other (`PlayStore/README.md`). A

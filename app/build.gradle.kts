@@ -35,8 +35,8 @@ android {
         minSdk = 28
         targetSdk = 37
         // The iOS app's version with the same features; the code counts every upload.
-        versionCode = 1
-        versionName = "1.3.0"
+        versionCode = 2
+        versionName = "1.3.1"
     }
 
     signingConfigs {

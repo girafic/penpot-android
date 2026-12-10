@@ -1,0 +1,1 @@
+Kleine Verbesserungen aus Ihrem Feedback: Die Flows einer Seite haben ein eigenes Menü unten rechts im Player. Zeichenflächen, die in Penpot nicht im Ansichtsmodus angezeigt werden, bleiben verborgen, wie in Penpot. Passwortfelder haben ein Auge, das zeigt, was Sie eingegeben haben, und ein falsches Passwort wird verständlich gemeldet.

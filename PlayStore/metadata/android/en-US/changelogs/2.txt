@@ -1,0 +1,1 @@
+Small improvements from your feedback: the flows of a page have their own menu at the bottom right of the player. Boards hidden in Penpot's view mode stay hidden, as in Penpot. Password fields have an eye that shows what you typed, and a wrong password is reported in plain words.
