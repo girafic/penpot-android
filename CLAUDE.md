@@ -122,7 +122,12 @@ translations.
   version"): `get-file-snapshot` (≥ 2.16) → `FileVersion`, its boards drawn on the device
   through `RenderContext.version` (cached as `<file>@<snapshot>`, revision 0), marked by
   `VersionComparison` against `get-page` now (the live changes' fingerprints), and a board
-  opens the before/after divider (`VersionCompare`). As in the iOS app.
+  opens the before/after divider (`VersionCompare`). As in the iOS app. A version is as big
+  as the file (Carbon: 217 MB): read whole into a JSON tree, a slimmed 39 MB Carbon took
+  292 MB of heap. So it streams to a file (`PenpotClient.download`, `cacheDir/versions`,
+  one at a time, removed by `FileVersion.close`), is mapped, walked once for each page's
+  byte range (`JSONScanner`), and a page is decoded when it is shown (`summary`,
+  `fingerprints`, `pageJSON`): 38 MB of heap for the same version.
 - Errors are `PenpotError`; their texts live in the app's resources, `ServerMessage`
   says what a server body means.
 - Texts: the app's strings come from the iOS string catalog (34 languages, Penpot's own

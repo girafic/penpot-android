@@ -2,10 +2,14 @@ package io.github.girafic.viewerforpenpot
 
 import io.github.girafic.viewerforpenpot.model.FileVersion
 import io.github.girafic.viewerforpenpot.model.VersionComparison
+import io.github.girafic.viewerforpenpot.net.PenpotError
+import io.github.girafic.viewerforpenpot.net.PenpotJson
 import io.github.girafic.viewerforpenpot.model.VersionComparison.Change
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** Ported from the iOS app's `FileVersionTests`: a version and its boards against the file now. */
@@ -55,9 +59,39 @@ class FileVersionTest {
         assertEquals("snap-1", version.id)
         assertEquals("file-1", version.fileID)
         assertEquals(listOf("Screens"), version.pages.map { it.name })
-        assertEquals(setOf("Home", "Profile", "Checkout"), version.pages[0].boards.map { it.name }.toSet())
-        assertNotNull(version.pageJSON["page-1"])
-        assertEquals(3, version.fingerprints["page-1"]?.size)
+        assertEquals(setOf("Home", "Profile", "Checkout"), version.summary("page-1")?.boards?.map { it.name }?.toSet())
+        assertNotNull(version.pageJSON("page-1"))
+        assertEquals(3, version.fingerprints("page-1").size)
+        assertNull(version.pageJSON("page-2"))
+    }
+
+    /**
+     * The version is walked, not parsed: the pages in `pages`' order with their names (escapes
+     * and all), pointers left out, each page's JSON exactly the page.
+     */
+    @Test
+    fun findsThePagesWithoutParsingTheFile() {
+        val tricky = """{"id": "p2", "name": "Caf\u00e9 \"Linde\" {draft}", "objects": {"a": {"name": "}]\\", "n": -1.5e3, "ok": true, "x": null, "shapes": []}}}"""
+        val json = """
+            {"name": "File", "revn": 9, "data": {"options": {"x": [1, {"y": "]"}]},
+              "pagesIndex": {"p1": ${page("#FF6FE0", listOf("home"))},
+                             "p2": $tricky,
+                             "p3": ["fragment-1", {"id": "p3"}]},
+              "pages": ["p2", "p1", "p3"]},
+             "id": "file-9"}
+        """.toByteArray()
+        val version = FileVersion.read("snap-9", json)
+        assertEquals("file-9", version.fileID)
+        assertEquals(listOf(FileVersion.Page("p2", "Café \"Linde\" {draft}"), FileVersion.Page("p1", "Screens")), version.pages)
+        assertEquals(PenpotJson.parseToJsonElement(tricky), PenpotJson.parseToJsonElement(version.pageJSON("p2")!!.toString(Charsets.UTF_8)))
+        assertNull(version.pageJSON("p3"))
+    }
+
+    @Test
+    fun aBrokenVersionIsAnInvalidResponse() {
+        for (json in listOf("", "[1]", """{"id": "f", "data": {"pagesIndex": {"p1": {"name": "x""", """{"data": {}}""")) {
+            assertFailsWith<PenpotError.InvalidResponse>(json) { FileVersion.read("s", json.toByteArray()) }
+        }
     }
 
     /** Home's rect changed color, Profile stayed, Checkout went, Onboarding came. */

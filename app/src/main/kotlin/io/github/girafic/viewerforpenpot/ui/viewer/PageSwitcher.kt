@@ -26,8 +26,13 @@ import io.github.girafic.viewerforpenpot.ui.theme.workSans
 
 /** A page's name as a screen's title; with several pages, a menu of them to switch. */
 @Composable
-fun PageSwitcher(pages: List<PenpotPageSummary>, selection: String, onSelect: (String) -> Unit, fallbackTitle: String, modifier: Modifier = Modifier) {
-    val current = pages.firstOrNull { it.id == selection }?.name ?: fallbackTitle
+fun PageSwitcher(pages: List<PenpotPageSummary>, selection: String, onSelect: (String) -> Unit, fallbackTitle: String, modifier: Modifier = Modifier) =
+    PageSwitcherNamed(pages.map { it.id to it.name }, selection, onSelect, fallbackTitle, modifier)
+
+/** The page switcher over pages known by id and name alone: a version's, before they are read. */
+@Composable
+fun PageSwitcherNamed(pages: List<Pair<String, String>>, selection: String, onSelect: (String) -> Unit, fallbackTitle: String, modifier: Modifier = Modifier) {
+    val current = pages.firstOrNull { it.first == selection }?.second ?: fallbackTitle
     if (pages.size <= 1) {
         Text(current, modifier, style = workSans(TextRole.Headline), color = Penpot.colors.foreground, maxLines = 1, overflow = TextOverflow.Ellipsis)
         return
@@ -44,11 +49,11 @@ fun PageSwitcher(pages: List<PenpotPageSummary>, selection: String, onSelect: (S
             PenpotIcon(AppIcon.ChevronDown, null, size = 12.dp, tint = Penpot.colors.foreground)
         }
         DropdownMenu(open, { open = false }, containerColor = Penpot.colors.page) {
-            for (page in pages) {
-                MenuItem(page.name, null, {
+            for ((id, name) in pages) {
+                MenuItem(name, null, {
                     open = false
-                    onSelect(page.id)
-                }, checked = page.id == selection)
+                    onSelect(id)
+                }, checked = id == selection)
             }
         }
     }

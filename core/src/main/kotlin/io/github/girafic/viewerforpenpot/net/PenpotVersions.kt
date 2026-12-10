@@ -12,6 +12,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.CookieJar
 import okhttp3.OkHttpClient
+import java.io.File
+import java.util.UUID
 
 // File version history (Penpot ≥ 2.4). Mutation answers changed shape between server versions:
 // they are treated as opaque, and callers fetch the list again after every change, as the web
@@ -29,9 +31,22 @@ suspend fun PenpotClient.fileSnapshots(fileID: String): List<FileSnapshot> =
  * Older servers don't know the command ([PenpotError.isUnknownCommand]). A version of a big file
  * is as big as the file.
  */
-suspend fun PenpotClient.fileVersion(fileID: String, snapshotID: String): FileVersion {
-    val bytes = rawQuery("get-file-snapshot", mapOf("file-id" to fileID, "id" to snapshotID))
-    return withContext(Dispatchers.Default) { FileVersion.read(snapshotID, bytes) }
+suspend fun PenpotClient.fileVersion(fileID: String, snapshotID: String, folder: File): FileVersion {
+    // Downloaded to a file and mapped from there ([FileVersion]): held in memory, a design
+    // system's version alone outgrew the heap. One at a time: what an earlier preview left
+    // (the app ended before it closed) goes first.
+    withContext(Dispatchers.IO) {
+        folder.deleteRecursively()
+        folder.mkdirs()
+    }
+    val file = File(folder, "$snapshotID-${UUID.randomUUID()}.json")
+    try {
+        download("get-file-snapshot", mapOf("file-id" to fileID, "id" to snapshotID), file)
+        return withContext(Dispatchers.Default) { FileVersion.open(snapshotID, file) }
+    } catch (error: Throwable) {
+        file.delete()
+        throw error
+    }
 }
 
 /**

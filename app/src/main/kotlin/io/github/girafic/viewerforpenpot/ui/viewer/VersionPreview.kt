@@ -34,6 +34,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -69,6 +70,7 @@ import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.model.Board
 import io.github.girafic.viewerforpenpot.model.FileSnapshot
 import io.github.girafic.viewerforpenpot.model.FileVersion
+import io.github.girafic.viewerforpenpot.model.PenpotPageSummary
 import io.github.girafic.viewerforpenpot.model.VersionComparison
 import io.github.girafic.viewerforpenpot.model.VersionComparison.Change
 import io.github.girafic.viewerforpenpot.net.PenpotError
@@ -95,6 +97,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.roundToInt
+import java.io.File
 
 /**
  * Penpot's "Preview version" (`enter-preview`, `data/workspace/versions.cljs`; the iOS app's
@@ -125,6 +128,10 @@ fun VersionPreview(
     var unsupported by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
     var pageID by remember { mutableStateOf("") }
+    /** The version's pages read so far ([FileVersion.summary]): a page is read when it is shown. */
+    val summaries = remember { mutableStateMapOf<String, PenpotPageSummary>() }
+    /** Pages that couldn't be read. */
+    val pageErrors = remember { mutableStateMapOf<String, Throwable>() }
     /** Each page compared with the page now; none where that failed. */
     val comparisons = remember { mutableStateMapOf<String, VersionComparison>() }
     var comparing by remember { mutableStateOf<String?>(null) }
@@ -134,11 +141,13 @@ fun VersionPreview(
         client ?: return@LaunchedEffect
         failure = null
         try {
-            val loaded = client.fileVersion(fileID, snapshot.id)
+            val loaded = client.fileVersion(fileID, snapshot.id, File(context.cacheDir, "versions"))
+            version?.close()
+            summaries.clear()
+            pageErrors.clear()
+            comparisons.clear()
             version = loaded
-            if (loaded.pages.none { it.id == pageID }) {
-                pageID = loaded.pages.firstOrNull { it.boards.isNotEmpty() }?.id ?: loaded.pages.firstOrNull()?.id.orEmpty()
-            }
+            if (loaded.pages.none { it.id == pageID }) pageID = loaded.pages.firstOrNull()?.id.orEmpty()
         } catch (error: PenpotError.Unauthorized) {
             appState.logout()
         } catch (error: PenpotError) {
@@ -149,11 +158,26 @@ fun VersionPreview(
             failure = error
         }
     }
-    // The page now (`get-page`) against the version's. A page deleted since has every board
-    // deleted; where the page can't be had, the boards go unmarked.
-    LaunchedEffect(version, pageID) {
+    // The version's file goes with the preview.
+    DisposableEffect(Unit) { onDispose { version?.close() } }
+    // The version's page is read when it is shown, then compared with the page now
+    // (`get-page`). A page deleted since has every board deleted; where the page can't be had,
+    // the boards go unmarked.
+    LaunchedEffect(version, pageID, pageErrors[pageID]) {
         val loaded = version ?: return@LaunchedEffect
-        if (pageID.isEmpty() || pageID in comparisons || client == null) return@LaunchedEffect
+        if (pageID.isEmpty() || pageID in pageErrors) return@LaunchedEffect
+        if (pageID !in summaries) {
+            val page = pageID
+            try {
+                withContext(Dispatchers.Default) { loaded.summary(page) }?.let { summaries[page] = it } ?: return@LaunchedEffect
+            } catch (error: kotlinx.coroutines.CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                pageErrors[page] = error
+                return@LaunchedEffect
+            }
+        }
+        if (pageID in comparisons || client == null) return@LaunchedEffect
         val json = try {
             client.pageJSON(fileID, pageID)
         } catch (error: PenpotError) {
@@ -171,7 +195,8 @@ fun VersionPreview(
     val versionContext = remember(loaded, client) {
         if (loaded == null || client == null) null else RenderContext(client, fileID, null, teamID, version = loaded)
     }
-    val page = loaded?.pages?.firstOrNull { it.id == pageID }
+    val page = summaries[pageID]
+    val pageError = pageErrors[pageID]
     val comparison = comparisons[pageID]
 
     FullScreenDialog(onDismiss) {
@@ -193,7 +218,7 @@ fun VersionPreview(
             Box(Modifier.fillMaxWidth().statusBarsPadding().height(56.dp).padding(horizontal = 4.dp)) {
                 PenpotIconButton(AppIcon.Close, stringResource(R.string.exit), onDismiss, Modifier.align(Alignment.CenterStart))
                 if (loaded != null) {
-                    PageSwitcher(loaded.pages, pageID, { pageID = it }, fallbackTitle = "",
+                    PageSwitcherNamed(loaded.pages.map { it.id to it.name }, pageID, { pageID = it }, fallbackTitle = "",
                         modifier = Modifier.align(Alignment.Center).padding(horizontal = 56.dp))
                 }
             }
@@ -205,6 +230,10 @@ fun VersionPreview(
                     )
                     failure != null -> ErrorStateView(context.errorMessage(failure!!), Modifier.fillMaxSize()) { attempt += 1 }
                     loaded == null -> LoadingView(Modifier.fillMaxSize())
+                    pageError != null -> ErrorStateView(context.errorMessage(pageError), Modifier.fillMaxSize()) {
+                        pageErrors.remove(pageID)
+                    }
+                    page == null && loaded.pages.isNotEmpty() -> LoadingView(Modifier.fillMaxSize())
                     page == null || (page.boards.isEmpty() && comparison?.added.isNullOrEmpty()) ->
                         EmptyStateView(stringResource(R.string.no_boards_on_this_page), AppIcon.Board, Modifier.fillMaxSize())
                     else -> LazyVerticalGrid(

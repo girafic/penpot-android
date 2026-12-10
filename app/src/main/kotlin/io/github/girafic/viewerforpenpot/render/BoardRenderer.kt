@@ -350,7 +350,7 @@ class BoardRenderer(
         val task = scope.async {
             val version = context.version
             val json = if (version != null) {
-                version.pageJSON[pageID] ?: throw PenpotError.Server(404, null)
+                version.pageJSON(pageID) ?: throw PenpotError.Server(404, null)
             } else {
                 context.client.pageJSON(context.fileID, pageID, context.revision)
             }

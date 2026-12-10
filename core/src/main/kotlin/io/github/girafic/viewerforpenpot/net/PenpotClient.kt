@@ -44,6 +44,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
+import java.io.File
 import java.io.IOException
 import java.net.SocketTimeoutException
 import kotlin.coroutines.resume
@@ -299,6 +300,30 @@ class PenpotClient(
         val pointers = file.unresolvedPointerPages
         if (pointers.isNotEmpty()) file = file.resolvingPointerPages(resolvePages(file.id, pointers))
         return FileOutlineResult.Loaded(file, etag)
+    }
+
+    /**
+     * A query command's body written to [destination] as it streams in, not held in memory (a
+     * design system's version runs to hundreds of MB). An answer outside 2xx is read and
+     * mapped like [rawQuery]'s.
+     */
+    suspend fun download(command: String, params: Map<String, String>, destination: File) {
+        val request = identified(queryRequest(command, params))
+        val response = try {
+            http.newCall(request).awaitResponse()
+        } catch (error: IOException) {
+            if (!isRetriable(error)) throw error
+            http.newCall(request).awaitResponse()
+        }
+        response.use {
+            if (it.code !in 200..299) {
+                checked(RawResponse(it.code, it.body.bytes(), null))
+                return
+            }
+            runInterruptible(Dispatchers.IO) {
+                destination.outputStream().use { out -> it.body.byteStream().copyTo(out, 1 shl 16) }
+            }
+        }
     }
 
     /**
