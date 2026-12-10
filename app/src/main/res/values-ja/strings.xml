@@ -139,6 +139,7 @@
     <string name="deselect_all">すべての選択を解除</string>
     <string name="details">詳細</string>
     <string name="display_name">表示名</string>
+    <string name="don_t_show_interactions">インタラクションを表示しない</string>
     <string name="done">完了</string>
     <string name="download_font_family">フォントファミリーをダウンロード</string>
     <string name="download_penpot_file_penpot">Penpotファイル(.penpot)をダウンロード</string>
@@ -213,6 +214,7 @@
     <string name="info">情報</string>
     <string name="inner_shadow">インナーシャドウ</string>
     <string name="inspect">インスペクト</string>
+    <string name="interactions">インタラクション</string>
     <string name="invalid_email_address_x">無効なメールアドレス：%1$s</string>
     <string name="invalid_server_url">サーバーURLが無効です。</string>
     <string name="invite_members">メンバーを招待</string>
@@ -419,6 +421,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">このチームの共有ライブラリはここに表示されます。</string>
     <string name="show">表示</string>
     <string name="show_all">すべて表示</string>
+    <string name="show_interactions">インタラクションを表示</string>
+    <string name="show_interactions_on_click">クリック時にインタラクションを表示</string>
     <string name="show_on_external_display">外部ディスプレイに表示</string>
     <string name="show_resolved_comments">解決済みのコメントを表示</string>
     <string name="sign_up">新規登録</string>

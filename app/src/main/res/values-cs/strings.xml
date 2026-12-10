@@ -154,6 +154,7 @@
     <string name="deselect_all">Zrušit výběr</string>
     <string name="details">Podrobnosti</string>
     <string name="display_name">Zobrazované jméno</string>
+    <string name="don_t_show_interactions">Nezobrazovat interakce</string>
     <string name="done">Hotovo</string>
     <string name="download_font_family">Stáhnout rodinu písem</string>
     <string name="download_penpot_file_penpot">Stáhnout soubor Penpot (.penpot)</string>
@@ -228,6 +229,7 @@
     <string name="info">Informace</string>
     <string name="inner_shadow">Vnitřní stín</string>
     <string name="inspect">Inspektor</string>
+    <string name="interactions">Interakce</string>
     <string name="invalid_email_address_x">Neplatná e-mailová adresa: %1$s</string>
     <string name="invalid_server_url">Neplatná URL serveru.</string>
     <string name="invite_members">Pozvat členy</string>
@@ -434,6 +436,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Zde se zobrazí sdílené knihovny tohoto týmu.</string>
     <string name="show">Zobrazit</string>
     <string name="show_all">Zobrazit vše</string>
+    <string name="show_interactions">Zobrazit interakce</string>
+    <string name="show_interactions_on_click">Zobrazit interakce po kliknutí</string>
     <string name="show_on_external_display">Zobrazit na externím displeji</string>
     <string name="show_resolved_comments">Zobrazit vyřešené komentáře</string>
     <string name="sign_up">Zaregistrovat se</string>

@@ -144,6 +144,7 @@
     <string name="deselect_all">Strika val</string>
     <string name="details">Smálutir</string>
     <string name="display_name">Víst navn</string>
+    <string name="don_t_show_interactions">Vís ikki samvirkan</string>
     <string name="done">Liðugt</string>
     <string name="download_font_family">Heinta stavsniðsfamilju</string>
     <string name="download_penpot_file_penpot">Heinta Penpot fílu (.penpot)</string>
@@ -218,6 +219,7 @@
     <string name="info">Upplýsingar</string>
     <string name="inner_shadow">Innari skuggi</string>
     <string name="inspect">Kanna</string>
+    <string name="interactions">Samvirkan</string>
     <string name="invalid_email_address_x">Ógildug teldupostadressa: %1$s</string>
     <string name="invalid_server_url">Ógildugt URL til ambætaran.</string>
     <string name="invite_members">Bjóða limum við</string>
@@ -424,6 +426,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Deild søvn hjá hesum toyminum verða víst her.</string>
     <string name="show">Vís</string>
     <string name="show_all">Vís alt</string>
+    <string name="show_interactions">Vís samvirkan</string>
+    <string name="show_interactions_on_click">Vís samvirkan við klikk</string>
     <string name="show_on_external_display">Vís á uttanhýsis skermi</string>
     <string name="show_resolved_comments">Vís avgreiddar viðmerkingar</string>
     <string name="sign_up">Skráset teg</string>

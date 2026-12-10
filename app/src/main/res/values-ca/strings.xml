@@ -144,6 +144,7 @@
     <string name="deselect_all">Desselecciona-ho tot</string>
     <string name="details">Detalls</string>
     <string name="display_name">Nom visible</string>
+    <string name="don_t_show_interactions">No mostris les interaccions</string>
     <string name="done">Fet</string>
     <string name="download_font_family">Baixa la família tipogràfica</string>
     <string name="download_penpot_file_penpot">Baixa el fitxer Penpot (.penpot)</string>
@@ -218,6 +219,7 @@
     <string name="info">Informació</string>
     <string name="inner_shadow">Ombra interior</string>
     <string name="inspect">Inspecciona</string>
+    <string name="interactions">Interaccions</string>
     <string name="invalid_email_address_x">Adreça de correu no vàlida: %1$s</string>
     <string name="invalid_server_url">L’URL del servidor no és vàlid.</string>
     <string name="invite_members">Convida membres</string>
@@ -424,6 +426,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Les biblioteques compartides d’aquest equip apareixeran aquí.</string>
     <string name="show">Mostra</string>
     <string name="show_all">Mostra-ho tot</string>
+    <string name="show_interactions">Mostra les interaccions</string>
+    <string name="show_interactions_on_click">Mostra les interaccions en fer clic</string>
     <string name="show_on_external_display">Mostra a la pantalla externa</string>
     <string name="show_resolved_comments">Mostra els comentaris resolts</string>
     <string name="sign_up">Registreu-vos</string>

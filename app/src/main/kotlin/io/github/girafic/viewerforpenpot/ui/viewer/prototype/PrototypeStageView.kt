@@ -79,6 +79,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.girafic.viewerforpenpot.R
+import io.github.girafic.viewerforpenpot.prototype.PrototypeInteractionsMode
 import io.github.girafic.viewerforpenpot.model.CommentThread
 import io.github.girafic.viewerforpenpot.model.PinMath
 import io.github.girafic.viewerforpenpot.model.Point
@@ -138,7 +139,7 @@ fun PrototypeStageView(
     Box(modifier.fillMaxSize().clipToBounds().onSizeChanged(stage::resize)) {
         Box(Modifier.fillMaxSize().then(if (interactive) Modifier.stageGestures(stage, environment) else Modifier)) {
             for (viewport in stage.layers) {
-                key(viewport) { Viewport(viewport) }
+                key(viewport) { Viewport(viewport, marked = stage.interactionsMode == PrototypeInteractionsMode.Show) }
             }
         }
         val current = stage.current
@@ -161,10 +162,13 @@ fun PrototypeStageView(
     }
 }
 
-/** A board, its fixed layer, its overlays and the hotspots a missed tap flashes. */
+/**
+ * A board, its fixed layer, its overlays and the hotspots a missed tap flashes, or, [marked]
+ * ("Show interactions"), all of them all the time.
+ */
 @Composable
-private fun Viewport(viewport: ViewportState) {
-    val accent = Penpot.colors.accent
+private fun Viewport(viewport: ViewportState, marked: Boolean) {
+    val accent = Penpot.colors.accentTertiary
     Canvas(
         Modifier
             .fillMaxSize()
@@ -181,23 +185,44 @@ private fun Viewport(viewport: ViewportState) {
             val offset = viewport.scrollOffset
             drawBoard(fixed, viewport.toScreen(offset.x, offset.y), viewport.boardWidth * scale, viewport.boardHeight * scale)
         }
+        if (marked) {
+            val offset = viewport.scrollOffset
+            for (rect in viewport.hotspots.first) drawMark(viewport, rect, 0.0, 0.0, accent)
+            for (rect in viewport.hotspots.second) drawMark(viewport, rect, offset.x, offset.y, accent)
+        }
         for (overlay in viewport.overlays) {
             // Penpot's `viewer-overlay-background`: the whole screen, 20 % black.
             if (overlay.dimsBackground) drawRect(Color.Black.copy(alpha = 0.2f * overlay.alpha.value))
             val frame = viewport.displayFrame(overlay)
             val origin = viewport.toScreen(frame.x + overlay.dx.value, frame.y + overlay.dy.value)
             drawBoard(overlay.image, origin, frame.width.toFloat() * scale, frame.height.toFloat() * scale, overlay.alpha.value)
+            if (marked) {
+                for (rect in overlay.hotspots) {
+                    drawMark(viewport, rect, frame.x + overlay.dx.value, frame.y + overlay.dy.value, accent, overlay.alpha.value)
+                }
+            }
         }
         val flash = viewport.flashAlpha.value
         if (flash > 0) {
             for (rect in viewport.flashRects) {
                 val topLeft = viewport.toScreen(rect.x - 1, rect.y - 1)
                 val size = Size((rect.width + 2).toFloat() * scale, (rect.height + 2).toFloat() * scale)
-                drawRoundRect(accent.copy(alpha = 0.25f * flash), topLeft, size, CornerRadius(2.dp.toPx()))
-                drawRoundRect(accent.copy(alpha = flash), topLeft, size, CornerRadius(2.dp.toPx()), style = Stroke(1.dp.toPx()))
+                drawRect(accent.copy(alpha = 0.2f * flash), topLeft, size)
+                drawRect(accent.copy(alpha = flash), topLeft, size, style = Stroke(1.dp.toPx()))
             }
         }
     }
+}
+
+/**
+ * Penpot's hotspot (`interaction` in `viewer/shapes.cljs`): the shape's box grown by 1,
+ * `--color-accent-tertiary` at 20 % with a 1 px line, at ([dx], [dy]) on the board.
+ */
+private fun DrawScope.drawMark(viewport: ViewportState, rect: Rect, dx: Double, dy: Double, color: Color, alpha: Float = 1f) {
+    val topLeft = viewport.toScreen(rect.x - 1 + dx, rect.y - 1 + dy)
+    val size = Size((rect.width + 2).toFloat() * viewport.scale, (rect.height + 2).toFloat() * viewport.scale)
+    drawRect(color.copy(alpha = 0.2f * alpha), topLeft, size)
+    drawRect(color.copy(alpha = alpha), topLeft, size, style = Stroke(1.dp.toPx()))
 }
 
 private fun DrawScope.drawBoard(image: ImageBitmap, origin: Offset, width: Float, height: Float, alpha: Float = 1f) {

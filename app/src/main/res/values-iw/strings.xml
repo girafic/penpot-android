@@ -149,6 +149,7 @@
     <string name="deselect_all">ביטול הבחירה</string>
     <string name="details">פרטים</string>
     <string name="display_name">שם תצוגה</string>
+    <string name="don_t_show_interactions">לא להציג אינטראקציות</string>
     <string name="done">בוצע</string>
     <string name="download_font_family">הורדת משפחת גופנים</string>
     <string name="download_penpot_file_penpot">הורדת קובץ Penpot (.penpot)</string>
@@ -223,6 +224,7 @@
     <string name="info">פירוט</string>
     <string name="inner_shadow">צל פנימי</string>
     <string name="inspect">חקירה</string>
+    <string name="interactions">אינטראקציות</string>
     <string name="invalid_email_address_x">כתובת דוא״ל שגויה: %1$s</string>
     <string name="invalid_server_url">כתובת השרת שגויה.</string>
     <string name="invite_members">הזמנת חברים</string>
@@ -429,6 +431,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">ספריות משותפות של הצוות הזה יופיעו כאן.</string>
     <string name="show">הצגה</string>
     <string name="show_all">הצגת הכול</string>
+    <string name="show_interactions">הצגת פעילויות</string>
+    <string name="show_interactions_on_click">הצגת פעילויות בקליק</string>
     <string name="show_on_external_display">הצגה במסך חיצוני</string>
     <string name="show_resolved_comments">הצגת הערות שנפתרו</string>
     <string name="sign_up">הרשמה</string>

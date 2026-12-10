@@ -144,6 +144,7 @@
     <string name="deselect_all">सभी का चयन हटाएं</string>
     <string name="details">विवरण</string>
     <string name="display_name">प्रदर्शित नाम</string>
+    <string name="don_t_show_interactions">इंटरैक्शन न दिखाएं</string>
     <string name="done">पूर्ण</string>
     <string name="download_font_family">फ़ॉन्ट परिवार डाउनलोड करें</string>
     <string name="download_penpot_file_penpot">Penpot फ़ाइल (.penpot) डाउनलोड करें</string>
@@ -218,6 +219,7 @@
     <string name="info">जानकारी</string>
     <string name="inner_shadow">भीतरी छाया</string>
     <string name="inspect">निरीक्षण करें</string>
+    <string name="interactions">इंटरैक्शन</string>
     <string name="invalid_email_address_x">अमान्य ईमेल पता: %1$s</string>
     <string name="invalid_server_url">अमान्य सर्वर URL।</string>
     <string name="invite_members">सदस्यों को आमंत्रित करो</string>
@@ -424,6 +426,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">इस टीम की साझा लाइब्रेरीज़ यहाँ दिखाई देंगी।</string>
     <string name="show">दिखाएँ</string>
     <string name="show_all">सभी दिखाएँ</string>
+    <string name="show_interactions">इंटरैक्शन दिखाएँ</string>
+    <string name="show_interactions_on_click">क्लिक पर इंटरैक्शन दिखाएं</string>
     <string name="show_on_external_display">बाहरी डिस्प्ले पर दिखाएँ</string>
     <string name="show_resolved_comments">सुलझाई गई टिप्पणियाँ दिखाएँ</string>
     <string name="sign_up">साइन अप करें</string>

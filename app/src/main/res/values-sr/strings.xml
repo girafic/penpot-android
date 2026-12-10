@@ -149,6 +149,7 @@
     <string name="deselect_all">Поништи избор</string>
     <string name="details">Детаљи</string>
     <string name="display_name">Име за приказ</string>
+    <string name="don_t_show_interactions">Не приказуј интеракције</string>
     <string name="done">Готово</string>
     <string name="download_font_family">Преузмите породицу фонта</string>
     <string name="download_penpot_file_penpot">Преузмите Penpot датотеку (.penpot)</string>
@@ -223,6 +224,7 @@
     <string name="info">Инфо</string>
     <string name="inner_shadow">Унутрашња сенка</string>
     <string name="inspect">Преглед</string>
+    <string name="interactions">Интеракције</string>
     <string name="invalid_email_address_x">Неважећа адреса е-поште: %1$s</string>
     <string name="invalid_server_url">Неважећи URL сервера.</string>
     <string name="invite_members">Позовите чланове</string>
@@ -429,6 +431,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Овде ће се појавити дељене библиотеке овог тима.</string>
     <string name="show">Прикажи</string>
     <string name="show_all">Прикажи све</string>
+    <string name="show_interactions">Прикажи интеракције</string>
+    <string name="show_interactions_on_click">Прикажи интеракције на клик</string>
     <string name="show_on_external_display">Прикажи на спољном екрану</string>
     <string name="show_resolved_comments">Прикажи решене коментаре</string>
     <string name="sign_up">Региструјте се</string>

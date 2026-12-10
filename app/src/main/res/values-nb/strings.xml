@@ -144,6 +144,7 @@
     <string name="deselect_all">Fjern alle valg</string>
     <string name="details">Detaljer</string>
     <string name="display_name">Visningsnavn</string>
+    <string name="don_t_show_interactions">Ikke vis interaksjoner</string>
     <string name="done">Ferdig</string>
     <string name="download_font_family">Last ned skriftfamilie</string>
     <string name="download_penpot_file_penpot">Last ned Penpot-fil (.penpot)</string>
@@ -218,6 +219,7 @@
     <string name="info">Info</string>
     <string name="inner_shadow">Indre skygge</string>
     <string name="inspect">Inspiser</string>
+    <string name="interactions">Interaksjoner</string>
     <string name="invalid_email_address_x">Ugyldig e-postadresse: %1$s</string>
     <string name="invalid_server_url">Ugyldig server-URL.</string>
     <string name="invite_members">Inviter medlemmer</string>
@@ -424,6 +426,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Delte biblioteker for dette teamet vises her.</string>
     <string name="show">Vis</string>
     <string name="show_all">Vis alle</string>
+    <string name="show_interactions">Vis interaksjoner</string>
+    <string name="show_interactions_on_click">Vis interaksjoner ved klikk</string>
     <string name="show_on_external_display">Vis på ekstern skjerm</string>
     <string name="show_resolved_comments">Vis løste kommentarer</string>
     <string name="sign_up">Registrer deg</string>

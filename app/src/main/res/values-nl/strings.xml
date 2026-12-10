@@ -144,6 +144,7 @@
     <string name="deselect_all">Selectie opheffen</string>
     <string name="details">Details</string>
     <string name="display_name">Weergavenaam</string>
+    <string name="don_t_show_interactions">Interacties niet tonen</string>
     <string name="done">Klaar</string>
     <string name="download_font_family">Lettertypefamilie downloaden</string>
     <string name="download_penpot_file_penpot">Penpot-bestand downloaden (.penpot)</string>
@@ -218,6 +219,7 @@
     <string name="info">Info</string>
     <string name="inner_shadow">Schaduw naar binnen</string>
     <string name="inspect">Inspecteren</string>
+    <string name="interactions">Interacties</string>
     <string name="invalid_email_address_x">Ongeldig e-mailadres: %1$s</string>
     <string name="invalid_server_url">Ongeldige server-URL.</string>
     <string name="invite_members">Leden uitnodigen</string>
@@ -424,6 +426,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Gedeelde bibliotheken van dit team verschijnen hier.</string>
     <string name="show">Weergeven</string>
     <string name="show_all">Alles weergeven</string>
+    <string name="show_interactions">Interacties tonen</string>
+    <string name="show_interactions_on_click">Interacties tonen bij aanklikken</string>
     <string name="show_on_external_display">Tonen op extern scherm</string>
     <string name="show_resolved_comments">Verwerkt commentaar tonen</string>
     <string name="sign_up">Registreren</string>

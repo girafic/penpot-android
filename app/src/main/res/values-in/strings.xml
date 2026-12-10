@@ -139,6 +139,7 @@
     <string name="deselect_all">Batalkan semua pilihan</string>
     <string name="details">Detail</string>
     <string name="display_name">Nama tampilan</string>
+    <string name="don_t_show_interactions">Jangan tampilkan interaksi</string>
     <string name="done">Selesai</string>
     <string name="download_font_family">Unduh keluarga fon</string>
     <string name="download_penpot_file_penpot">Unduh berkas Penpot (.penpot)</string>
@@ -213,6 +214,7 @@
     <string name="info">Info</string>
     <string name="inner_shadow">Bayangan masuk</string>
     <string name="inspect">Inspeksi</string>
+    <string name="interactions">Interaksi</string>
     <string name="invalid_email_address_x">Alamat surel tidak valid: %1$s</string>
     <string name="invalid_server_url">URL server tidak valid.</string>
     <string name="invite_members">Undang anggota</string>
@@ -419,6 +421,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Pustaka terbagi untuk tim ini akan muncul di sini.</string>
     <string name="show">Tampilkan</string>
     <string name="show_all">Tampilkan semua</string>
+    <string name="show_interactions">Tampilkan interaksi</string>
+    <string name="show_interactions_on_click">Tampilkan interaksi pada klik</string>
     <string name="show_on_external_display">Tampilkan di layar eksternal</string>
     <string name="show_resolved_comments">Tampilkan komentar yang telah diselesaikan</string>
     <string name="sign_up">Daftar</string>

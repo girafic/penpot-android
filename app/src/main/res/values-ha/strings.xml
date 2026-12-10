@@ -144,6 +144,7 @@
     <string name="deselect_all">Cire zaɓin duka</string>
     <string name="details">Cikakkun bayanai</string>
     <string name="display_name">Sunan nunawa</string>
+    <string name="don_t_show_interactions">Karka/ki nuna hulda</string>
     <string name="done">An gama</string>
     <string name="download_font_family">Sauke ire-iren font</string>
     <string name="download_penpot_file_penpot">Sauke kundin Penpot (.penpot)</string>
@@ -218,6 +219,7 @@
     <string name="info">bayani</string>
     <string name="inner_shadow">Inuwar ciki</string>
     <string name="inspect">Duba</string>
+    <string name="interactions">Hulda</string>
     <string name="invalid_email_address_x">Adireshin imel mara inganci: %1$s</string>
     <string name="invalid_server_url">URL ɗin sabar ba daidai ba ne.</string>
     <string name="invite_members">Gayyato mambobi</string>
@@ -424,6 +426,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Rababben ɗakin karatu na wannan tawaga za su bayyana a nan.</string>
     <string name="show">nuna</string>
     <string name="show_all">Nuna duka</string>
+    <string name="show_interactions">Nuna hulda</string>
+    <string name="show_interactions_on_click">Nuna hulda da an danna</string>
     <string name="show_on_external_display">Nuna akan allon waje</string>
     <string name="show_resolved_comments">Nuna sharhohin da aka warware</string>
     <string name="sign_up">Yi rajista</string>

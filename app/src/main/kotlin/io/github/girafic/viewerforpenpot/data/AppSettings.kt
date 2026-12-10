@@ -1,5 +1,6 @@
 package io.github.girafic.viewerforpenpot.data
 
+import io.github.girafic.viewerforpenpot.prototype.PrototypeInteractionsMode
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.getValue
@@ -82,6 +83,18 @@ class AppSettings(context: Context) {
             prefs.edit().putBoolean(KEY_PROTOTYPE_EXTERNAL_DISPLAY, value).apply()
         }
 
+    private var prototypeInteractionsState by mutableStateOf(
+        PrototypeInteractionsMode.of(prefs.getString(KEY_PROTOTYPE_INTERACTIONS, null)),
+    )
+
+    /** Where the prototype player shows what a tap does (Penpot's "Interactions" menu). */
+    var prototypeInteractions: PrototypeInteractionsMode
+        get() = prototypeInteractionsState
+        set(value) {
+            prototypeInteractionsState = value
+            prefs.edit().putString(KEY_PROTOTYPE_INTERACTIONS, value.key).apply()
+        }
+
     private var webGLRenderingState by mutableStateOf(prefs.getBoolean(KEY_WEBGL_RENDERING, false))
 
     /**
@@ -128,5 +141,6 @@ class AppSettings(context: Context) {
         const val KEY_PROTOTYPE_NAVIGATION = "prototypeNavigation"
         const val KEY_WEBGL_RENDERING = "webGLRendering"
         const val KEY_PROTOTYPE_EXTERNAL_DISPLAY = "prototypeOnExternalDisplay"
+        const val KEY_PROTOTYPE_INTERACTIONS = "prototypeInteractions"
     }
 }

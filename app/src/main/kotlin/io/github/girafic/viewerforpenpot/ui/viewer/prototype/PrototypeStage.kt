@@ -20,6 +20,7 @@ import io.github.girafic.viewerforpenpot.model.Point
 import io.github.girafic.viewerforpenpot.model.PrototypeFlow
 import io.github.girafic.viewerforpenpot.model.ShapeInteraction
 import io.github.girafic.viewerforpenpot.prototype.PrototypeAction
+import io.github.girafic.viewerforpenpot.prototype.PrototypeInteractionsMode
 import io.github.girafic.viewerforpenpot.prototype.PrototypeModel
 import io.github.girafic.viewerforpenpot.prototype.PrototypeTransition
 import io.github.girafic.viewerforpenpot.prototype.PrototypeZoom
@@ -71,6 +72,9 @@ class OverlayState(
     val dy = Animatable(0f)
     val alpha = Animatable(1f)
 
+    /** Its hotspots, in its own coordinates: what "Show interactions" marks. */
+    var hotspots: List<Rect> = emptyList()
+
     /** The same overlay for the external display's stage, coming in with [transition]. */
     fun copy(transition: PrototypeTransition) =
         OverlayState(id, frame, bitmap, closesOnTapOutside, dimsBackground, transition, isFixed)
@@ -84,6 +88,11 @@ class OverlayState(
  * screen, the board's own units for what is on it.
  */
 class ViewportState(val board: Board, val baseBitmap: Bitmap, val fixedBitmap: Bitmap?) {
+    /**
+     * Its hotspots, those that scroll with the board and those fixed when it scrolls
+     * (unscrolled): what "Show interactions" marks.
+     */
+    var hotspots: Pair<List<Rect>, List<Rect>> = emptyList<Rect>() to emptyList()
     val base: ImageBitmap = baseBitmap.asImageBitmap()
     val fixed: ImageBitmap? = fixedBitmap?.asImageBitmap()
     val boardWidth = board.selrect.width.toFloat()
@@ -302,6 +311,12 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
     var currentFlowID by mutableStateOf<String?>(null)
         private set
 
+    /**
+     * Penpot's "Interactions" menu: where a tap does something shows never, always, or
+     * briefly when a tap hits nothing (the default, Penpot's "show on click").
+     */
+    var interactionsMode by mutableStateOf(PrototypeInteractionsMode.ShowOnClick)
+
     /** A board or an overlay is loading, or a transition runs: taps wait, as in Penpot. */
     var busy by mutableStateOf(false)
         private set
@@ -465,7 +480,9 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
                 if (hit != null) {
                     run(hit, overlay, viewport)
                 } else {
-                    scope.launch { viewport.flash(model.hotspots(overlay.id).map { it.offsetBy(frame.minX, frame.minY) }) }
+                    if (interactionsMode == PrototypeInteractionsMode.ShowOnClick) {
+                        scope.launch { viewport.flash(model.hotspots(overlay.id).map { it.offsetBy(frame.minX, frame.minY) }) }
+                    }
                 }
                 return
             }
@@ -477,7 +494,11 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
         }
         val scroll = viewport.scrollOffset
         val hit = model.tap(point, board.id, scroll)
-        if (hit != null) run(hit, null, viewport) else scope.launch { viewport.flash(model.hotspots(board.id, scroll)) }
+        if (hit != null) {
+            run(hit, null, viewport)
+        } else if (interactionsMode == PrototypeInteractionsMode.ShowOnClick) {
+            scope.launch { viewport.flash(model.hotspots(board.id, scroll)) }
+        }
     }
 
     /**
@@ -543,6 +564,7 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
             renderFailed = false
             val old = current
             val viewport = ViewportState(board, base, fixed)
+            viewport.hotspots = model.hotspotLayers(board.id)
             viewport.resize(size, zoom, density)
             if (preserveScroll && old != null) viewport.scrollTo(old.scroll.y)
             if (old != null) cancelDelays(old)
@@ -676,6 +698,7 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
                 transition = PrototypeTransition.of(interaction.animation),
                 isFixed = model.isFixedSource(interaction, shapeID) || (source?.isFixed ?: false),
             )
+            overlay.hotspots = model.hotspots(destination)
             mirror?.follow(MirrorEvent.Open(overlay))
             viewport.present(overlay)
             if (generation != this@PrototypeStage.generation) return@launch

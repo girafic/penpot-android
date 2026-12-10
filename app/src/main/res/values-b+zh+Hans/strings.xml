@@ -139,6 +139,7 @@
     <string name="deselect_all">取消全选</string>
     <string name="details">详细信息</string>
     <string name="display_name">显示名称</string>
+    <string name="don_t_show_interactions">不显示交互</string>
     <string name="done">完成</string>
     <string name="download_font_family">下载字体家族</string>
     <string name="download_penpot_file_penpot">下载 Penpot 文件（.penpot）</string>
@@ -213,6 +214,7 @@
     <string name="info">信息</string>
     <string name="inner_shadow">内阴影</string>
     <string name="inspect">检查</string>
+    <string name="interactions">交互</string>
     <string name="invalid_email_address_x">无效的电子邮件地址：%1$s</string>
     <string name="invalid_server_url">服务器 URL 无效。</string>
     <string name="invite_members">邀请成员</string>
@@ -419,6 +421,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">此团队的共享库会显示在这里。</string>
     <string name="show">显示</string>
     <string name="show_all">显示全部</string>
+    <string name="show_interactions">显示交互</string>
+    <string name="show_interactions_on_click">点击时显示交互</string>
     <string name="show_on_external_display">在外接显示器上显示</string>
     <string name="show_resolved_comments">显示已解决的评论</string>
     <string name="sign_up">注册</string>

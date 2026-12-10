@@ -149,6 +149,7 @@
     <string name="deselect_all">Odznači sve</string>
     <string name="details">Pojedinosti</string>
     <string name="display_name">Prikazno ime</string>
+    <string name="don_t_show_interactions">Ne prikazuj interakcije</string>
     <string name="done">Gotovo</string>
     <string name="download_font_family">Preuzmi font</string>
     <string name="download_penpot_file_penpot">Preuzmi Penpot datoteku (.penpot)</string>
@@ -223,6 +224,7 @@
     <string name="info">Informacija</string>
     <string name="inner_shadow">Unutarnja sjena</string>
     <string name="inspect">Pregledati</string>
+    <string name="interactions">Interakcije</string>
     <string name="invalid_email_address_x">Nevažeća e-mail adresa: %1$s</string>
     <string name="invalid_server_url">Nevažeći URL poslužitelja.</string>
     <string name="invite_members">Pozovi članove</string>
@@ -429,6 +431,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Ovdje će se pojaviti zajedničke biblioteke ovog tima.</string>
     <string name="show">Prikaži</string>
     <string name="show_all">Prikaži sve</string>
+    <string name="show_interactions">Prikaži interakcije</string>
+    <string name="show_interactions_on_click">Prikaži interakcije na klik</string>
     <string name="show_on_external_display">Prikaži na vanjskom zaslonu</string>
     <string name="show_resolved_comments">Prikaži riješene komentare</string>
     <string name="sign_up">Registriraj se</string>

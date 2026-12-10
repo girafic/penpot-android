@@ -146,6 +146,7 @@
     <string name="deselect_all">Deselect All</string>
     <string name="details">Details</string>
     <string name="display_name">Display name</string>
+    <string name="don_t_show_interactions">Don\'t show interactions</string>
     <string name="done">Done</string>
     <string name="download_font_family">Download Font Family</string>
     <string name="download_penpot_file_penpot">Download Penpot file (.penpot)</string>
@@ -220,6 +221,7 @@
     <string name="info">Info</string>
     <string name="inner_shadow">Inner shadow</string>
     <string name="inspect">Inspect</string>
+    <string name="interactions">Interactions</string>
     <string name="invalid_email_address_x">Invalid email address: %1$s</string>
     <string name="invalid_server_url">Invalid server URL.</string>
     <string name="invite_members">Invite Members</string>
@@ -427,6 +429,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Shared libraries for this team will appear here.</string>
     <string name="show">Show</string>
     <string name="show_all">Show All</string>
+    <string name="show_interactions">Show interactions</string>
+    <string name="show_interactions_on_click">Show interactions on click</string>
     <string name="show_on_external_display">Show on external display</string>
     <string name="show_resolved_comments">Show resolved comments</string>
     <string name="sign_up">Sign Up</string>

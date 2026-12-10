@@ -164,6 +164,7 @@
     <string name="deselect_all">إلغاء تحديد الكل</string>
     <string name="details">التفاصيل</string>
     <string name="display_name">الاسم المعروض</string>
+    <string name="don_t_show_interactions">لا تطهر التفاعلات</string>
     <string name="done">تم</string>
     <string name="download_font_family">تنزيل عائلة الخط</string>
     <string name="download_penpot_file_penpot">تنزيل ملف Penpot (.penpot)</string>
@@ -238,6 +239,7 @@
     <string name="info">معلومات</string>
     <string name="inner_shadow">التظليل الداخلي</string>
     <string name="inspect">التفحص</string>
+    <string name="interactions">التفاعلات</string>
     <string name="invalid_email_address_x">عنوان بريد إلكتروني غير صالح: %1$s</string>
     <string name="invalid_server_url">عنوان URL للخادم غير صالح.</string>
     <string name="invite_members">ادعُ أعضاء</string>
@@ -444,6 +446,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">ستظهر هنا المكتبات المشتركة لهذا الفريق.</string>
     <string name="show">العرض</string>
     <string name="show_all">عرض الكل</string>
+    <string name="show_interactions">أطهر التفاعلات بالنقر</string>
+    <string name="show_interactions_on_click">أطهر التفاعلات بالنقر</string>
     <string name="show_on_external_display">العرض على شاشة خارجية</string>
     <string name="show_resolved_comments">إظهار التعليقات التي تم حلها</string>
     <string name="sign_up">التسجيل</string>

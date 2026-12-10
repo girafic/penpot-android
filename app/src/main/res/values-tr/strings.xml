@@ -144,6 +144,7 @@
     <string name="deselect_all">Tüm seçimi kaldır</string>
     <string name="details">Ayrıntılar</string>
     <string name="display_name">Görünen ad</string>
+    <string name="don_t_show_interactions">Etkileşimleri gösterme</string>
     <string name="done">Bitti</string>
     <string name="download_font_family">Yazı tipi ailesini indir</string>
     <string name="download_penpot_file_penpot">Penpot dosyasını indir (.penpot)</string>
@@ -218,6 +219,7 @@
     <string name="info">Bilgi</string>
     <string name="inner_shadow">İç gölge</string>
     <string name="inspect">İncele</string>
+    <string name="interactions">Etkileşimler</string>
     <string name="invalid_email_address_x">Geçersiz e-posta adresi: %1$s</string>
     <string name="invalid_server_url">Geçersiz sunucu URL\'si.</string>
     <string name="invite_members">Üyeleri davet edin</string>
@@ -424,6 +426,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Bu takımın paylaşılan kütüphaneleri burada görünür.</string>
     <string name="show">Göster</string>
     <string name="show_all">Tümünü göster</string>
+    <string name="show_interactions">Etkileşimleri göster</string>
+    <string name="show_interactions_on_click">Tıklamada etkileşimleri göster</string>
     <string name="show_on_external_display">Harici ekranda göster</string>
     <string name="show_resolved_comments">Çözülen yorumları göster</string>
     <string name="sign_up">Kaydol</string>

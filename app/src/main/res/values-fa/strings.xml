@@ -144,6 +144,7 @@
     <string name="deselect_all">لغو انتخاب همه</string>
     <string name="details">جزئیات</string>
     <string name="display_name">نام نمایشی</string>
+    <string name="don_t_show_interactions">تعاملات را نشان ندهید</string>
     <string name="done">انجام شد</string>
     <string name="download_font_family">دانلود خانوادهٔ فونت</string>
     <string name="download_penpot_file_penpot">دانلود فایل Penpot (.penpot)</string>
@@ -218,6 +219,7 @@
     <string name="info">اطلاعات</string>
     <string name="inner_shadow">سایهٔ داخلی</string>
     <string name="inspect">بازرسی</string>
+    <string name="interactions">تعاملات</string>
     <string name="invalid_email_address_x">نشانی ایمیل نامعتبر: %1$s</string>
     <string name="invalid_server_url">نشانی URL سرور نامعتبر است.</string>
     <string name="invite_members">دعوت از اعضا</string>
@@ -424,6 +426,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">کتابخانه‌های مشترک این تیم اینجا نمایش داده می‌شوند.</string>
     <string name="show">نمایش</string>
     <string name="show_all">نمایش همه</string>
+    <string name="show_interactions">نشان دادن تعاملات</string>
+    <string name="show_interactions_on_click">نمایش تعاملات در کلیک</string>
     <string name="show_on_external_display">نمایش در نمایشگر خارجی</string>
     <string name="show_resolved_comments">نمایش نظرات حل‌شده</string>
     <string name="sign_up">ثبت‌نام</string>

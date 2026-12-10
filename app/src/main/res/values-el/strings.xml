@@ -144,6 +144,7 @@
     <string name="deselect_all">Αποεπιλογή όλων</string>
     <string name="details">Λεπτομέρειες</string>
     <string name="display_name">Εμφανιζόμενο όνομα</string>
+    <string name="don_t_show_interactions">Μην εμφανίζετε αλληλεπιδράσεις</string>
     <string name="done">Τέλος</string>
     <string name="download_font_family">Λήψη οικογένειας γραμματοσειρών</string>
     <string name="download_penpot_file_penpot">Λήψη αρχείου Penpot (.penpot)</string>
@@ -218,6 +219,7 @@
     <string name="info">Πληροφορίες</string>
     <string name="inner_shadow">Εσωτερική σκιά</string>
     <string name="inspect">Επιθεώρηση</string>
+    <string name="interactions">Αλληλεπιδράσεις</string>
     <string name="invalid_email_address_x">Μη έγκυρη διεύθυνση email: %1$s</string>
     <string name="invalid_server_url">Μη έγκυρο URL διακομιστή.</string>
     <string name="invite_members">Πρόσκληση μελών</string>
@@ -424,6 +426,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Οι κοινόχρηστες βιβλιοθήκες αυτής της ομάδας θα εμφανίζονται εδώ.</string>
     <string name="show">προβολή</string>
     <string name="show_all">Εμφάνιση όλων</string>
+    <string name="show_interactions">Εμφάνιση αλληλεπιδράσεων</string>
+    <string name="show_interactions_on_click">Εμφάνιση αλληλεπιδράσεων με click</string>
     <string name="show_on_external_display">Εμφάνιση σε εξωτερική οθόνη</string>
     <string name="show_resolved_comments">Εμφάνιση επιλυμένων σχολίων</string>
     <string name="sign_up">Εγγραφή</string>

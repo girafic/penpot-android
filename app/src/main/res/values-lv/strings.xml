@@ -149,6 +149,7 @@
     <string name="deselect_all">Noņemt atlasi</string>
     <string name="details">Informācija</string>
     <string name="display_name">Attēlojamais vārds</string>
+    <string name="don_t_show_interactions">Nerādīt mijiedarbības</string>
     <string name="done">Darīts</string>
     <string name="download_font_family">Lejupielādēt fontu saimi</string>
     <string name="download_penpot_file_penpot">Lejupielādēt Penpot datni (.penpot)</string>
@@ -223,6 +224,7 @@
     <string name="info">Infomācija</string>
     <string name="inner_shadow">Iekšējā ēna</string>
     <string name="inspect">Apskatīt</string>
+    <string name="interactions">Mijiedarbības</string>
     <string name="invalid_email_address_x">Nederīga e-pasta adrese: %1$s</string>
     <string name="invalid_server_url">Nederīgs servera URL.</string>
     <string name="invite_members">Uzaicināt dalībniekus</string>
@@ -429,6 +431,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Šeit būs redzamas šīs komandas koplietojamās bibliotēkas.</string>
     <string name="show">Parādīt</string>
     <string name="show_all">Rādīt visu</string>
+    <string name="show_interactions">Rādīt mijiedarbības</string>
+    <string name="show_interactions_on_click">Rādīt mijiedarbības pēc klikšķa</string>
     <string name="show_on_external_display">Rādīt ārējā displejā</string>
     <string name="show_resolved_comments">Rādīt atrisinātos komentārus</string>
     <string name="sign_up">Reģistrēties</string>

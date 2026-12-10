@@ -154,6 +154,7 @@
     <string name="deselect_all">Скасувати вибір</string>
     <string name="details">Деталі</string>
     <string name="display_name">Відображуване ім\'я</string>
+    <string name="don_t_show_interactions">Не показувати взаємодії</string>
     <string name="done">Готово</string>
     <string name="download_font_family">Завантажити сімейство шрифтів</string>
     <string name="download_penpot_file_penpot">Завантажити файл Penpot (.penpot)</string>
@@ -228,6 +229,7 @@
     <string name="info">Інформація</string>
     <string name="inner_shadow">Внутрішня тінь</string>
     <string name="inspect">Дослідити</string>
+    <string name="interactions">Взаємодії</string>
     <string name="invalid_email_address_x">Недійсна адреса електронної пошти: %1$s</string>
     <string name="invalid_server_url">Недійсна URL-адреса сервера.</string>
     <string name="invite_members">Запросити учасників</string>
@@ -434,6 +436,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Тут з\'являться спільні бібліотеки цієї команди.</string>
     <string name="show">Показати</string>
     <string name="show_all">Показати всі</string>
+    <string name="show_interactions">Показати взаємодії</string>
+    <string name="show_interactions_on_click">Показати взаємодії при натискані</string>
     <string name="show_on_external_display">Показувати на зовнішньому екрані</string>
     <string name="show_resolved_comments">Показувати вирішені коментарі</string>
     <string name="sign_up">Зареєструватись</string>

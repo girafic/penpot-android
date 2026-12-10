@@ -149,6 +149,7 @@
     <string name="deselect_all">Deselectează tot</string>
     <string name="details">Detalii</string>
     <string name="display_name">Nume afișat</string>
+    <string name="don_t_show_interactions">Nu afişa interacţiunile</string>
     <string name="done">Terminat</string>
     <string name="download_font_family">Descarcă familia de fonturi</string>
     <string name="download_penpot_file_penpot">Descarcă fișierul Penpot (.penpot)</string>
@@ -223,6 +224,7 @@
     <string name="info">Info</string>
     <string name="inner_shadow">Umbră interioară</string>
     <string name="inspect">Inspectă</string>
+    <string name="interactions">Interacţiunile</string>
     <string name="invalid_email_address_x">Adresă de e-mail invalidă: %1$s</string>
     <string name="invalid_server_url">URL de server invalid.</string>
     <string name="invite_members">Invită membri</string>
@@ -429,6 +431,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Bibliotecile partajate ale acestei echipe vor apărea aici.</string>
     <string name="show">Afișează</string>
     <string name="show_all">Afișează tot</string>
+    <string name="show_interactions">Afişează interacţiunile</string>
+    <string name="show_interactions_on_click">Afişează interacţiunile la click</string>
     <string name="show_on_external_display">Afișează pe ecranul extern</string>
     <string name="show_resolved_comments">Afișează comentariile rezolvate</string>
     <string name="sign_up">Înregistrează-te</string>

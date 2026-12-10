@@ -154,6 +154,7 @@
     <string name="deselect_all">Снять выделение</string>
     <string name="details">Подробности</string>
     <string name="display_name">Отображаемое имя</string>
+    <string name="don_t_show_interactions">Не показывать взаимодействия</string>
     <string name="done">Готово</string>
     <string name="download_font_family">Скачать семейство шрифтов</string>
     <string name="download_penpot_file_penpot">Скачать файл Penpot (.penpot)</string>
@@ -228,6 +229,7 @@
     <string name="info">Информация</string>
     <string name="inner_shadow">Внутренняя тень</string>
     <string name="inspect">Осмотр</string>
+    <string name="interactions">Интерактив</string>
     <string name="invalid_email_address_x">Недействительный адрес эл. почты: %1$s</string>
     <string name="invalid_server_url">Недействительный URL сервера.</string>
     <string name="invite_members">Пригласить участников</string>
@@ -434,6 +436,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Общие библиотеки этой команды появятся здесь.</string>
     <string name="show">Показать</string>
     <string name="show_all">Показать все</string>
+    <string name="show_interactions">Показывать взаимодействия</string>
+    <string name="show_interactions_on_click">Показывать взаимодействия по клику</string>
     <string name="show_on_external_display">Показывать на внешнем экране</string>
     <string name="show_resolved_comments">Показывать решённые комментарии</string>
     <string name="sign_up">Зарегистрироваться</string>

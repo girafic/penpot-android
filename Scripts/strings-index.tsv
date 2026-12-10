@@ -114,6 +114,7 @@ deleted_files_can_be_restored_here_for_a_limited_time	string	Deleted files can b
 deselect_all	string	Deselect All
 details	string	Details
 display_name	string	Display name
+don_t_show_interactions	string	Don't show interactions
 done	string	Done
 download_files	string	Download files
 download_font_family	string	Download Font Family
@@ -189,6 +190,7 @@ inactive	string	Inactive
 info	string	Info
 inner_shadow	string	Inner shadow
 inspect	string	Inspect
+interactions	string	Interactions
 invalid_email_address_x	string	Invalid email address: %@
 invalid_server_url	string	Invalid server URL.
 invite_members	string	Invite Members
@@ -399,6 +401,8 @@ shared_libraries_for_this_team_will_appear_here	string	Shared libraries for this
 shared_library	string	Shared Library
 show	string	Show
 show_all	string	Show All
+show_interactions	string	Show interactions
+show_interactions_on_click	string	Show interactions on click
 show_on_external_display	string	Show on external display
 show_resolved_comments	string	Show resolved comments
 sign_up	string	Sign Up

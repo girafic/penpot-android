@@ -139,6 +139,7 @@
     <string name="deselect_all">取消全選</string>
     <string name="details">詳細資訊</string>
     <string name="display_name">顯示名稱</string>
+    <string name="don_t_show_interactions">隱藏互動</string>
     <string name="done">完成</string>
     <string name="download_font_family">下載字型家族</string>
     <string name="download_penpot_file_penpot">下載 Penpot 檔案（.penpot）</string>
@@ -213,6 +214,7 @@
     <string name="info">資訊</string>
     <string name="inner_shadow">內陰影</string>
     <string name="inspect">檢視</string>
+    <string name="interactions">互動</string>
     <string name="invalid_email_address_x">無效的電子郵件地址：%1$s</string>
     <string name="invalid_server_url">伺服器網址無效。</string>
     <string name="invite_members">邀請成員</string>
@@ -419,6 +421,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">此團隊的共享資料庫會顯示在這裡。</string>
     <string name="show">顯示</string>
     <string name="show_all">顯示全部</string>
+    <string name="show_interactions">顯示互動</string>
+    <string name="show_interactions_on_click">點選時顯示互動</string>
     <string name="show_on_external_display">在外接顯示器上顯示</string>
     <string name="show_resolved_comments">顯示已解決的留言</string>
     <string name="sign_up">註冊</string>

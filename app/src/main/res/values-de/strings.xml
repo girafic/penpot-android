@@ -144,6 +144,7 @@
     <string name="deselect_all">Auswahl aufheben</string>
     <string name="details">Details</string>
     <string name="display_name">Anzeigename</string>
+    <string name="don_t_show_interactions">Interaktionen nicht anzeigen</string>
     <string name="done">Fertig</string>
     <string name="download_font_family">Schriftart herunterladen</string>
     <string name="download_penpot_file_penpot">Penpot-Datei herunterladen (.penpot)</string>
@@ -218,6 +219,7 @@
     <string name="info">Info</string>
     <string name="inner_shadow">Schatten nach innen</string>
     <string name="inspect">Spezifikation</string>
+    <string name="interactions">Interaktionen</string>
     <string name="invalid_email_address_x">Ungültige E-Mail-Adresse: %1$s</string>
     <string name="invalid_server_url">Ungültige Server-URL.</string>
     <string name="invite_members">Mitglieder einladen</string>
@@ -424,6 +426,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Gemeinsam genutzte Bibliotheken dieses Teams werden hier angezeigt.</string>
     <string name="show">Anzeigen</string>
     <string name="show_all">Alle anzeigen</string>
+    <string name="show_interactions">Interaktionen anzeigen</string>
+    <string name="show_interactions_on_click">Interaktionen beim Klicken anzeigen</string>
     <string name="show_on_external_display">Auf externem Bildschirm zeigen</string>
     <string name="show_resolved_comments">Erledigte Kommentare anzeigen</string>
     <string name="sign_up">Registrieren</string>

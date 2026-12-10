@@ -47,6 +47,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import io.github.girafic.viewerforpenpot.R
+import io.github.girafic.viewerforpenpot.prototype.PrototypeInteractionsMode
 import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.ui.viewer.web.PenpotViewModeScreen
 import io.github.girafic.viewerforpenpot.model.CommentThread
@@ -210,6 +211,17 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                                 MenuItem(label, null, { dismiss(); zoom = value }, checked = zoom == value)
                             }
                             MenuDivider()
+                            Text(stringResource(R.string.interactions), Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+                            for ((value, label) in listOf(
+                                PrototypeInteractionsMode.Hide to stringResource(R.string.don_t_show_interactions),
+                                PrototypeInteractionsMode.Show to stringResource(R.string.show_interactions),
+                                PrototypeInteractionsMode.ShowOnClick to stringResource(R.string.show_interactions_on_click),
+                            )) {
+                                MenuItem(label, null, { dismiss(); settings.prototypeInteractions = value },
+                                    checked = settings.prototypeInteractions == value)
+                            }
+                            MenuDivider()
                             MenuItem(stringResource(R.string.full_screen), null, { dismiss(); fullScreenSafeArea = false; isFullScreen = true })
                             MenuItem(stringResource(R.string.full_screen_within_safe_area), null, { dismiss(); fullScreenSafeArea = true; isFullScreen = true })
                             MenuItem(stringResource(R.string.navigation_buttons), null,
@@ -264,6 +276,7 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                     ?: pointerHint
                 // Nothing to play where the view mode shows no board, as in Penpot (while the page
                 // loads, the last one stays).
+                LaunchedEffect(settings.prototypeInteractions) { stage.interactionsMode = settings.prototypeInteractions }
                 if (prototype == null || startBoard != null) {
                     PrototypeStageView(
                         stage,

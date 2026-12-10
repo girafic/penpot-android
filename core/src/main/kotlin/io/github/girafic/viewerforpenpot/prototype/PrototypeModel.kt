@@ -105,6 +105,23 @@ class PrototypeModel(val pageID: String, val page: PenpotPage) {
             .mapNotNull { id -> rect(id, board)?.let { if (id in fixed) it.offsetBy(scroll.x, scroll.y) else it } }
     }
 
+    /**
+     * [hotspots] split into the shapes that scroll with the board and those fixed when it
+     * scrolls (unscrolled): what "Show interactions" keeps on screen.
+     */
+    fun hotspotLayers(boardID: String): Pair<List<Rect>, List<Rect>> {
+        val board = board(boardID) ?: return emptyList<Rect>() to emptyList()
+        val fixed = fixedSubtree(boardID)
+        val scrolling = mutableListOf<Rect>()
+        val pinned = mutableListOf<Rect>()
+        for (id in listOf(boardID) + subtree(boardID)) {
+            if (tapInteractions(objects[id]).isEmpty()) continue
+            val rect = rect(id, board) ?: continue
+            if (id in fixed) pinned += rect else scrolling += rect
+        }
+        return scrolling to pinned
+    }
+
     /** The `after-delay` interactions of the board and its shapes. */
     fun delayedInteractions(boardID: String): List<Pair<String, ShapeInteraction>> =
         (listOf(boardID) + subtree(boardID)).flatMap { id ->
@@ -480,5 +497,17 @@ enum class PrototypeZoom {
             Fill -> max(w, h)
             Actual -> 1.0
         }
+    }
+}
+
+/**
+ * Penpot's "Interactions" menu (`interactions-menu*`, `valid-interaction-modes`): where a tap
+ * does something shows never, always, or briefly after a tap (the default).
+ */
+enum class PrototypeInteractionsMode(val key: String) {
+    Hide("hide"), Show("show"), ShowOnClick("show-on-click");
+
+    companion object {
+        fun of(key: String?): PrototypeInteractionsMode = entries.firstOrNull { it.key == key } ?: ShowOnClick
     }
 }

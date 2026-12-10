@@ -144,6 +144,7 @@
     <string name="deselect_all">Desautatu guztia</string>
     <string name="details">Xehetasunak</string>
     <string name="display_name">Bistaratzeko izena</string>
+    <string name="don_t_show_interactions">Ez erakutsi interakzioak</string>
     <string name="done">Eginda</string>
     <string name="download_font_family">Deskargatu letra-tipo familia</string>
     <string name="download_penpot_file_penpot">Deskargatu Penpot fitxategia (.penpot)</string>
@@ -218,6 +219,7 @@
     <string name="info">Informazioa</string>
     <string name="inner_shadow">Barruko itzala</string>
     <string name="inspect">Ikuskatu</string>
+    <string name="interactions">Interakzioak</string>
     <string name="invalid_email_address_x">Eposta helbide baliogabea: %1$s</string>
     <string name="invalid_server_url">Zerbitzariaren URL baliogabea.</string>
     <string name="invite_members">Gonbidatu kideak</string>
@@ -424,6 +426,8 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Talde honen partekatutako liburutegiak hemen agertuko dira.</string>
     <string name="show">Erakutsi</string>
     <string name="show_all">Erakutsi guztiak</string>
+    <string name="show_interactions">Erakutsi interakzioak</string>
+    <string name="show_interactions_on_click">Erakutsi interakzioak klik egitean</string>
     <string name="show_on_external_display">Erakutsi kanpoko pantailan</string>
     <string name="show_resolved_comments">Erakutsi ebatzitako iruzkinak</string>
     <string name="sign_up">Erregistratu</string>
