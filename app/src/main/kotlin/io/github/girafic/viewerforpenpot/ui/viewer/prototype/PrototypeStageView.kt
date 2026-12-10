@@ -18,8 +18,12 @@ import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,6 +36,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -57,6 +62,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -64,7 +70,10 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
@@ -73,9 +82,11 @@ import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.model.CommentThread
 import io.github.girafic.viewerforpenpot.model.PinMath
 import io.github.girafic.viewerforpenpot.model.Point
+import io.github.girafic.viewerforpenpot.model.PrototypeFlow
 import io.github.girafic.viewerforpenpot.svg.Rect
 import io.github.girafic.viewerforpenpot.ui.comments.MovableCommentPin
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
+import io.github.girafic.viewerforpenpot.ui.components.MenuItem
 import io.github.girafic.viewerforpenpot.ui.components.PenpotIcon
 import io.github.girafic.viewerforpenpot.ui.theme.Penpot
 import io.github.girafic.viewerforpenpot.ui.theme.TextRole
@@ -405,19 +416,111 @@ private fun BoxScope.Pagination(stage: PrototypeStage, onShowBoards: () -> Unit)
             NavigationButton(if (rtl) AppIcon.ChevronLeft else AppIcon.ChevronRight, stringResource(R.string.next),
                 Modifier.align(Alignment.CenterEnd).size(38.dp, 76.dp)) { stage.step(1) }
         }
-        NavigationButton(AppIcon.Restore, stringResource(R.string.go_to_the_first_board),
-            Modifier.align(Alignment.BottomStart).size(34.dp, 38.dp)) { stage.goToFirstBoard() }
-        if (index >= 0) {
-            val format = NumberFormat.getIntegerInstance()
-            Box(
-                Modifier.align(Alignment.BottomCenter).height(38.dp).widthIn(min = 76.dp)
-                    .background(Penpot.colors.page, RoundedCornerShape(8.dp))
-                    .clickable(onClick = onShowBoards)
-                    .padding(horizontal = 8.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text("${format.format(index + 1)} / ${format.format(boards.size)}",
-                    style = workSans(TextRole.Footnote), color = Penpot.colors.foregroundSecondary)
+        BottomBar(
+            Modifier.align(Alignment.BottomStart),
+            firstButton = {
+                NavigationButton(AppIcon.Restore, stringResource(R.string.go_to_the_first_board),
+                    Modifier.size(34.dp, 38.dp)) { stage.goToFirstBoard() }
+            },
+            flowMenu = { if (model.flows.isNotEmpty()) FlowMenu(stage, model.flows) else Spacer(Modifier) },
+            counter = {
+                if (index >= 0) {
+                    val format = NumberFormat.getIntegerInstance()
+                    Box(
+                        Modifier.height(38.dp).widthIn(min = 76.dp)
+                            .background(Penpot.colors.page, RoundedCornerShape(8.dp))
+                            .clickable(onClick = onShowBoards)
+                            .padding(horizontal = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("${format.format(index + 1)} / ${format.format(boards.size)}",
+                            style = workSans(TextRole.Footnote), color = Penpot.colors.foregroundSecondary)
+                    }
+                } else {
+                    Spacer(Modifier)
+                }
+            },
+        )
+    }
+}
+
+/**
+ * The bottom row: the first board's button at the start, the counter, the flow menu at the end
+ * (the loading pencil then sits above it). The counter is centred, and moves towards the first
+ * board's button where the flow's name needs the room; the name ends in an ellipsis only where
+ * even that isn't enough. Where not even the menu's icons fit, the player's ⋮ menu has the flows.
+ */
+@Composable
+private fun BottomBar(
+    modifier: Modifier,
+    firstButton: @Composable () -> Unit,
+    flowMenu: @Composable () -> Unit,
+    counter: @Composable () -> Unit,
+) {
+    Layout(contents = listOf(firstButton, flowMenu, counter), modifier = modifier.fillMaxWidth().height(38.dp)) {
+            (first, flow, count), constraints ->
+        val width = constraints.maxWidth
+        val gap = 8.dp.roundToPx()
+        val loose = Constraints(maxWidth = width, maxHeight = constraints.maxHeight)
+        val firstPlaceable = first.first().measure(loose)
+        val counterPlaceable = count.first().measure(loose)
+        val counterMinimum = firstPlaceable.width + gap
+        val room = width - counterMinimum - counterPlaceable.width - gap
+        val flowPlaceable = flow.first().takeIf { room >= FlowMenuMinimum.roundToPx() }
+            ?.measure(Constraints(maxWidth = room, maxHeight = constraints.maxHeight))
+            ?.takeIf { it.width > 0 }
+        val centred = (width - counterPlaceable.width) / 2
+        val counterStart = flowPlaceable?.let { min(centred, width - it.width - gap - counterPlaceable.width) } ?: centred
+        layout(width, constraints.maxHeight) {
+            firstPlaceable.placeRelative(0, 0)
+            flowPlaceable?.placeRelative(width - flowPlaceable.width, 0)
+            counterPlaceable.placeRelative(counterStart, 0)
+        }
+    }
+}
+
+/** The flow menu's two icons and the room around them. */
+private val FlowMenuMinimum = 10.dp * 2 + 14.dp * 2 + 6.dp
+
+/**
+ * Penpot's flow menu (`flows-menu*` in the view mode's header): its play icon, the name of the
+ * flow playing and the dropdown arrow, styled like the navigation buttons beside it. A tap lists
+ * the page's flows, the one playing ticked.
+ */
+@Composable
+private fun FlowMenu(stage: PrototypeStage, flows: List<PrototypeFlow>) {
+    var open by remember { mutableStateOf(false) }
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val current = flows.firstOrNull { it.id != null && it.id == stage.currentFlowID }
+    val tint = if (pressed) Penpot.colors.accent else Penpot.colors.foregroundSecondary
+    val label = stringResource(R.string.flow_starts)
+    Box {
+        Row(
+            Modifier.height(38.dp)
+                .background(Penpot.colors.page, RoundedCornerShape(8.dp))
+                .border(1.dp, Penpot.colors.surface, RoundedCornerShape(8.dp))
+                .clickable(interaction, indication = null) { open = true }
+                .semantics {
+                    contentDescription = label
+                    current?.name?.let { stateDescription = it }
+                }
+                .padding(horizontal = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            PenpotIcon(AppIcon.Play, null, size = 14.dp, tint = tint)
+            val name = current?.name
+            if (!name.isNullOrEmpty()) {
+                Text(name, Modifier.weight(1f, fill = false), style = workSans(TextRole.Footnote),
+                    color = Penpot.colors.foreground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            PenpotIcon(AppIcon.ChevronDown, null, size = 14.dp, tint = tint)
+        }
+        DropdownMenu(open, { open = false }, containerColor = Penpot.colors.surface) {
+            for (flow in flows) {
+                MenuItem(flow.name.orEmpty(), null, { open = false; stage.start(flow) },
+                    checked = flow.id != null && flow.id == current?.id)
             }
         }
     }

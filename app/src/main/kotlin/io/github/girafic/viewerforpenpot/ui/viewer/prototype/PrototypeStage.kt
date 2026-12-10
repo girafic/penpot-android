@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.IntSize
 import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.model.Board
 import io.github.girafic.viewerforpenpot.model.Point
+import io.github.girafic.viewerforpenpot.model.PrototypeFlow
 import io.github.girafic.viewerforpenpot.model.ShapeInteraction
 import io.github.girafic.viewerforpenpot.prototype.PrototypeAction
 import io.github.girafic.viewerforpenpot.prototype.PrototypeModel
@@ -294,6 +295,13 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
     var current by mutableStateOf<ViewportState?>(null)
         private set
 
+    /**
+     * The flow playing, by its id: the one picked from the flow menu, or the one whose start the
+     * player began at. Penpot's flow menu names it too.
+     */
+    var currentFlowID by mutableStateOf<String?>(null)
+        private set
+
     /** A board or an overlay is loading, or a transition runs: taps wait, as in Penpot. */
     var busy by mutableStateOf(false)
         private set
@@ -357,7 +365,17 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
         if (this.context != context) documents.clear()
         this.model = model
         this.context = context
+        currentFlowID = model.flows.firstOrNull { it.startingFrame == boardID }?.id
         show(boardID, PrototypeTransition.instant, preserveScroll = false, remember = false)
+    }
+
+    /** Plays [flow] from its start, as Penpot's flow menu does, and names it on the menu. */
+    fun start(flow: PrototypeFlow) {
+        val model = model ?: return
+        val context = context ?: return
+        val start = flow.startingFrame?.takeIf { model.board(it) != null } ?: return
+        play(model, context, start)
+        currentFlowID = flow.id
     }
 
     /**

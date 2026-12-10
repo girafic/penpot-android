@@ -230,18 +230,14 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                                 MenuDivider()
                                 MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); showsThreadList = true })
                             }
+                            // With the navigation showing, the flows have their own menu at the bottom.
                             val flows = prototype?.flows.orEmpty()
-                            if (flows.isNotEmpty() && renderContext != null) {
+                            if (flows.isNotEmpty() && renderContext != null && !settings.prototypeNavigation) {
                                 MenuDivider()
                                 Text(stringResource(R.string.flow_starts), Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                                     style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
                                 for (flow in flows) {
-                                    MenuItem(flow.name.orEmpty(), AppIcon.Play, {
-                                        dismiss()
-                                        val start = flow.startingFrame
-                                        val current = prototype
-                                        if (start != null && current != null) stage.play(current, renderContext, start)
-                                    })
+                                    MenuItem(flow.name.orEmpty(), AppIcon.Play, { dismiss(); stage.start(flow) })
                                 }
                             }
                         }
@@ -289,11 +285,16 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                 }
                 // Never over the middle of the design: a small pencil in the corner the navigation leaves free.
                 val loading = !loadFailed && (prototype == null || renderContext == null || (stage.isLoading && startBoard != null))
+                // Above the flow menu, which has that corner: the stage's, which still shows the
+                // last page while the next one loads.
+                val stageModel = stage.model
+                val showsFlowMenu = settings.prototypeNavigation && stage.current != null &&
+                    stageModel != null && stageModel.flows.isNotEmpty() && stageModel.viewerBoards.isNotEmpty()
                 if (loading) {
                     Box(
                         Modifier.align(Alignment.BottomEnd)
                             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-                            .padding(8.dp).size(56.dp, 38.dp)
+                            .padding(8.dp).padding(bottom = if (showsFlowMenu) 46.dp else 0.dp).size(56.dp, 38.dp)
                             .background(Penpot.colors.page, RoundedCornerShape(8.dp))
                             .border(1.dp, Penpot.colors.surface, RoundedCornerShape(8.dp)),
                         contentAlignment = Alignment.Center,
