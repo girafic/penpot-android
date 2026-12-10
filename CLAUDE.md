@@ -103,6 +103,16 @@ translations.
   (`parsePlainJson`, a page's `objects` shape by shape) read the same way. Drawing a board
   still needs its whole page, so the app has `largeHeap` (Carbon's 21 MB Date picker page
   peaked at 329 MB); the 45 MB Dropdown page may still not fit on every phone.
+- **Board renders are cached only whole** (`render/`). An image whose connection breaks off
+  still lets the page finish loading, and Chromium draws what came (a PNG's top rows, an
+  interlaced one blurred). So the renderer notes image `error`s from the document's start,
+  loads the board once more where one of the server's images failed without a 4xx, and
+  doesn't cache a board still missing one (`BoardRenderer.CHECK_SCRIPT`). The cache names a
+  PNG only once `compress` succeeded and reads with `ImageDecoder`, which refuses a file
+  cut short: `BitmapFactory` showed one as the board down to the middle of an image and
+  blank below, for good. Fonts and images from other hosts don't hold the cache: where they
+  can't be reached, they mostly never can. Reproduced on `Release_Test` with a proxy
+  between `adb reverse` and the devenv that cuts large answers.
 - `get-*` commands are GETs (params in the query); everything else is a POST, or 405.
 - Penpot 2.20 requires `file-id` with `update-file-snapshot` and `delete-file-snapshot`; older
   servers ignore it (open schemas). Sent, and left out once on a 400 `params-validation`

@@ -2,12 +2,14 @@ package io.github.girafic.viewerforpenpot.render
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
 import android.util.LruCache
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import io.github.girafic.viewerforpenpot.offline.OfflineStore
 import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 
 /** What a board render is of, and at which revision of its file. */
 data class RenderKey(
@@ -46,7 +48,9 @@ data class RenderKey(
          * Raised when the renderer draws differently, so images cached by an older version
          * are drawn again (the iOS app's `renderVersion`).
          */
-        const val RENDER_VERSION = 2 // 2: text at 100 % whatever the system font size
+        // 2: text at 100 % whatever the system font size
+        // 3: a board drawn without one of its images is no longer cached
+        const val RENDER_VERSION = 3
     }
 }
 
@@ -76,11 +80,26 @@ class BoardImageCache(
     suspend fun image(key: RenderKey): Bitmap? {
         memory.get(key)?.let { return it }
         return withContext(Dispatchers.IO) {
-            val file = file(key).takeIf(File::exists)
+            val bitmap = file(key).takeIf(File::exists)?.let { file -> decode(file) ?: run { file.delete(); null } }
                 ?: offline?.render(key.server, key.fileID, key.boardID, key.revision, RenderKey.RENDER_VERSION, key.kind.offlineName, anyRevision = !isOnline())
+                    ?.let(::decode)
                 ?: return@withContext null
-            BitmapFactory.decodeFile(file.path)?.also { memory.put(key, it) }
+            bitmap.also { memory.put(key, it) }
         }
+    }
+
+    /**
+     * The PNG as a bitmap, or null where it doesn't decode whole. `BitmapFactory` hands back
+     * a file cut short as its top rows over nothing: the board drawn down to the middle of
+     * an image, blank below, for good. `ImageDecoder` throws instead (no partial-image
+     * listener: its `true` would mean "take the partial image").
+     */
+    private fun decode(file: File): Bitmap? = try {
+        ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, _, _ ->
+            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+        }
+    } catch (_: IOException) {
+        null
     }
 
     /** Where the render of [key] is cached on disk, if it is. */
@@ -90,12 +109,18 @@ class BoardImageCache(
         memory.put(key, bitmap)
         withContext(Dispatchers.IO) {
             val directory = directory(key.server)
-            directory.mkdirs()
-            directory.listFiles { file -> file.name.startsWith(key.boardPrefix) && file.name.endsWith("_${key.kind.name.lowercase()}.png") }
-                ?.forEach { it.delete() }
             val temporary = File(directory, key.fileName + ".tmp")
-            temporary.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-            temporary.renameTo(File(directory, key.fileName))
+            // Only a whole file takes the name: a full disk, or the cache cleared meanwhile,
+            // leaves no file rather than part of one.
+            val written = runCatching {
+                directory.mkdirs()
+                directory.listFiles { file -> file.name.startsWith(key.boardPrefix) && file.name.endsWith("_${key.kind.name.lowercase()}.png") }
+                    ?.forEach { it.delete() }
+                FileOutputStream(temporary).use { out ->
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, out) && run { out.fd.sync(); true }
+                }
+            }.getOrDefault(false)
+            if (!written || !temporary.renameTo(File(directory, key.fileName))) temporary.delete()
         }
     }
 

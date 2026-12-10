@@ -29,8 +29,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlin.coroutines.resume
+import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
@@ -151,13 +153,16 @@ class BoardRenderer(
             running += 1
             val webView = if (idle.isNotEmpty()) idle.removeAt(idle.size - 1) else makeWebView(host)
             scope.launch {
-                val bitmap = try {
+                val render = try {
                     render(job, key, webView)
                 } catch (error: Exception) {
                     Log.w(TAG, "${job.board?.name ?: key.boardID} failed", error)
                     null
                 }
-                if (bitmap != null) cache.store(bitmap, key)
+                // An incomplete board is shown but not kept: drawn again next time, it has
+                // what was missing.
+                if (render != null && render.complete) cache.store(render.bitmap, key)
+                val bitmap = render?.bitmap
                 jobs.remove(key)?.waiters?.forEach { if (it.isActive) it.resume(bitmap) }
                 idle += webView
                 running -= 1
@@ -178,9 +183,17 @@ class BoardRenderer(
 
     // MARK: Rendering
 
-    private suspend fun render(job: Job, key: RenderKey, webView: WebView): Bitmap? {
+    /**
+     * A board drawn, and whether everything it shows had arrived. Only a complete one is
+     * cached: one missing an image would stay that way for the file's revision.
+     */
+    private class Render(val bitmap: Bitmap, val complete: Boolean)
+
+    private suspend fun render(job: Job, key: RenderKey, webView: WebView): Render? {
         val started = System.currentTimeMillis()
         val context = job.context
+        val name = job.board?.name ?: key.boardID
+        val missing = mutableListOf<String>()
         val drawing = job.drawing ?: run {
             val board = job.board ?: return null
             val page = loadPage(board.pageID, context)
@@ -211,24 +224,44 @@ class BoardRenderer(
         scale = min(scale, 8192 / max(width, height))
         val pixelWidth = max(1, ceil(width * scale).toInt())
         val pixelHeight = max(1, ceil(height * scale).toInt())
-        load(webView, drawing.html, context, scale, pixelWidth, pixelHeight)
+        missing += loadFully(webView, drawing.html, context, scale, pixelWidth, pixelHeight, name)
+        if (!awaitSize(webView, pixelWidth, pixelHeight)) missing += "its size"
         val bitmap = capture(webView, pixelWidth, pixelHeight)
-        Log.i(TAG, "${job.board?.name ?: key.boardID} in ${System.currentTimeMillis() - started} ms (${drawing.html.length / 1000} KB, ${pixelWidth}×$pixelHeight)")
-        return bitmap
+        Log.i(TAG, "$name in ${System.currentTimeMillis() - started} ms (${drawing.html.length / 1000} KB, ${pixelWidth}×$pixelHeight)")
+        if (missing.isNotEmpty()) Log.w(TAG, "$name drawn without ${missing.joinToString()}: not cached")
+        return Render(bitmap, missing.isEmpty())
+    }
+
+    /**
+     * [load], and once more where something didn't arrive: an image whose connection broke
+     * off is usually whole the second time.
+     */
+    private suspend fun loadFully(
+        webView: WebView, html: String, context: RenderContext, scale: Double, width: Int, height: Int, name: String,
+    ): List<String> {
+        val missing = load(webView, html, context, scale, width, height)
+        if (missing.isEmpty()) return missing
+        Log.w(TAG, "$name: ${missing.joinToString()} didn't arrive, loading it again")
+        return load(webView, html, context, scale, width, height)
     }
 
     /**
      * Loads [html] at [scale] pixels per canvas unit into a [width]×[height] px web view and
      * waits for its fonts: text laid out before they arrive would be drawn in a fallback face.
      * A font that never loads mustn't hold the board.
+     *
+     * Returns the images that didn't arrive ([CHECK_SCRIPT]). The page finishes loading once
+     * every image has arrived or failed, but one whose connection broke off is still drawn as
+     * far as it came: a PNG down to the rows that arrived, an interlaced one blurred, and the
+     * board was cached like that for its revision.
      */
-    private suspend fun load(webView: WebView, html: String, context: RenderContext, scale: Double, width: Int, height: Int) {
+    private suspend fun load(webView: WebView, html: String, context: RenderContext, scale: Double, width: Int, height: Int): List<String> {
         sessionToken(context.server)?.let { token ->
             CookieManager.getInstance().setCookie(context.server, "auth-token=$token; Path=/")
         }
         val density = webView.resources.displayMetrics.density
         val zoom = scale / density
-        val document = html.replaceFirst("</head>", "<style>html{zoom:$zoom}</style></head>")
+        val document = html.replaceFirst("</head>", "<style>html{zoom:$zoom}</style><script>$WATCH_SCRIPT</script></head>")
         webView.layoutParams = FrameLayout.LayoutParams(width, height)
         webView.requestLayout()
         val finished = CompletableDeferred<Unit>()
@@ -245,10 +278,32 @@ class BoardRenderer(
         webView.loadDataWithBaseURL("${context.server}/", document, "text/html", "utf-8", null)
         withTimeoutOrNull(30_000) { finished.await() } ?: error("page load timed out")
         // Layout first, which is what requests the fonts; then wait for them (5 s at most).
-        evaluate(webView, "document.body.getBoundingClientRect(); document.fonts.ready.then(() => window.__fontsReady = true); true")
+        evaluate(webView, "document.body.getBoundingClientRect(); true")
         withTimeoutOrNull(5_000) {
-            while (evaluate(webView, "window.__fontsReady === true") != "true") delay(50)
+            while (evaluate(webView, "document.fonts.status") != "loaded") delay(50)
         }
+        val missing = evaluate(webView, CHECK_SCRIPT) ?: return listOf("the page")
+        return runCatching { PenpotJson.decodeFromString(ListSerializer(String.serializer()), missing) }
+            .getOrElse { listOf("the page") }
+    }
+
+    /**
+     * Whether the web view and the page in it are [width]×[height] px. The view takes its new
+     * size at the next layout pass and the page after that; drawn before, the board would be
+     * cut off at the old size. The page's own size is in whole CSS pixels.
+     */
+    private suspend fun awaitSize(webView: WebView, width: Int, height: Int): Boolean {
+        val slack = webView.resources.displayMetrics.density + 1
+        suspend fun sized(): Boolean {
+            if (webView.width != width || webView.height != height) return false
+            val page = evaluate(webView, "[Math.round(innerWidth * devicePixelRatio), Math.round(innerHeight * devicePixelRatio)]")
+                ?.trim('[', ']')?.split(',')?.mapNotNull { it.trim().toIntOrNull() }
+            return page != null && page.size == 2 && abs(page[0] - width) <= slack && abs(page[1] - height) <= slack
+        }
+        return withTimeoutOrNull(2_000) {
+            while (!sized()) delay(16)
+            true
+        } ?: false
     }
 
     /** The web view's pixels once what it shows has been laid out and painted. */
@@ -338,5 +393,31 @@ class BoardRenderer(
 
     private companion object {
         const val TAG = "BoardRenderer"
+
+        /**
+         * In the document's head, before its body: notes the address of every image that
+         * fails to load. On the root element in the capture phase, since `error` doesn't bubble.
+         * The page keeps 250 resource timings unless told otherwise ([CHECK_SCRIPT] reads them).
+         */
+        const val WATCH_SCRIPT = "performance.setResourceTimingBufferSize(100000);" +
+            "window.__failed=[];document.documentElement.addEventListener('error',function(e){var t=e.target;" +
+            "if(t&&t.localName==='image')__failed.push(t.href&&t.href.baseVal||'');" +
+            "else if(t&&t.localName==='img')__failed.push(t.currentSrc||t.src||'')},true);"
+
+        /**
+         * The server's images the loaded page lacks, as a JSON array of their names: those that
+         * failed for want of a whole answer (a broken connection, a 5xx). A 4xx means the server
+         * has no such file, and Penpot draws the board without it too. Images from elsewhere
+         * and fonts are left out: where they can't be reached, they mostly never can, and the
+         * board would never be kept.
+         */
+        const val CHECK_SCRIPT = "(function(){var status={},origin=new URL(document.baseURI).origin;" +
+            "performance.getEntriesByType('resource').forEach(function(e){status[e.name]=e.responseStatus||0});" +
+            "var missing=[];(window.__failed||[]).forEach(function(href){var url;" +
+            "try{url=new URL(href,document.baseURI)}catch(e){return}" +
+            "if(url.origin!==origin)return;" +
+            "var s=status[url.href]||0;if(s>=400&&s<500&&s!==408&&s!==429)return;" +
+            "missing.push(url.pathname.split('/').pop()+(s?' ('+s+')':''))});" +
+            "return missing})()"
     }
 }
