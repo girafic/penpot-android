@@ -164,6 +164,7 @@
     <string name="email">E-mail</string>
     <string name="email_addresses">Endereços de e-mail</string>
     <string name="email_changed">E-mail alterado</string>
+    <string name="email_or_password_is_incorrect">E-mail ou senha está incorreto.</string>
     <string name="embed_library_assets_in_the_file">Incorporar os ativos da biblioteca ao arquivo</string>
     <string name="enter_x_to_enable_deletion">Digite %1$s para habilitar a exclusão.</string>
     <string name="enter_a_name_for_the_new_file">Digite um nome para o novo arquivo.</string>
@@ -458,6 +459,7 @@
     <string name="the_link_will_stop_working_for_everyone">O link deixará de funcionar para todos.</string>
     <string name="the_password_can_t_be_your_email_address">A senha não pode ser seu endereço de e-mail.</string>
     <string name="the_passwords_don_t_match">As senhas não coincidem.</string>
+    <string name="the_profile_is_blocked">O perfil está bloqueado</string>
     <string name="the_server_blocked_this_request_403">O servidor bloqueou esta solicitação (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">O servidor bloqueou a solicitação. Tente novamente ou use o site.</string>
     <string name="the_server_returned_an_unexpected_response">O servidor retornou uma resposta inesperada.</string>

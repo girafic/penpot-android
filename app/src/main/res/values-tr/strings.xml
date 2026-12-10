@@ -159,6 +159,7 @@
     <string name="email">E-posta</string>
     <string name="email_addresses">E-posta adresleri</string>
     <string name="email_changed">E-posta değiştirildi</string>
+    <string name="email_or_password_is_incorrect">E-posta veya parola yanlış.</string>
     <string name="embed_library_assets_in_the_file">Kütüphane varlıklarını dosyaya göm</string>
     <string name="enter_x_to_enable_deletion">Silmeyi etkinleştirmek için %1$s yazın.</string>
     <string name="enter_a_name_for_the_new_file">Yeni dosya için bir ad girin.</string>
@@ -453,6 +454,7 @@
     <string name="the_link_will_stop_working_for_everyone">Bağlantı artık kimse için çalışmayacak.</string>
     <string name="the_password_can_t_be_your_email_address">Parola, e-posta adresiniz olamaz.</string>
     <string name="the_passwords_don_t_match">Parolalar eşleşmiyor.</string>
+    <string name="the_profile_is_blocked">Profil engellendi</string>
     <string name="the_server_blocked_this_request_403">Sunucu bu isteği engelledi (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">Sunucu bu isteği engelledi. Lütfen tekrar deneyin veya web sitesini kullanın.</string>
     <string name="the_server_returned_an_unexpected_response">Sunucu beklenmeyen bir yanıt döndürdü.</string>

@@ -179,6 +179,7 @@
     <string name="email">البريد الإلكتروني</string>
     <string name="email_addresses">عناوين البريد الإلكتروني</string>
     <string name="email_changed">تم تغيير البريد الإلكتروني</string>
+    <string name="email_or_password_is_incorrect">اسم المستخدم أو كلمة السر خاطئة.</string>
     <string name="embed_library_assets_in_the_file">تضمين أصول المكتبة في الملف</string>
     <string name="enter_x_to_enable_deletion">أدخل %1$s لتفعيل الحذف.</string>
     <string name="enter_a_name_for_the_new_file">أدخل اسمًا للملف الجديد.</string>
@@ -473,6 +474,7 @@
     <string name="the_link_will_stop_working_for_everyone">سيتوقف الرابط عن العمل للجميع.</string>
     <string name="the_password_can_t_be_your_email_address">لا يمكن أن تكون كلمة السر هي عنوان بريدك الإلكتروني.</string>
     <string name="the_passwords_don_t_match">كلمتا السر غير متطابقتين.</string>
+    <string name="the_profile_is_blocked">هذا الملف الشخصي محظور</string>
     <string name="the_server_blocked_this_request_403">حظر الخادم هذا الطلب (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">حظر الخادم هذا الطلب. يُرجى المحاولة مرة أخرى أو استخدام الموقع.</string>
     <string name="the_server_returned_an_unexpected_response">أرجع الخادم استجابة غير متوقعة.</string>

@@ -161,6 +161,7 @@
     <string name="email">Email</string>
     <string name="email_addresses">Email addresses</string>
     <string name="email_changed">Email changed</string>
+    <string name="email_or_password_is_incorrect">Email or password is incorrect.</string>
     <string name="embed_library_assets_in_the_file">Embed library assets in the file</string>
     <string name="enter_x_to_enable_deletion">Enter %1$s to enable deletion.</string>
     <string name="enter_a_name_for_the_new_file">Enter a name for the new file.</string>
@@ -456,6 +457,7 @@
     <string name="the_link_will_stop_working_for_everyone">The link will stop working for everyone.</string>
     <string name="the_password_can_t_be_your_email_address">The password can\'t be your email address.</string>
     <string name="the_passwords_don_t_match">The passwords don’t match.</string>
+    <string name="the_profile_is_blocked">The profile is blocked</string>
     <string name="the_server_blocked_this_request_403">The server blocked this request (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">The server blocked this request. Please try again or use the website.</string>
     <string name="the_server_returned_an_unexpected_response">The server returned an unexpected response.</string>

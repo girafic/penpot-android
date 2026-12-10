@@ -86,6 +86,15 @@ sealed interface ServerMessage {
     data class AccountLocked(val minutes: Int) : ServerMessage
 
     /**
+     * The codes Penpot's login form words itself (`ui/auth/login.cljs`): a wrong password, and
+     * an account that has none (it signs in with Google, GitHub, …), are wrong credentials.
+     */
+    data object WrongCredentials : ServerMessage
+
+    /** … and a blocked profile, or an admin-only one, is blocked. */
+    data object ProfileBlocked : ServerMessage
+
+    /**
      * Anything else: the short `hint`/`code`/`type` (never the giant `explain` dump), or the
      * body trimmed to 200 characters when it isn't JSON. Null summary for an empty body.
      */
@@ -106,6 +115,10 @@ sealed interface ServerMessage {
                 if (status == 429 && json.string("code") == "account-locked") {
                     val seconds = (json["ttl"] as? JsonPrimitive)?.doubleOrNull ?: 0.0
                     return AccountLocked(max(1, ceil(seconds / 60).toInt()))
+                }
+                when (json.string("code")) {
+                    "wrong-credentials", "account-without-password" -> return WrongCredentials
+                    "profile-blocked", "admin-only-profile" -> return ProfileBlocked
                 }
             }
             return Generic(status, summary(body, json))

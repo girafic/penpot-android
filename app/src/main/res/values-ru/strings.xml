@@ -169,6 +169,7 @@
     <string name="email">Эл. почта</string>
     <string name="email_addresses">Адреса эл. почты</string>
     <string name="email_changed">Эл. почта изменена</string>
+    <string name="email_or_password_is_incorrect">Эл. почта или пароль неверны.</string>
     <string name="embed_library_assets_in_the_file">Встроить ресурсы библиотек в файл</string>
     <string name="enter_x_to_enable_deletion">Введите %1$s, чтобы разрешить удаление.</string>
     <string name="enter_a_name_for_the_new_file">Введите имя нового файла.</string>
@@ -463,6 +464,7 @@
     <string name="the_link_will_stop_working_for_everyone">Ссылка перестанет работать для всех.</string>
     <string name="the_password_can_t_be_your_email_address">Пароль не может совпадать с адресом эл. почты.</string>
     <string name="the_passwords_don_t_match">Пароли не совпадают.</string>
+    <string name="the_profile_is_blocked">Профиль заблокирован</string>
     <string name="the_server_blocked_this_request_403">Сервер заблокировал этот запрос (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">Сервер заблокировал запрос. Попробуйте ещё раз или воспользуйтесь сайтом.</string>
     <string name="the_server_returned_an_unexpected_response">Сервер вернул неожиданный ответ.</string>

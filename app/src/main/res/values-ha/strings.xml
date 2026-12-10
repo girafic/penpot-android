@@ -159,6 +159,7 @@
     <string name="email">Imel</string>
     <string name="email_addresses">Adireshin imel</string>
     <string name="email_changed">An canza imel</string>
+    <string name="email_or_password_is_incorrect">kuskuren imel ko lambar tsaro.</string>
     <string name="embed_library_assets_in_the_file">Saka kadarorin taska cikin kundin</string>
     <string name="enter_x_to_enable_deletion">Shigar da %1$s don ba da damar gogewa.</string>
     <string name="enter_a_name_for_the_new_file">Shigar da suna don sabon kundin.</string>
@@ -453,6 +454,7 @@
     <string name="the_link_will_stop_working_for_everyone">Hanyar za ta daina aiki ga kowa.</string>
     <string name="the_password_can_t_be_your_email_address">Lambar tsaro ba za ta iya zama adireshin imel ɗinka ba.</string>
     <string name="the_passwords_don_t_match">Lambobin tsaro ba su dace ba.</string>
+    <string name="the_profile_is_blocked">bayanan a rufe suke</string>
     <string name="the_server_blocked_this_request_403">Sabar ta toshe wannan buƙata (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">Sabar ta toshe wannan buƙata. Da fatan za a sake gwadawa ko a yi amfani da gidan yanar gizo.</string>
     <string name="the_server_returned_an_unexpected_response">Sabar ta dawo da amsar da ba a zata ba.</string>

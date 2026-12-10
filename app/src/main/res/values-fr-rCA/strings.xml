@@ -164,6 +164,7 @@
     <string name="email">Adresse courriel</string>
     <string name="email_addresses">Adresses courriel</string>
     <string name="email_changed">Adresse courriel modifiée</string>
+    <string name="email_or_password_is_incorrect">Le courriel ou le mot de passe est incorrect.</string>
     <string name="embed_library_assets_in_the_file">Intégrer les atouts de la bibliothèque dans le fichier</string>
     <string name="enter_x_to_enable_deletion">Saisissez %1$s pour activer la suppression.</string>
     <string name="enter_a_name_for_the_new_file">Saisissez un nom pour le nouveau fichier.</string>
@@ -458,6 +459,7 @@
     <string name="the_link_will_stop_working_for_everyone">Le lien cessera de fonctionner pour tout le monde.</string>
     <string name="the_password_can_t_be_your_email_address">Le mot de passe ne peut pas être votre adresse courriel.</string>
     <string name="the_passwords_don_t_match">Les mots de passe ne correspondent pas.</string>
+    <string name="the_profile_is_blocked">Le profil est bloqué</string>
     <string name="the_server_blocked_this_request_403">Le serveur a bloqué cette requête (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">Le serveur a bloqué cette requête. Réessayez ou utilisez le site Web.</string>
     <string name="the_server_returned_an_unexpected_response">Le serveur a renvoyé une réponse inattendue.</string>

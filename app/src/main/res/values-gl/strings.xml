@@ -159,6 +159,7 @@
     <string name="email">Correo electrónico</string>
     <string name="email_addresses">Enderezos de correo electrónico</string>
     <string name="email_changed">Correo electrónico cambiado</string>
+    <string name="email_or_password_is_incorrect">O correo electrónico ou o contrasinal son incorrectos.</string>
     <string name="embed_library_assets_in_the_file">Incorporar os recursos da biblioteca no ficheiro</string>
     <string name="enter_x_to_enable_deletion">Escribe %1$s para activar a eliminación.</string>
     <string name="enter_a_name_for_the_new_file">Escribe un nome para o novo ficheiro.</string>
@@ -453,6 +454,7 @@
     <string name="the_link_will_stop_working_for_everyone">A ligazón deixará de funcionar para todo o mundo.</string>
     <string name="the_password_can_t_be_your_email_address">O contrasinal non pode ser o teu enderezo de correo electrónico.</string>
     <string name="the_passwords_don_t_match">Os contrasinais non coinciden.</string>
+    <string name="the_profile_is_blocked">O perfil está bloqueado</string>
     <string name="the_server_blocked_this_request_403">O servidor bloqueou esta solicitude (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">O servidor bloqueou a solicitude. Téntao de novo ou usa o sitio web.</string>
     <string name="the_server_returned_an_unexpected_response">O servidor devolveu unha resposta inesperada.</string>

@@ -159,6 +159,7 @@
     <string name="email">ईमेल</string>
     <string name="email_addresses">ईमेल पते</string>
     <string name="email_changed">ईमेल बदल गया</string>
+    <string name="email_or_password_is_incorrect">ईमेल या पासवर्ड गलत है।</string>
     <string name="embed_library_assets_in_the_file">लाइब्रेरी एसेट्स को फ़ाइल में एम्बेड करें</string>
     <string name="enter_x_to_enable_deletion">हटाना सक्षम करने के लिए %1$s दर्ज करें।</string>
     <string name="enter_a_name_for_the_new_file">नई फ़ाइल के लिए नाम दर्ज करें।</string>
@@ -453,6 +454,7 @@
     <string name="the_link_will_stop_working_for_everyone">यह लिंक सभी के लिए काम करना बंद कर देगा।</string>
     <string name="the_password_can_t_be_your_email_address">पासवर्ड आपका ईमेल पता नहीं हो सकता।</string>
     <string name="the_passwords_don_t_match">पासवर्ड मेल नहीं खाते।</string>
+    <string name="the_profile_is_blocked">प्रोफ़ाइल अवरुद्ध है</string>
     <string name="the_server_blocked_this_request_403">सर्वर ने इस अनुरोध को ब्लॉक कर दिया (403)।</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">सर्वर ने इस अनुरोध को ब्लॉक कर दिया। कृपया फिर से प्रयास करें या वेबसाइट का उपयोग करें।</string>
     <string name="the_server_returned_an_unexpected_response">सर्वर ने अप्रत्याशित जवाब दिया।</string>

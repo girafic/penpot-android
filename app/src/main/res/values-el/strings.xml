@@ -159,6 +159,7 @@
     <string name="email">Email</string>
     <string name="email_addresses">Διευθύνσεις email</string>
     <string name="email_changed">Το email άλλαξε</string>
+    <string name="email_or_password_is_incorrect">Το όνομα χρήστη ή ο κωδικός πρόσβασης φαίνεται να είναι λάθος.</string>
     <string name="embed_library_assets_in_the_file">Ενσωμάτωση στοιχείων βιβλιοθήκης στο αρχείο</string>
     <string name="enter_x_to_enable_deletion">Πληκτρολογήστε %1$s για να ενεργοποιηθεί η διαγραφή.</string>
     <string name="enter_a_name_for_the_new_file">Εισαγάγετε ένα όνομα για το νέο αρχείο.</string>
@@ -453,6 +454,7 @@
     <string name="the_link_will_stop_working_for_everyone">Ο σύνδεσμος θα σταματήσει να λειτουργεί για όλους.</string>
     <string name="the_password_can_t_be_your_email_address">Ο κωδικός πρόσβασης δεν μπορεί να είναι η διεύθυνση email σας.</string>
     <string name="the_passwords_don_t_match">Οι κωδικοί πρόσβασης δεν ταιριάζουν.</string>
+    <string name="the_profile_is_blocked">Το προφίλ έχει αποκλειστεί</string>
     <string name="the_server_blocked_this_request_403">Ο διακομιστής απέκλεισε αυτό το αίτημα (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">Ο διακομιστής απέκλεισε αυτό το αίτημα. Δοκιμάστε ξανά ή χρησιμοποιήστε τον ιστότοπο.</string>
     <string name="the_server_returned_an_unexpected_response">Ο διακομιστής επέστρεψε μια μη αναμενόμενη απάντηση.</string>

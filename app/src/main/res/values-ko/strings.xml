@@ -154,6 +154,7 @@
     <string name="email">이메일</string>
     <string name="email_addresses">이메일 주소</string>
     <string name="email_changed">이메일 변경 완료</string>
+    <string name="email_or_password_is_incorrect">이메일 또는 비밀번호가 올바르지 않습니다.</string>
     <string name="embed_library_assets_in_the_file">라이브러리 에셋을 파일에 삽입</string>
     <string name="enter_x_to_enable_deletion">삭제를 활성화하려면 %1$s을(를) 입력하세요.</string>
     <string name="enter_a_name_for_the_new_file">새 파일의 이름을 입력하세요.</string>
@@ -448,6 +449,7 @@
     <string name="the_link_will_stop_working_for_everyone">모든 사용자에게 이 링크가 더 이상 작동하지 않습니다.</string>
     <string name="the_password_can_t_be_your_email_address">비밀번호로 이메일 주소를 사용할 수 없습니다.</string>
     <string name="the_passwords_don_t_match">비밀번호가 일치하지 않습니다.</string>
+    <string name="the_profile_is_blocked">차단된 프로필입니다</string>
     <string name="the_server_blocked_this_request_403">서버가 이 요청을 차단했습니다(403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">서버가 이 요청을 차단했습니다. 다시 시도하거나 웹사이트를 이용하세요.</string>
     <string name="the_server_returned_an_unexpected_response">서버에서 예기치 않은 응답을 반환했습니다.</string>

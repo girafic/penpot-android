@@ -154,6 +154,7 @@
     <string name="email">電子郵件</string>
     <string name="email_addresses">電子郵件地址</string>
     <string name="email_changed">電子郵件地址已變更</string>
+    <string name="email_or_password_is_incorrect">電子郵件或密碼不正確。</string>
     <string name="embed_library_assets_in_the_file">將資料庫資產嵌入檔案</string>
     <string name="enter_x_to_enable_deletion">輸入 %1$s 以啟用刪除。</string>
     <string name="enter_a_name_for_the_new_file">請輸入新檔案的名稱。</string>
@@ -448,6 +449,7 @@
     <string name="the_link_will_stop_working_for_everyone">該連結將對所有人失效。</string>
     <string name="the_password_can_t_be_your_email_address">密碼不能是你的電子郵件地址。</string>
     <string name="the_passwords_don_t_match">兩次輸入的密碼不相符。</string>
+    <string name="the_profile_is_blocked">此帳號已遭封鎖</string>
     <string name="the_server_blocked_this_request_403">伺服器封鎖了此要求（403）。</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">伺服器封鎖了此要求。請再試一次或使用網站。</string>
     <string name="the_server_returned_an_unexpected_response">伺服器傳回了非預期的回應。</string>

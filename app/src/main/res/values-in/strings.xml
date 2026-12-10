@@ -154,6 +154,7 @@
     <string name="email">Surel</string>
     <string name="email_addresses">Alamat surel</string>
     <string name="email_changed">Surel diubah</string>
+    <string name="email_or_password_is_incorrect">Surel atau kata sandi tidak benar.</string>
     <string name="embed_library_assets_in_the_file">Sematkan aset pustaka ke dalam berkas</string>
     <string name="enter_x_to_enable_deletion">Masukkan %1$s untuk mengaktifkan penghapusan.</string>
     <string name="enter_a_name_for_the_new_file">Masukkan nama untuk berkas baru.</string>
@@ -448,6 +449,7 @@
     <string name="the_link_will_stop_working_for_everyone">Tautan tidak akan berfungsi lagi untuk siapa pun.</string>
     <string name="the_password_can_t_be_your_email_address">Kata sandi tidak boleh berupa alamat surel Anda.</string>
     <string name="the_passwords_don_t_match">Kata sandi tidak cocok.</string>
+    <string name="the_profile_is_blocked">Profil diblokir</string>
     <string name="the_server_blocked_this_request_403">Server memblokir permintaan ini (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">Server memblokir permintaan ini. Silakan coba lagi atau gunakan situs web.</string>
     <string name="the_server_returned_an_unexpected_response">Server mengembalikan respons yang tidak terduga.</string>

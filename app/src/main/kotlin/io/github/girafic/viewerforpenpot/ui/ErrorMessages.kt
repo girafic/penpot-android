@@ -43,6 +43,8 @@ fun Context.errorMessage(error: Throwable): String {
             is ServerMessage.AccountLocked -> r.getQuantityString(
                 R.plurals.too_many_failed_attempts_your_account_has_been_locked_for_x, message.minutes, message.minutes,
             )
+            ServerMessage.WrongCredentials -> getString(R.string.email_or_password_is_incorrect)
+            ServerMessage.ProfileBlocked -> getString(R.string.the_profile_is_blocked)
             is ServerMessage.Generic -> message.summary?.let { getString(R.string.request_failed_x_x, message.status, it) }
                 ?: getString(R.string.request_failed_with_status_x, message.status)
             null -> getString(R.string.request_failed_with_status_x, error.status)

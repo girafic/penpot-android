@@ -164,6 +164,7 @@
     <string name="email">Е-пошта</string>
     <string name="email_addresses">Адресе е-поште</string>
     <string name="email_changed">Е-пошта је промењена</string>
+    <string name="email_or_password_is_incorrect">Е-пошта или лозинка су нетачни.</string>
     <string name="embed_library_assets_in_the_file">Уградите средства библиотеке у датотеку</string>
     <string name="enter_x_to_enable_deletion">Унесите %1$s да бисте омогућили брисање.</string>
     <string name="enter_a_name_for_the_new_file">Унесите име нове датотеке.</string>
@@ -458,6 +459,7 @@
     <string name="the_link_will_stop_working_for_everyone">Веза више неће радити ни за кога.</string>
     <string name="the_password_can_t_be_your_email_address">Лозинка не може бити ваша адреса е-поште.</string>
     <string name="the_passwords_don_t_match">Лозинке се не подударају.</string>
+    <string name="the_profile_is_blocked">Налог је блокиран</string>
     <string name="the_server_blocked_this_request_403">Сервер је блокирао овај захтев (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">Сервер је блокирао захтев. Покушајте поново или користите веб-сајт.</string>
     <string name="the_server_returned_an_unexpected_response">Сервер је вратио неочекиван одговор.</string>

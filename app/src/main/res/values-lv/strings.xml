@@ -164,6 +164,7 @@
     <string name="email">E-pasta adrese</string>
     <string name="email_addresses">E-pasta adreses</string>
     <string name="email_changed">E-pasta adrese nomainīta</string>
+    <string name="email_or_password_is_incorrect">E-pasta adrese vai parole nav pareiza.</string>
     <string name="embed_library_assets_in_the_file">Iegult bibliotēkas līdzekļus datnē</string>
     <string name="enter_x_to_enable_deletion">Jāievada %1$s, lai iespējotu dzēšanu.</string>
     <string name="enter_a_name_for_the_new_file">Jāievada jaunās datnes nosaukums.</string>
@@ -458,6 +459,7 @@
     <string name="the_link_will_stop_working_for_everyone">Saite vairs nedarbosies nevienam.</string>
     <string name="the_password_can_t_be_your_email_address">Parole nedrīkst būt e-pasta adrese.</string>
     <string name="the_passwords_don_t_match">Paroles nesakrīt.</string>
+    <string name="the_profile_is_blocked">Profils ir bloķēts</string>
     <string name="the_server_blocked_this_request_403">Serveris bloķēja šo pieprasījumu (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">Serveris bloķēja šo pieprasījumu. Jāmēģina vēlreiz vai jāizmanto tīmekļvietne.</string>
     <string name="the_server_returned_an_unexpected_response">Serveris atgrieza negaidītu atbildi.</string>

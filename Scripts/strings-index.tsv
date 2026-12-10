@@ -130,6 +130,7 @@ ellipses	string	Ellipses
 email	string	Email
 email_addresses	string	Email addresses
 email_changed	string	Email changed
+email_or_password_is_incorrect	string	Email or password is incorrect.
 embed_library_assets_in_the_file	string	Embed library assets in the file
 enter_a_name_for_the_new_file	string	Enter a name for the new file.
 enter_a_name_for_the_new_project	string	Enter a name for the new project.
@@ -429,6 +430,7 @@ the_link_expired_resend_the_email	string	The link expired — resend the email.
 the_link_will_stop_working_for_everyone	string	The link will stop working for everyone.
 the_password_can_t_be_your_email_address	string	The password can't be your email address.
 the_passwords_don_t_match	string	The passwords don’t match.
+the_profile_is_blocked	string	The profile is blocked
 the_server_blocked_this_request_403	string	The server blocked this request (403).
 the_server_blocked_this_request_please_try_again_or_use_the	string	The server blocked this request. Please try again or use the website.
 the_server_returned_an_unexpected_response	string	The server returned an unexpected response.

@@ -164,6 +164,7 @@
     <string name="email">דוא״ל</string>
     <string name="email_addresses">כתובות דוא״ל</string>
     <string name="email_changed">כתובת הדוא״ל הוחלפה</string>
+    <string name="email_or_password_is_incorrect">כתובת הדוא״ל או הסיסמה שגויים.</string>
     <string name="embed_library_assets_in_the_file">הטמעת נכסי הספרייה בקובץ</string>
     <string name="enter_x_to_enable_deletion">יש להקליד %1$s כדי לאפשר מחיקה.</string>
     <string name="enter_a_name_for_the_new_file">יש להזין שם לקובץ החדש.</string>
@@ -458,6 +459,7 @@
     <string name="the_link_will_stop_working_for_everyone">הקישור יפסיק לעבוד עבור כולם.</string>
     <string name="the_password_can_t_be_your_email_address">הסיסמה לא יכולה להיות כתובת הדוא״ל שלך.</string>
     <string name="the_passwords_don_t_match">הסיסמאות לא תואמות.</string>
+    <string name="the_profile_is_blocked">הפרופיל חסום</string>
     <string name="the_server_blocked_this_request_403">השרת חסם את הבקשה הזאת (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">השרת חסם את הבקשה הזאת. נא לנסות שוב או להשתמש באתר.</string>
     <string name="the_server_returned_an_unexpected_response">השרת החזיר תגובה לא צפויה.</string>

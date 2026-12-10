@@ -164,6 +164,7 @@
     <string name="email">E-mail</string>
     <string name="email_addresses">E-mail adrese</string>
     <string name="email_changed">E-mail promijenjen</string>
+    <string name="email_or_password_is_incorrect">Čini se da su korisničko ime ili lozinka pogrešni.</string>
     <string name="embed_library_assets_in_the_file">Ugradi stavke biblioteke u datoteku</string>
     <string name="enter_x_to_enable_deletion">Unesi %1$s da omogućiš brisanje.</string>
     <string name="enter_a_name_for_the_new_file">Unesi naziv nove datoteke.</string>
@@ -458,6 +459,7 @@
     <string name="the_link_will_stop_working_for_everyone">Poveznica će prestati raditi za sve.</string>
     <string name="the_password_can_t_be_your_email_address">Lozinka ne može biti tvoja e-mail adresa.</string>
     <string name="the_passwords_don_t_match">Lozinke se ne podudaraju.</string>
+    <string name="the_profile_is_blocked">Profil je blokiran</string>
     <string name="the_server_blocked_this_request_403">Poslužitelj je blokirao ovaj zahtjev (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">Poslužitelj je blokirao ovaj zahtjev. Pokušaj ponovo ili koristi web-stranicu.</string>
     <string name="the_server_returned_an_unexpected_response">Poslužitelj je vratio neočekivan odgovor.</string>

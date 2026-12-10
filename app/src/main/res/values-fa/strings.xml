@@ -159,6 +159,7 @@
     <string name="email">ایمیل</string>
     <string name="email_addresses">نشانی‌های ایمیل</string>
     <string name="email_changed">ایمیل تغییر کرد</string>
+    <string name="email_or_password_is_incorrect">به نظر می‌رسد نام‌کاربری یا رمزعبور اشتباه است.</string>
     <string name="embed_library_assets_in_the_file">دارایی‌های کتابخانه را در فایل جاسازی کنید</string>
     <string name="enter_x_to_enable_deletion">برای فعال‌سازی حذف، %1$s را وارد کنید.</string>
     <string name="enter_a_name_for_the_new_file">نامی برای فایل جدید وارد کنید.</string>
@@ -453,6 +454,7 @@
     <string name="the_link_will_stop_working_for_everyone">لینک برای همه از کار خواهد افتاد.</string>
     <string name="the_password_can_t_be_your_email_address">رمزعبور نمی‌تواند نشانی ایمیل شما باشد.</string>
     <string name="the_passwords_don_t_match">رمزهای عبور یکسان نیستند.</string>
+    <string name="the_profile_is_blocked">پروفایل مسدود شده</string>
     <string name="the_server_blocked_this_request_403">سرور این درخواست را مسدود کرد (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">سرور این درخواست را مسدود کرد. لطفاً دوباره تلاش کنید یا از وب‌سایت استفاده کنید.</string>
     <string name="the_server_returned_an_unexpected_response">سرور پاسخ غیرمنتظره‌ای برگرداند.</string>

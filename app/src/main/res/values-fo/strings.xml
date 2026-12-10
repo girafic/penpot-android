@@ -159,6 +159,7 @@
     <string name="email">Teldupostur</string>
     <string name="email_addresses">Teldupostadressur</string>
     <string name="email_changed">Teldupostur broyttur</string>
+    <string name="email_or_password_is_incorrect">Teldupostur ella loyniorð er skeivt.</string>
     <string name="embed_library_assets_in_the_file">Legg savnstilfarið inn í fíluna</string>
     <string name="enter_x_to_enable_deletion">Skriva %1$s fyri at loyva striking.</string>
     <string name="enter_a_name_for_the_new_file">Skriva eitt navn til nýggju fíluna.</string>
@@ -453,6 +454,7 @@
     <string name="the_link_will_stop_working_for_everyone">Leinkið virkar ikki longur fyri nakran.</string>
     <string name="the_password_can_t_be_your_email_address">Loyniorðið kann ikki vera tín teldupostadressa.</string>
     <string name="the_passwords_don_t_match">Loyniorðini samsvara ikki.</string>
+    <string name="the_profile_is_blocked">Vangamyndin er stongd</string>
     <string name="the_server_blocked_this_request_403">Ambætarin forðaði hesum fyrispurninginum (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">Ambætarin forðaði hesum fyrispurninginum. Royn aftur ella brúka heimasíðuna.</string>
     <string name="the_server_returned_an_unexpected_response">Ambætarin sendi eitt óvæntað svar.</string>

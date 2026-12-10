@@ -159,6 +159,7 @@
     <string name="email">E-mail</string>
     <string name="email_addresses">E-mailadressen</string>
     <string name="email_changed">E-mailadres gewijzigd</string>
+    <string name="email_or_password_is_incorrect">E-mailadres of wachtwoord is incorrect.</string>
     <string name="embed_library_assets_in_the_file">Bibliotheekactiva insluiten in het bestand</string>
     <string name="enter_x_to_enable_deletion">Voer %1$s in om verwijderen mogelijk te maken.</string>
     <string name="enter_a_name_for_the_new_file">Voer een naam in voor het nieuwe bestand.</string>
@@ -453,6 +454,7 @@
     <string name="the_link_will_stop_working_for_everyone">De link werkt dan voor niemand meer.</string>
     <string name="the_password_can_t_be_your_email_address">Het wachtwoord mag niet je e-mailadres zijn.</string>
     <string name="the_passwords_don_t_match">De wachtwoorden komen niet overeen.</string>
+    <string name="the_profile_is_blocked">Het profiel is geblokkeerd</string>
     <string name="the_server_blocked_this_request_403">De server heeft dit verzoek geblokkeerd (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">De server heeft dit verzoek geblokkeerd. Probeer het opnieuw of gebruik de website.</string>
     <string name="the_server_returned_an_unexpected_response">De server gaf een onverwacht antwoord.</string>

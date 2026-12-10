@@ -169,6 +169,7 @@
     <string name="email">Електронна пошта</string>
     <string name="email_addresses">Адреси електронної пошти</string>
     <string name="email_changed">Пошту змінено</string>
+    <string name="email_or_password_is_incorrect">Електронна пошта або пароль неправильні.</string>
     <string name="embed_library_assets_in_the_file">Вбудувати ресурси бібліотек у файл</string>
     <string name="enter_x_to_enable_deletion">Введіть %1$s, щоб дозволити видалення.</string>
     <string name="enter_a_name_for_the_new_file">Вкажіть ім\'я нового файлу.</string>
@@ -463,6 +464,7 @@
     <string name="the_link_will_stop_working_for_everyone">Посилання перестане працювати для всіх.</string>
     <string name="the_password_can_t_be_your_email_address">Пароль не може збігатися з вашою електронною поштою.</string>
     <string name="the_passwords_don_t_match">Паролі не збігаються.</string>
+    <string name="the_profile_is_blocked">Профіль заблоковано</string>
     <string name="the_server_blocked_this_request_403">Сервер заблокував цей запит (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">Сервер заблокував запит. Спробуйте ще раз або скористайтеся вебсайтом.</string>
     <string name="the_server_returned_an_unexpected_response">Сервер повернув неочікувану відповідь.</string>

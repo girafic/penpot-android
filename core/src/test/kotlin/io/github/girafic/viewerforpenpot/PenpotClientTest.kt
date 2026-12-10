@@ -177,6 +177,15 @@ class PenpotClientTest {
             PenpotError.Server(503, """{"type": "nitrate-unavailable"}""").serverMessage)
         assertEquals(ServerMessage.AccountLocked(minutes = 3),
             PenpotError.Server(429, """{"code": "account-locked", "ttl": 121}""").serverMessage)
+        // A failed login, as Penpot's login form words it.
+        assertEquals(ServerMessage.WrongCredentials,
+            PenpotError.Server(400, """{"type": "validation", "code": "wrong-credentials"}""").serverMessage)
+        assertEquals(ServerMessage.WrongCredentials,
+            PenpotError.Server(400, """{"type": "validation", "code": "account-without-password"}""").serverMessage)
+        assertEquals(ServerMessage.ProfileBlocked,
+            PenpotError.Server(400, """{"type": "restriction", "code": "profile-blocked"}""").serverMessage)
+        assertEquals(ServerMessage.ProfileBlocked,
+            PenpotError.Server(400, """{"type": "restriction", "code": "admin-only-profile"}""").serverMessage)
         assertEquals(ServerMessage.Generic(500, "validation"),
             PenpotError.Server(500, """{"~:type": "~:validation"}""").serverMessage)
         assertEquals(ServerMessage.Generic(502, null), PenpotError.Server(502, "").serverMessage)

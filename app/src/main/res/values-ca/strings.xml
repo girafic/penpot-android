@@ -159,6 +159,7 @@
     <string name="email">Correu electrònic</string>
     <string name="email_addresses">Adreces de correu electrònic</string>
     <string name="email_changed">S’ha canviat el correu</string>
+    <string name="email_or_password_is_incorrect">El nom d\'usuari o la contrasenya sembla incorrecte.</string>
     <string name="embed_library_assets_in_the_file">Incrusta els recursos de biblioteca al fitxer</string>
     <string name="enter_x_to_enable_deletion">Escriviu %1$s per habilitar l’eliminació.</string>
     <string name="enter_a_name_for_the_new_file">Escriviu un nom per al fitxer nou.</string>
@@ -453,6 +454,7 @@
     <string name="the_link_will_stop_working_for_everyone">L’enllaç deixarà de funcionar per a tothom.</string>
     <string name="the_password_can_t_be_your_email_address">La contrasenya no pot ser la vostra adreça de correu.</string>
     <string name="the_passwords_don_t_match">Les contrasenyes no coincideixen.</string>
+    <string name="the_profile_is_blocked">El perfil està bloquejat</string>
     <string name="the_server_blocked_this_request_403">El servidor ha bloquejat aquesta sol·licitud (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">El servidor ha bloquejat aquesta sol·licitud. Torneu-ho a provar o utilitzeu el lloc web.</string>
     <string name="the_server_returned_an_unexpected_response">El servidor ha retornat una resposta inesperada.</string>

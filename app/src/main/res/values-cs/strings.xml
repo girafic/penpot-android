@@ -169,6 +169,7 @@
     <string name="email">E-mail</string>
     <string name="email_addresses">E-mailové adresy</string>
     <string name="email_changed">E-mail změněn</string>
+    <string name="email_or_password_is_incorrect">Uživatelské jméno nebo heslo se zdá být chybné.</string>
     <string name="embed_library_assets_in_the_file">Vložit položky knihoven do souboru</string>
     <string name="enter_x_to_enable_deletion">Pro povolení smazání zadejte %1$s.</string>
     <string name="enter_a_name_for_the_new_file">Zadejte název nového souboru.</string>
@@ -463,6 +464,7 @@
     <string name="the_link_will_stop_working_for_everyone">Odkaz přestane fungovat pro všechny.</string>
     <string name="the_password_can_t_be_your_email_address">Heslo nesmí být vaše e-mailová adresa.</string>
     <string name="the_passwords_don_t_match">Hesla se neshodují.</string>
+    <string name="the_profile_is_blocked">Profil je zablokován</string>
     <string name="the_server_blocked_this_request_403">Server tento požadavek zablokoval (403).</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">Server tento požadavek zablokoval. Zkuste to znovu nebo použijte web.</string>
     <string name="the_server_returned_an_unexpected_response">Server vrátil neočekávanou odpověď.</string>

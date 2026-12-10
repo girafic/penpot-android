@@ -154,6 +154,7 @@
     <string name="email">メールアドレス</string>
     <string name="email_addresses">メールアドレス</string>
     <string name="email_changed">メールアドレスを変更しました</string>
+    <string name="email_or_password_is_incorrect">メールアドレスまたはパスワードが正しくありません。</string>
     <string name="embed_library_assets_in_the_file">ライブラリのアセットをファイルに埋め込む</string>
     <string name="enter_x_to_enable_deletion">削除を有効にするには%1$sと入力してください。</string>
     <string name="enter_a_name_for_the_new_file">新しいファイルの名前を入力してください。</string>
@@ -448,6 +449,7 @@
     <string name="the_link_will_stop_working_for_everyone">このリンクは誰も使用できなくなります。</string>
     <string name="the_password_can_t_be_your_email_address">パスワードにメールアドレスは使用できません。</string>
     <string name="the_passwords_don_t_match">パスワードが一致しません。</string>
+    <string name="the_profile_is_blocked">このプロフィールはブロックされています</string>
     <string name="the_server_blocked_this_request_403">サーバーがこのリクエストをブロックしました（403）。</string>
     <string name="the_server_blocked_this_request_please_try_again_or_use_the">サーバーがこのリクエストをブロックしました。もう一度お試しいただくか、Webサイトをご利用ください。</string>
     <string name="the_server_returned_an_unexpected_response">サーバーから予期しない応答が返されました。</string>
