@@ -213,6 +213,7 @@
     <string name="i_already_have_a_link">I already have a link</string>
     <string name="i_clicked_the_link_log_in">I clicked the link — log in</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">If an account exists for %1$s, we\'ve emailed instructions. The link is valid for 15 minutes.</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">If the owner allows it, you\'re going to be invited to the team.</string>
     <string name="image">Image</string>
     <string name="images">Images</string>
     <string name="import_penpot_file">Import .penpot file…</string>
@@ -383,6 +384,7 @@
     <string name="repeat_password">Repeat password</string>
     <string name="reply">Reply…</string>
     <string name="request_change">Request Change</string>
+    <string name="request_access">Request access</string>
     <string name="request_failed_x_x">Request failed (%1$d): %2$s</string>
     <string name="request_failed_with_status_x">Request failed with status %1$d.</string>
     <string name="resend_invitation">Resend Invitation</string>
@@ -496,6 +498,7 @@
     <string name="this_share_link_no_longer_works">This share link no longer works.</string>
     <string name="this_team_has_no_projects_yet">This team has no projects yet.</string>
     <string name="thread_actions">Thread actions</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">To access this file, you can ask the team owner.</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokens grant full API access to your account. Delete any you no longer use.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -545,7 +548,9 @@
     <string name="will_be_permanently_deleted_x">Will be permanently deleted %1$s</string>
     <string name="write_a_comment">Write a comment…</string>
     <string name="you_can_invite_up_to_25_people_at_once">You can invite up to 25 people at once.</string>
+    <string name="you_don_t_have_access_to_this_file">You don\'t have access to this file.</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">You don\'t have permission to upload fonts to this team.</string>
+    <string name="you_have_already_requested_access_to_this_file">You have already requested access to this file.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">You own one or more teams with other members. Transfer ownership or remove those members in Penpot, then try again.</string>
     <string name="you_will_lose_access_to_x">You will lose access to “%1$s”.</string>
     <string name="your_email_is_now_x">Your email is now %1$s.</string>
@@ -553,6 +558,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">Your password can’t be the same as your email.</string>
     <string name="your_password_has_been_updated">Your password has been updated.</string>
     <string name="your_profile_has_been_updated">Your profile has been updated.</string>
+    <string name="your_request_has_been_sent_correctly">Your request has been sent correctly!</string>
     <string name="your_session_has_expired_please_log_in_again">Your session has expired. Please log in again.</string>
     <string name="your_session_has_expired_please_sign_in_again">Your session has expired. Please sign in again.</string>
     <string name="e_g_ci_pipeline">e.g. CI pipeline</string>

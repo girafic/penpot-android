@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import io.github.girafic.viewerforpenpot.net.requestAccess
+import io.github.girafic.viewerforpenpot.net.fileExists
 import androidx.compose.runtime.snapshotFlow
 import io.github.girafic.viewerforpenpot.model.FileStream
 import io.github.girafic.viewerforpenpot.model.Board
@@ -82,6 +84,41 @@ class FileViewerModel(
     /** The server can't be reached: the grid shows the outline the device had. */
     var isOffline by mutableStateOf(false)
         private set
+
+    /** The file exists, but its team isn't one's own: Penpot's "no permission" page. */
+    var noAccess by mutableStateOf(false)
+        private set
+
+    /** Where asking for access stands (`create-team-access-request`). */
+    var accessRequest by mutableStateOf(AccessRequest.Ask)
+        private set
+    var accessRequestError by mutableStateOf<Throwable?>(null)
+        private set
+
+    enum class AccessRequest { Ask, Sending, Sent, AlreadyRequested }
+
+    /** Mails the team's owner, as Penpot's "Request access" does. */
+    fun requestAccess() {
+        val client = client ?: return
+        accessRequest = AccessRequest.Sending
+        accessRequestError = null
+        viewModelScope.launch {
+            accessRequest = try {
+                client.requestAccess(fileID)
+                AccessRequest.Sent
+            } catch (failure: PenpotError.Unauthorized) {
+                app.appState.logout()
+                AccessRequest.Ask
+            } catch (failure: Exception) {
+                if (failure is PenpotError && failure.serverErrorCode == "request-already-sent") {
+                    AccessRequest.AlreadyRequested
+                } else {
+                    accessRequestError = failure
+                    AccessRequest.Ask
+                }
+            }
+        }
+    }
 
     /** The file's project, from its outline: for "Available Offline" of a file a link opened. */
     var projectID by mutableStateOf<String?>(null)
@@ -196,6 +233,11 @@ class FileViewerModel(
             // A cached outline stays up; a lone first page would pass for the whole file.
             if (showsFirstPageOnly) pages = emptyList()
             error = failure
+            // Penpot answers "not found" for a file one may not read; it shows its "no
+            // permission" page when the file exists (`get-file-info`).
+            if (failure is PenpotError && failure.serverErrorCode == "object-not-found" && !hasContent) {
+                noAccess = runCatching { client.fileExists(fileID) }.getOrDefault(false)
+            }
         } finally {
             firstPage?.cancel()
             showsFirstPageOnly = false

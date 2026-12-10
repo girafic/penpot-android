@@ -211,6 +211,7 @@
     <string name="i_already_have_a_link">मेरे पास पहले से एक लिंक है</string>
     <string name="i_clicked_the_link_log_in">मैंने लिंक पर क्लिक कर दिया — लॉग इन करें</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">यदि %1$s के लिए कोई खाता मौजूद है, तो हमने निर्देश ईमेल कर दिए हैं। लिंक 15 मिनट तक मान्य है।</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">यदि स्वामी अनुमति देता है, तो आपको टीम में आमंत्रित किया जाएगा।</string>
     <string name="image">छवि</string>
     <string name="images">छवियाँ</string>
     <string name="import_penpot_file">.penpot फ़ाइल आयात करें…</string>
@@ -380,6 +381,7 @@
     <string name="repeat_password">पासवर्ड दोहराएँ</string>
     <string name="reply">उत्तर…</string>
     <string name="request_change">बदलाव का अनुरोध करें</string>
+    <string name="request_access">पहुँच का अनुरोध करें</string>
     <string name="request_failed_x_x">अनुरोध विफल (%1$d): %2$s</string>
     <string name="request_failed_with_status_x">अनुरोध स्थिति %1$d के साथ विफल हुआ।</string>
     <string name="resend_invitation">आमंत्रण पुनः भेजें</string>
@@ -493,6 +495,7 @@
     <string name="this_share_link_no_longer_works">यह साझा लिंक अब काम नहीं करता।</string>
     <string name="this_team_has_no_projects_yet">इस टीम में अभी कोई प्रोजेक्ट नहीं है।</string>
     <string name="thread_actions">थ्रेड क्रियाएँ</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">इस फ़ाइल तक पहुँचने के लिए, आप टीम के स्वामी से पूछ सकते हैं।</string>
     <string name="tokens">टोकन</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">टोकन आपके खाते को पूरा API एक्सेस देते हैं। जिनका आप अब उपयोग नहीं करते, उन्हें हटा दें।</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -542,7 +545,9 @@
     <string name="will_be_permanently_deleted_x">%1$s स्थायी रूप से हटा दी जाएगी</string>
     <string name="write_a_comment">टिप्पणी लिखें…</string>
     <string name="you_can_invite_up_to_25_people_at_once">आप एक साथ अधिकतम 25 लोगों को आमंत्रित कर सकते हैं।</string>
+    <string name="you_don_t_have_access_to_this_file">आपके पास इस फ़ाइल तक पहुँच नहीं है।</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">आपको इस टीम में फ़ॉन्ट्स अपलोड करने की अनुमति नहीं है।</string>
+    <string name="you_have_already_requested_access_to_this_file">आपने पहले ही इस फ़ाइल तक पहुँच का अनुरोध किया है।</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">आप ऐसी एक या अधिक टीमों के स्वामी हैं जिनमें अन्य सदस्य हैं। Penpot में स्वामित्व स्थानांतरित करें या उन सदस्यों को हटाएँ, फिर दोबारा प्रयास करें।</string>
     <string name="you_will_lose_access_to_x">आप “%1$s” तक पहुँच खो देंगे।</string>
     <string name="your_email_is_now_x">आपका ईमेल अब %1$s है।</string>
@@ -550,6 +555,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">आपका पासवर्ड आपके ईमेल जैसा नहीं हो सकता।</string>
     <string name="your_password_has_been_updated">आपका पासवर्ड अपडेट हो गया है।</string>
     <string name="your_profile_has_been_updated">आपकी प्रोफ़ाइल अपडेट हो गई है।</string>
+    <string name="your_request_has_been_sent_correctly">आपका अनुरोध सफलतापूर्वक भेज दिया गया है!</string>
     <string name="your_session_has_expired_please_log_in_again">आपके सत्र की अवधि समाप्त हो गई है। कृपया फिर से लॉग इन करें।</string>
     <string name="your_session_has_expired_please_sign_in_again">आपके सत्र की अवधि समाप्त हो गई है। कृपया फिर से साइन इन करें।</string>
     <string name="e_g_ci_pipeline">उदा. CI पाइपलाइन</string>

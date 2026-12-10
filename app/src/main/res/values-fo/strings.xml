@@ -211,6 +211,7 @@
     <string name="i_already_have_a_link">Eg havi longu eitt leinki</string>
     <string name="i_clicked_the_link_log_in">Eg havi trýst á leinkið — rita inn</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">Um ein konto er til fyri %1$s, hava vit sent vegleiðing við teldupost. Leinkið er galdandi í 15 minuttir.</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">Um eigarin loyvir tað, verður tú boðin í liðið.</string>
     <string name="image">Mynd</string>
     <string name="images">Myndir</string>
     <string name="import_penpot_file">Innflyt .penpot fílu…</string>
@@ -380,6 +381,7 @@
     <string name="repeat_password">Endurtak loyniorðið</string>
     <string name="reply">Svara…</string>
     <string name="request_change">Bið um broyting</string>
+    <string name="request_access">Bið um atgongd</string>
     <string name="request_failed_x_x">Fyrispurningurin miseydnaðist (%1$d): %2$s</string>
     <string name="request_failed_with_status_x">Fyrispurningurin miseydnaðist við støðu %1$d.</string>
     <string name="resend_invitation">Send innbjóðing aftur</string>
@@ -493,6 +495,7 @@
     <string name="this_share_link_no_longer_works">Hetta deilingarleinkið virkar ikki longur.</string>
     <string name="this_team_has_no_projects_yet">Hetta toymið hevur ongar verkætlanir enn.</string>
     <string name="thread_actions">Atgerðir fyri tráð</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">Fyri at fáa atgongd til hesa fíluna kanst tú spyrja eigaran av liðnum.</string>
     <string name="tokens">Tekin</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tekin geva fulla API-atgongd til tína konto. Strika tey, ið tú ikki longur brúkar.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -542,7 +545,9 @@
     <string name="will_be_permanently_deleted_x">Verður endaliga strikað %1$s</string>
     <string name="write_a_comment">Skriva eina viðmerking…</string>
     <string name="you_can_invite_up_to_25_people_at_once">Tú kanst bjóða upp til 25 fólkum í senn.</string>
+    <string name="you_don_t_have_access_to_this_file">Tú hevur ikki atgongd til hesa fíluna.</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">Tú hevur ikki loyvi at leggja stavsnið upp í hetta toymið.</string>
+    <string name="you_have_already_requested_access_to_this_file">Tú hevur longu biðið um atgongd til hesa fíluna.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Tú eigur eitt ella fleiri toymi við øðrum limum. Flyt eigaraskapið ella tak hesar limirnar burtur í Penpot, og royn so aftur.</string>
     <string name="you_will_lose_access_to_x">Tú missir atgongdina til „%1$s“.</string>
     <string name="your_email_is_now_x">Tín teldupostur er nú %1$s.</string>
@@ -550,6 +555,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">Loyniorðið kann ikki vera tað sama sum tín teldupostur.</string>
     <string name="your_password_has_been_updated">Loyniorðið er dagført.</string>
     <string name="your_profile_has_been_updated">Vangamyndin er dagførd.</string>
+    <string name="your_request_has_been_sent_correctly">Umbønin hjá tær er send!</string>
     <string name="your_session_has_expired_please_log_in_again">Setan er útgingin. Vinarliga rita inn aftur.</string>
     <string name="your_session_has_expired_please_sign_in_again">Setan er útgingin. Vinarliga rita inn aftur.</string>
     <string name="e_g_ci_pipeline">t.d. CI-pipeline</string>

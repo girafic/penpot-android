@@ -211,6 +211,7 @@
     <string name="i_already_have_a_link">Ich habe bereits einen Link</string>
     <string name="i_clicked_the_link_log_in">Ich habe auf den Link geklickt – anmelden</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">Falls ein Konto für %1$s existiert, haben wir Ihnen Anweisungen per E-Mail gesendet. Der Link ist 15 Minuten gültig.</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">Wenn der Besitzer es zulässt, werden Sie in das Team eingeladen.</string>
     <string name="image">Bild</string>
     <string name="images">Bilder</string>
     <string name="import_penpot_file">.penpot-Datei importieren…</string>
@@ -380,6 +381,7 @@
     <string name="repeat_password">Passwort wiederholen</string>
     <string name="reply">Antwort…</string>
     <string name="request_change">Änderung anfordern</string>
+    <string name="request_access">Zugang anfordern</string>
     <string name="request_failed_x_x">Anfrage fehlgeschlagen (%1$d): %2$s</string>
     <string name="request_failed_with_status_x">Anfrage fehlgeschlagen mit Status %1$d.</string>
     <string name="resend_invitation">Einladung erneut senden</string>
@@ -493,6 +495,7 @@
     <string name="this_share_link_no_longer_works">Dieser Freigabe-Link funktioniert nicht mehr.</string>
     <string name="this_team_has_no_projects_yet">Dieses Team enthält noch keine Projekte.</string>
     <string name="thread_actions">Thread-Aktionen</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">Um Zugriff auf diese Datei zu erhalten, können Sie den Teambesitzer fragen.</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokens gewähren vollen API-Zugriff auf Ihr Konto. Löschen Sie alle, die Sie nicht mehr verwenden.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -542,7 +545,9 @@
     <string name="will_be_permanently_deleted_x">Wird %1$s endgültig gelöscht</string>
     <string name="write_a_comment">Kommentar schreiben…</string>
     <string name="you_can_invite_up_to_25_people_at_once">Sie können bis zu 25 Personen gleichzeitig einladen.</string>
+    <string name="you_don_t_have_access_to_this_file">Sie haben keinen Zugriff auf diese Datei.</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">Sie dürfen in diesem Team keine Schriftarten hochladen.</string>
+    <string name="you_have_already_requested_access_to_this_file">Sie haben bereits Zugang zu dieser Datei beantragt.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Sie sind Eigentümer eines oder mehrerer Teams mit weiteren Mitgliedern. Übertragen Sie die Eigentümerschaft oder entfernen Sie diese Mitglieder in Penpot und versuchen Sie es dann erneut.</string>
     <string name="you_will_lose_access_to_x">Sie verlieren den Zugriff auf „%1$s“.</string>
     <string name="your_email_is_now_x">Ihre E-Mail-Adresse lautet jetzt %1$s.</string>
@@ -550,6 +555,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">Ihr Passwort darf nicht mit Ihrer E-Mail-Adresse identisch sein.</string>
     <string name="your_password_has_been_updated">Ihr Passwort wurde aktualisiert.</string>
     <string name="your_profile_has_been_updated">Ihr Profil wurde aktualisiert.</string>
+    <string name="your_request_has_been_sent_correctly">Ihre Anfrage wurde korrekt abgeschickt!</string>
     <string name="your_session_has_expired_please_log_in_again">Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.</string>
     <string name="your_session_has_expired_please_sign_in_again">Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.</string>
     <string name="e_g_ci_pipeline">z. B. CI-Pipeline</string>

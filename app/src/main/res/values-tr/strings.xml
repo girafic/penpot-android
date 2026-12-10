@@ -211,6 +211,7 @@
     <string name="i_already_have_a_link">Zaten bir bağlantım var</string>
     <string name="i_clicked_the_link_log_in">Bağlantıya tıkladım — oturum aç</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">%1$s için bir hesap varsa talimatları e-postayla gönderdik. Bağlantı 15 dakika geçerlidir.</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">Sahibi izin verirse takıma davet edileceksiniz.</string>
     <string name="image">Görsel</string>
     <string name="images">Görseller</string>
     <string name="import_penpot_file">.penpot dosyasını içe aktar…</string>
@@ -380,6 +381,7 @@
     <string name="repeat_password">Parolayı tekrarla</string>
     <string name="reply">Yanıt…</string>
     <string name="request_change">Değişiklik iste</string>
+    <string name="request_access">Erişim iste</string>
     <string name="request_failed_x_x">İstek başarısız oldu (%1$d): %2$s</string>
     <string name="request_failed_with_status_x">İstek %1$d durum koduyla başarısız oldu.</string>
     <string name="resend_invitation">Daveti yeniden gönder</string>
@@ -493,6 +495,7 @@
     <string name="this_share_link_no_longer_works">Bu paylaşım bağlantısı artık çalışmıyor.</string>
     <string name="this_team_has_no_projects_yet">Bu takımda henüz proje yok.</string>
     <string name="thread_actions">Mesaj dizisi eylemleri</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">Bu dosyaya erişimi takım sahibinden isteyebilirsiniz.</string>
     <string name="tokens">Token\'lar</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokenler hesabınıza tam API erişimi sağlar. Artık kullanmadıklarınızı silin.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -542,7 +545,9 @@
     <string name="will_be_permanently_deleted_x">%1$s kalıcı olarak silinecek</string>
     <string name="write_a_comment">Yorum yazın…</string>
     <string name="you_can_invite_up_to_25_people_at_once">Tek seferde en fazla 25 kişi davet edebilirsiniz.</string>
+    <string name="you_don_t_have_access_to_this_file">Bu dosyaya erişiminiz yok.</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">Bu takıma yazı tipi yükleme izniniz yok.</string>
+    <string name="you_have_already_requested_access_to_this_file">Bu dosyaya zaten erişim talep ettiniz.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Başka üyeleri olan bir veya daha fazla takımın sahibisiniz. Penpot\'ta sahipliği aktarın veya bu üyeleri kaldırın, ardından tekrar deneyin.</string>
     <string name="you_will_lose_access_to_x">“%1$s” üzerindeki erişiminizi kaybedeceksiniz.</string>
     <string name="your_email_is_now_x">E-posta adresiniz artık %1$s.</string>
@@ -550,6 +555,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">Parolanız e-posta adresinizle aynı olamaz.</string>
     <string name="your_password_has_been_updated">Parolanız güncellendi.</string>
     <string name="your_profile_has_been_updated">Profiliniz güncellendi.</string>
+    <string name="your_request_has_been_sent_correctly">Talebiniz doğru bir şekilde gönderildi!</string>
     <string name="your_session_has_expired_please_log_in_again">Oturumunuzun süresi doldu. Lütfen tekrar oturum açın.</string>
     <string name="your_session_has_expired_please_sign_in_again">Oturumunuzun süresi doldu. Lütfen tekrar oturum açın.</string>
     <string name="e_g_ci_pipeline">ör. CI işlem hattı</string>

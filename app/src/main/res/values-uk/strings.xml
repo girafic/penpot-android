@@ -221,6 +221,7 @@
     <string name="i_already_have_a_link">У мене вже є посилання</string>
     <string name="i_clicked_the_link_log_in">Посилання відкрито — увійти</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">Якщо для %1$s існує обліковий запис, ми надіслали на цю адресу інструкції. Посилання дійсне 15 хвилин.</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">Якщо власник погодить, Ви будете запрошені до команди.</string>
     <string name="image">Зображення</string>
     <string name="images">Зображення</string>
     <string name="import_penpot_file">Імпортувати файл .penpot…</string>
@@ -390,6 +391,7 @@
     <string name="repeat_password">Повторіть пароль</string>
     <string name="reply">Відповідь…</string>
     <string name="request_change">Запросити зміну</string>
+    <string name="request_access">Запит на дозвіл</string>
     <string name="request_failed_x_x">Запит не виконано (%1$d): %2$s</string>
     <string name="request_failed_with_status_x">Запит не виконано, код стану %1$d.</string>
     <string name="resend_invitation">Повторно надіслати запрошення</string>
@@ -503,6 +505,7 @@
     <string name="this_share_link_no_longer_works">Це посилання для спільного використання більше не працює.</string>
     <string name="this_team_has_no_projects_yet">У цій команді ще немає проєктів.</string>
     <string name="thread_actions">Дії з гілкою</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">Щоб мати доступ до файлу, спершу запитайте власника команди.</string>
     <string name="tokens">Токени</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Токени надають повний доступ до API вашого облікового запису. Видаляйте ті, якими більше не користуєтеся.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -554,7 +557,9 @@
     <string name="will_be_permanently_deleted_x">Буде остаточно вилучено %1$s</string>
     <string name="write_a_comment">Напишіть коментар…</string>
     <string name="you_can_invite_up_to_25_people_at_once">Можна запросити до 25 осіб одночасно.</string>
+    <string name="you_don_t_have_access_to_this_file">Ви не маєте доступу до цього файлу.</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">Ви не маєте права вивантажувати шрифти в цю команду.</string>
+    <string name="you_have_already_requested_access_to_this_file">Ви вже запитували дозвіл на доступ до цього файлу.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Ви володієте однією або кількома командами з іншими учасниками. Передайте права власності або вилучіть цих учасників у Penpot, а потім спробуйте ще раз.</string>
     <string name="you_will_lose_access_to_x">Ви втратите доступ до команди «%1$s».</string>
     <string name="your_email_is_now_x">Тепер ваша електронна пошта: %1$s.</string>
@@ -562,6 +567,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">Пароль не може збігатися з вашою електронною поштою.</string>
     <string name="your_password_has_been_updated">Ваш пароль оновлено.</string>
     <string name="your_profile_has_been_updated">Ваш профіль оновлено.</string>
+    <string name="your_request_has_been_sent_correctly">Ваш запит надіслано успішно!</string>
     <string name="your_session_has_expired_please_log_in_again">Термін дії сесії минув. Увійдіть знову.</string>
     <string name="your_session_has_expired_please_sign_in_again">Термін дії сесії минув. Увійдіть знову.</string>
     <string name="e_g_ci_pipeline">напр., CI-конвеєр</string>

@@ -9,6 +9,8 @@ import io.github.girafic.viewerforpenpot.model.PenpotDate
 import io.github.girafic.viewerforpenpot.model.Project
 import io.github.girafic.viewerforpenpot.model.Team
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.builtins.serializer
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
@@ -25,6 +27,25 @@ suspend fun PenpotClient.fontVariants(teamID: String): List<FontVariant> =
 /** The team's shared libraries (`get-team-shared-files`). */
 suspend fun PenpotClient.sharedLibraries(teamID: String): List<FileListItem> =
     query("get-team-shared-files", mapOf("team-id" to teamID), ListSerializer(FileListItem.serializer()))
+
+/**
+ * Whether a file exists and isn't deleted, whoever may read it (`get-file-info`, no session
+ * needed, Penpot ≥ 2.2): what tells a file one has no access to from one that is gone, as
+ * Penpot's own "no permission" page asks.
+ */
+suspend fun PenpotClient.fileExists(id: String): Boolean {
+    val info = queryJson("get-file-info", mapOf("id" to id)) as? JsonObject ?: return false
+    return info["deletedAt"].let { it == null || it is JsonNull }
+}
+
+/**
+ * Asks the owner of the file's team to invite the profile (`create-team-access-request`,
+ * Penpot ≥ 2.2), as the view mode does (`is-viewer`). A second request within a day is a 400
+ * `request-already-sent`.
+ */
+suspend fun PenpotClient.requestAccess(fileID: String) {
+    mutationJson("create-team-access-request", mapOf("file-id" to fileID, "is-viewer" to true))
+}
 
 /** Whether a file links a shared library (`has-file-libraries`; a POST: no `get-` name). */
 suspend fun PenpotClient.hasFileLibraries(fileID: String): Boolean =

@@ -206,6 +206,7 @@
     <string name="i_already_have_a_link">이미 링크가 있습니다</string>
     <string name="i_clicked_the_link_log_in">링크를 클릭했습니다 — 로그인</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">%1$s에 대한 계정이 있다면 안내 이메일을 보냈습니다. 링크는 15분 동안 유효합니다.</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">소유자가 승인하면 팀에 초대됩니다.</string>
     <string name="image">이미지</string>
     <string name="images">이미지</string>
     <string name="import_penpot_file">.penpot 파일 가져오기…</string>
@@ -375,6 +376,7 @@
     <string name="repeat_password">비밀번호 다시 입력</string>
     <string name="reply">답글…</string>
     <string name="request_change">변경 요청</string>
+    <string name="request_access">접근 권한 요청</string>
     <string name="request_failed_x_x">요청 실패 (%1$d): %2$s</string>
     <string name="request_failed_with_status_x">요청이 실패했습니다(상태 %1$d).</string>
     <string name="resend_invitation">초대 재전송</string>
@@ -488,6 +490,7 @@
     <string name="this_share_link_no_longer_works">이 공유 링크는 더 이상 작동하지 않습니다.</string>
     <string name="this_team_has_no_projects_yet">이 팀에는 아직 프로젝트가 없습니다.</string>
     <string name="thread_actions">스레드 동작</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">이 파일에 접근하려면 팀 소유자에게 문의하세요.</string>
     <string name="tokens">토큰</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">토큰은 계정에 대한 전체 API 액세스 권한을 부여합니다. 더 이상 사용하지 않는 토큰은 삭제하세요.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -536,7 +539,9 @@
     <string name="will_be_permanently_deleted_x">%1$s 영구 삭제 예정</string>
     <string name="write_a_comment">댓글 작성…</string>
     <string name="you_can_invite_up_to_25_people_at_once">한 번에 최대 25명까지 초대할 수 있습니다.</string>
+    <string name="you_don_t_have_access_to_this_file">이 파일에 대한 접근 권한이 없습니다.</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">이 팀에 글꼴을 업로드할 권한이 없습니다.</string>
+    <string name="you_have_already_requested_access_to_this_file">이미 이 파일에 대한 접근 권한을 요청하셨습니다.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">다른 구성원이 있는 팀을 하나 이상 소유하고 있습니다. Penpot에서 소유권을 이전하거나 해당 구성원을 제거한 후 다시 시도하세요.</string>
     <string name="you_will_lose_access_to_x">“%1$s”에 대한 액세스 권한을 잃게 됩니다.</string>
     <string name="your_email_is_now_x">이메일이 %1$s(으)로 변경되었습니다.</string>
@@ -544,6 +549,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">비밀번호는 이메일과 같을 수 없습니다.</string>
     <string name="your_password_has_been_updated">비밀번호가 업데이트되었습니다.</string>
     <string name="your_profile_has_been_updated">프로필이 업데이트되었습니다.</string>
+    <string name="your_request_has_been_sent_correctly">요청이 성공적으로 전송되었습니다!</string>
     <string name="your_session_has_expired_please_log_in_again">세션이 만료되었습니다. 다시 로그인하세요.</string>
     <string name="your_session_has_expired_please_sign_in_again">세션이 만료되었습니다. 다시 로그인하세요.</string>
     <string name="e_g_ci_pipeline">예: CI 파이프라인</string>

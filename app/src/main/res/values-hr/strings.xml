@@ -216,6 +216,7 @@
     <string name="i_already_have_a_link">Već imam poveznicu</string>
     <string name="i_clicked_the_link_log_in">Poveznica je otvorena — prijavi se</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">Ako postoji račun za %1$s, poslali smo upute e-mailom. Poveznica vrijedi 15 minuta.</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">Ako vlasnik to dopusti, bit ćete pozvani u tim.</string>
     <string name="image">Slika</string>
     <string name="images">Slike</string>
     <string name="import_penpot_file">Uvezi datoteku .penpot…</string>
@@ -385,6 +386,7 @@
     <string name="repeat_password">Ponovi lozinku</string>
     <string name="reply">Odgovor…</string>
     <string name="request_change">Zatraži promjenu</string>
+    <string name="request_access">Zatražite pristup</string>
     <string name="request_failed_x_x">Zahtjev nije uspio (%1$d): %2$s</string>
     <string name="request_failed_with_status_x">Zahtjev nije uspio, status %1$d.</string>
     <string name="resend_invitation">Ponovno pošalji pozivnicu</string>
@@ -498,6 +500,7 @@
     <string name="this_share_link_no_longer_works">Ova poveznica za dijeljenje više ne radi.</string>
     <string name="this_team_has_no_projects_yet">Ovaj tim još nema projekata.</string>
     <string name="thread_actions">Radnje threada</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">Za pristup ovoj datoteci možete pitati vlasnika tima.</string>
     <string name="tokens">Tokeni</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokeni daju potpun API pristup tvom računu. Izbriši one koje više ne koristiš.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -548,7 +551,9 @@
     <string name="will_be_permanently_deleted_x">Bit će trajno izbrisana %1$s</string>
     <string name="write_a_comment">Napiši komentar…</string>
     <string name="you_can_invite_up_to_25_people_at_once">Odjednom možeš pozvati do 25 osoba.</string>
+    <string name="you_don_t_have_access_to_this_file">Nemate pristup ovoj datoteci.</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">Nemaš dopuštenje za prijenos fontova u ovaj tim.</string>
+    <string name="you_have_already_requested_access_to_this_file">Već ste zatražili pristup ovoj datoteci.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Vlasnik si jednog ili više timova s drugim članovima. Prenesi vlasništvo ili ukloni te članove u aplikaciji Penpot, a zatim pokušaj ponovo.</string>
     <string name="you_will_lose_access_to_x">Izgubit ćeš pristup „%1$s“.</string>
     <string name="your_email_is_now_x">Tvoj e-mail sada je %1$s.</string>
@@ -556,6 +561,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">Lozinka ne smije biti ista kao tvoj e-mail.</string>
     <string name="your_password_has_been_updated">Tvoja lozinka je ažurirana.</string>
     <string name="your_profile_has_been_updated">Tvoj profil je ažuriran.</string>
+    <string name="your_request_has_been_sent_correctly">Vaš zahtjev je ispravno poslan!</string>
     <string name="your_session_has_expired_please_log_in_again">Sesija je istekla. Prijavi se ponovo.</string>
     <string name="your_session_has_expired_please_sign_in_again">Sesija je istekla. Prijavi se ponovo.</string>
     <string name="e_g_ci_pipeline">npr. CI pipeline</string>

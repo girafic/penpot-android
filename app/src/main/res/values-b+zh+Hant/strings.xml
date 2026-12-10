@@ -206,6 +206,7 @@
     <string name="i_already_have_a_link">我已有連結</string>
     <string name="i_clicked_the_link_log_in">我已點擊連結——登入</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">若 %1$s 的帳號存在，我們已透過電子郵件寄出操作說明。連結在 15 分鐘內有效。</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">擁有者核准後，您將收到加入團隊的邀請。</string>
     <string name="image">影像</string>
     <string name="images">圖片</string>
     <string name="import_penpot_file">匯入 .penpot 檔案…</string>
@@ -375,6 +376,7 @@
     <string name="repeat_password">再次輸入密碼</string>
     <string name="reply">回覆…</string>
     <string name="request_change">要求變更</string>
+    <string name="request_access">申請存取權限</string>
     <string name="request_failed_x_x">要求失敗（%1$d）：%2$s</string>
     <string name="request_failed_with_status_x">要求失敗，狀態碼 %1$d。</string>
     <string name="resend_invitation">重新傳送邀請</string>
@@ -488,6 +490,7 @@
     <string name="this_share_link_no_longer_works">此分享連結已失效。</string>
     <string name="this_team_has_no_projects_yet">此團隊尚無專案。</string>
     <string name="thread_actions">討論串操作</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">如需存取此檔案，請向團隊擁有者申請權限。</string>
     <string name="tokens">權杖</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">權杖可完整存取你帳號的 API。請刪除不再使用的權杖。</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -536,7 +539,9 @@
     <string name="will_be_permanently_deleted_x">將於%1$s永久刪除</string>
     <string name="write_a_comment">撰寫留言…</string>
     <string name="you_can_invite_up_to_25_people_at_once">你一次最多可邀請 25 人。</string>
+    <string name="you_don_t_have_access_to_this_file">您沒有此檔案的存取權限。</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">你沒有權限上傳字型至此團隊。</string>
+    <string name="you_have_already_requested_access_to_this_file">您已申請此檔案的存取權限。</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">你擁有一個或多個包含其他成員的團隊。請在 Penpot 中轉移所有權或移除這些成員，然後再試一次。</string>
     <string name="you_will_lose_access_to_x">你將無法再存取「%1$s」。</string>
     <string name="your_email_is_now_x">你的電子郵件地址現在是 %1$s。</string>
@@ -544,6 +549,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">密碼不能與電子郵件地址相同。</string>
     <string name="your_password_has_been_updated">你的密碼已更新。</string>
     <string name="your_profile_has_been_updated">你的個人檔案已更新。</string>
+    <string name="your_request_has_been_sent_correctly">您的申請已成功送出！</string>
     <string name="your_session_has_expired_please_log_in_again">你的工作階段已過期。請重新登入。</string>
     <string name="your_session_has_expired_please_sign_in_again">你的工作階段已過期。請重新登入。</string>
     <string name="e_g_ci_pipeline">例如：CI 管線</string>

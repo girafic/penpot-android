@@ -221,6 +221,7 @@
     <string name="i_already_have_a_link">Už mám odkaz</string>
     <string name="i_clicked_the_link_log_in">Odkaz otevřen — přihlásit se</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">Pokud pro %1$s existuje účet, poslali jsme e-mailem pokyny. Odkaz platí 15 minut.</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">Pokud to vlastník dovolí, budete pozváni do týmu.</string>
     <string name="image">Obrázek</string>
     <string name="images">Obrázky</string>
     <string name="import_penpot_file">Importovat soubor .penpot…</string>
@@ -390,6 +391,7 @@
     <string name="repeat_password">Zopakujte heslo</string>
     <string name="reply">Odpověď…</string>
     <string name="request_change">Požádat o změnu</string>
+    <string name="request_access">Požádat o přístup</string>
     <string name="request_failed_x_x">Požadavek selhal (%1$d): %2$s</string>
     <string name="request_failed_with_status_x">Požadavek selhal se stavem %1$d.</string>
     <string name="resend_invitation">Znovu poslat pozvánku</string>
@@ -503,6 +505,7 @@
     <string name="this_share_link_no_longer_works">Tento odkaz ke sdílení už nefunguje.</string>
     <string name="this_team_has_no_projects_yet">Tento tým zatím nemá žádné projekty.</string>
     <string name="thread_actions">Akce vlákna</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">Chcete-li získat přístup k tomuto souboru, můžete požádat vlastníka týmu.</string>
     <string name="tokens">Tokeny</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokeny poskytují plný přístup k API vašeho účtu. Smažte ty, které už nepoužíváte.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -554,7 +557,9 @@
     <string name="will_be_permanently_deleted_x">Bude trvale smazán %1$s</string>
     <string name="write_a_comment">Napište komentář…</string>
     <string name="you_can_invite_up_to_25_people_at_once">Najednou můžete pozvat až 25 lidí.</string>
+    <string name="you_don_t_have_access_to_this_file">K tomuto souboru nemáte přístup.</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">Nemáte oprávnění nahrávat písma do tohoto týmu.</string>
+    <string name="you_have_already_requested_access_to_this_file">O přístup k tomuto souboru jste již požádali.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Vlastníte jeden nebo více týmů s dalšími členy. Převeďte vlastnictví nebo tyto členy odeberte v aplikaci Penpot a zkuste to znovu.</string>
     <string name="you_will_lose_access_to_x">Ztratíte přístup k „%1$s“.</string>
     <string name="your_email_is_now_x">Váš e-mail je nyní %1$s.</string>
@@ -562,6 +567,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">Heslo nesmí být stejné jako váš e-mail.</string>
     <string name="your_password_has_been_updated">Vaše heslo bylo aktualizováno.</string>
     <string name="your_profile_has_been_updated">Váš profil byl aktualizován.</string>
+    <string name="your_request_has_been_sent_correctly">Vaše žádost byla správně odeslána!</string>
     <string name="your_session_has_expired_please_log_in_again">Vaše relace vypršela. Přihlaste se prosím znovu.</string>
     <string name="your_session_has_expired_please_sign_in_again">Vaše relace vypršela. Přihlaste se prosím znovu.</string>
     <string name="e_g_ci_pipeline">např. CI pipeline</string>

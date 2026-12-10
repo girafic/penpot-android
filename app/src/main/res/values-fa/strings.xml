@@ -211,6 +211,7 @@
     <string name="i_already_have_a_link">از قبل لینک دارم</string>
     <string name="i_clicked_the_link_log_in">روی لینک کلیک کردم — ورود</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">اگر حسابی برای %1$s وجود داشته باشد، دستورالعمل‌ها را ایمیل کرده‌ایم. لینک تا 15 دقیقه معتبر است.</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">اگر مالک اجازه دهد، به تیم دعوت خواهید شد.</string>
     <string name="image">تصویر</string>
     <string name="images">تصاویر</string>
     <string name="import_penpot_file">درون‌ریزی فایل .penpot…</string>
@@ -380,6 +381,7 @@
     <string name="repeat_password">تکرار رمزعبور</string>
     <string name="reply">پاسخ…</string>
     <string name="request_change">درخواست تغییر</string>
+    <string name="request_access">درخواست دسترسی</string>
     <string name="request_failed_x_x">درخواست ناموفق بود (%1$d): %2$s</string>
     <string name="request_failed_with_status_x">درخواست با وضعیت %1$d ناموفق بود.</string>
     <string name="resend_invitation">فرستادن مجدد دعوتنامه</string>
@@ -493,6 +495,7 @@
     <string name="this_share_link_no_longer_works">این لینک اشتراک‌گذاری دیگر کار نمی‌کند.</string>
     <string name="this_team_has_no_projects_yet">این تیم هنوز پروژه‌ای ندارد.</string>
     <string name="thread_actions">اقدامات موضوع</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">برای دسترسی به این فایل، می‌توانید از مالک تیم درخواست کنید.</string>
     <string name="tokens">توکن‌ها</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">توکن‌ها دسترسی کامل API به حساب شما می‌دهند. هر توکنی را که دیگر استفاده نمی‌کنید حذف کنید.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -542,7 +545,9 @@
     <string name="will_be_permanently_deleted_x">%1$s برای همیشه حذف می‌شود</string>
     <string name="write_a_comment">نظری بنویسید…</string>
     <string name="you_can_invite_up_to_25_people_at_once">می‌توانید هم‌زمان تا 25 نفر را دعوت کنید.</string>
+    <string name="you_don_t_have_access_to_this_file">به این فایل دسترسی ندارید.</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">اجازهٔ بارگذاری فونت در این تیم را ندارید.</string>
+    <string name="you_have_already_requested_access_to_this_file">قبلاً برای دسترسی به این فایل درخواست داده‌اید.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">شما مالک یک یا چند تیم با اعضای دیگر هستید. در Penpot مالکیت را منتقل کنید یا آن اعضا را حذف کنید و سپس دوباره تلاش کنید.</string>
     <string name="you_will_lose_access_to_x">دسترسی شما به «%1$s» از بین می‌رود.</string>
     <string name="your_email_is_now_x">ایمیل شما اکنون %1$s است.</string>
@@ -550,6 +555,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">رمزعبور شما نمی‌تواند با ایمیلتان یکسان باشد.</string>
     <string name="your_password_has_been_updated">رمزعبور شما به‌روزرسانی شد.</string>
     <string name="your_profile_has_been_updated">پروفایل شما به‌روزرسانی شد.</string>
+    <string name="your_request_has_been_sent_correctly">درخواست شما با موفقیت ارسال شد!</string>
     <string name="your_session_has_expired_please_log_in_again">نشست شما منقضی شده است. لطفاً دوباره وارد شوید.</string>
     <string name="your_session_has_expired_please_sign_in_again">نشست شما منقضی شده است. لطفاً دوباره وارد شوید.</string>
     <string name="e_g_ci_pipeline">مثلاً پایپ‌لاین CI</string>

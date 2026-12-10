@@ -206,6 +206,7 @@
     <string name="i_already_have_a_link">すでにリンクがあります</string>
     <string name="i_clicked_the_link_log_in">リンクをクリックしました — ログイン</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">%1$sのアカウントが存在する場合は、手順をメールでお送りしました。リンクの有効期限は15分です。</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">オーナーが許可すると、チームに招待されます。</string>
     <string name="image">画像</string>
     <string name="images">画像</string>
     <string name="import_penpot_file">.penpotファイルをインポート…</string>
@@ -375,6 +376,7 @@
     <string name="repeat_password">パスワード（確認）</string>
     <string name="reply">返信…</string>
     <string name="request_change">変更をリクエスト</string>
+    <string name="request_access">アクセスをリクエスト</string>
     <string name="request_failed_x_x">リクエストに失敗しました（%1$d）：%2$s</string>
     <string name="request_failed_with_status_x">リクエストに失敗しました（ステータス%1$d）。</string>
     <string name="resend_invitation">招待を再送信</string>
@@ -488,6 +490,7 @@
     <string name="this_share_link_no_longer_works">この共有リンクは使用できなくなりました。</string>
     <string name="this_team_has_no_projects_yet">このチームにはまだプロジェクトがありません。</string>
     <string name="thread_actions">スレッドの操作</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">このファイルにアクセスするには、チームのオーナーに依頼してください。</string>
     <string name="tokens">トークン</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">トークンはアカウントへの完全なAPIアクセス権を付与します。使用しなくなったトークンは削除してください。</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -536,7 +539,9 @@
     <string name="will_be_permanently_deleted_x">%1$sに完全に削除されます</string>
     <string name="write_a_comment">コメントを入力…</string>
     <string name="you_can_invite_up_to_25_people_at_once">一度に最大25人まで招待できます。</string>
+    <string name="you_don_t_have_access_to_this_file">このファイルへのアクセス権がありません。</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">このチームにフォントをアップロードする権限がありません。</string>
+    <string name="you_have_already_requested_access_to_this_file">このファイルへのアクセスはすでにリクエスト済みです。</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">他のメンバーがいるチームを1つ以上所有しています。Penpotでオーナー権限を譲渡するか、それらのメンバーを削除してから、もう一度お試しください。</string>
     <string name="you_will_lose_access_to_x">「%1$s」にアクセスできなくなります。</string>
     <string name="your_email_is_now_x">メールアドレスが%1$sに変更されました。</string>
@@ -544,6 +549,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">パスワードをメールアドレスと同じにすることはできません。</string>
     <string name="your_password_has_been_updated">パスワードを更新しました。</string>
     <string name="your_profile_has_been_updated">プロフィールを更新しました。</string>
+    <string name="your_request_has_been_sent_correctly">リクエストを送信しました！</string>
     <string name="your_session_has_expired_please_log_in_again">セッションの有効期限が切れました。もう一度ログインしてください。</string>
     <string name="your_session_has_expired_please_sign_in_again">セッションの有効期限が切れました。もう一度ログインしてください。</string>
     <string name="e_g_ci_pipeline">例：CIパイプライン</string>

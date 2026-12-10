@@ -167,7 +167,9 @@ fun FileViewerScreen(
         // While selecting, the way back ends the selection.
         onBack = if (selecting != null) ({ selection = null }) else onBack,
         actions = {
-            if (selecting == null) {
+            if (model.noAccess && !model.hasContent) {
+                // A file one can't read has no actions.
+            } else if (selecting == null) {
                 PenpotIconButton(AppIcon.Info, stringResource(R.string.file_info), { showsInfo = true })
                 PenpotIconButton(AppIcon.History, stringResource(R.string.version_history), { showsVersions = true })
                 PenpotIconButton(AppIcon.Share, stringResource(R.string.share_links), { showsShareLinks = true })
@@ -191,6 +193,7 @@ fun FileViewerScreen(
         val error = model.error
         when {
             model.loading && model.pages.isEmpty() -> LoadingView(Modifier.padding(padding), stringResource(R.string.loading_file))
+            model.noAccess && !model.hasContent -> RequestAccessView(model, Modifier.padding(padding))
             error != null && !model.hasContent -> ErrorStateView(errorMessage(error), Modifier.padding(padding)) { model.reload() }
             // The canvas stays reachable, so an empty file (or one whose pages the app can't
             // read) isn't a dead end.
@@ -559,5 +562,33 @@ private fun OfflineNotice(model: FileViewerModel) {
             },
             style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText,
         )
+    }
+}
+
+/**
+ * Penpot's "no permission" page for a file (`request-access*` in `ui/static.cljs`): a link led
+ * to a file of a team one isn't in. "Request access" mails the team's owner, who can invite one
+ * in; asked once already (a day), it says so, as Penpot does.
+ */
+@Composable
+private fun RequestAccessView(model: FileViewerModel, modifier: Modifier) {
+    val ifApproves = stringResource(R.string.if_the_owner_allows_it_you_re_going_to_be_invited_to_the)
+    when (model.accessRequest) {
+        FileViewerModel.AccessRequest.Sent ->
+            EmptyStateView(stringResource(R.string.your_request_has_been_sent_correctly), AppIcon.Tick, modifier, description = ifApproves)
+        FileViewerModel.AccessRequest.AlreadyRequested ->
+            EmptyStateView(stringResource(R.string.you_have_already_requested_access_to_this_file), AppIcon.Tick, modifier, description = ifApproves)
+        else -> {
+            val failure = model.accessRequestError?.let { errorMessage(it) }
+            EmptyStateView(
+                stringResource(R.string.you_don_t_have_access_to_this_file), AppIcon.Lock, modifier,
+                description = listOfNotNull(stringResource(R.string.to_access_this_file_you_can_ask_the_team_owner), ifApproves, failure)
+                    .joinToString("\n\n"),
+                actions = {
+                    PenpotButton(stringResource(R.string.request_access), { model.requestAccess() }, size = ButtonSize.Compact,
+                        enabled = model.accessRequest != FileViewerModel.AccessRequest.Sending)
+                },
+            )
+        }
     }
 }

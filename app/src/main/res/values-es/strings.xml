@@ -216,6 +216,7 @@
     <string name="i_already_have_a_link">Ya tengo un enlace</string>
     <string name="i_clicked_the_link_log_in">Hice clic en el enlace: iniciar sesión</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">Si existe una cuenta para %1$s, hemos enviado instrucciones por correo. El enlace es válido durante 15 minutos.</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">Si el propietario lo aprueba, te invitará al equipo.</string>
     <string name="image">Imagen</string>
     <string name="images">Imágenes</string>
     <string name="import_penpot_file">Importar archivo .penpot…</string>
@@ -385,6 +386,7 @@
     <string name="repeat_password">Repite la contraseña</string>
     <string name="reply">Responder…</string>
     <string name="request_change">Solicitar cambio</string>
+    <string name="request_access">Solicitar acceso</string>
     <string name="request_failed_x_x">La solicitud falló (%1$d): %2$s</string>
     <string name="request_failed_with_status_x">La solicitud falló con el estado %1$d.</string>
     <string name="resend_invitation">Reenviar invitación</string>
@@ -498,6 +500,7 @@
     <string name="this_share_link_no_longer_works">Este enlace para compartir ya no funciona.</string>
     <string name="this_team_has_no_projects_yet">Este equipo aún no tiene proyectos.</string>
     <string name="thread_actions">Acciones del hilo</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">Para acceder a este archivo, puedes pedir permiso al propietario del equipo.</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Los tokens otorgan acceso total a la API de tu cuenta. Elimina los que ya no uses.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -548,7 +551,9 @@
     <string name="will_be_permanently_deleted_x">Se eliminará permanentemente %1$s</string>
     <string name="write_a_comment">Escribe un comentario…</string>
     <string name="you_can_invite_up_to_25_people_at_once">Puedes invitar hasta 25 personas a la vez.</string>
+    <string name="you_don_t_have_access_to_this_file">No tienes permiso para acceder a este archivo.</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">No tienes permiso para subir fuentes a este equipo.</string>
+    <string name="you_have_already_requested_access_to_this_file">Ya has solicitado acceso a este archivo.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Tienes la propiedad de uno o más equipos con otras personas integrantes. Transfiere la propiedad o quita a esas personas en Penpot y vuelve a intentarlo.</string>
     <string name="you_will_lose_access_to_x">Perderás el acceso a «%1$s».</string>
     <string name="your_email_is_now_x">Tu correo ahora es %1$s.</string>
@@ -556,6 +561,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">Tu contraseña no puede ser igual que tu correo.</string>
     <string name="your_password_has_been_updated">Tu contraseña se ha actualizado.</string>
     <string name="your_profile_has_been_updated">Tu perfil se ha actualizado.</string>
+    <string name="your_request_has_been_sent_correctly">¡Tu solicitud se ha enviado correctamente!</string>
     <string name="your_session_has_expired_please_log_in_again">Tu sesión ha expirado. Inicia sesión de nuevo.</string>
     <string name="your_session_has_expired_please_sign_in_again">Tu sesión ha expirado. Inicia sesión de nuevo.</string>
     <string name="e_g_ci_pipeline">p. ej., pipeline de CI</string>

@@ -211,6 +211,7 @@
     <string name="i_already_have_a_link">Ja tinc un enllaç</string>
     <string name="i_clicked_the_link_log_in">He fet clic a l’enllaç — inicia la sessió</string>
     <string name="if_an_account_exists_for_x_we_ve_emailed_instructions_the">Si existeix un compte per a %1$s, us hem enviat instruccions per correu. L’enllaç és vàlid durant 15 minuts.</string>
+    <string name="if_the_owner_allows_it_you_re_going_to_be_invited_to_the">Si el propietari ho permet, us convidaran a l\'equip.</string>
     <string name="image">Imatge</string>
     <string name="images">Imatges</string>
     <string name="import_penpot_file">Importa un fitxer .penpot…</string>
@@ -380,6 +381,7 @@
     <string name="repeat_password">Repetiu la contrasenya</string>
     <string name="reply">Respon…</string>
     <string name="request_change">Sol·licita el canvi</string>
+    <string name="request_access">Sol·liciteu l\'accés</string>
     <string name="request_failed_x_x">La sol·licitud ha fallat (%1$d): %2$s</string>
     <string name="request_failed_with_status_x">La sol·licitud ha fallat amb l’estat %1$d.</string>
     <string name="resend_invitation">Reenvia invitació</string>
@@ -493,6 +495,7 @@
     <string name="this_share_link_no_longer_works">Aquest enllaç per compartir ja no funciona.</string>
     <string name="this_team_has_no_projects_yet">Aquest equip encara no té projectes.</string>
     <string name="thread_actions">Accions del fil</string>
+    <string name="to_access_this_file_you_can_ask_the_team_owner">Per a accedir a aquest fitxer, podeu demanar-ho al propietari de l\'equip.</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Els tokens donen accés complet a l’API del vostre compte. Elimineu els que ja no utilitzeu.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -542,7 +545,9 @@
     <string name="will_be_permanently_deleted_x">S’eliminarà definitivament %1$s</string>
     <string name="write_a_comment">Escriviu un comentari…</string>
     <string name="you_can_invite_up_to_25_people_at_once">Podeu convidar fins a 25 persones alhora.</string>
+    <string name="you_don_t_have_access_to_this_file">No teniu accés a aquest fitxer.</string>
     <string name="you_don_t_have_permission_to_upload_fonts_to_this_team">No teniu permís per pujar tipografies a aquest equip.</string>
+    <string name="you_have_already_requested_access_to_this_file">Ja heu sol·licitat accés a aquest fitxer.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Sou propietari d’un o més equips amb altres membres. Ascendiu un altre membre a propietari o elimineu aquests membres al Penpot i torneu-ho a provar.</string>
     <string name="you_will_lose_access_to_x">Perdreu l’accés a «%1$s».</string>
     <string name="your_email_is_now_x">Ara el vostre correu és %1$s.</string>
@@ -550,6 +555,7 @@
     <string name="your_password_can_t_be_the_same_as_your_email">La contrasenya no pot ser igual que el vostre correu.</string>
     <string name="your_password_has_been_updated">S’ha actualitzat la contrasenya.</string>
     <string name="your_profile_has_been_updated">S’ha actualitzat el perfil.</string>
+    <string name="your_request_has_been_sent_correctly">La vostra sol·licitud s\'ha enviat correctament!</string>
     <string name="your_session_has_expired_please_log_in_again">La sessió ha caducat. Torneu a iniciar la sessió.</string>
     <string name="your_session_has_expired_please_sign_in_again">La sessió ha caducat. Torneu a iniciar la sessió.</string>
     <string name="e_g_ci_pipeline">p. ex. pipeline de CI</string>
