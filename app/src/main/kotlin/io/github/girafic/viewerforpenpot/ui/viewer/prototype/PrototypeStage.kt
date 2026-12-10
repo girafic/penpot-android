@@ -369,11 +369,14 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
         show(boardID, PrototypeTransition.instant, preserveScroll = false, remember = false)
     }
 
-    /** Plays [flow] from its start, as Penpot's flow menu does, and names it on the menu. */
+    /**
+     * Plays [flow] from its start, as Penpot's flow menu does, and names it on the menu. A start
+     * hidden in the view mode gives way to its first board, as there.
+     */
     fun start(flow: PrototypeFlow) {
         val model = model ?: return
         val context = context ?: return
-        val start = flow.startingFrame?.takeIf { model.board(it) != null } ?: return
+        val start = model.viewerBoard(flow.startingFrame) ?: return
         play(model, context, start)
         currentFlowID = flow.id
     }
@@ -389,7 +392,7 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
         this.context = context
         val id = current?.board?.id ?: return
         if (busy) return
-        if (model.board(id) != null) {
+        if (id in model.viewerBoards) {
             show(id, PrototypeTransition.instant, preserveScroll = true, remember = false)
         } else {
             model.startBoard(null)?.let { show(it, PrototypeTransition.instant, preserveScroll = false, remember = false) }
@@ -486,8 +489,18 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
         val model = model ?: return
         for (interaction in hit.interactions) {
             when (val action = PrototypeAction.of(interaction)) {
-                is PrototypeAction.Navigate ->
-                    show(action.to, PrototypeTransition.of(action.animation), action.preserveScroll, remember = true)
+                is PrototypeAction.Navigate -> {
+                    // A board hidden in the view mode is never shown: Penpot goes to its first
+                    // board instead, and only closes the overlays when that is the one on screen.
+                    val target = model.viewerBoard(action.to) ?: continue
+                    when {
+                        target == action.to ->
+                            show(target, PrototypeTransition.of(action.animation), action.preserveScroll, remember = true)
+                        target == viewport.board.id ->
+                            show(target, PrototypeTransition.instant, preserveScroll = true, remember = false)
+                        else -> show(target, PrototypeTransition.instant, preserveScroll = false, remember = true)
+                    }
+                }
                 PrototypeAction.Back -> {
                     // Penpot goes back in the browser's history, without an animation.
                     if (busy) continue

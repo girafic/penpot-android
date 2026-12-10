@@ -262,20 +262,25 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                 )
                 val hint = rememberStageHint(isFullScreen, stringResource(R.string.touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full))
                     ?: pointerHint
-                PrototypeStageView(
-                    stage,
-                    showsNavigation = settings.prototypeNavigation,
-                    isFullScreen = isFullScreen,
-                    pins = pins,
-                    hint = hint,
-                    onSelectThread = { selectedThread = it },
-                    onMoveThread = comments::move,
-                    onShowBoards = { showsBoards = !showsBoards },
-                    onExitFullScreen = { isFullScreen = false },
-                )
+                // Nothing to play where the view mode shows no board, as in Penpot (while the page
+                // loads, the last one stays).
+                if (prototype == null || startBoard != null) {
+                    PrototypeStageView(
+                        stage,
+                        showsNavigation = settings.prototypeNavigation,
+                        isFullScreen = isFullScreen,
+                        pins = pins,
+                        hint = hint,
+                        onSelectThread = { selectedThread = it },
+                        onMoveThread = comments::move,
+                        onShowBoards = { showsBoards = !showsBoards },
+                        onExitFullScreen = { isFullScreen = false },
+                    )
+                }
                 when {
                     loadFailed -> ErrorStateView(stringResource(R.string.couldn_t_load_the_presentation)) { attempt += 1 }
-                    // Only for a page with nothing to play at all, never over a board.
+                    // Penpot's "No boards found on the page.": every board of the page is hidden in the
+                    // view mode (or there is none), whatever was played from.
                     prototype != null && startBoard == null -> EmptyStateView(stringResource(R.string.no_boards_on_this_page), AppIcon.Board)
                     prototype != null && stage.renderFailed && stage.current == null && !stage.isLoading ->
                         ErrorStateView(stringResource(R.string.couldn_t_load_the_presentation)) {

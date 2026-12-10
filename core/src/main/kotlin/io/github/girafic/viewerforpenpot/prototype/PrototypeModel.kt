@@ -55,14 +55,21 @@ class PrototypeModel(val pageID: String, val page: PenpotPage) {
     }
 
     /**
-     * Where playing starts: [preferred] when it is a board of this page, else the first
-     * flow's start, else the viewer's first board.
+     * Where playing starts, as Penpot's view mode picks it: [preferred] (the board played from)
+     * when the view mode shows it, else its first board; without one, the first flow's start
+     * (`go-to-frame-auto`). Null when the view mode shows no board at all: Penpot then shows
+     * "No boards found on the page.", whatever was asked for.
      */
-    fun startBoard(preferred: String?): String? {
-        if (preferred != null && board(preferred) != null) return preferred
-        flows.mapNotNull { it.startingFrame }.firstOrNull { board(it) != null }?.let { return it }
-        return viewerBoards.firstOrNull()
-    }
+    fun startBoard(preferred: String?): String? =
+        if (preferred != null) viewerBoard(preferred) else viewerBoard(flows.firstOrNull()?.startingFrame)
+
+    /**
+     * The board going to [id] shows, as Penpot's viewer does (`go-to-frame`): [id] when the
+     * view mode shows it, else its first board, also for a link to a board hidden in the view
+     * mode. Overlays are the exception: they open hidden boards too.
+     */
+    fun viewerBoard(id: String?): String? =
+        if (id != null && id in viewerBoards) id else viewerBoards.firstOrNull()
 
     // Taps
 

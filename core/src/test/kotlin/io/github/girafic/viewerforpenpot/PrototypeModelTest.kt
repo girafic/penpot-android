@@ -15,6 +15,7 @@ import io.github.girafic.viewerforpenpot.svg.Size
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -131,14 +132,17 @@ class PrototypeModelTest {
         assertEquals(listOf("Checkout", "Onboarding"), model.flows.map { it.name })
         assertEquals("next", model.startBoard("next"))
         assertEquals("home", model.startBoard(null), "the first flow by name")
-        assertEquals("home", model.startBoard("button"), "not a board")
+        assertEquals("next", model.startBoard("button"), "not a board: the viewer's first")
         assertEquals(400.0, model.board("next")?.selrect?.width)
         assertNull(model.board("button"))
     }
 
-    /** Every board hidden in the viewer: the flow's start still plays. */
+    /**
+     * Every board hidden in the view mode: Penpot's viewer shows "No boards found on the page.",
+     * whatever is asked for (a flow, the board played from).
+     */
     @Test
-    fun flowStartPlaysWhenEveryBoardIsHiddenInTheViewer() {
+    fun nothingPlaysWhenEveryBoardIsHiddenInTheViewer() {
         val objects = """
             "objects": {
               "$root": {"id": "$root", "type": "frame", "shapes": ["menu", "detail"]},
@@ -149,9 +153,32 @@ class PrototypeModelTest {
         """
         val model = PrototypeModel("page-1", page("""{"id": "page-1", "flows": {"f": {"id": "f", "name": "Order", "startingFrame": "menu"}}, $objects}"""))
         assertTrue(model.viewerBoards.isEmpty())
+        assertNull(model.startBoard(null), "the flow's start is hidden")
+        assertNull(model.startBoard("detail"), "the board played from is hidden")
+        assertNull(model.viewerBoard("detail"), "a link goes nowhere")
+    }
+
+    /**
+     * One board shown in the view mode: links to the hidden ones, a hidden flow start and a
+     * hidden board played from all lead to it, as Penpot's `go-to-frame` falls back to index 0.
+     */
+    @Test
+    fun hiddenBoardsLeadToTheViewersFirstBoard() {
+        val model = PrototypeModel("page-1", page("""
+            {"id": "page-1", "flows": {"f": {"id": "f", "name": "Order", "startingFrame": "detail"}},
+             "objects": {
+              "$root": {"id": "$root", "type": "frame", "shapes": ["menu", "detail"]},
+              "menu": {"id": "menu", "type": "frame", "parentId": "$root",
+                       "selrect": {"x": 0, "y": 0, "width": 390, "height": 844}},
+              "detail": {"id": "detail", "type": "frame", "parentId": "$root", "hideInViewer": true,
+                         "selrect": {"x": 500, "y": 0, "width": 390, "height": 844}}}}
+        """))
+        assertEquals(listOf("menu"), model.viewerBoards)
         assertEquals("menu", model.startBoard(null))
-        assertEquals("detail", model.startBoard("detail"))
-        assertNull(PrototypeModel("page-1", page("""{"id": "page-1", $objects}""")).startBoard(null), "nothing to play")
+        assertEquals("menu", model.startBoard("detail"))
+        assertEquals("menu", model.startBoard("menu"))
+        assertEquals("menu", model.viewerBoard("detail"))
+        assertNotNull(model.board("detail"), "an overlay still opens it")
     }
 
     @Test
