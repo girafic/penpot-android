@@ -265,7 +265,8 @@ fun VersionPreview(
                 Text(stringResource(R.string.previewing_version_x, title), style = workSans(TextRole.Subheadline),
                     color = Penpot.colors.foreground, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PenpotButton(stringResource(R.string.exit), onDismiss, Modifier.weight(1f), ButtonRole.Secondary, ButtonSize.Compact, fullWidth = true)
+                    PenpotButton(stringResource(R.string.exit), onDismiss, Modifier.weight(1f), ButtonRole.Secondary, ButtonSize.Compact,
+                        fullWidth = true, besidePrimary = canRestore)
                     if (canRestore) {
                         PenpotButton(stringResource(R.string.restore), { confirmsRestore = true }, Modifier.weight(1f),
                             ButtonRole.Primary, ButtonSize.Compact, fullWidth = true)

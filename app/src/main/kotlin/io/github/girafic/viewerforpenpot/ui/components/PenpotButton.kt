@@ -58,7 +58,10 @@ enum class ButtonSize(val minHeight: Int, val horizontalPadding: Int) {
 /**
  * Penpot's button language: 8dp radius, 4dp icon gap, a pressed state that darkens filled
  * buttons like the web's inset shadow. Filled roles uppercase their label at the display
- * layer, never in the strings (casing differs per language).
+ * layer, never in the strings (casing differs per language). Beside a primary button
+ * ([besidePrimary]) a secondary one takes the primary's label, as every variant of Penpot's
+ * `button*` shares one typography (`headline-small`): a smaller label looked like an
+ * afterthought there.
  */
 @Composable
 fun PenpotButton(
@@ -68,6 +71,7 @@ fun PenpotButton(
     size: ButtonSize = ButtonSize.Regular,
     enabled: Boolean = true,
     fullWidth: Boolean = false,
+    besidePrimary: Boolean = false,
     content: @Composable RowScope.() -> Unit,
 ) {
     val colors = Penpot.colors
@@ -92,11 +96,11 @@ fun PenpotButton(
         },
         tween(120), label = "fill",
     )
-    val textStyle = when (role) {
-        ButtonRole.Primary, ButtonRole.Destructive -> workSans(TextRole.Subheadline, FontWeight.SemiBold)
-        ButtonRole.Secondary -> workSans(TextRole.Footnote, FontWeight.Medium)
-        ButtonRole.Ghost -> workSans(TextRole.Subheadline)
-        ButtonRole.Link -> workSans(TextRole.Footnote)
+    val textStyle = when {
+        besidePrimary || isFilled -> workSans(TextRole.Subheadline, FontWeight.SemiBold)
+        role == ButtonRole.Secondary -> workSans(TextRole.Footnote, FontWeight.Medium)
+        role == ButtonRole.Ghost -> workSans(TextRole.Subheadline)
+        else -> workSans(TextRole.Footnote)
     }.copy(
         textAlign = TextAlign.Center,
         textDecoration = if (role == ButtonRole.Link && pressed && enabled) TextDecoration.Underline else null,
@@ -127,7 +131,7 @@ fun PenpotButton(
             CompositionLocalProvider(
                 LocalContentColor provides foreground,
                 LocalTextStyle provides textStyle,
-                LocalUppercase provides isFilled,
+                LocalUppercase provides (isFilled || besidePrimary),
             ) { content() }
         }
     }
@@ -156,8 +160,9 @@ fun PenpotButton(
     enabled: Boolean = true,
     fullWidth: Boolean = false,
     icon: AppIcon? = null,
+    besidePrimary: Boolean = false,
 ) {
-    PenpotButton(onClick, modifier, role, size, enabled, fullWidth) {
+    PenpotButton(onClick, modifier, role, size, enabled, fullWidth, besidePrimary) {
         if (icon != null) PenpotIcon(icon, null)
         ButtonText(text)
     }
