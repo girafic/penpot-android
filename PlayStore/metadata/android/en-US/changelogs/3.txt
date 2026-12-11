@@ -1,0 +1,1 @@
+Earlier versions of a file: their boards marked where they changed or were deleted since, each one compared with the file now, and restored as in Penpot. The prototype player has Penpot's Interactions menu. A link to a file you can't open lets you request access. Boards whose images came in incompletely are drawn again instead of staying half drawn.
