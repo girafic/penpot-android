@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The app icon (iOS: Promo/icon-source/round5-gradient/icon-g2.svg): the eye drawn as a
+<!-- The app icon (iOS: ~/DEV/viewer-for-penpot-promo/icon-source/round5-gradient/icon-g2.svg): the eye drawn as a
      vector path on the old icon's gradient. The 1024 artwork fills the 72dp visible part of
      the 108dp adaptive canvas. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"

@@ -70,7 +70,7 @@ script's normalization) and `Scripts/penpot-icons-extra/`. The script writes pat
 with every number apart: SVG lets an arc's flags run together (`0 01-.6`), which Android's
 path parser reads as one number, and the comments icon came out broken. `penpot_logo` only for the
 default team's avatar. The launcher icon is adaptive (`mipmap-anydpi`), drawn from the iOS
-icon's SVG (`Promo/icon-source/round5-gradient/icon-g2.svg`), with a monochrome layer.
+icon's SVG (`~/DEV/viewer-for-penpot-promo/icon-source/round5-gradient/icon-g2.svg`, outside the repos), with a monochrome layer.
 
 ## Strings
 

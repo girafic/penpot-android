@@ -1,7 +1,7 @@
 #!/bin/bash
 # The launch logo, as the iOS app's LaunchLogo: the eye above "Viewer" and "for Penpot",
 # black on light, white on dark (Scripts/launch-logo/lockup-b-*.svg, the iOS app's
-# Promo/icon-source/round5-gradient). 104 × 114 dp, drawn at 4× (xxxhdpi); Android scales
+# ~/DEV/viewer-for-penpot-promo/icon-source/round5-gradient). 104 × 114 dp, drawn at 4× (xxxhdpi); Android scales
 # it for lower densities. Its even-odd clip path has no VectorDrawable equivalent, hence PNG.
 # Needs rsvg-convert (librsvg).
 set -euo pipefail
