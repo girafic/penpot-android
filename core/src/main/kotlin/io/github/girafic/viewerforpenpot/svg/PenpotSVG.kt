@@ -79,12 +79,23 @@ object PenpotSVG {
     /** Canvas units between shapes that still form one island. */
     const val ISLAND_GAP = 48.0
 
-    /** Run in a loaded [Page.layoutProbe]: every shape's box relative to the board, as JSON. */
+    /**
+     * Run in a loaded [Page.layoutProbe]: every shape's box relative to the board, as JSON.
+     * The page is zoomed to the phone's pixels, and newer WebViews (seen with 159) report
+     * boxes in those, older ones (145) in the page's own: a ruler of a known width tells which.
+     */
     const val LAYOUT_SCRIPT = """
-        JSON.stringify(Object.fromEntries([...document.querySelectorAll('[data-id]')].map(e => {
-          const r = e.getBoundingClientRect();
-          return [e.dataset.id, [r.left + scrollX, r.top + scrollY, r.width, r.height]];
-        })))
+        (() => {
+          const ruler = document.createElement('div');
+          ruler.style.cssText = 'position:absolute;left:0;top:0;width:1000px;height:0';
+          document.body.append(ruler);
+          const k = 1000 / ruler.getBoundingClientRect().width;
+          ruler.remove();
+          return JSON.stringify(Object.fromEntries([...document.querySelectorAll('[data-id]')].map(e => {
+            const r = e.getBoundingClientRect();
+            return [e.dataset.id, [r.left + scrollX, r.top + scrollY, r.width, r.height].map(v => v * k)];
+          })));
+        })()
         """
 
     /**

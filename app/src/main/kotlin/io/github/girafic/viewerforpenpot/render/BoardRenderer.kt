@@ -261,7 +261,7 @@ class BoardRenderer(
         }
         val density = webView.resources.displayMetrics.density
         val zoom = scale / density
-        val document = html.replaceFirst("</head>", "<style>html{zoom:$zoom}</style><script>$WATCH_SCRIPT</script></head>")
+        val document = html.replaceFirst("</head>", "$FIXED_SCALE<style>html{zoom:$zoom}</style><script>$WATCH_SCRIPT</script></head>")
         webView.layoutParams = FrameLayout.LayoutParams(width, height)
         webView.requestLayout()
         val finished = CompletableDeferred<Unit>()
@@ -290,15 +290,17 @@ class BoardRenderer(
     /**
      * Whether the web view and the page in it are [width]×[height] px. The view takes its new
      * size at the next layout pass and the page after that; drawn before, the board would be
-     * cut off at the old size. The page's own size is in whole CSS pixels.
+     * cut off at the old size. The page's own size is in whole CSS pixels, and its scale is 1
+     * ([FIXED_SCALE]).
      */
     private suspend fun awaitSize(webView: WebView, width: Int, height: Int): Boolean {
         val slack = webView.resources.displayMetrics.density + 1
         suspend fun sized(): Boolean {
             if (webView.width != width || webView.height != height) return false
-            val page = evaluate(webView, "[Math.round(innerWidth * devicePixelRatio), Math.round(innerHeight * devicePixelRatio)]")
+            val page = evaluate(webView, "[Math.round(innerWidth * devicePixelRatio), Math.round(innerHeight * devicePixelRatio), " +
+                "Math.round((window.visualViewport ? visualViewport.scale : 1) * 1000)]")
                 ?.trim('[', ']')?.split(',')?.mapNotNull { it.trim().toIntOrNull() }
-            return page != null && page.size == 2 && abs(page[0] - width) <= slack && abs(page[1] - height) <= slack
+            return page != null && page.size == 3 && abs(page[0] - width) <= slack && abs(page[1] - height) <= slack && page[2] == 1000
         }
         return withTimeoutOrNull(2_000) {
             while (!sized()) delay(16)
@@ -377,6 +379,8 @@ class BoardRenderer(
         settings.javaScriptEnabled = true
         settings.loadsImagesAutomatically = true
         settings.blockNetworkImage = false
+        // Only then does a page's viewport tag count ([FIXED_SCALE]).
+        settings.useWideViewPort = true
         // The design's own sizes, whatever the phone's: a web view scales text by the system
         // font size (130 % wrapped "Shop all" onto two lines) and raises any text under 8 px.
         settings.textZoom = 100
@@ -393,6 +397,13 @@ class BoardRenderer(
 
     private companion object {
         const val TAG = "BoardRenderer"
+
+        /**
+         * In every document's head. A page wider than its web view is scaled up along with it
+         * when the view grows, as it does from measuring a layout (1024 px) to drawing the board
+         * (3200 px): the board came out three times as large, cut off. So the page's scale stays 1.
+         */
+        const val FIXED_SCALE = "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1\">"
 
         /**
          * In the document's head, before its body: notes the address of every image that

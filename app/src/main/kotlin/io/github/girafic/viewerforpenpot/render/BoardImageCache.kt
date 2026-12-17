@@ -50,7 +50,8 @@ data class RenderKey(
          */
         // 2: text at 100 % whatever the system font size
         // 3: a board drawn without one of its images is no longer cached
-        const val RENDER_VERSION = 3
+        // 4: layouts measured right in newer WebViews too
+        const val RENDER_VERSION = 4
     }
 }
 
