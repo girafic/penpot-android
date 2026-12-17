@@ -442,9 +442,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">इस टीम की साझा लाइब्रेरीज़ यहाँ दिखाई देंगी।</string>
     <string name="show">दिखाएँ</string>
     <string name="show_all">सभी दिखाएँ</string>
+    <string name="show_board">बोर्ड दिखाएँ</string>
     <string name="show_interactions">इंटरैक्शन दिखाएँ</string>
     <string name="show_interactions_on_click">क्लिक पर इंटरैक्शन दिखाएं</string>
     <string name="show_on_external_display">बाहरी डिस्प्ले पर दिखाएँ</string>
+    <string name="show_page">पृष्ठ दिखाएँ</string>
     <string name="show_resolved_comments">सुलझाई गई टिप्पणियाँ दिखाएँ</string>
     <string name="sign_up">साइन अप करें</string>
     <string name="signed_out">साइन आउट</string>
@@ -499,7 +501,7 @@
     <string name="this_isn_t_a_link_to_penpot">यह Penpot का लिंक नहीं है।</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">इस लिंक की अवधि समाप्त हो गई है (लिंक 15 मिनट तक मान्य रहते हैं)। नया लिंक मँगवाएँ।</string>
     <string name="this_page">यह पृष्ठ</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">इस पृष्ठ को iOS द्वारा कैनवास के लिए दी जाने वाली मेमोरी से अधिक मेमोरी चाहिए। कोई छोटा पृष्ठ आज़माएँ।</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">यह पृष्ठ इस डिवाइस पर लाइव कैनवास के लिए बहुत बड़ा है।</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">यह पासवर्ड बहुत आम है। कृपया कोई दूसरा चुनें।</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">इससे आपका Penpot खाता और उसका सारा डेटा स्थायी रूप से हट जाएगा। इसे पूर्ववत नहीं किया जा सकता।</string>
     <string name="this_project_has_no_files_yet">इस प्रोजेक्ट में अभी कोई फ़ाइल नहीं है।</string>

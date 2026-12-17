@@ -437,9 +437,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Pustaka terbagi untuk tim ini akan muncul di sini.</string>
     <string name="show">Tampilkan</string>
     <string name="show_all">Tampilkan semua</string>
+    <string name="show_board">Tampilkan papan</string>
     <string name="show_interactions">Tampilkan interaksi</string>
     <string name="show_interactions_on_click">Tampilkan interaksi pada klik</string>
     <string name="show_on_external_display">Tampilkan di layar eksternal</string>
+    <string name="show_page">Tampilkan halaman</string>
     <string name="show_resolved_comments">Tampilkan komentar yang telah diselesaikan</string>
     <string name="sign_up">Daftar</string>
     <string name="signed_out">Telah keluar</string>
@@ -494,7 +496,7 @@
     <string name="this_isn_t_a_link_to_penpot">Ini bukan tautan ke Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Tautan ini telah kedaluwarsa (berlaku 15 menit). Minta tautan baru.</string>
     <string name="this_page">Halaman ini</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Halaman ini memerlukan memori lebih besar daripada yang diizinkan iOS untuk kanvas. Coba halaman yang lebih kecil.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Halaman ini terlalu besar untuk kanvas langsung di perangkat ini.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Kata sandi ini terlalu umum. Silakan pilih kata sandi lain.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Tindakan ini menghapus akun Penpot Anda beserta semua datanya secara permanen. Tindakan ini tidak dapat dibatalkan.</string>
     <string name="this_project_has_no_files_yet">Proyek ini belum memiliki berkas.</string>

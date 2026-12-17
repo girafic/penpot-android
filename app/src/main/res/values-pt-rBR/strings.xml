@@ -447,9 +447,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">As bibliotecas compartilhadas desta equipe aparecerão aqui.</string>
     <string name="show">Mostrar</string>
     <string name="show_all">Mostrar tudo</string>
+    <string name="show_board">Mostrar tela</string>
     <string name="show_interactions">Mostrar interações</string>
     <string name="show_interactions_on_click">Mostrar interações ao clicar</string>
     <string name="show_on_external_display">Mostrar na tela externa</string>
+    <string name="show_page">Mostrar página</string>
     <string name="show_resolved_comments">Mostrar comentários resolvidos</string>
     <string name="sign_up">Cadastrar</string>
     <string name="signed_out">Desconectado</string>
@@ -504,7 +506,7 @@
     <string name="this_isn_t_a_link_to_penpot">Isto não é um link para o Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Este link expirou (dura 15 minutos). Solicite um novo.</string>
     <string name="this_page">Esta página</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Esta página precisa de mais memória do que o iOS permite para o canvas. Tente uma página menor.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Esta página é grande demais para o canvas ao vivo neste dispositivo.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Esta senha é muito comum. Escolha outra.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Isto exclui permanentemente sua conta Penpot e todos os dados nela. Não é possível desfazer.</string>
     <string name="this_project_has_no_files_yet">Este projeto ainda não tem arquivos.</string>

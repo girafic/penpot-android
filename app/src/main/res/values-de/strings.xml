@@ -442,9 +442,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Gemeinsam genutzte Bibliotheken dieses Teams werden hier angezeigt.</string>
     <string name="show">Anzeigen</string>
     <string name="show_all">Alle anzeigen</string>
+    <string name="show_board">Zeichenfläche anzeigen</string>
     <string name="show_interactions">Interaktionen anzeigen</string>
     <string name="show_interactions_on_click">Interaktionen beim Klicken anzeigen</string>
     <string name="show_on_external_display">Auf externem Bildschirm zeigen</string>
+    <string name="show_page">Seite anzeigen</string>
     <string name="show_resolved_comments">Erledigte Kommentare anzeigen</string>
     <string name="sign_up">Registrieren</string>
     <string name="signed_out">Abgemeldet</string>
@@ -499,7 +501,7 @@
     <string name="this_isn_t_a_link_to_penpot">Das ist kein Link zu Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Dieser Link ist abgelaufen (er ist 15 Minuten gültig). Fordern Sie einen neuen an.</string>
     <string name="this_page">Diese Seite</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Diese Seite braucht mehr Speicher, als iOS dem Canvas erlaubt. Versuchen Sie eine kleinere Seite.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Diese Seite ist auf diesem Gerät zu groß für den Live-Canvas.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Dieses Passwort wird zu häufig verwendet. Bitte wählen Sie ein anderes.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Dadurch werden Ihr Penpot-Konto und alle darin enthaltenen Daten endgültig gelöscht. Dies kann nicht rückgängig gemacht werden.</string>
     <string name="this_project_has_no_files_yet">Dieses Projekt enthält noch keine Dateien.</string>

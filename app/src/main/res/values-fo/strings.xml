@@ -442,9 +442,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Deild søvn hjá hesum toyminum verða víst her.</string>
     <string name="show">Vís</string>
     <string name="show_all">Vís alt</string>
+    <string name="show_board">Vís borðið</string>
     <string name="show_interactions">Vís samvirkan</string>
     <string name="show_interactions_on_click">Vís samvirkan við klikk</string>
     <string name="show_on_external_display">Vís á uttanhýsis skermi</string>
+    <string name="show_page">Vís síðuna</string>
     <string name="show_resolved_comments">Vís avgreiddar viðmerkingar</string>
     <string name="sign_up">Skráset teg</string>
     <string name="signed_out">Útritað</string>
@@ -499,7 +501,7 @@
     <string name="this_isn_t_a_link_to_penpot">Hetta er ikki eitt leinki til Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Hetta leinkið er útgingið (leinki galda í 15 minuttir). Bið um eitt nýtt.</string>
     <string name="this_page">Hendan síðan</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Hendan síðan tørvar meira minni, enn iOS loyvir lørifti. Royn eina minni síðu.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Hendan síðan er ov stór til livandi lørift á hesi eindini.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Hetta loyniorðið er ov vanligt. Vinarliga vel eitt annað.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Hetta strikar endaliga tína Penpot-konto og allar dátur í henni. Hetta kann ikki angrast.</string>
     <string name="this_project_has_no_files_yet">Henda verkætlanin hevur ongar fílur enn.</string>

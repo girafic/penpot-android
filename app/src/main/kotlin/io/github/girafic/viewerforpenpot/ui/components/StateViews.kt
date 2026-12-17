@@ -133,12 +133,42 @@ fun EmptyStateView(
 }
 
 @Composable
-fun ErrorStateView(message: String, modifier: Modifier = Modifier, retry: (() -> Unit)? = null) {
+fun ErrorStateView(
+    message: String,
+    modifier: Modifier = Modifier,
+    alternative: ErrorAlternative? = null,
+    retry: (() -> Unit)? = null,
+) {
+    val prefersAlternative = alternative?.isPreferred == true
     EmptyStateView(
         title = stringResource(R.string.something_went_wrong),
         icon = AppIcon.Warning,
         modifier = modifier,
         description = message,
-        actions = retry?.let { { PenpotButton(stringResource(R.string.try_again), it, size = ButtonSize.Compact) } },
+        actions = if (retry == null && alternative == null) null else {
+            {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (alternative != null && prefersAlternative) {
+                        PenpotButton(alternative.title, alternative.action, size = ButtonSize.Compact)
+                    }
+                    if (retry != null) {
+                        PenpotButton(stringResource(R.string.try_again), retry, size = ButtonSize.Compact,
+                            role = if (prefersAlternative) ButtonRole.Secondary else ButtonRole.Primary, besidePrimary = prefersAlternative)
+                    }
+                    if (alternative != null && !prefersAlternative) {
+                        PenpotButton(alternative.title, alternative.action, size = ButtonSize.Compact,
+                            role = ButtonRole.Secondary, besidePrimary = retry != null)
+                    }
+                }
+            }
+        },
     )
 }
+
+/** Another way to what failed, beside trying again (the iOS app's `ErrorStateView.Alternative`). */
+class ErrorAlternative(
+    val title: String,
+    /** Trying again would most likely fail the same way, so this is the button to take. */
+    val isPreferred: Boolean = false,
+    val action: () -> Unit,
+)

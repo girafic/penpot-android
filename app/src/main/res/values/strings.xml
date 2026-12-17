@@ -445,9 +445,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Shared libraries for this team will appear here.</string>
     <string name="show">Show</string>
     <string name="show_all">Show All</string>
+    <string name="show_board">Show board</string>
     <string name="show_interactions">Show interactions</string>
     <string name="show_interactions_on_click">Show interactions on click</string>
     <string name="show_on_external_display">Show on external display</string>
+    <string name="show_page">Show page</string>
     <string name="show_resolved_comments">Show resolved comments</string>
     <string name="sign_up">Sign Up</string>
     <string name="signed_out">Signed out</string>
@@ -502,7 +504,7 @@
     <string name="this_isn_t_a_link_to_penpot">This isn’t a link to Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">This link has expired (they last 15 minutes). Request a new one.</string>
     <string name="this_page">This page</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">This page needs more memory than iOS allows for the canvas. Try a smaller page.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">This page is too large for the live canvas on this device.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">This password is too common. Please choose a different one.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">This permanently deletes your Penpot account and all data in it. This can’t be undone.</string>
     <string name="this_project_has_no_files_yet">This project has no files yet.</string>

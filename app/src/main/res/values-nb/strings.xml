@@ -442,9 +442,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Delte biblioteker for dette teamet vises her.</string>
     <string name="show">Vis</string>
     <string name="show_all">Vis alle</string>
+    <string name="show_board">Vis tegnebrettet</string>
     <string name="show_interactions">Vis interaksjoner</string>
     <string name="show_interactions_on_click">Vis interaksjoner ved klikk</string>
     <string name="show_on_external_display">Vis på ekstern skjerm</string>
+    <string name="show_page">Vis siden</string>
     <string name="show_resolved_comments">Vis løste kommentarer</string>
     <string name="sign_up">Registrer deg</string>
     <string name="signed_out">Logget ut</string>
@@ -499,7 +501,7 @@
     <string name="this_isn_t_a_link_to_penpot">Dette er ikke en lenke til Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Denne lenken er utløpt (lenker varer i 15 minutter). Be om en ny.</string>
     <string name="this_page">Denne siden</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Denne siden trenger mer minne enn iOS tillater for lerretet. Prøv en mindre side.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Denne siden er for stor for live-lerretet på denne enheten.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Dette passordet er for vanlig. Velg et annet.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Dette sletter Penpot-kontoen din og alle dataene i den permanent. Dette kan ikke angres.</string>
     <string name="this_project_has_no_files_yet">Dette prosjektet har ingen filer ennå.</string>

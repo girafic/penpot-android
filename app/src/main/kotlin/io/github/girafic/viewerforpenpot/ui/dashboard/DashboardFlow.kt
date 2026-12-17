@@ -27,6 +27,7 @@ import androidx.navigation.toRoute
 import io.github.girafic.viewerforpenpot.ui.viewer.prototype.PrototypePlayerScreen
 import io.github.girafic.viewerforpenpot.ui.viewer.canvas.PageCanvasScreen
 import io.github.girafic.viewerforpenpot.ui.viewer.FileAssetsScreen
+import io.github.girafic.viewerforpenpot.ui.viewer.web.CanvasNativeView
 import io.github.girafic.viewerforpenpot.ui.viewer.web.PenpotCanvasScreen
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
@@ -255,7 +256,18 @@ fun DashboardFlow() {
         composable<LiveCanvasRoute> { entry ->
             val route = entry.toRoute<LiveCanvasRoute>()
             val model = fileModel(nav, entry, route.fileId) ?: return@composable
-            PenpotCanvasScreen(model, route.pageId, onClose = back)
+            val origin = remember { nav.previousBackStackEntry?.destination }
+            PenpotCanvasScreen(model, route.pageId, onClose = back, nativeView = when {
+                origin == null -> null
+                origin.hasRoute<BoardRoute>() -> CanvasNativeView.Board
+                origin.hasRoute<CanvasRoute>() -> CanvasNativeView.Page { page ->
+                    // Another page is another canvas.
+                    if (page == route.pageId) back()
+                    else nav.navigate(CanvasRoute(route.fileId, page)) { popUpTo<CanvasRoute> { inclusive = true } }
+                }
+                // An empty file has nothing else to show.
+                else -> null
+            })
         }
         composable<PrototypeRoute> { entry ->
             val route = entry.toRoute<PrototypeRoute>()

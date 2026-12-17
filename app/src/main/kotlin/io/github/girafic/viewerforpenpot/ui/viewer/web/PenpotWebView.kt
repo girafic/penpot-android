@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewCompat
@@ -169,7 +170,8 @@ fun PenpotWebView(
                 }
             }
         },
-        modifier = modifier,
+        // Until a page has painted, a web view fills the whole window, the host's bar included.
+        modifier = modifier.clipToBounds(),
         onRelease = { webView ->
             webView.stopLoading()
             webView.destroy()

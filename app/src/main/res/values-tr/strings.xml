@@ -442,9 +442,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Bu takımın paylaşılan kütüphaneleri burada görünür.</string>
     <string name="show">Göster</string>
     <string name="show_all">Tümünü göster</string>
+    <string name="show_board">Çalışma yüzeyini göster</string>
     <string name="show_interactions">Etkileşimleri göster</string>
     <string name="show_interactions_on_click">Tıklamada etkileşimleri göster</string>
     <string name="show_on_external_display">Harici ekranda göster</string>
+    <string name="show_page">Sayfayı göster</string>
     <string name="show_resolved_comments">Çözülen yorumları göster</string>
     <string name="sign_up">Kaydol</string>
     <string name="signed_out">Oturum kapatıldı</string>
@@ -499,7 +501,7 @@
     <string name="this_isn_t_a_link_to_penpot">Bu bir Penpot bağlantısı değil.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Bu bağlantının süresi doldu (15 dakika geçerlidir). Yeni bir tane isteyin.</string>
     <string name="this_page">Bu sayfa</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Bu sayfa, iOS\'un tuvale izin verdiğinden daha fazla bellek gerektiriyor. Daha küçük bir sayfa deneyin.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Bu sayfa, bu cihazdaki canlı tuval için çok büyük.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Bu parola çok yaygın. Lütfen farklı bir parola seçin.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Bu işlem Penpot hesabınızı ve içindeki tüm verileri kalıcı olarak siler. Geri alınamaz.</string>
     <string name="this_project_has_no_files_yet">Bu projede henüz dosya yok.</string>

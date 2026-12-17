@@ -437,9 +437,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">此團隊的共享資料庫會顯示在這裡。</string>
     <string name="show">顯示</string>
     <string name="show_all">顯示全部</string>
+    <string name="show_board">顯示畫板</string>
     <string name="show_interactions">顯示互動</string>
     <string name="show_interactions_on_click">點選時顯示互動</string>
     <string name="show_on_external_display">在外接顯示器上顯示</string>
+    <string name="show_page">顯示頁面</string>
     <string name="show_resolved_comments">顯示已解決的留言</string>
     <string name="sign_up">註冊</string>
     <string name="signed_out">已登出</string>
@@ -494,7 +496,7 @@
     <string name="this_isn_t_a_link_to_penpot">這不是 Penpot 連結。</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">此連結已過期（有效期限為 15 分鐘）。請重新申請。</string>
     <string name="this_page">此頁面</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">此頁面所需的記憶體超出 iOS 允許畫布使用的範圍。請嘗試較小的頁面。</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">此頁面過大，無法在此裝置上以即時畫布顯示。</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">此密碼太常見。請選擇其他密碼。</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">這將永久刪除你的 Penpot 帳號及其中的所有資料。此操作無法復原。</string>
     <string name="this_project_has_no_files_yet">此專案中尚無檔案。</string>

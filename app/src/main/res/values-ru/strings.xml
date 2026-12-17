@@ -452,9 +452,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Общие библиотеки этой команды появятся здесь.</string>
     <string name="show">Показать</string>
     <string name="show_all">Показать все</string>
+    <string name="show_board">Показать доску</string>
     <string name="show_interactions">Показывать взаимодействия</string>
     <string name="show_interactions_on_click">Показывать взаимодействия по клику</string>
     <string name="show_on_external_display">Показывать на внешнем экране</string>
+    <string name="show_page">Показать страницу</string>
     <string name="show_resolved_comments">Показывать решённые комментарии</string>
     <string name="sign_up">Зарегистрироваться</string>
     <string name="signed_out">Выполнен выход</string>
@@ -509,7 +511,7 @@
     <string name="this_isn_t_a_link_to_penpot">Это не ссылка на Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Срок действия ссылки истёк (она действует 15 минут). Запросите новую.</string>
     <string name="this_page">Эта страница</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Этой странице нужно больше памяти, чем iOS выделяет холсту. Попробуйте страницу поменьше.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Эта страница слишком большая для живого холста на этом устройстве.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Этот пароль слишком распространён. Выберите другой.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Это навсегда удалит ваш аккаунт Penpot и все его данные. Это действие нельзя отменить.</string>
     <string name="this_project_has_no_files_yet">В этом проекте пока нет файлов.</string>

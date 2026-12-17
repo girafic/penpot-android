@@ -1,0 +1,1 @@
+Zeichenflächen werden auch mit neuen Versionen von Android System WebView richtig gezeichnet, statt zusammengeschoben zu erscheinen. Ist eine Seite zu groß für den Live-Canvas, führt die Meldung direkt zurück zur Zeichenfläche oder Seite. Beim Laden des Live-Canvas bleibt die Leiste oben sichtbar.

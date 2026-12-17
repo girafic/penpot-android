@@ -442,9 +442,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Talde honen partekatutako liburutegiak hemen agertuko dira.</string>
     <string name="show">Erakutsi</string>
     <string name="show_all">Erakutsi guztiak</string>
+    <string name="show_board">Erakutsi arbela</string>
     <string name="show_interactions">Erakutsi interakzioak</string>
     <string name="show_interactions_on_click">Erakutsi interakzioak klik egitean</string>
     <string name="show_on_external_display">Erakutsi kanpoko pantailan</string>
+    <string name="show_page">Erakutsi orrialdea</string>
     <string name="show_resolved_comments">Erakutsi ebatzitako iruzkinak</string>
     <string name="sign_up">Erregistratu</string>
     <string name="signed_out">Saioa itxita</string>
@@ -499,7 +501,7 @@
     <string name="this_isn_t_a_link_to_penpot">Hau ez da Penpoterako esteka bat.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Esteka hau iraungi da (15 minutu irauten dute). Eskatu berri bat.</string>
     <string name="this_page">Orrialde hau</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Orri honek iOSek mihiseari uzten diona baino memoria gehiago behar du. Saiatu orri txikiago batekin.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Orrialde hau handiegia da gailu honetan zuzeneko mihiserako.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Pasahitz hau ohikoegia da. Aukeratu beste bat.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Honek betiko ezabatzen ditu zure Penpot kontua eta bertako datu guztiak. Ezin da desegin.</string>
     <string name="this_project_has_no_files_yet">Proiektu honek ez du fitxategirik oraindik.</string>

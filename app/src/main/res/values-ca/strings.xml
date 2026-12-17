@@ -442,9 +442,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Les biblioteques compartides d’aquest equip apareixeran aquí.</string>
     <string name="show">Mostra</string>
     <string name="show_all">Mostra-ho tot</string>
+    <string name="show_board">Mostra el tauler</string>
     <string name="show_interactions">Mostra les interaccions</string>
     <string name="show_interactions_on_click">Mostra les interaccions en fer clic</string>
     <string name="show_on_external_display">Mostra a la pantalla externa</string>
+    <string name="show_page">Mostra la pàgina</string>
     <string name="show_resolved_comments">Mostra els comentaris resolts</string>
     <string name="sign_up">Registreu-vos</string>
     <string name="signed_out">Sessió tancada</string>
@@ -499,7 +501,7 @@
     <string name="this_isn_t_a_link_to_penpot">Això no és un enllaç a Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Aquest enllaç ha caducat (només és vàlid 15 minuts). Sol·liciteu-ne un de nou.</string>
     <string name="this_page">Aquesta pàgina</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Aquesta pàgina necessita més memòria de la que l’iOS permet al llenç. Proveu una pàgina més petita.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Aquesta pàgina és massa gran per al llenç en directe en aquest dispositiu.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Aquesta contrasenya és massa comuna. Trieu-ne una altra.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Això elimina definitivament el vostre compte del Penpot i totes les seves dades. Aquesta acció no es pot desfer.</string>
     <string name="this_project_has_no_files_yet">Aquest projecte encara no té fitxers.</string>

@@ -452,9 +452,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Тут з\'являться спільні бібліотеки цієї команди.</string>
     <string name="show">Показати</string>
     <string name="show_all">Показати всі</string>
+    <string name="show_board">Показати дошку</string>
     <string name="show_interactions">Показати взаємодії</string>
     <string name="show_interactions_on_click">Показати взаємодії при натискані</string>
     <string name="show_on_external_display">Показувати на зовнішньому екрані</string>
+    <string name="show_page">Показати сторінку</string>
     <string name="show_resolved_comments">Показувати вирішені коментарі</string>
     <string name="sign_up">Зареєструватись</string>
     <string name="signed_out">Виконано вихід</string>
@@ -509,7 +511,7 @@
     <string name="this_isn_t_a_link_to_penpot">Це не посилання на Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Термін дії посилання сплив (воно дійсне 15 хвилин). Запросіть нове.</string>
     <string name="this_page">Ця сторінка</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Цій сторінці потрібно більше пам’яті, ніж iOS дозволяє полотну. Спробуйте меншу сторінку.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Ця сторінка завелика для живого полотна на цьому пристрої.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Цей пароль надто поширений. Виберіть інший.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Це остаточно видалить ваш обліковий запис Penpot і всі дані в ньому. Цю дію не можна скасувати.</string>
     <string name="this_project_has_no_files_yet">У цьому проєкті ще немає файлів.</string>

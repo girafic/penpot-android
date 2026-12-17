@@ -442,9 +442,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Οι κοινόχρηστες βιβλιοθήκες αυτής της ομάδας θα εμφανίζονται εδώ.</string>
     <string name="show">προβολή</string>
     <string name="show_all">Εμφάνιση όλων</string>
+    <string name="show_board">Εμφάνιση τραπεζιού εργασίας</string>
     <string name="show_interactions">Εμφάνιση αλληλεπιδράσεων</string>
     <string name="show_interactions_on_click">Εμφάνιση αλληλεπιδράσεων με click</string>
     <string name="show_on_external_display">Εμφάνιση σε εξωτερική οθόνη</string>
+    <string name="show_page">Εμφάνιση σελίδας</string>
     <string name="show_resolved_comments">Εμφάνιση επιλυμένων σχολίων</string>
     <string name="sign_up">Εγγραφή</string>
     <string name="signed_out">Αποσυνδέθηκε</string>
@@ -499,7 +501,7 @@
     <string name="this_isn_t_a_link_to_penpot">Αυτός δεν είναι σύνδεσμος προς το Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Αυτός ο σύνδεσμος έληξε (ισχύει για 15 λεπτά). Ζητήστε έναν νέο.</string>
     <string name="this_page">Αυτή η σελίδα</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Αυτή η σελίδα χρειάζεται περισσότερη μνήμη από όση επιτρέπει το iOS για τον καμβά. Δοκιμάστε μια μικρότερη σελίδα.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Αυτή η σελίδα είναι πολύ μεγάλη για τον ζωντανό καμβά σε αυτή τη συσκευή.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Αυτός ο κωδικός πρόσβασης είναι πολύ συνηθισμένος. Επιλέξτε έναν διαφορετικό.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Ο λογαριασμός σας στο Penpot και όλα τα δεδομένα του θα διαγραφούν οριστικά. Αυτή η ενέργεια δεν αναιρείται.</string>
     <string name="this_project_has_no_files_yet">Αυτό το έργο δεν έχει ακόμη αρχεία.</string>

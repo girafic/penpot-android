@@ -447,9 +447,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Bibliotecile partajate ale acestei echipe vor apărea aici.</string>
     <string name="show">Afișează</string>
     <string name="show_all">Afișează tot</string>
+    <string name="show_board">Afișează placa</string>
     <string name="show_interactions">Afişează interacţiunile</string>
     <string name="show_interactions_on_click">Afişează interacţiunile la click</string>
     <string name="show_on_external_display">Afișează pe ecranul extern</string>
+    <string name="show_page">Afișează pagina</string>
     <string name="show_resolved_comments">Afișează comentariile rezolvate</string>
     <string name="sign_up">Înregistrează-te</string>
     <string name="signed_out">Deconectat</string>
@@ -504,7 +506,7 @@
     <string name="this_isn_t_a_link_to_penpot">Acesta nu este un link către Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Acest link a expirat (este valabil 15 minute). Solicită unul nou.</string>
     <string name="this_page">Această pagină</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Această pagină are nevoie de mai multă memorie decât permite iOS pentru canvas. Încearcă o pagină mai mică.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Această pagină este prea mare pentru canvasul live pe acest dispozitiv.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Această parolă este prea comună. Alege alta.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Contul tău Penpot și toate datele din el vor fi șterse definitiv. Acțiunea nu poate fi anulată.</string>
     <string name="this_project_has_no_files_yet">Acest proiect nu are încă fișiere.</string>

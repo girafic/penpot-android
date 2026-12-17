@@ -447,9 +447,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Šeit būs redzamas šīs komandas koplietojamās bibliotēkas.</string>
     <string name="show">Parādīt</string>
     <string name="show_all">Rādīt visu</string>
+    <string name="show_board">Rādīt plātni</string>
     <string name="show_interactions">Rādīt mijiedarbības</string>
     <string name="show_interactions_on_click">Rādīt mijiedarbības pēc klikšķa</string>
     <string name="show_on_external_display">Rādīt ārējā displejā</string>
+    <string name="show_page">Rādīt lapu</string>
     <string name="show_resolved_comments">Rādīt atrisinātos komentārus</string>
     <string name="sign_up">Reģistrēties</string>
     <string name="signed_out">Izrakstījies</string>
@@ -504,7 +506,7 @@
     <string name="this_isn_t_a_link_to_penpot">Šī nav saite uz Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Šīs saites derīgums ir beidzies (saite ir derīga 15 minūtes). Jāpieprasa jauna.</string>
     <string name="this_page">Šī lapa</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Šai lapai vajag vairāk atmiņas, nekā iOS atļauj kanvai. Mēģiniet mazāku lapu.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Šī lapa ir pārāk liela tiešsaistes kanvai šajā ierīcē.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Šī parole ir pārāk izplatīta. Jāizvēlas cita.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Šī darbība neatgriezeniski izdzēš Penpot kontu un visus tajā esošos datus. To nevar atsaukt.</string>
     <string name="this_project_has_no_files_yet">Šajā projektā vēl nav datņu.</string>

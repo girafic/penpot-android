@@ -417,9 +417,11 @@ shared_libraries_for_this_team_will_appear_here	string	Shared libraries for this
 shared_library	string	Shared Library
 show	string	Show
 show_all	string	Show All
+show_board	string	Show board
 show_interactions	string	Show interactions
 show_interactions_on_click	string	Show interactions on click
 show_on_external_display	string	Show on external display
+show_page	string	Show page
 show_resolved_comments	string	Show resolved comments
 sign_up	string	Sign Up
 signed_out	string	Signed out
@@ -472,7 +474,7 @@ this_font_file_is_larger_than_30_mb	string	This font file is larger than 30 MB.
 this_isn_t_a_link_to_penpot	string	This isn’t a link to Penpot.
 this_link_has_expired_they_last_15_minutes_request_a_new_one	string	This link has expired (they last 15 minutes). Request a new one.
 this_page	string	This page
-this_page_needs_more_memory_than_ios_allows_for_the_canvas	string	This page needs more memory than iOS allows for the canvas. Try a smaller page.
+this_page_is_too_large_for_the_live_canvas_on_this_device	string	This page is too large for the live canvas on this device.
 this_password_is_too_common_please_choose_a_different_one	string	This password is too common. Please choose a different one.
 this_penpot_server_can_t_show_earlier_versions_requires	string	This Penpot server can't show earlier versions (requires Penpot 2.16 or later).
 this_penpot_server_doesn_t_support_file_statistics_requires	string	This Penpot server doesn't support file statistics (requires Penpot 2.17 or later).

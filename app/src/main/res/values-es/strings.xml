@@ -447,9 +447,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Las bibliotecas compartidas de este equipo aparecerán aquí.</string>
     <string name="show">Mostrar</string>
     <string name="show_all">Mostrar todo</string>
+    <string name="show_board">Mostrar tablero</string>
     <string name="show_interactions">Mostrar interacciones</string>
     <string name="show_interactions_on_click">Mostrar interacciones al hacer click</string>
     <string name="show_on_external_display">Mostrar en la pantalla externa</string>
+    <string name="show_page">Mostrar página</string>
     <string name="show_resolved_comments">Mostrar comentarios resueltos</string>
     <string name="sign_up">Registrarse</string>
     <string name="signed_out">Sesión cerrada</string>
@@ -504,7 +506,7 @@
     <string name="this_isn_t_a_link_to_penpot">Esto no es un enlace a Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Este enlace ha caducado (dura 15 minutos). Solicita uno nuevo.</string>
     <string name="this_page">Esta página</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Esta página necesita más memoria de la que iOS permite al lienzo. Prueba con una página más pequeña.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Esta página es demasiado grande para el lienzo en vivo en este dispositivo.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Esta contraseña es demasiado común. Elige otra.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Esto elimina permanentemente tu cuenta de Penpot y todos sus datos. No se puede deshacer.</string>
     <string name="this_project_has_no_files_yet">Este proyecto aún no tiene archivos.</string>

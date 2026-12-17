@@ -447,9 +447,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Ovdje će se pojaviti zajedničke biblioteke ovog tima.</string>
     <string name="show">Prikaži</string>
     <string name="show_all">Prikaži sve</string>
+    <string name="show_board">Prikaži ploču</string>
     <string name="show_interactions">Prikaži interakcije</string>
     <string name="show_interactions_on_click">Prikaži interakcije na klik</string>
     <string name="show_on_external_display">Prikaži na vanjskom zaslonu</string>
+    <string name="show_page">Prikaži stranicu</string>
     <string name="show_resolved_comments">Prikaži riješene komentare</string>
     <string name="sign_up">Registriraj se</string>
     <string name="signed_out">Odjavljeno</string>
@@ -504,7 +506,7 @@
     <string name="this_isn_t_a_link_to_penpot">Ovo nije poveznica na Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Ova je poveznica istekla (vrijedi 15 minuta). Zatraži novu.</string>
     <string name="this_page">Ova stranica</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Ova stranica treba više memorije nego što iOS dopušta platnu. Pokušaj s manjom stranicom.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Ova je stranica prevelika za platno uživo na ovom uređaju.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Ova je lozinka previše uobičajena. Odaberi drugu.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Ovime se trajno briše tvoj Penpot račun i svi podaci u njemu. To se ne može poništiti.</string>
     <string name="this_project_has_no_files_yet">Ovaj projekt još nema datoteka.</string>

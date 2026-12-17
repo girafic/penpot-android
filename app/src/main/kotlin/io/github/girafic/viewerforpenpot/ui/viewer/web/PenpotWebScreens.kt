@@ -35,6 +35,7 @@ import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.model.PenpotPageSummary
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
+import io.github.girafic.viewerforpenpot.ui.components.ErrorAlternative
 import io.github.girafic.viewerforpenpot.ui.components.ErrorStateView
 import io.github.girafic.viewerforpenpot.ui.components.PencilLoadingBadge
 import io.github.girafic.viewerforpenpot.ui.components.PenpotIcon
@@ -138,7 +139,13 @@ fun PenpotViewModeScreen(
  * page switcher loads the workspace again (Penpot doesn't route on a page id changed in place).
  */
 @Composable
-fun PenpotCanvasScreen(model: FileViewerModel, initialPageID: String, onClose: () -> Unit) {
+fun PenpotCanvasScreen(
+    model: FileViewerModel,
+    initialPageID: String,
+    onClose: () -> Unit,
+    /** What the app draws itself behind this canvas: where it fails, the error leads there. */
+    nativeView: CanvasNativeView? = null,
+) {
     val client = model.client ?: return
     val settings = ViewerApp.instance.settings
     val server = client.baseURL.toString().trimEnd('/')
@@ -152,11 +159,26 @@ fun PenpotCanvasScreen(model: FileViewerModel, initialPageID: String, onClose: (
     /** The renderer died even without WebGL: the page is too heavy for a web view. */
     var ranOutOfMemory by rememberSaveable { mutableStateOf(false) }
     val usesWebGL = settings.webGLRendering && !webGLFallback
+    fun retry() {
+        failed = false
+        ranOutOfMemory = false
+        isLoading = true
+        attempt += 1
+    }
 
     val url = PenpotWeb.workspaceURL(server, model.fileID, model.teamID, pageID, usesWebGL)
     val pageName = model.pages.firstOrNull { it.id == pageID }?.name ?: model.name
     BackHandler(onBack = onClose)
-    WebScreen(model.pages, pageID, model.name, onClose, onPage = { pageID = it }) {
+    WebScreen(
+        model.pages, pageID, model.name, onClose,
+        onPage = { page ->
+            if (page != pageID) {
+                pageID = page
+                // The failure belonged to the last page.
+                if (failed) retry()
+            }
+        },
+    ) {
         if (!failed) {
             key(url, attempt) {
                 PenpotWebView(
@@ -183,13 +205,14 @@ fun PenpotCanvasScreen(model: FileViewerModel, initialPageID: String, onClose: (
         }
         if (failed) {
             ErrorStateView(
-                stringResource(if (ranOutOfMemory) R.string.this_page_needs_more_memory_than_android_allows_for_the_canvas else R.string.couldn_t_load_the_canvas),
-            ) {
-                failed = false
-                ranOutOfMemory = false
-                isLoading = true
-                attempt += 1
-            }
+                stringResource(if (ranOutOfMemory) R.string.this_page_is_too_large_for_the_live_canvas_on_this_device else R.string.couldn_t_load_the_canvas),
+                // A page too heavy for the web view fails again on a retry: there the app's own view comes first.
+                alternative = when (nativeView) {
+                    is CanvasNativeView.Board -> ErrorAlternative(stringResource(R.string.show_board), ranOutOfMemory, onClose)
+                    is CanvasNativeView.Page -> ErrorAlternative(stringResource(R.string.show_page), ranOutOfMemory) { nativeView.show(pageID) }
+                    null -> null
+                },
+            ) { retry() }
         } else if (isLoading) {
             PencilLoadingBadge(stringResource(R.string.loading_x, pageName), Modifier.align(Alignment.Center))
         }
@@ -212,6 +235,17 @@ fun PenpotCanvasScreen(model: FileViewerModel, initialPageID: String, onClose: (
             }
         }
     }
+}
+
+/**
+ * The app's own view behind the live canvas. The canvas' error names it, so nobody has to
+ * know that there are two renderers to get on.
+ */
+sealed interface CanvasNativeView {
+    /** The board the canvas was opened from. */
+    data object Board : CanvasNativeView
+    /** The page canvas, told the page the live canvas was at. */
+    class Page(val show: (String) -> Unit) : CanvasNativeView
 }
 
 /** A full screen with a close button and the page switcher above a web page. */

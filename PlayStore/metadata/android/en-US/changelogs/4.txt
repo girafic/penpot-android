@@ -1,0 +1,1 @@
+Boards are drawn right with new versions of Android System WebView too, instead of pushed together. Where a page is too large for the live canvas, the message leads you straight back to the board or page. The bar at the top stays visible while the live canvas loads.

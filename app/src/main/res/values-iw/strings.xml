@@ -447,9 +447,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">ספריות משותפות של הצוות הזה יופיעו כאן.</string>
     <string name="show">הצגה</string>
     <string name="show_all">הצגת הכול</string>
+    <string name="show_board">הצגת הלוח</string>
     <string name="show_interactions">הצגת פעילויות</string>
     <string name="show_interactions_on_click">הצגת פעילויות בקליק</string>
     <string name="show_on_external_display">הצגה במסך חיצוני</string>
+    <string name="show_page">הצגת העמוד</string>
     <string name="show_resolved_comments">הצגת הערות שנפתרו</string>
     <string name="sign_up">הרשמה</string>
     <string name="signed_out">מנותק</string>
@@ -504,7 +506,7 @@
     <string name="this_isn_t_a_link_to_penpot">זה לא קישור ל־Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">תוקף הקישור הזה פג (קישורים תקפים ל־15 דקות). יש לבקש קישור חדש.</string>
     <string name="this_page">העמוד הזה</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">הדף הזה דורש יותר זיכרון ממה ש־iOS מאפשרת למשטח הציור. כדאי לנסות דף קטן יותר.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">העמוד הזה גדול מדי למשטח הציור החי במכשיר הזה.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">הסיסמה הזאת נפוצה מדי. נא לבחור סיסמה אחרת.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">הפעולה הזאת מוחקת לצמיתות את חשבון ה־Penpot שלך ואת כל הנתונים שבו. אי אפשר לבטל אותה.</string>
     <string name="this_project_has_no_files_yet">אין עדיין קבצים במיזם הזה.</string>

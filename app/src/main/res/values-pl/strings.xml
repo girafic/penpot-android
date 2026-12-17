@@ -452,9 +452,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Tutaj pojawią się biblioteki współdzielone tego zespołu.</string>
     <string name="show">Pokaż</string>
     <string name="show_all">Pokaż wszystko</string>
+    <string name="show_board">Pokaż obszar kompozycji</string>
     <string name="show_interactions">Pokaż interakcje</string>
     <string name="show_interactions_on_click">Pokaż interakcje po kliknięciu</string>
     <string name="show_on_external_display">Pokaż na zewnętrznym ekranie</string>
+    <string name="show_page">Pokaż stronę</string>
     <string name="show_resolved_comments">Pokaż rozwiązane komentarze</string>
     <string name="sign_up">Zarejestruj się</string>
     <string name="signed_out">Wylogowano</string>
@@ -509,7 +511,7 @@
     <string name="this_isn_t_a_link_to_penpot">To nie jest link do Penpota.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Ten link wygasł (jest ważny 15 minut). Poproś o nowy.</string>
     <string name="this_page">Ta strona</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Ta strona wymaga więcej pamięci, niż iOS przydziela płótnu. Spróbuj mniejszej strony.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Ta strona jest za duża na płótno na żywo na tym urządzeniu.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">To hasło jest zbyt popularne. Wybierz inne.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Spowoduje to trwałe usunięcie Twojego konta Penpot i wszystkich jego danych. Tej operacji nie można cofnąć.</string>
     <string name="this_project_has_no_files_yet">Ten projekt nie ma jeszcze plików.</string>

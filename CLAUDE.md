@@ -81,8 +81,8 @@ there. Names are the English text in snake case, placeholders as `x`
 (`Saved %@ · %@` → `saved_x_x`). Never edit the generated files; re-run the script after
 the iOS catalog changes. Strings only Android needs go in `values/strings_android.xml`
 and need translating into the 34 languages too (Penpot's terminology, German "Sie").
-All of them are translated (AI, no native review; `back` is Penpot's `labels.back`). Two
-are the iOS strings with "iOS" made "Android" (`…_android`), derived from the catalog's
+All of them are translated (AI, no native review; `back` is Penpot's `labels.back`). One
+is the iOS string with "iOS" made "Android" (`…_android`), derived from the catalog's
 translations.
 
 ## Conventions
@@ -113,6 +113,16 @@ translations.
   blank below, for good. Fonts and images from other hosts don't hold the cache: where they
   can't be reached, they mostly never can. Reproduced on `Release_Test` with a proxy
   between `adb reverse` and the devenv that cuts large answers.
+- **Zoomed pages differ between WebViews.** Boards and layout probes are loaded with a CSS
+  `zoom` on `html` (design units to the phone's pixels). `getBoundingClientRect` answers in
+  the page's own units in older WebViews (145) and in zoomed ones in newer (seen with 159,
+  which came by itself through the Play Store), where boards with unmeasured texts were
+  pushed together: `LAYOUT_SCRIPT` measures a 1000 px ruler and divides. And a page wider than
+  its web view is scaled up along with the view when that grows (probe at 1024 px, board at
+  3200): three times as large, cut off. So every document fixes its scale
+  (`BoardRenderer.FIXED_SCALE`, counts only with `useWideViewPort`), and `awaitSize` checks it.
+  Test renders with both: `adb shell pm uninstall-system-updates com.google.android.webview`
+  gives the emulator its old one back.
 - `get-*` commands are GETs (params in the query); everything else is a POST, or 405.
 - Penpot 2.20 requires `file-id` with `update-file-snapshot` and `delete-file-snapshot`; older
   servers ignore it (open schemas). Sent, and left out once on a 400 `params-validation`
@@ -197,6 +207,10 @@ WebGL switch in Appearance with a fallback when the renderer dies. Scripts run a
 start (`WebViewCompat.addDocumentStartJavaScript`) and report through the `PenpotAndroid`
 JavaScript interface. **A web view must have a definite height** (`MATCH_PARENT`): wrapping
 its content, `vh` (Penpot's `--page-height: 100dvh`) is 0 and the workspace is 0 px tall.
+**It must be clipped** (`clipToBounds`): until a page has painted, it fills the whole window,
+over the bar with "Done" and the page's name. The live canvas' error leads to the app's own
+view first (`CanvasNativeView`: the board, or the page canvas at the live canvas' page), the
+retry second. To see it, crash the renderer: `Page.crash` over the DevTools protocol.
 Debug builds' web views can be inspected: `adb forward tcp:9222
 localabstract:webview_devtools_remote_<pid>`, then the DevTools protocol on `localhost:9222`.
 "Available Offline" (`ui/offline/OfflineFiles`, the copy in `core/offline/OfflineStore`, in

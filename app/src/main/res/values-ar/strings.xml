@@ -462,9 +462,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">ستظهر هنا المكتبات المشتركة لهذا الفريق.</string>
     <string name="show">العرض</string>
     <string name="show_all">عرض الكل</string>
+    <string name="show_board">إظهار لوح الرسم</string>
     <string name="show_interactions">أطهر التفاعلات بالنقر</string>
     <string name="show_interactions_on_click">أطهر التفاعلات بالنقر</string>
     <string name="show_on_external_display">العرض على شاشة خارجية</string>
+    <string name="show_page">إظهار الصفحة</string>
     <string name="show_resolved_comments">إظهار التعليقات التي تم حلها</string>
     <string name="sign_up">التسجيل</string>
     <string name="signed_out">تم تسجيل الخروج</string>
@@ -519,7 +521,7 @@
     <string name="this_isn_t_a_link_to_penpot">هذا ليس رابطًا إلى Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">انتهت صلاحية هذا الرابط (صالح لمدة 15 دقيقة). اطلب رابطًا جديدًا.</string>
     <string name="this_page">هذه الصفحة</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">تحتاج هذه الصفحة إلى ذاكرة أكثر مما يسمح به iOS للوحة القماشية. جرّب صفحة أصغر.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">هذه الصفحة أكبر من أن تُعرض في اللوحة القماشية المباشرة على هذا الجهاز.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">كلمة السر هذه شائعة جدًا. يُرجى اختيار كلمة سر أخرى.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">يؤدي هذا إلى حذف حسابك على Penpot وجميع بياناته نهائيًا. لا يمكن التراجع عن ذلك.</string>
     <string name="this_project_has_no_files_yet">لا يحتوي هذا المشروع على ملفات بعد.</string>

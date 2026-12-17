@@ -447,9 +447,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Les bibliothèques partagées de cette équipe apparaîtront ici.</string>
     <string name="show">Afficher</string>
     <string name="show_all">Tout afficher</string>
+    <string name="show_board">Afficher le plan de travail</string>
     <string name="show_interactions">Afficher les interactions</string>
     <string name="show_interactions_on_click">Afficher les interactions au clic</string>
     <string name="show_on_external_display">Afficher sur l’écran externe</string>
+    <string name="show_page">Afficher la page</string>
     <string name="show_resolved_comments">Afficher les commentaires résolus</string>
     <string name="sign_up">S’inscrire</string>
     <string name="signed_out">Déconnecté</string>
@@ -504,7 +506,7 @@
     <string name="this_isn_t_a_link_to_penpot">Ce n’est pas un lien vers Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Ce lien a expiré (validité : 15 minutes). Demandez-en un nouveau.</string>
     <string name="this_page">Cette page</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Cette page nécessite plus de mémoire qu’iOS n’en autorise pour le canevas. Essayez une page plus petite.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Cette page est trop volumineuse pour le canevas en direct sur cet appareil.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Ce mot de passe est trop courant. Veuillez en choisir un autre.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Cela supprime définitivement votre compte Penpot et toutes ses données. Cette action est irréversible.</string>
     <string name="this_project_has_no_files_yet">Ce projet ne contient encore aucun fichier.</string>

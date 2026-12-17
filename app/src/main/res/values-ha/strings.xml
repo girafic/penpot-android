@@ -442,9 +442,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Rababben ɗakin karatu na wannan tawaga za su bayyana a nan.</string>
     <string name="show">nuna</string>
     <string name="show_all">Nuna duka</string>
+    <string name="show_board">Nuna allo</string>
     <string name="show_interactions">Nuna hulda</string>
     <string name="show_interactions_on_click">Nuna hulda da an danna</string>
     <string name="show_on_external_display">Nuna akan allon waje</string>
+    <string name="show_page">Nuna shafi</string>
     <string name="show_resolved_comments">Nuna sharhohin da aka warware</string>
     <string name="sign_up">Yi rajista</string>
     <string name="signed_out">An fita</string>
@@ -499,7 +501,7 @@
     <string name="this_isn_t_a_link_to_penpot">Wannan ba hanyar haɗi zuwa Penpot ba ce.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Wannan hanyar ta ƙare (tana aiki na mintuna 15). Nemi sabuwa.</string>
     <string name="this_page">Wannan shafi</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Wannan shafi yana buƙatar ƙwaƙwalwa fiye da yadda iOS ta yarda wa zanen. Gwada ƙaramin shafi.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Wannan shafi ya yi girma da yawa don zane kai tsaye a wannan na\'ura.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Wannan lambar tsaro ta zama ruwan dare. Da fatan za a zaɓi wata daban.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Wannan zai goge asusunka na Penpot da duk bayanan da ke ciki har abada. Ba za a iya dawo da shi ba.</string>
     <string name="this_project_has_no_files_yet">Wannan aiki ba shi da kundaye tukuna.</string>

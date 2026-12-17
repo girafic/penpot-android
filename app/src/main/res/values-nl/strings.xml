@@ -442,9 +442,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Gedeelde bibliotheken van dit team verschijnen hier.</string>
     <string name="show">Weergeven</string>
     <string name="show_all">Alles weergeven</string>
+    <string name="show_board">Bord tonen</string>
     <string name="show_interactions">Interacties tonen</string>
     <string name="show_interactions_on_click">Interacties tonen bij aanklikken</string>
     <string name="show_on_external_display">Tonen op extern scherm</string>
+    <string name="show_page">Pagina tonen</string>
     <string name="show_resolved_comments">Verwerkt commentaar tonen</string>
     <string name="sign_up">Registreren</string>
     <string name="signed_out">Afgemeld</string>
@@ -499,7 +501,7 @@
     <string name="this_isn_t_a_link_to_penpot">Dit is geen link naar Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Deze link is verlopen (links zijn 15 minuten geldig). Vraag een nieuwe aan.</string>
     <string name="this_page">Deze pagina</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Deze pagina heeft meer geheugen nodig dan iOS het canvas toestaat. Probeer een kleinere pagina.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Deze pagina is te groot voor het live-canvas op dit apparaat.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Dit wachtwoord komt te vaak voor. Kies een ander wachtwoord.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Hiermee worden je Penpot-account en alle bijbehorende gegevens definitief verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="this_project_has_no_files_yet">Dit project heeft nog geen bestanden.</string>

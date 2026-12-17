@@ -442,9 +442,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">کتابخانه‌های مشترک این تیم اینجا نمایش داده می‌شوند.</string>
     <string name="show">نمایش</string>
     <string name="show_all">نمایش همه</string>
+    <string name="show_board">نمایش آرت‌بورد</string>
     <string name="show_interactions">نشان دادن تعاملات</string>
     <string name="show_interactions_on_click">نمایش تعاملات در کلیک</string>
     <string name="show_on_external_display">نمایش در نمایشگر خارجی</string>
+    <string name="show_page">نمایش صفحه</string>
     <string name="show_resolved_comments">نمایش نظرات حل‌شده</string>
     <string name="sign_up">ثبت‌نام</string>
     <string name="signed_out">خارج شده</string>
@@ -499,7 +501,7 @@
     <string name="this_isn_t_a_link_to_penpot">این پیوندی به Penpot نیست.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">این لینک منقضی شده است (لینک‌ها 15 دقیقه اعتبار دارند). لینک جدیدی درخواست کنید.</string>
     <string name="this_page">این صفحه</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">این صفحه به حافظه‌ای بیش از آنچه iOS به بوم اجازه می‌دهد نیاز دارد. یک صفحهٔ کوچک‌تر را امتحان کنید.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">این صفحه برای بوم زنده در این دستگاه بیش از حد بزرگ است.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">این رمزعبور بیش از حد رایج است. لطفاً رمز دیگری انتخاب کنید.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">این کار حساب Penpot شما و همهٔ داده‌های آن را برای همیشه حذف می‌کند. این کار برگشت‌پذیر نیست.</string>
     <string name="this_project_has_no_files_yet">این پروژه هنوز فایلی ندارد.</string>

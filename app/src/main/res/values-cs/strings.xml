@@ -452,9 +452,11 @@
     <string name="shared_libraries_for_this_team_will_appear_here">Zde se zobrazí sdílené knihovny tohoto týmu.</string>
     <string name="show">Zobrazit</string>
     <string name="show_all">Zobrazit vše</string>
+    <string name="show_board">Zobrazit tabuli</string>
     <string name="show_interactions">Zobrazit interakce</string>
     <string name="show_interactions_on_click">Zobrazit interakce po kliknutí</string>
     <string name="show_on_external_display">Zobrazit na externím displeji</string>
+    <string name="show_page">Zobrazit stránku</string>
     <string name="show_resolved_comments">Zobrazit vyřešené komentáře</string>
     <string name="sign_up">Zaregistrovat se</string>
     <string name="signed_out">Odhlášeno</string>
@@ -509,7 +511,7 @@
     <string name="this_isn_t_a_link_to_penpot">Toto není odkaz na Penpot.</string>
     <string name="this_link_has_expired_they_last_15_minutes_request_a_new_one">Platnost odkazu vypršela (platí 15 minut). Vyžádejte si nový.</string>
     <string name="this_page">Tato stránka</string>
-    <string name="this_page_needs_more_memory_than_ios_allows_for_the_canvas">Tato stránka potřebuje víc paměti, než iOS plátnu povoluje. Zkuste menší stránku.</string>
+    <string name="this_page_is_too_large_for_the_live_canvas_on_this_device">Tato stránka je na tomto zařízení pro živé plátno příliš velká.</string>
     <string name="this_password_is_too_common_please_choose_a_different_one">Toto heslo je příliš běžné. Zvolte prosím jiné.</string>
     <string name="this_permanently_deletes_your_penpot_account_and_all_data">Tímto trvale smažete svůj účet Penpot a všechna jeho data. Tuto akci nelze vrátit zpět.</string>
     <string name="this_project_has_no_files_yet">Tento projekt zatím nemá žádné soubory.</string>
