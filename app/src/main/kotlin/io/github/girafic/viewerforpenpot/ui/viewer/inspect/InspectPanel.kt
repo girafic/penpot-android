@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
@@ -33,14 +35,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -50,63 +54,64 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.girafic.viewerforpenpot.R
+import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.inspect.InspectBoard
 import io.github.girafic.viewerforpenpot.inspect.InspectCSS
 import io.github.girafic.viewerforpenpot.inspect.InspectMarkup
+import io.github.girafic.viewerforpenpot.inspect.InspectStyles
+import io.github.girafic.viewerforpenpot.model.InspectLibraries
+import io.github.girafic.viewerforpenpot.net.BoardExportFormat
+import io.github.girafic.viewerforpenpot.net.PenpotError
+import io.github.girafic.viewerforpenpot.net.PenpotExport.ShapeExport
+import io.github.girafic.viewerforpenpot.net.exportShape
 import io.github.girafic.viewerforpenpot.svg.JSON
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
+import io.github.girafic.viewerforpenpot.ui.components.ButtonRole
+import io.github.girafic.viewerforpenpot.ui.components.ErrorDialog
 import io.github.girafic.viewerforpenpot.ui.components.MenuItem
+import io.github.girafic.viewerforpenpot.ui.components.PencilLoader
+import io.github.girafic.viewerforpenpot.ui.components.PenpotButton
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCard
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCardDivider
 import io.github.girafic.viewerforpenpot.ui.components.PenpotIcon
 import io.github.girafic.viewerforpenpot.ui.components.PenpotIconButton
 import io.github.girafic.viewerforpenpot.ui.components.PenpotLabel
+import io.github.girafic.viewerforpenpot.ui.components.PenpotMenuPicker
 import io.github.girafic.viewerforpenpot.ui.components.PenpotSegmentedPicker
+import io.github.girafic.viewerforpenpot.ui.errorMessage
+import io.github.girafic.viewerforpenpot.ui.offline.server
 import io.github.girafic.viewerforpenpot.ui.theme.Penpot
 import io.github.girafic.viewerforpenpot.ui.theme.TextRole
 import io.github.girafic.viewerforpenpot.ui.theme.parseHexColor
 import io.github.girafic.viewerforpenpot.ui.theme.workSans
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import io.github.girafic.viewerforpenpot.ViewerApp
-import io.github.girafic.viewerforpenpot.model.ComponentAnnotations
-import io.github.girafic.viewerforpenpot.net.BoardExportFormat
-import io.github.girafic.viewerforpenpot.net.PenpotError
-import io.github.girafic.viewerforpenpot.net.PenpotExport.ShapeExport
-import io.github.girafic.viewerforpenpot.net.exportShape
-import io.github.girafic.viewerforpenpot.ui.components.ButtonRole
-import io.github.girafic.viewerforpenpot.ui.components.ErrorDialog
-import io.github.girafic.viewerforpenpot.ui.components.PenpotButton
-import io.github.girafic.viewerforpenpot.ui.components.PenpotMenuPicker
-import io.github.girafic.viewerforpenpot.ui.errorMessage
-import io.github.girafic.viewerforpenpot.ui.offline.server
 import io.github.girafic.viewerforpenpot.ui.viewer.ExportedFile
 import io.github.girafic.viewerforpenpot.ui.viewer.ExportingOverlay
+import io.github.girafic.viewerforpenpot.ui.viewer.TokenThemeChoices
 import io.github.girafic.viewerforpenpot.ui.viewer.shareFiles
-import io.github.girafic.viewerforpenpot.ui.components.PencilLoader
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.util.UUID
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-private enum class InspectTab { Layers, Info, Code }
+/** Penpot's layer sidebar, then its "Styles", "Computed" (the older "Info") and "Code". */
+private enum class InspectTab { Layers, Styles, Computed, Code }
 
 /** The Code tab's sections, which Penpot's arrows fold away. */
 private enum class CodeSection { Css, Markup }
 
 /**
  * Penpot's inspect sidebar (`ui/inspect/right_sidebar.cljs`) for one shape, after the iOS
- * app's `InspectPanel`: its "Info" tab, the attribute panels in Penpot's order for its type
- * (`attributes.cljs` `type->options`), and its "Code" tab (`code.cljs`): the CSS of the shape
+ * app's `InspectPanel`: its "Styles" tab (`styles.cljs`, Penpot's default since 2.12), the
+ * panels of [InspectStyles] with the design tokens applied to the shape; its "Computed" tab
+ * (the older "Info"), the attribute panels in Penpot's order for its type
+ * (`attributes.cljs` `type->options`); and its "Code" tab (`code.cljs`): the CSS of the shape
  * and everything in it ([InspectCSS]), its HTML or SVG ([InspectMarkup]) and "Copy all code",
  * a page of both with the fonts and images inside.
  *
@@ -130,7 +135,10 @@ fun InspectPanel(
     modifier: Modifier = Modifier,
     exportTarget: InspectExportTarget? = null,
 ) {
-    var tab by rememberSaveable { mutableStateOf(InspectTab.Info) }
+    // Penpot opens Inspect on Styles (`inspect-styles`, on since 2.12).
+    var tab by rememberSaveable { mutableStateOf(InspectTab.Styles) }
+    /** The Styles tab's panels folded away, as Penpot's arrows fold them. */
+    var collapsedStyles by remember { mutableStateOf(emptySet<InspectStyles.PanelKind>()) }
     /** The layer list's collapsed shapes, kept while another tab is open. */
     var collapsed by remember(board.boardID) { mutableStateOf(emptySet<String>()) }
     var format by rememberSaveable { mutableStateOf(InspectCSS.ColorFormat.Hex) }
@@ -156,12 +164,13 @@ fun InspectPanel(
         }
     }
 
-    // The components' annotations, read once per file from the outlines the app keeps.
+    // The file's library and those its shapes come from, read once per file from the outlines
+    // the app keeps: annotations, tokens, color and typography names.
     val app = ViewerApp.instance
-    val annotations = remember(exportTarget?.fileID) {
+    val libraries = remember(exportTarget?.fileID) {
         exportTarget?.let { target ->
-            ComponentAnnotations(target.fileID) { file ->
-                val client = app.appState.client ?: return@ComponentAnnotations null
+            InspectLibraries(target.fileID) { file ->
+                val client = app.appState.client ?: return@InspectLibraries null
                 app.outlines.entry(client.baseURL, file)?.outline?.assets
                     ?: kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                         app.offlineStore.outline(client.server, file)?.outline?.assets
@@ -170,7 +179,17 @@ fun InspectPanel(
         }
     }
     var annotation by remember(selectedID) { mutableStateOf<String?>(null) }
-    LaunchedEffect(selectedID, annotations) { annotation = annotations?.annotation(board.shape(selectedID).orEmpty()) }
+    LaunchedEffect(selectedID, libraries) { annotation = libraries?.annotation(board.shape(selectedID).orEmpty()) }
+    // The Styles tab's tokens, under the themes picked in the token view.
+    val themes = exportTarget?.let { TokenThemeChoices.themes(it.fileID) }
+    val words = InspectStyles.Words(
+        stringResource(R.string.linear_gradient), stringResource(R.string.radial_gradient), stringResource(R.string.image),
+        stringResource(R.string.active_themes), stringResource(R.string.active_sets),
+    )
+    val referenced = remember(board, selectedID) { InspectStyles.referencedFiles(board.shape(selectedID).orEmpty()) }
+    val stylesContext by produceState(InspectStyles.Context(words = words), libraries, themes, referenced, words) {
+        value = (libraries?.stylesContext(themes, referenced) ?: InspectStyles.Context()).with(words)
+    }
     // The exports edited here, by shape, as Penpot keeps them while the view mode is open;
     // a shape not edited shows its own.
     var exportsByShape by remember(board.boardID) { mutableStateOf(emptyMap<String, List<ShapeExport>>()) }
@@ -229,17 +248,28 @@ fun InspectPanel(
                     tab, { tab = it },
                     listOf(
                         InspectTab.Layers to stringResource(R.string.layers),
-                        InspectTab.Info to stringResource(R.string.info),
+                        InspectTab.Styles to stringResource(R.string.styles),
+                        InspectTab.Computed to stringResource(R.string.computed),
                         InspectTab.Code to stringResource(R.string.code),
                     ),
                     Modifier.weight(1f),
                 )
-                if (tab == InspectTab.Info) ColorFormatMenu(format) { format = it }
+                if (tab == InspectTab.Styles || tab == InspectTab.Computed) ColorFormatMenu(format) { format = it }
             }
             when (tab) {
-                InspectTab.Layers -> InspectLayerList(board, selectedID, onSelect, collapsed, { collapsed = it }, onShowInfo = { tab = InspectTab.Info })
+                InspectTab.Layers -> InspectLayerList(board, selectedID, onSelect, collapsed, { collapsed = it }, onShowInfo = { tab = InspectTab.Styles })
                 // Another tab or shape starts at its top.
-                InspectTab.Info -> key(selectedID) {
+                InspectTab.Styles -> key(selectedID) {
+                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
+                        Styles(
+                            InspectStyles.panels(selectedID, board.objects, stylesContext, format, board.page.server),
+                            copy, collapsedStyles,
+                            { kind -> collapsedStyles = if (kind in collapsedStyles) collapsedStyles - kind else collapsedStyles + kind },
+                            exportSection,
+                        )
+                    }
+                }
+                InspectTab.Computed -> key(selectedID) {
                     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
                         Info(board, selectedID, format, copy, annotation, exportSection)
                     }
@@ -389,7 +419,101 @@ private fun ColorFormatMenu(format: InspectCSS.ColorFormat, onSelect: (InspectCS
     }
 }
 
-// Info
+// Styles
+
+/** The Styles tab: [panels], each with Penpot's arrow, title and shorthand copy button, then the [exports]. */
+@Composable
+private fun Styles(
+    panels: List<InspectStyles.Panel>,
+    copy: (String) -> Unit,
+    collapsed: Set<InspectStyles.PanelKind>,
+    onToggle: (InspectStyles.PanelKind) -> Unit,
+    exports: (@Composable () -> Unit)?,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        for (panel in panels) {
+            val folded = panel.kind in collapsed
+            val title = styleTitle(panel.kind)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CollapseArrow(folded, title) { onToggle(panel.kind) }
+                    PenpotLabel(title, Modifier.weight(1f).clickable { onToggle(panel.kind) })
+                    val shorthand = panel.shorthand?.takeIf { it.isNotBlank() }
+                    if (shorthand != null) {
+                        PenpotIconButton(AppIcon.Copy, stringResource(R.string.copy_css_shorthand_to_clipboard), { copy(shorthand) },
+                            Modifier.size(32.dp))
+                    }
+                }
+                if (!folded) {
+                    for (rows in panel.groups) {
+                        PenpotCard {
+                            rows.forEachIndexed { index, row ->
+                                if (index > 0) PenpotCardDivider()
+                                StyleRow(row, copy)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        exports?.invoke()
+    }
+}
+
+/** `style-box*`'s titles (`panel->title`). */
+@Composable
+private fun styleTitle(kind: InspectStyles.PanelKind): String = when (kind) {
+    InspectStyles.PanelKind.Token -> stringResource(R.string.token_sets_themes)
+    InspectStyles.PanelKind.Variant -> stringResource(R.string.variant_properties)
+    InspectStyles.PanelKind.Geometry -> stringResource(R.string.size_and_position)
+    InspectStyles.PanelKind.Fill -> stringResource(R.string.fill)
+    InspectStyles.PanelKind.Stroke -> stringResource(R.string.stroke)
+    InspectStyles.PanelKind.Text -> stringResource(R.string.text)
+    InspectStyles.PanelKind.Blur -> stringResource(R.string.blur)
+    InspectStyles.PanelKind.Shadow -> stringResource(R.string.shadow)
+    InspectStyles.PanelKind.Layout -> stringResource(R.string.layout)
+    InspectStyles.PanelKind.Visibility -> stringResource(R.string.visibility)
+    // English in Penpot too.
+    InspectStyles.PanelKind.FlexElement -> "Flex Element"
+    InspectStyles.PanelKind.GridElement -> "Grid Element"
+    InspectStyles.PanelKind.LayoutElement -> "Layout Element"
+    InspectStyles.PanelKind.Svg -> "SVG"
+}
+
+/**
+ * `properties-row*` / `color-properties-row*`: a token's name in the accent color with what it
+ * resolves to beneath (Penpot's tooltip), a color's swatch; a text block's text in its own box.
+ */
+@Composable
+private fun StyleRow(row: InspectStyles.Row, copy: (String) -> Unit) {
+    val hint = stringResource(R.string.copy_to_clipboard)
+    val modifier = row.copy?.let { text -> Modifier.clickable(onClickLabel = hint) { copy(text) } } ?: Modifier
+    if (row.isText) {
+        Text(row.detail, modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+            style = workSans(TextRole.Footnote), color = Penpot.colors.foreground)
+        return
+    }
+    Row(
+        modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(row.term, style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText)
+        Spacer(Modifier.weight(1f))
+        row.swatch?.let { Swatch(it) }
+        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            val token = row.token
+            Text(row.detail, style = workSans(TextRole.Footnote, if (token == null) FontWeight.Normal else FontWeight.Medium),
+                color = if (token == null) Penpot.colors.foreground else Penpot.colors.accent, textAlign = TextAlign.End)
+            if (token != null) {
+                val resolved = stringResource(R.string.resolved_value_x, token.resolved)
+                Text(token.resolved, Modifier.semantics { contentDescription = resolved },
+                    style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText, textAlign = TextAlign.End)
+            }
+        }
+    }
+}
+
+// Computed
 
 /**
  * Penpot's panels for the shape's type, in its order ([InspectCSS.panels]), then the
@@ -634,6 +758,10 @@ private fun Typography(board: InspectBoard, id: String, rows: Rows) {
                         else -> R.string.none
                     })
                     rows.ValueRow("Text Transform", name, "text-transform: ${run.textTransform};")
+                }
+                if (run.listStyleType == "disc") {
+                    PenpotCardDivider()
+                    rows.ValueRow("List Style", stringResource(R.string.disc), "list-style-type: disc;")
                 }
                 for (paint in run.fills) {
                     PenpotCardDivider()

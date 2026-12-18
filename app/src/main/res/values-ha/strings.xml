@@ -36,6 +36,8 @@
     <string name="account_language">Harshen asusu</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Harshen asusu yana canza gidan yanar gizon Penpot da imel ɗin da Penpot ke aiko maka — ba harshen wannan manhajar ba. Penpot ba ya sanar da manhajoji harshenka na yanzu, don haka ana ajiye suna da harshe tare.</string>
     <string name="account_options">Zaɓuɓɓukan asusu</string>
+    <string name="active_sets">Saiti masu aiki</string>
+    <string name="active_themes">Jigogi masu aiki</string>
     <string name="add_account">Ƙara asusu</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Ƙara asusu a wannan sabar don buɗe hanyar haɗin a nan, ko buɗe shi a cikin burauza.</string>
     <string name="add_as_shared_library">Ƙara a matsayin rababben ɗakin karatu</string>
@@ -106,6 +108,7 @@
     <string name="compare">Kwatanta</string>
     <string name="component">bangare</string>
     <string name="components">Ɓangarori</string>
+    <string name="computed">An lissafta</string>
     <string name="confirm_new_password">Tabbatar da sabuwar lambar tsaro</string>
     <string name="connected_libraries">Taskokin da aka haɗa</string>
     <string name="connected_server">Sabar da aka haɗa</string>
@@ -113,6 +116,7 @@
     <string name="contents">Abubuwan ciki</string>
     <string name="continue_text">ci gaba</string>
     <string name="copied_to_clipboard">An kwafa zuwa allon rubutu</string>
+    <string name="copy_css_shorthand_to_clipboard">Kwafa gajeriyar CSS zuwa allon rubutu</string>
     <string name="copy_link">Kwafar hanya</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Kwafi wannan token yanzu — saboda tsaro, Penpot ba zai sake nuna shi ba.</string>
     <string name="copy_to_clipboard">Kwafa zuwa allon rubutu</string>
@@ -154,6 +158,7 @@
     <string name="deleted_since_this_version">An goge tun wannan siga</string>
     <string name="deselect_all">Cire zaɓin duka</string>
     <string name="details">Cikakkun bayanai</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Sunan nunawa</string>
     <string name="don_t_show_interactions">Karka/ki nuna hulda</string>
     <string name="done">An gama</string>
@@ -197,6 +202,7 @@
     <string name="file_info_unavailable">Ba a samun bayanin kundi</string>
     <string name="file_is_empty">Kundi babu komai</string>
     <string name="file_name">Sunan kundi</string>
+    <string name="file_s_themes">Jigogin fayil</string>
     <string name="files_using_this_library">Kundayen da ke amfani da wannan taska</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Za a saka kundayen da ke da taskokin da aka haɗa cikin fitarwar, tare da adana haɗinsu.</string>
     <string name="fill">cika</string>
@@ -243,6 +249,7 @@
     <string name="layer_blur">Dushewar layi</string>
     <string name="layers">Matakai</string>
     <string name="layers_by_type">Matakai bisa nau\'i</string>
+    <string name="layout">Tsari</string>
     <string name="leave">Fita</string>
     <string name="leave_team">Fita daga tawaga</string>
     <string name="libraries">Taskoki</string>
@@ -326,6 +333,7 @@
     <string name="ok">To</string>
     <string name="offline">Ba tare da intanet ba</string>
     <string name="one_pdf_with_a_page_for_each_board">PDF ɗaya mai shafi ɗaya ga kowane allo.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">A nan kawai: fayil ɗin yana riƙe jigoginsa.</string>
     <string name="only_mine">Nawa kaɗai</string>
     <string name="only_shared_libraries">Rababben ɗakin karatu kaɗai</string>
     <string name="only_team_members">Mambobin tawaga kaɗai</string>
@@ -411,6 +419,7 @@
     <string name="reset_your_password">Sake saita lambar tsaronka</string>
     <string name="resolve">Warware</string>
     <string name="resolved">An warware</string>
+    <string name="resolved_value_x">Ƙimar da aka warware: %1$s</string>
     <string name="restore">Maido</string>
     <string name="restore_this_version">A maido da wannan siga?</string>
     <string name="retry">Sake gwadawa</string>
@@ -460,6 +469,7 @@
     <string name="sources">Albarkatu</string>
     <string name="strikethrough">Layin tsakiya</string>
     <string name="stroke">yankewa</string>
+    <string name="styles">Salo</string>
     <string name="subscribe_to_penpot_news">Karɓi labaran Penpot</string>
     <string name="suffix">Kari na bayan baki</string>
     <string name="switch_account">Canza asusu</string>
@@ -520,6 +530,7 @@
     <string name="this_version">Wannan siga</string>
     <string name="thread_actions">Zaɓuɓɓukan rubutu</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Don samun damar shiga wannan fayil, za ka iya tambayar mai ƙungiyar.</string>
+    <string name="token_sets_themes">Saitin alamomi da jigogi</string>
     <string name="tokens">Alamomi</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokens suna ba da cikakkiyar damar API ga asusunka. Goge duk wanda ba ka amfani da shi yanzu.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -551,6 +562,7 @@
     <string name="use_at_least_x_characters">Yi amfani da aƙalla alamomi %1$d.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Yi amfani da aƙalla alamomi 8, ciki har da babban harafi, ƙaramin harafi, lamba da alama ta musamman.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Yana amfani da sabon injin zane na Penpot (Beta) don kallon zane. Zai iya inganta aiki amma yana iya rashin daidaito a iOS — idan zane ya gaza yayin zuƙowa, kashe wannan.</string>
+    <string name="variant_properties">Halayen bambanci</string>
     <string name="verify">Tabbatar</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Fara tabbatar da adireshin imel ɗinka — duba akwatin saƙonka don imel ɗin rajista.</string>
     <string name="version">Siga</string>
@@ -560,6 +572,7 @@
     <string name="view_as_grid">Nuna a matsayin raga</string>
     <string name="view_as_list">Nuna a matsayin jeri</string>
     <string name="viewer">Masu kallo</string>
+    <string name="visibility">Ganuwa</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Ba za mu iya aika imel zuwa wannan adireshin ba. Tuntuɓi shugaban sabarka.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Mun aika hanyar tabbatarwa zuwa %1$s. Buɗe ta don kammala canza imel ɗinka.</string>
     <string name="we_sent_a_verification_link_to_x">Mun aika hanyar tabbatarwa zuwa %1$s.</string>

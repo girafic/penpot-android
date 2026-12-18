@@ -41,6 +41,8 @@
     <string name="account_language">Језик налога</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Језик налога мења веб-сајт Penpot и поруке е-поште које вам Penpot шаље, али не и језик ове апликације. Penpot не саопштава апликацијама ваш тренутни језик, па се име и језик чувају заједно.</string>
     <string name="account_options">Опције налога</string>
+    <string name="active_sets">Активни скупови</string>
+    <string name="active_themes">Активне теме</string>
     <string name="add_account">Додај налог</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Додајте налог на овом серверу да бисте везу отворили овде или је отворите у прегледачу.</string>
     <string name="add_as_shared_library">Додај као дељену библиотеку</string>
@@ -111,6 +113,7 @@
     <string name="compare">Упореди</string>
     <string name="component">Компонента</string>
     <string name="components">Компоненте</string>
+    <string name="computed">Израчунато</string>
     <string name="confirm_new_password">Потврдите нову лозинку</string>
     <string name="connected_libraries">Повезане библиотеке</string>
     <string name="connected_server">Повезани сервер</string>
@@ -118,6 +121,7 @@
     <string name="contents">Садржај</string>
     <string name="continue_text">Настави</string>
     <string name="copied_to_clipboard">Копирано у привремену меморију</string>
+    <string name="copy_css_shorthand_to_clipboard">Копирај CSS скраћеницу у међуспремник</string>
     <string name="copy_link">Копирај везу</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Копирајте токен сада — из безбедносних разлога Penpot га више неће приказати.</string>
     <string name="copy_to_clipboard">Копирај у привремену меморију</string>
@@ -159,6 +163,7 @@
     <string name="deleted_since_this_version">Обрисана након ове верзије</string>
     <string name="deselect_all">Поништи избор</string>
     <string name="details">Детаљи</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Име за приказ</string>
     <string name="don_t_show_interactions">Не приказуј интеракције</string>
     <string name="done">Готово</string>
@@ -202,6 +207,7 @@
     <string name="file_info_unavailable">Информације о датотеци нису доступне</string>
     <string name="file_is_empty">Датотека је празна</string>
     <string name="file_name">Име датотеке</string>
+    <string name="file_s_themes">Теме датотеке</string>
     <string name="files_using_this_library">Датотеке које користе ову библиотеку</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Датотеке са повезаним библиотекама биће укључене у извоз, уз очување њихових веза.</string>
     <string name="fill">Попуњење</string>
@@ -248,6 +254,7 @@
     <string name="layer_blur">Замућење слоја</string>
     <string name="layers">Слојеви</string>
     <string name="layers_by_type">Слојеви по типу</string>
+    <string name="layout">Распоред</string>
     <string name="leave">Напустите</string>
     <string name="leave_team">Напустите тим</string>
     <string name="libraries">Библиотеке</string>
@@ -331,6 +338,7 @@
     <string name="ok">У реду</string>
     <string name="offline">Ван мреже</string>
     <string name="one_pdf_with_a_page_for_each_board">Један PDF са страницом за сваку таблу.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Само овде: датотека задржава своје теме.</string>
     <string name="only_mine">Само моји</string>
     <string name="only_shared_libraries">Само дељене библиотеке</string>
     <string name="only_team_members">Само чланови тима</string>
@@ -416,6 +424,7 @@
     <string name="reset_your_password">Ресетујте лозинку</string>
     <string name="resolve">Реши</string>
     <string name="resolved">Решено</string>
+    <string name="resolved_value_x">Разрешена вредност: %1$s</string>
     <string name="restore">Врати</string>
     <string name="restore_this_version">Вратити ову верзију?</string>
     <string name="retry">Покушај поново</string>
@@ -465,6 +474,7 @@
     <string name="sources">Извори</string>
     <string name="strikethrough">Прецртано</string>
     <string name="stroke">Контура</string>
+    <string name="styles">Стилови</string>
     <string name="subscribe_to_penpot_news">Претплатите се на Penpot новости</string>
     <string name="suffix">Суфикс</string>
     <string name="switch_account">Промени налог</string>
@@ -525,6 +535,7 @@
     <string name="this_version">Ова верзија</string>
     <string name="thread_actions">Радње дискусије</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Да бисте приступили овој датотеци, можете питати власника тима.</string>
+    <string name="token_sets_themes">Скупови и теме токена</string>
     <string name="tokens">Токени</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Токени дају пун API приступ вашем налогу. Избришите оне које више не користите.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -557,6 +568,7 @@
     <string name="use_at_least_x_characters">Користите најмање %1$d знакова.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Користите најмање 8 знакова, укључујући велико слово, мало слово, број и специјални знак.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Користи нови Penpot механизам за рендеровање (бета) за приказ платна. Може побољшати перформансе, али на мобилним уређајима може бити нестабилан — ако платно откаже током зумирања, искључите ову опцију.</string>
+    <string name="variant_properties">Својства варијанте</string>
     <string name="verify">Потврди</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Прво потврдите адресу е-поште — потражите поруку о регистрацији у пријемном сандучету.</string>
     <string name="version">Верзија</string>
@@ -566,6 +578,7 @@
     <string name="view_as_grid">Прикажи као мрежу</string>
     <string name="view_as_list">Прикажи као листу</string>
     <string name="viewer">Прегледник</string>
+    <string name="visibility">Видљивост</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Не можемо да шаљемо поруке на ову адресу. Обратите се администратору сервера.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Послали смо везу за потврду на %1$s. Отворите је да бисте довршили промену е-поште.</string>
     <string name="we_sent_a_verification_link_to_x">Послали смо везу за верификацију на %1$s.</string>

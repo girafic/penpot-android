@@ -36,6 +36,8 @@
     <string name="account_language">Kontuaren hizkuntza</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Kontuaren hizkuntzak Penpoten webgunea eta Penpotek bidaltzen dizkizun mezuak aldatzen ditu, ez aplikazio honen hizkuntza. Penpotek ez die aplikazioei zure uneko hizkuntza jakinarazten; horregatik, izena eta hizkuntza batera gordetzen dira.</string>
     <string name="account_options">Kontuaren aukerak</string>
+    <string name="active_sets">Multzo aktiboak</string>
+    <string name="active_themes">Gai aktiboak</string>
     <string name="add_account">Gehitu kontua</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Gehitu kontu bat zerbitzari honetan esteka hemen irekitzeko, edo ireki nabigatzailean.</string>
     <string name="add_as_shared_library">Gehitu partekatutako liburutegi bezala</string>
@@ -106,6 +108,7 @@
     <string name="compare">Konparatu</string>
     <string name="component">Osagaia</string>
     <string name="components">Osagaiak</string>
+    <string name="computed">Kalkulatua</string>
     <string name="confirm_new_password">Berretsi pasahitz berria</string>
     <string name="connected_libraries">Konektatutako liburutegiak</string>
     <string name="connected_server">Konektatutako zerbitzaria</string>
@@ -113,6 +116,7 @@
     <string name="contents">Edukia</string>
     <string name="continue_text">Jarraitu</string>
     <string name="copied_to_clipboard">Arbelean kopiatu da</string>
+    <string name="copy_css_shorthand_to_clipboard">Kopiatu CSS laburdura arbelean</string>
     <string name="copy_link">Kopiatu esteka</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Kopiatu token hau orain: segurtasunagatik, Penpotek ez du berriro erakutsiko.</string>
     <string name="copy_to_clipboard">Kopiatu arbelean</string>
@@ -154,6 +158,7 @@
     <string name="deleted_since_this_version">Bertsio honetatik ezabatua</string>
     <string name="deselect_all">Desautatu guztia</string>
     <string name="details">Xehetasunak</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Bistaratzeko izena</string>
     <string name="don_t_show_interactions">Ez erakutsi interakzioak</string>
     <string name="done">Eginda</string>
@@ -197,6 +202,7 @@
     <string name="file_info_unavailable">Fitxategiaren informazioa ez dago erabilgarri</string>
     <string name="file_is_empty">Fitxategia hutsik dago</string>
     <string name="file_name">Fitxategiaren izena</string>
+    <string name="file_s_themes">Fitxategiaren gaiak</string>
     <string name="files_using_this_library">Liburutegi hau erabiltzen duten fitxategiak</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Lotutako liburutegiak dituzten fitxategiak esportazioan sartuko dira, loturak mantenduz.</string>
     <string name="fill">Betegarria</string>
@@ -243,6 +249,7 @@
     <string name="layer_blur">Geruzaren lausotzea</string>
     <string name="layers">Geruzak</string>
     <string name="layers_by_type">Geruzak motaren arabera</string>
+    <string name="layout">Diseinua</string>
     <string name="leave">Utzi</string>
     <string name="leave_team">Utzi taldea</string>
     <string name="libraries">Partekatutako liburutegiak</string>
@@ -326,6 +333,7 @@
     <string name="ok">OK</string>
     <string name="offline">Lineaz kanpo</string>
     <string name="one_pdf_with_a_page_for_each_board">PDF bakarra, arbela bakoitzeko orri batekin.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Hemen bakarrik: fitxategiak bere gaiak gordetzen ditu.</string>
     <string name="only_mine">Nireak bakarrik</string>
     <string name="only_shared_libraries">Partekatutako liburutegiak bakarrik</string>
     <string name="only_team_members">Taldeko kideak bakarrik</string>
@@ -411,6 +419,7 @@
     <string name="reset_your_password">Berrezarri zure pasahitza</string>
     <string name="resolve">Ebatzi</string>
     <string name="resolved">Ebatzita</string>
+    <string name="resolved_value_x">Ebatzitako balioa: %1$s</string>
     <string name="restore">Leheneratu</string>
     <string name="restore_this_version">Leheneratu bertsio hau?</string>
     <string name="retry">Berriz saiatu</string>
@@ -460,6 +469,7 @@
     <string name="sources">Baliabideak</string>
     <string name="strikethrough">Marratua</string>
     <string name="stroke">Ertza</string>
+    <string name="styles">Estiloak</string>
     <string name="subscribe_to_penpot_news">Harpidetu Penpoten berrietara</string>
     <string name="suffix">Aurrizkia</string>
     <string name="switch_account">Aldatu kontua</string>
@@ -520,6 +530,7 @@
     <string name="this_version">Bertsio hau</string>
     <string name="thread_actions">Hariaren ekintzak</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Fitxategi honetara sartzeko, taldearen jabeari eska diezaiokezu.</string>
+    <string name="token_sets_themes">Token multzoak eta gaiak</string>
     <string name="tokens">Tokenak</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokenek zure konturako API sarbide osoa ematen dute. Ezabatu erabiltzen ez dituzunak.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -551,6 +562,7 @@
     <string name="use_at_least_x_characters">Erabili gutxienez %1$d karaktere.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Erabili gutxienez 8 karaktere, tartean letra larri bat, letra xehe bat, zenbaki bat eta karaktere berezi bat.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Penpoten errendatze-motor berria (Beta) erabiltzen du mihisearen ikuspegirako. Errendimendua hobetu dezake, baina ezegonkorra izan daiteke iOSen — mihiseak huts egiten badu zooma egitean, desaktibatu aukera hau.</string>
+    <string name="variant_properties">Aldaeraren propietateak</string>
     <string name="verify">Egiaztatu</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Egiaztatu lehenik zure eposta helbidea — begiratu sarrera-ontzian erregistro-mezua.</string>
     <string name="version">Bertsioa</string>
@@ -560,6 +572,7 @@
     <string name="view_as_grid">Ikusi sareta gisa</string>
     <string name="view_as_list">Ikusi zerrenda gisa</string>
     <string name="viewer">Bistarazlea</string>
+    <string name="visibility">Ikusgarritasuna</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Ezin dugu epostarik bidali helbide honetara. Jarri harremanetan zerbitzariaren administratzailearekin.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Berrespen-esteka bat bidali dugu %1$s helbidera. Ireki ezazu zure eposta aldatzen amaitzeko.</string>
     <string name="we_sent_a_verification_link_to_x">Egiaztatze-esteka bat bidali dugu %1$s helbidera.</string>

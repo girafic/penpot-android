@@ -36,6 +36,8 @@
     <string name="account_language">Kontospråk</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Kontospråket endrer språket på Penpot-nettstedet og i e-postene Penpot sender deg – ikke språket i denne appen. Penpot oppgir ikke det gjeldende språket ditt til apper, så navn og språk lagres sammen.</string>
     <string name="account_options">Kontoalternativer</string>
+    <string name="active_sets">Aktive sett</string>
+    <string name="active_themes">Aktive temaer</string>
     <string name="add_account">Legg til konto</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Legg til en konto på denne serveren for å åpne lenken her, eller åpne den i nettleseren.</string>
     <string name="add_as_shared_library">Legg til som delt bibliotek</string>
@@ -106,6 +108,7 @@
     <string name="compare">Sammenlign</string>
     <string name="component">Komponent</string>
     <string name="components">Komponenter</string>
+    <string name="computed">Beregnet</string>
     <string name="confirm_new_password">Bekreft nytt passord</string>
     <string name="connected_libraries">Tilkoblede biblioteker</string>
     <string name="connected_server">Tilkoblet server</string>
@@ -113,6 +116,7 @@
     <string name="contents">Innhold</string>
     <string name="continue_text">Fortsett</string>
     <string name="copied_to_clipboard">Kopiert til utklippstavlen</string>
+    <string name="copy_css_shorthand_to_clipboard">Kopier CSS-kortform til utklippstavlen</string>
     <string name="copy_link">Kopier lenke</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Kopier dette tokenet nå – av sikkerhetshensyn viser ikke Penpot det igjen.</string>
     <string name="copy_to_clipboard">Kopier til utklippstavlen</string>
@@ -154,6 +158,7 @@
     <string name="deleted_since_this_version">Slettet siden denne versjonen</string>
     <string name="deselect_all">Fjern alle valg</string>
     <string name="details">Detaljer</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Visningsnavn</string>
     <string name="don_t_show_interactions">Ikke vis interaksjoner</string>
     <string name="done">Ferdig</string>
@@ -197,6 +202,7 @@
     <string name="file_info_unavailable">Filinfo er ikke tilgjengelig</string>
     <string name="file_is_empty">Filen er tom</string>
     <string name="file_name">Filnavn</string>
+    <string name="file_s_themes">Filens temaer</string>
     <string name="files_using_this_library">Filer som bruker dette biblioteket</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Filer med tilkoblede biblioteker blir tatt med i eksporten, og koblingene beholdes.</string>
     <string name="fill">Fyll</string>
@@ -243,6 +249,7 @@
     <string name="layer_blur">Laguskarphet</string>
     <string name="layers">Lag</string>
     <string name="layers_by_type">Lag etter type</string>
+    <string name="layout">Oppsett</string>
     <string name="leave">Forlat</string>
     <string name="leave_team">Forlat team</string>
     <string name="libraries">Delte bibliotek</string>
@@ -326,6 +333,7 @@
     <string name="ok">OK</string>
     <string name="offline">Frakoblet</string>
     <string name="one_pdf_with_a_page_for_each_board">Én PDF med en side for hvert tegnebrett.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Bare her: filen beholder sine egne temaer.</string>
     <string name="only_mine">Bare mine</string>
     <string name="only_shared_libraries">Bare delte biblioteker</string>
     <string name="only_team_members">Bare teammedlemmer</string>
@@ -411,6 +419,7 @@
     <string name="reset_your_password">Tilbakestill passordet</string>
     <string name="resolve">Løs</string>
     <string name="resolved">Løst</string>
+    <string name="resolved_value_x">Utledet verdi: %1$s</string>
     <string name="restore">Gjenopprett</string>
     <string name="restore_this_version">Gjenopprette denne versjonen?</string>
     <string name="retry">Prøv igjen</string>
@@ -460,6 +469,7 @@
     <string name="sources">Kilder</string>
     <string name="strikethrough">Gjennomstreking</string>
     <string name="stroke">Strek</string>
+    <string name="styles">Stiler</string>
     <string name="subscribe_to_penpot_news">Abonner på nyheter fra Penpot</string>
     <string name="suffix">Suffiks</string>
     <string name="switch_account">Bytt konto</string>
@@ -520,6 +530,7 @@
     <string name="this_version">Denne versjonen</string>
     <string name="thread_actions">Trådhandlinger</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">For å få tilgang til denne filen kan du spørre eieren av teamet.</string>
+    <string name="token_sets_themes">Tokensett og temaer</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokener gir full API-tilgang til kontoen din. Slett dem du ikke lenger bruker.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -551,6 +562,7 @@
     <string name="use_at_least_x_characters">Bruk minst %1$d tegn.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Bruk minst 8 tegn, inkludert en stor bokstav, en liten bokstav, et tall og et spesialtegn.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Bruker Penpots nye gjengivelsesmotor (beta) for lerretsvisningen. Den kan gi bedre ytelse, men kan være ustabil på iOS – hvis lerretet svikter når du zoomer, slår du dette av.</string>
+    <string name="variant_properties">Variantegenskaper</string>
     <string name="verify">Bekreft</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Bekreft e-postadressen din først – se etter registreringse-posten i innboksen din.</string>
     <string name="version">Versjon</string>
@@ -560,6 +572,7 @@
     <string name="view_as_grid">Vis som rutenett</string>
     <string name="view_as_list">Vis som liste</string>
     <string name="viewer">Leser</string>
+    <string name="visibility">Synlighet</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Vi kan ikke sende e-post til denne adressen. Kontakt serveradministratoren.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Vi har sendt en bekreftelseslenke til %1$s. Åpne den for å fullføre endringen av e-postadressen.</string>
     <string name="we_sent_a_verification_link_to_x">Vi har sendt en bekreftelseslenke til %1$s.</string>

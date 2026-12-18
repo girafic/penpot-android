@@ -38,6 +38,8 @@
     <string name="account_language">Account language</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Account language changes the Penpot website and the emails Penpot sends you — not this app’s language. Penpot doesn’t report your current language to apps, so name and language are saved together.</string>
     <string name="account_options">Account options</string>
+    <string name="active_sets">Active sets</string>
+    <string name="active_themes">Active themes</string>
     <string name="add_account">Add Account</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Add an account on this server to open the link here, or open it in the browser.</string>
     <string name="add_as_shared_library">Add as Shared Library</string>
@@ -108,6 +110,7 @@
     <string name="compare">Compare</string>
     <string name="component">Component</string>
     <string name="components">Components</string>
+    <string name="computed">Computed</string>
     <string name="confirm_new_password">Confirm new password</string>
     <string name="connected_libraries">Connected libraries</string>
     <string name="connected_server">Connected server</string>
@@ -115,6 +118,7 @@
     <string name="contents">Contents</string>
     <string name="continue_text">Continue</string>
     <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="copy_css_shorthand_to_clipboard">Copy CSS shorthand to clipboard</string>
     <string name="copy_link">Copy link</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Copy this token now — for security, Penpot won’t show it again.</string>
     <string name="copy_to_clipboard">Copy to clipboard</string>
@@ -156,6 +160,7 @@
     <string name="deleted_since_this_version">Deleted since this version</string>
     <string name="deselect_all">Deselect All</string>
     <string name="details">Details</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Display name</string>
     <string name="don_t_show_interactions">Don\'t show interactions</string>
     <string name="done">Done</string>
@@ -199,6 +204,7 @@
     <string name="file_info_unavailable">File info unavailable</string>
     <string name="file_is_empty">File is empty</string>
     <string name="file_name">File name</string>
+    <string name="file_s_themes">File\'s themes</string>
     <string name="files_using_this_library">Files using this library</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Files with linked libraries will be included in the export, maintaining their linkage.</string>
     <string name="fill">Fill</string>
@@ -245,6 +251,7 @@
     <string name="layer_blur">Layer blur</string>
     <string name="layers">Layers</string>
     <string name="layers_by_type">Layers by type</string>
+    <string name="layout">Layout</string>
     <string name="leave">Leave</string>
     <string name="leave_team">Leave Team</string>
     <string name="libraries">Libraries</string>
@@ -328,6 +335,7 @@
     <string name="ok">OK</string>
     <string name="offline">Offline</string>
     <string name="one_pdf_with_a_page_for_each_board">One PDF with a page for each board.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Only here: the file keeps its own themes.</string>
     <string name="only_mine">Only mine</string>
     <string name="only_shared_libraries">Only shared libraries</string>
     <string name="only_team_members">Only team members</string>
@@ -414,6 +422,7 @@
     <string name="reset_your_password">Reset your password</string>
     <string name="resolve">Resolve</string>
     <string name="resolved">Resolved</string>
+    <string name="resolved_value_x">Resolved value: %1$s</string>
     <string name="restore">Restore</string>
     <string name="restore_this_version">Restore this version?</string>
     <string name="retry">Retry</string>
@@ -463,6 +472,7 @@
     <string name="sources">Sources</string>
     <string name="strikethrough">Strikethrough</string>
     <string name="stroke">Stroke</string>
+    <string name="styles">Styles</string>
     <string name="subscribe_to_penpot_news">Subscribe to Penpot news</string>
     <string name="suffix">Suffix</string>
     <string name="switch_account">Switch Account</string>
@@ -523,6 +533,7 @@
     <string name="this_version">This version</string>
     <string name="thread_actions">Thread actions</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">To access this file, you can ask the team owner.</string>
+    <string name="token_sets_themes">Token Sets &amp; Themes</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokens grant full API access to your account. Delete any you no longer use.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -554,6 +565,7 @@
     <string name="use_at_least_x_characters">Use at least %1$d characters.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Use at least 8 characters, including an uppercase letter, a lowercase letter, a number and a special character.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Uses Penpot’s new render engine (Beta) for the canvas view. It can improve performance but may be unstable on iOS — if the canvas fails while zooming, turn this off.</string>
+    <string name="variant_properties">Variant Properties</string>
     <string name="verify">Verify</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Verify your email address first — check your inbox for the registration email.</string>
     <string name="version">Version</string>
@@ -563,6 +575,7 @@
     <string name="view_as_grid">View as Grid</string>
     <string name="view_as_list">View as List</string>
     <string name="viewer">Viewer</string>
+    <string name="visibility">Visibility</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">We can\'t send email to this address. Contact your server admin.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">We sent a confirmation link to %1$s. Open it to finish changing your email.</string>
     <string name="we_sent_a_verification_link_to_x">We sent a verification link to %1$s.</string>

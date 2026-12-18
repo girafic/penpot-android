@@ -36,6 +36,8 @@
     <string name="account_language">Lingua da conta</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">A lingua da conta cambia o sitio web de Penpot e os correos que Penpot che envía, non a lingua desta app. Penpot non informa as apps da túa lingua actual, por iso o nome e a lingua gárdanse xuntos.</string>
     <string name="account_options">Opcións da conta</string>
+    <string name="active_sets">Conxuntos activos</string>
+    <string name="active_themes">Temas activos</string>
     <string name="add_account">Engadir unha conta</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Engade unha conta neste servidor para abrir a ligazón aquí, ou ábrea no navegador.</string>
     <string name="add_as_shared_library">Engadir como biblioteca compartida</string>
@@ -106,6 +108,7 @@
     <string name="compare">Comparar</string>
     <string name="component">Compoñente</string>
     <string name="components">Compoñentes</string>
+    <string name="computed">Calculado</string>
     <string name="confirm_new_password">Confirmar o novo contrasinal</string>
     <string name="connected_libraries">Bibliotecas conectadas</string>
     <string name="connected_server">Servidor conectado</string>
@@ -113,6 +116,7 @@
     <string name="contents">Contido</string>
     <string name="continue_text">Continuar</string>
     <string name="copied_to_clipboard">Copiado no portapapeis</string>
+    <string name="copy_css_shorthand_to_clipboard">Copiar a abreviatura CSS no portapapeis</string>
     <string name="copy_link">Copiar ligazón</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Copia este token agora: por seguridade, Penpot non o volverá mostrar.</string>
     <string name="copy_to_clipboard">Copiar no portapapeis</string>
@@ -154,6 +158,7 @@
     <string name="deleted_since_this_version">Eliminado desde esta versión</string>
     <string name="deselect_all">Deseleccionar todo</string>
     <string name="details">Detalles</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Nome visible</string>
     <string name="don_t_show_interactions">Non mostrar as interaccións</string>
     <string name="done">Feito</string>
@@ -197,6 +202,7 @@
     <string name="file_info_unavailable">Información do ficheiro non dispoñible</string>
     <string name="file_is_empty">O ficheiro está baleiro</string>
     <string name="file_name">Nome do ficheiro</string>
+    <string name="file_s_themes">Temas do ficheiro</string>
     <string name="files_using_this_library">Ficheiros que usan esta biblioteca</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Os ficheiros con bibliotecas vinculadas incluiranse na exportación e manterán os seus vínculos.</string>
     <string name="fill">Recheo</string>
@@ -243,6 +249,7 @@
     <string name="layer_blur">Desenfoque da capa</string>
     <string name="layers">Capas</string>
     <string name="layers_by_type">Capas por tipo</string>
+    <string name="layout">Disposición</string>
     <string name="leave">Abandonar</string>
     <string name="leave_team">Abandonar o equipo</string>
     <string name="libraries">Bibliotecas</string>
@@ -326,6 +333,7 @@
     <string name="ok">De acordo</string>
     <string name="offline">Sen conexión</string>
     <string name="one_pdf_with_a_page_for_each_board">Un PDF cunha páxina por taboleiro.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Só aquí: o ficheiro conserva os seus propios temas.</string>
     <string name="only_mine">Só os meus</string>
     <string name="only_shared_libraries">Só bibliotecas compartidas</string>
     <string name="only_team_members">Só membros do equipo</string>
@@ -411,6 +419,7 @@
     <string name="reset_your_password">Restablece o teu contrasinal</string>
     <string name="resolve">Resolver</string>
     <string name="resolved">Resolto</string>
+    <string name="resolved_value_x">Valor resolto: %1$s</string>
     <string name="restore">Restaurar</string>
     <string name="restore_this_version">Restaurar esta versión?</string>
     <string name="retry">Volver tentar</string>
@@ -460,6 +469,7 @@
     <string name="sources">Recursos</string>
     <string name="strikethrough">Riscado</string>
     <string name="stroke">Bordo</string>
+    <string name="styles">Estilos</string>
     <string name="subscribe_to_penpot_news">Subscribirse ás novidades de Penpot</string>
     <string name="suffix">Sufixo</string>
     <string name="switch_account">Cambiar de conta</string>
@@ -520,6 +530,7 @@
     <string name="this_version">Esta versión</string>
     <string name="thread_actions">Accións do fío</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Para acceder a este ficheiro, podes pedirllo á persoa propietaria do equipo.</string>
+    <string name="token_sets_themes">Conxuntos e temas de tokens</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Os tokens outorgan acceso completo á API da túa conta. Elimina os que xa non uses.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -551,6 +562,7 @@
     <string name="use_at_least_x_characters">Usa polo menos %1$d caracteres.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Usa polo menos 8 caracteres, incluídas unha maiúscula, unha minúscula, un número e un carácter especial.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Usa o novo motor de renderizado de Penpot (Beta) para a vista do lenzo. Pode mellorar o rendemento, pero pode ser inestable en iOS: se o lenzo falla ao facer zoom, desactívao.</string>
+    <string name="variant_properties">Propiedades da variante</string>
     <string name="verify">Verificar</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Verifica primeiro o teu enderezo de correo electrónico: busca o correo de rexistro na túa caixa de entrada.</string>
     <string name="version">Versión</string>
@@ -560,6 +572,7 @@
     <string name="view_as_grid">Ver como grella</string>
     <string name="view_as_list">Ver como lista</string>
     <string name="viewer">Visor</string>
+    <string name="visibility">Visibilidade</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Non podemos enviar correos a este enderezo. Contacta coa administración do servidor.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Enviamos unha ligazón de confirmación a %1$s. Ábrea para rematar o cambio do teu correo electrónico.</string>
     <string name="we_sent_a_verification_link_to_x">Enviamos unha ligazón de verificación a %1$s.</string>

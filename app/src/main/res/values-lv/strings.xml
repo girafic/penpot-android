@@ -41,6 +41,8 @@
     <string name="account_language">Konta valoda</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Konta valoda maina Penpot tīmekļvietnes un Penpot sūtīto e-pasta ziņojumu valodu, nevis šīs lietotnes valodu. Penpot nenodod lietotnēm pašreizējo valodu, tāpēc vārds un valoda tiek saglabāti kopā.</string>
     <string name="account_options">Konta iespējas</string>
+    <string name="active_sets">Aktīvās kopas</string>
+    <string name="active_themes">Aktīvie izskati</string>
     <string name="add_account">Pievienot kontu</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Pievienojiet kontu šajā serverī, lai atvērtu saiti šeit, vai atveriet to pārlūkā.</string>
     <string name="add_as_shared_library">Pievienot kā koplietojamu bibliotēku</string>
@@ -111,6 +113,7 @@
     <string name="compare">Salīdzināt</string>
     <string name="component">Sastāvdaļa</string>
     <string name="components">Sastāvdaļas</string>
+    <string name="computed">Aprēķinātās</string>
     <string name="confirm_new_password">Apstiprināt jauno paroli</string>
     <string name="connected_libraries">Savienotās bibliotēkas</string>
     <string name="connected_server">Pievienotais serveris</string>
@@ -118,6 +121,7 @@
     <string name="contents">Saturs</string>
     <string name="continue_text">Turpināt</string>
     <string name="copied_to_clipboard">Nokopēts starpliktuvē</string>
+    <string name="copy_css_shorthand_to_clipboard">Kopēt CSS saīsinājumu starpliktuvē</string>
     <string name="copy_link">Kopēt saiti</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Šis marķieris jānokopē tagad — drošības nolūkos Penpot to vairs nerādīs.</string>
     <string name="copy_to_clipboard">Ievietot starpliktuvē</string>
@@ -159,6 +163,7 @@
     <string name="deleted_since_this_version">Dzēsta kopš šīs versijas</string>
     <string name="deselect_all">Noņemt atlasi</string>
     <string name="details">Informācija</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Attēlojamais vārds</string>
     <string name="don_t_show_interactions">Nerādīt mijiedarbības</string>
     <string name="done">Darīts</string>
@@ -202,6 +207,7 @@
     <string name="file_info_unavailable">Datnes informācija nav pieejama</string>
     <string name="file_is_empty">Datne ir tukša</string>
     <string name="file_name">Datnes nosaukums</string>
+    <string name="file_s_themes">Faila izskati</string>
     <string name="files_using_this_library">Datnes, kas izmanto šo bibliotēku</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Datnes ar savienotajām bibliotēkām tiks iekļautas izguvē, saglabājot to savienojumus.</string>
     <string name="fill">Aizpildījums</string>
@@ -248,6 +254,7 @@
     <string name="layer_blur">Slāņa izplūdums</string>
     <string name="layers">Slāņi</string>
     <string name="layers_by_type">Slāņi pēc veida</string>
+    <string name="layout">Izkārtojums</string>
     <string name="leave">Atstāt</string>
     <string name="leave_team">Atstāt komandu</string>
     <string name="libraries">Bibliotēkas</string>
@@ -331,6 +338,7 @@
     <string name="ok">Labi</string>
     <string name="offline">Bezsaistē</string>
     <string name="one_pdf_with_a_page_for_each_board">Viens PDF ar lapu katrai plātnei.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Tikai šeit: fails saglabā savus izskatus.</string>
     <string name="only_mine">Tikai mani</string>
     <string name="only_shared_libraries">Tikai koplietojamās bibliotēkas</string>
     <string name="only_team_members">Tikai komandas dalībnieki</string>
@@ -416,6 +424,7 @@
     <string name="reset_your_password">Atiestatīt paroli</string>
     <string name="resolve">Atrisināt</string>
     <string name="resolved">Atrisināts</string>
+    <string name="resolved_value_x">Atrisinātā vērtība: %1$s</string>
     <string name="restore">Atjaunot</string>
     <string name="restore_this_version">Vai atjaunot šo versiju?</string>
     <string name="retry">Pamēģināt vēlreiz</string>
@@ -465,6 +474,7 @@
     <string name="sources">Avoti</string>
     <string name="strikethrough">Pārsvītrots</string>
     <string name="stroke">Vilkums</string>
+    <string name="styles">Stili</string>
     <string name="subscribe_to_penpot_news">Abonēt Penpot jaunumus</string>
     <string name="suffix">Piedēklis</string>
     <string name="switch_account">Pārslēgt kontu</string>
@@ -525,6 +535,7 @@
     <string name="this_version">Šī versija</string>
     <string name="thread_actions">Pavediena darbības</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Lai piekļūtu šai datnei, jāvaicā komandas īpašniekam.</string>
+    <string name="token_sets_themes">Marķieru kopas un izskati</string>
     <string name="tokens">Marķieri</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Marķieri nodrošina pilnu API piekļuvi kontam. Neizmantotos marķierus ieteicams izdzēst.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -557,6 +568,7 @@
     <string name="use_at_least_x_characters">Jāizmanto vismaz %1$d rakstzīmes.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Jāizmanto vismaz 8 rakstzīmes, tostarp lielais burts, mazais burts, cipars un speciālā rakstzīme.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Kanvas skatam izmanto jauno Penpot renderēšanas dzinēju (beta). Tas var uzlabot veiktspēju, taču iOS var būt nestabils — ja kanva tālummaiņas laikā nedarbojas, šī iespēja jāizslēdz.</string>
+    <string name="variant_properties">Varianta īpašības</string>
     <string name="verify">Pārbaudīt</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Vispirms jāapstiprina e-pasta adrese — reģistrācijas e-pasts jāmeklē iesūtnē.</string>
     <string name="version">Versija</string>
@@ -566,6 +578,7 @@
     <string name="view_as_grid">Skatīt kā režģi</string>
     <string name="view_as_list">Skatīt kā sarakstu</string>
     <string name="viewer">Pārlūks</string>
+    <string name="visibility">Redzamība</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Uz šo adresi nevar nosūtīt e-pastu. Jāsazinās ar servera administratoru.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Apstiprinājuma saite ir nosūtīta uz %1$s. Lai pabeigtu e-pasta adreses maiņu, tā jāatver.</string>
     <string name="we_sent_a_verification_link_to_x">Verifikācijas saite ir nosūtīta uz %1$s.</string>

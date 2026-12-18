@@ -41,6 +41,8 @@
     <string name="account_language">Langue du compte</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">La langue du compte modifie le site Web de Penpot et les courriels que Penpot vous envoie, pas la langue de cette application. Penpot ne communique pas votre langue actuelle aux applications : le nom et la langue sont donc enregistrés ensemble.</string>
     <string name="account_options">Options du compte</string>
+    <string name="active_sets">Collections actives</string>
+    <string name="active_themes">Thèmes actifs</string>
     <string name="add_account">Ajouter un compte</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Ajoutez un compte sur ce serveur pour ouvrir le lien ici, ou ouvrez-le dans le navigateur.</string>
     <string name="add_as_shared_library">Ajouter comme bibliothèque partagée</string>
@@ -111,6 +113,7 @@
     <string name="compare">Comparer</string>
     <string name="component">Composant</string>
     <string name="components">Composants</string>
+    <string name="computed">Calculé</string>
     <string name="confirm_new_password">Confirmer le nouveau mot de passe</string>
     <string name="connected_libraries">Bibliothèques connectées</string>
     <string name="connected_server">Serveur connecté</string>
@@ -118,6 +121,7 @@
     <string name="contents">Contenu</string>
     <string name="continue_text">Continuer</string>
     <string name="copied_to_clipboard">Copié dans le presse-papiers</string>
+    <string name="copy_css_shorthand_to_clipboard">Copier le CSS abrégé au presse-papiers</string>
     <string name="copy_link">Copier le lien</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Copiez ce token maintenant : pour des raisons de sécurité, Penpot ne l’affichera plus.</string>
     <string name="copy_to_clipboard">Copier au presse-papiers</string>
@@ -159,6 +163,7 @@
     <string name="deleted_since_this_version">Supprimé depuis cette version</string>
     <string name="deselect_all">Tout désélectionner</string>
     <string name="details">Détails</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Nom affiché</string>
     <string name="don_t_show_interactions">Ne pas afficher les interactions</string>
     <string name="done">Terminé</string>
@@ -202,6 +207,7 @@
     <string name="file_info_unavailable">Infos du fichier non disponibles</string>
     <string name="file_is_empty">Le fichier est vide</string>
     <string name="file_name">Nom du fichier</string>
+    <string name="file_s_themes">Thèmes du fichier</string>
     <string name="files_using_this_library">Fichiers utilisant cette bibliothèque</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Les fichiers avec des bibliothèques liées seront inclus dans l’exportation, tout en conservant leurs liens.</string>
     <string name="fill">Remplissage</string>
@@ -248,6 +254,7 @@
     <string name="layer_blur">Flou de calque</string>
     <string name="layers">Calques</string>
     <string name="layers_by_type">Calques par type</string>
+    <string name="layout">Mise en page</string>
     <string name="leave">Quitter</string>
     <string name="leave_team">Quitter l’équipe</string>
     <string name="libraries">Bibliothèques</string>
@@ -331,6 +338,7 @@
     <string name="ok">OK</string>
     <string name="offline">Hors ligne</string>
     <string name="one_pdf_with_a_page_for_each_board">Un PDF avec une page par tableau.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Ici seulement : le fichier conserve ses propres thèmes.</string>
     <string name="only_mine">Seulement les miens</string>
     <string name="only_shared_libraries">Bibliothèques partagées seulement</string>
     <string name="only_team_members">Seulement les membres de l’équipe</string>
@@ -416,6 +424,7 @@
     <string name="reset_your_password">Réinitialisez votre mot de passe</string>
     <string name="resolve">Résoudre</string>
     <string name="resolved">Résolu</string>
+    <string name="resolved_value_x">Valeur résultante : %1$s</string>
     <string name="restore">Restaurer</string>
     <string name="restore_this_version">Restaurer cette version?</string>
     <string name="retry">Réessayer</string>
@@ -465,6 +474,7 @@
     <string name="sources">Sources</string>
     <string name="strikethrough">trait barré</string>
     <string name="stroke">Contour</string>
+    <string name="styles">Styles</string>
     <string name="subscribe_to_penpot_news">S’abonner aux nouvelles de Penpot</string>
     <string name="suffix">Suffixe</string>
     <string name="switch_account">Changer de compte</string>
@@ -525,6 +535,7 @@
     <string name="this_version">Cette version</string>
     <string name="thread_actions">Actions du fil</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Pour accéder à ce fichier, tu peux demander au propriétaire de l\'équipe.</string>
+    <string name="token_sets_themes">Collections et thèmes de tokens</string>
     <string name="tokens">Jetons</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Les tokens donnent un accès complet à l’API de votre compte. Supprimez ceux que vous n’utilisez plus.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -557,6 +568,7 @@
     <string name="use_at_least_x_characters">Utilisez au moins %1$d caractères.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Utilisez au moins 8 caractères, dont une majuscule, une minuscule, un chiffre et un caractère spécial.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Utilise le nouveau moteur de rendu de Penpot (Bêta) pour l’affichage du canevas. Il peut améliorer les performances, mais peut être instable sur iOS — si le canevas plante lors du zoom, désactivez cette option.</string>
+    <string name="variant_properties">Propriétés des variantes</string>
     <string name="verify">Vérifier</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Vérifiez d’abord votre adresse courriel — cherchez le courriel d’inscription dans votre boîte de réception.</string>
     <string name="version">Version</string>
@@ -566,6 +578,7 @@
     <string name="view_as_grid">Afficher en grille</string>
     <string name="view_as_list">Afficher en liste</string>
     <string name="viewer">Visionneur</string>
+    <string name="visibility">Visibilité</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Impossible d’envoyer un courriel à cette adresse. Contactez l’administrateur du serveur.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Nous avons envoyé un lien de confirmation à %1$s. Ouvrez-le pour terminer le changement d’adresse courriel.</string>
     <string name="we_sent_a_verification_link_to_x">Nous avons envoyé un lien de vérification à %1$s.</string>

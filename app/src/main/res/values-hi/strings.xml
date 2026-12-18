@@ -36,6 +36,8 @@
     <string name="account_language">खाते की भाषा</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">खाते की भाषा Penpot वेबसाइट और Penpot द्वारा आपको भेजे जाने वाले ईमेल की भाषा बदलती है — इस ऐप की भाषा नहीं। Penpot ऐप्स को आपकी मौजूदा भाषा नहीं बताता, इसलिए नाम और भाषा एक साथ सहेजे जाते हैं।</string>
     <string name="account_options">खाता विकल्प</string>
+    <string name="active_sets">सक्रिय सेट</string>
+    <string name="active_themes">सक्रिय थीम</string>
     <string name="add_account">खाता जोड़ें</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">लिंक यहाँ खोलने के लिए इस सर्वर पर एक खाता जोड़ें, या इसे ब्राउज़र में खोलें।</string>
     <string name="add_as_shared_library">साझी लाइब्रेरी के रूप में जोड़ें</string>
@@ -106,6 +108,7 @@
     <string name="compare">तुलना करें</string>
     <string name="component">घटक</string>
     <string name="components">घटकों</string>
+    <string name="computed">परिकलित</string>
     <string name="confirm_new_password">नए पासवर्ड की पुष्टि करें</string>
     <string name="connected_libraries">जुड़ी हुई लाइब्रेरीज़</string>
     <string name="connected_server">कनेक्टेड सर्वर</string>
@@ -113,6 +116,7 @@
     <string name="contents">सामग्री</string>
     <string name="continue_text">जारी रखें</string>
     <string name="copied_to_clipboard">क्लिपबोर्ड पर कॉपी किया गया</string>
+    <string name="copy_css_shorthand_to_clipboard">CSS शॉर्टहैंड को क्लिपबोर्ड पर कॉपी करें</string>
     <string name="copy_link">लिंक कॉपी</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">यह टोकन अभी कॉपी करें — सुरक्षा कारणों से Penpot इसे दोबारा नहीं दिखाएगा।</string>
     <string name="copy_to_clipboard">क्लिपबोर्ड पर कॉपी करें</string>
@@ -154,6 +158,7 @@
     <string name="deleted_since_this_version">इस संस्करण के बाद हटाया गया</string>
     <string name="deselect_all">सभी का चयन हटाएं</string>
     <string name="details">विवरण</string>
+    <string name="disc">Disc</string>
     <string name="display_name">प्रदर्शित नाम</string>
     <string name="don_t_show_interactions">इंटरैक्शन न दिखाएं</string>
     <string name="done">पूर्ण</string>
@@ -197,6 +202,7 @@
     <string name="file_info_unavailable">फ़ाइल जानकारी उपलब्ध नहीं</string>
     <string name="file_is_empty">फ़ाइल खाली है</string>
     <string name="file_name">फ़ाइल का नाम</string>
+    <string name="file_s_themes">फ़ाइल की थीम</string>
     <string name="files_using_this_library">इस लाइब्रेरी का उपयोग करने वाली फ़ाइलें</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">लिंक की गई लाइब्रेरीज़ वाली फ़ाइलें निर्यात में शामिल की जाएँगी और उनका लिंक बना रहेगा।</string>
     <string name="fill">भरना</string>
@@ -243,6 +249,7 @@
     <string name="layer_blur">लेयर ब्लर</string>
     <string name="layers">परतें</string>
     <string name="layers_by_type">प्रकार के अनुसार परतें</string>
+    <string name="layout">लेआउट</string>
     <string name="leave">छोड़ें</string>
     <string name="leave_team">टीम छोड़ें</string>
     <string name="libraries">लाइब्रेरीज़</string>
@@ -326,6 +333,7 @@
     <string name="ok">ठीक है</string>
     <string name="offline">ऑफ़लाइन</string>
     <string name="one_pdf_with_a_page_for_each_board">हर बोर्ड के लिए एक पेज वाला एक PDF।</string>
+    <string name="only_here_the_file_keeps_its_own_themes">केवल यहाँ: फ़ाइल अपनी थीम रखती है।</string>
     <string name="only_mine">केवल मेरी</string>
     <string name="only_shared_libraries">केवल साझा लाइब्रेरीज़</string>
     <string name="only_team_members">केवल टीम के सदस्य</string>
@@ -411,6 +419,7 @@
     <string name="reset_your_password">अपना पासवर्ड रीसेट करें</string>
     <string name="resolve">सुलझाएँ</string>
     <string name="resolved">सुलझाया गया</string>
+    <string name="resolved_value_x">हल किया गया मान: %1$s</string>
     <string name="restore">पुनः स्थापित करें</string>
     <string name="restore_this_version">इस संस्करण को पुनर्स्थापित करें?</string>
     <string name="retry">पुन: प्रयास करें</string>
@@ -460,6 +469,7 @@
     <string name="sources">स्त्रोत</string>
     <string name="strikethrough">स्ट्राइकथ्रू</string>
     <string name="stroke">स्ट्रोक</string>
+    <string name="styles">शैलियों</string>
     <string name="subscribe_to_penpot_news">Penpot समाचार की सदस्यता लें</string>
     <string name="suffix">प्रत्यय</string>
     <string name="switch_account">खाता बदलें</string>
@@ -520,6 +530,7 @@
     <string name="this_version">यह संस्करण</string>
     <string name="thread_actions">थ्रेड क्रियाएँ</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">इस फ़ाइल तक पहुँचने के लिए, आप टीम के स्वामी से पूछ सकते हैं।</string>
+    <string name="token_sets_themes">Token सेट और थीम</string>
     <string name="tokens">टोकन</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">टोकन आपके खाते को पूरा API एक्सेस देते हैं। जिनका आप अब उपयोग नहीं करते, उन्हें हटा दें।</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -551,6 +562,7 @@
     <string name="use_at_least_x_characters">कम से कम %1$d अक्षरों का उपयोग करें।</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">कम से कम 8 अक्षरों का उपयोग करें, जिनमें एक बड़ा अक्षर, एक छोटा अक्षर, एक संख्या और एक विशेष चिह्न शामिल हो।</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">कैनवास व्यू के लिए Penpot के नए रेंडर इंजन (बीटा) का उपयोग करता है। इससे प्रदर्शन बेहतर हो सकता है, लेकिन iOS पर यह अस्थिर हो सकता है — अगर ज़ूम करते समय कैनवास विफल हो जाए, तो इसे बंद कर दें।</string>
+    <string name="variant_properties">भिन्न गुण</string>
     <string name="verify">सत्यापित करें</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">पहले अपना ईमेल पता सत्यापित करें — पंजीकरण ईमेल के लिए अपना इनबॉक्स देखें।</string>
     <string name="version">संस्करण</string>
@@ -560,6 +572,7 @@
     <string name="view_as_grid">ग्रिड के रूप में देखें</string>
     <string name="view_as_list">सूची के रूप में देखें</string>
     <string name="viewer">दर्शक</string>
+    <string name="visibility">दृश्यता</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">हम इस पते पर ईमेल नहीं भेज सकते। अपने सर्वर प्रशासक से संपर्क करें।</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">हमने %1$s पर एक पुष्टिकरण लिंक भेजा है। ईमेल बदलना पूरा करने के लिए उसे खोलें।</string>
     <string name="we_sent_a_verification_link_to_x">हमने %1$s पर एक सत्यापन लिंक भेजा है।</string>

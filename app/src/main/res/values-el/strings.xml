@@ -36,6 +36,8 @@
     <string name="account_language">Γλώσσα λογαριασμού</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Η γλώσσα λογαριασμού αλλάζει τον ιστότοπο του Penpot και τα email που σας στέλνει το Penpot — όχι τη γλώσσα αυτής της εφαρμογής. Το Penpot δεν γνωστοποιεί στις εφαρμογές την τρέχουσα γλώσσα σας, γι’ αυτό το όνομα και η γλώσσα αποθηκεύονται μαζί.</string>
     <string name="account_options">Επιλογές λογαριασμού</string>
+    <string name="active_sets">Ενεργά σύνολα</string>
+    <string name="active_themes">Ενεργά θέματα</string>
     <string name="add_account">Προσθήκη λογαριασμού</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Προσθέστε έναν λογαριασμό σε αυτόν τον διακομιστή για να ανοίξετε τον σύνδεσμο εδώ ή ανοίξτε τον στο πρόγραμμα περιήγησης.</string>
     <string name="add_as_shared_library">Προσθήκη ως κοινόχρηστη βιβλιοθήκη</string>
@@ -106,6 +108,7 @@
     <string name="compare">Σύγκριση</string>
     <string name="component">Στοιχείο</string>
     <string name="components">Συστατικά</string>
+    <string name="computed">Υπολογισμένα</string>
     <string name="confirm_new_password">Επιβεβαίωση νέου κωδικού πρόσβασης</string>
     <string name="connected_libraries">Συνδεδεμένες βιβλιοθήκες</string>
     <string name="connected_server">Συνδεδεμένος διακομιστής</string>
@@ -113,6 +116,7 @@
     <string name="contents">Περιεχόμενα</string>
     <string name="continue_text">Συνέχεια</string>
     <string name="copied_to_clipboard">Αντιγράφηκε στο πρόχειρο</string>
+    <string name="copy_css_shorthand_to_clipboard">Αντιγραφή συντομογραφίας CSS στο πρόχειρο</string>
     <string name="copy_link">Αντιγραφή συνδέσμου</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Αντιγράψτε αυτό το token τώρα — για λόγους ασφαλείας, το Penpot δεν θα το εμφανίσει ξανά.</string>
     <string name="copy_to_clipboard">Αντιγραφή στο πρόχειρο</string>
@@ -154,6 +158,7 @@
     <string name="deleted_since_this_version">Διαγράφηκε μετά από αυτή την έκδοση</string>
     <string name="deselect_all">Αποεπιλογή όλων</string>
     <string name="details">Λεπτομέρειες</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Εμφανιζόμενο όνομα</string>
     <string name="don_t_show_interactions">Μην εμφανίζετε αλληλεπιδράσεις</string>
     <string name="done">Τέλος</string>
@@ -197,6 +202,7 @@
     <string name="file_info_unavailable">Οι πληροφορίες αρχείου δεν είναι διαθέσιμες</string>
     <string name="file_is_empty">Το αρχείο είναι κενό</string>
     <string name="file_name">Όνομα αρχείου</string>
+    <string name="file_s_themes">Θέματα αρχείου</string>
     <string name="files_using_this_library">Αρχεία που χρησιμοποιούν αυτή τη βιβλιοθήκη</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Τα αρχεία με συνδεδεμένες βιβλιοθήκες θα συμπεριληφθούν στην εξαγωγή, διατηρώντας τη σύνδεσή τους.</string>
     <string name="fill">Γέμισμα</string>
@@ -243,6 +249,7 @@
     <string name="layer_blur">Θόλωση στρώματος</string>
     <string name="layers">Στρώσεις</string>
     <string name="layers_by_type">Στρώσεις ανά τύπο</string>
+    <string name="layout">Διάταξη</string>
     <string name="leave">Αποχώρηση</string>
     <string name="leave_team">Αφήστε την ομάδα</string>
     <string name="libraries">Κοινόχρηστες βιβλιοθήκες</string>
@@ -326,6 +333,7 @@
     <string name="ok">OK</string>
     <string name="offline">Εκτός σύνδεσης</string>
     <string name="one_pdf_with_a_page_for_each_board">Ένα PDF με μία σελίδα για κάθε τραπέζι εργασίας.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Μόνο εδώ: το αρχείο κρατά τα δικά του θέματα.</string>
     <string name="only_mine">Μόνο τα δικά μου</string>
     <string name="only_shared_libraries">Μόνο κοινόχρηστες βιβλιοθήκες</string>
     <string name="only_team_members">Μόνο μέλη της ομάδας</string>
@@ -411,6 +419,7 @@
     <string name="reset_your_password">Επαναφορά κωδικού πρόσβασης</string>
     <string name="resolve">Επίλυση</string>
     <string name="resolved">Επιλυμένο</string>
+    <string name="resolved_value_x">Τελική τιμή: %1$s</string>
     <string name="restore">Επαναφορά</string>
     <string name="restore_this_version">Επαναφορά αυτής της έκδοσης;</string>
     <string name="retry">Ξαναδοκιμάστε</string>
@@ -460,6 +469,7 @@
     <string name="sources">Πηγές</string>
     <string name="strikethrough">Διακριτή διαγραφή</string>
     <string name="stroke">περίγραμμα</string>
+    <string name="styles">Στυλ</string>
     <string name="subscribe_to_penpot_news">Εγγραφή στα νέα του Penpot</string>
     <string name="suffix">Κατάληξη</string>
     <string name="switch_account">Εναλλαγή λογαριασμού</string>
@@ -520,6 +530,7 @@
     <string name="this_version">Αυτή η έκδοση</string>
     <string name="thread_actions">Ενέργειες νήματος</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Για να αποκτήσετε πρόσβαση σε αυτό το αρχείο, μπορείτε να ρωτήσετε τον κάτοχο της ομάδας.</string>
+    <string name="token_sets_themes">Σύνολα και θέματα tokens</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Τα token παρέχουν πλήρη πρόσβαση API στον λογαριασμό σας. Διαγράψτε όσα δεν χρησιμοποιείτε πλέον.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -551,6 +562,7 @@
     <string name="use_at_least_x_characters">Χρησιμοποιήστε τουλάχιστον %1$d χαρακτήρες.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Χρησιμοποιήστε τουλάχιστον 8 χαρακτήρες, μεταξύ των οποίων ένα κεφαλαίο γράμμα, ένα πεζό γράμμα, έναν αριθμό και έναν ειδικό χαρακτήρα.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Χρησιμοποιεί τη νέα μηχανή rendering του Penpot (Beta) για την προβολή καμβά. Μπορεί να βελτιώσει τις επιδόσεις, αλλά ενδέχεται να είναι ασταθής στο iOS — αν ο καμβάς παρουσιάζει σφάλματα κατά τη μεγέθυνση, απενεργοποιήστε την επιλογή.</string>
+    <string name="variant_properties">Ιδιότητες παραλλαγής</string>
     <string name="verify">Επαλήθευση</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Επαληθεύστε πρώτα τη διεύθυνση email σας — αναζητήστε το email εγγραφής στα εισερχόμενά σας.</string>
     <string name="version">Έκδοση</string>
@@ -560,6 +572,7 @@
     <string name="view_as_grid">Προβολή ως πλέγμα</string>
     <string name="view_as_list">Προβολή ως λίστα</string>
     <string name="viewer">Θεατής</string>
+    <string name="visibility">Ορατότητα</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Δεν μπορούμε να στείλουμε email σε αυτή τη διεύθυνση. Επικοινωνήστε με τον διαχειριστή του διακομιστή σας.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Στείλαμε έναν σύνδεσμο επιβεβαίωσης στο %1$s. Ανοίξτε τον για να ολοκληρώσετε την αλλαγή του email σας.</string>
     <string name="we_sent_a_verification_link_to_x">Στείλαμε έναν σύνδεσμο επαλήθευσης στο %1$s.</string>

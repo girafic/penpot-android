@@ -180,8 +180,12 @@ board detail with pins); the native prototype player (`ui/viewer/prototype`:
 `PrototypeModel` in `core`, `PrototypeStage` for what plays, `PrototypeStageView` for the
 gestures and the pagination, the board strip, comments mode, full screen); the native page
 canvas (`ui/viewer/canvas`: boards and islands in Penpot's paint order on the page's canvas
-color, each tile drawn at the resolution its size on screen needs, names and pins in
-screen space). Comment pins everywhere come from `FileComments` and `MovableCommentPin`. Inspect
+color, each tile drawn at the resolution its size on screen needs, names, pins and the
+other sessions' pointers in screen space: `PresenceCursors`, Penpot's pencil path in the
+session's color with the name, gliding 0.12 s in canvas coordinates, gone 5 s after the last
+`pointer-update` (`LiveFile.pointers`)). Texts' bullet lists (Penpot 2.21) are drawn as on
+iOS (`PenpotSVG` `bullet`, an inline-block pulled out by a negative margin, because WebKit
+placed positioned elements in a `foreignObject` wrongly). Comment pins everywhere come from `FileComments` and `MovableCommentPin`. Inspect
 (`core/inspect`: `InspectCSS`, `InspectBoard`, `InspectMeasure`; `ui/viewer/inspect`): a tap
 picks a shape, a touch and hold measures from it to the shape under the finger (Penpot's
 hover), sliding on follows the finger, the last one stays until the selection changes. The
@@ -189,8 +193,14 @@ hold is its own one-finger gesture last in `ZoomableBoard`'s chain, so it sees t
 first and consumes it; the zoomed board pans only past the touch slop (a still finger
 trembles, which panned the board and ended the hold) and ignores consumed changes; a
 measuring lift is consumed, so the tap doesn't take it. A hint names the gesture the first
-three times a layer is picked (`AppSettings.measureHints`). Below the panels, as in
-Penpot's `attributes.cljs`: the component's annotation (`ComponentAnnotations`, from the kept
+three times a layer is picked (`AppSettings.measureHints`). Tabs as in Penpot since 2.12:
+Layers, Styles (the default; `core/inspect/InspectStyles`, the iOS app's port of
+`styles.cljs`: panels per shape type, "Token Sets & Themes", each value's applied design
+token with what it resolves to, Penpot's shorthands; the same tests), Computed (the older
+Info) and Code. Token themes can be switched in the token view for looking only
+(`TokenThemeChoices`, `TokenLibrary.activating`); the Styles tab resolves tokens under them.
+Below the panels, as in
+Penpot's `attributes.cljs`: the component's annotation (`InspectLibraries`, from the kept
 outlines: the file's own, a library's once opened or kept offline; outlines keep annotations
 since `FileOutline.CURRENT_ASSETS_VERSION` 2, older ones are loaded anew once) and the
 shape's exports (`PenpotExport.ShapeExport`, `exportShape`: one `export-shapes` job, a single
@@ -218,8 +228,9 @@ Board export (exporter jobs, selection mode, share sheet via FileProvider), .pen
 and import, the file's library and tokens (`FileAssetsScreen`), the file's search
 (`FileSearchModel`; a hit opens Inspect on the shape).
 Live changes (`PenpotNotifications` websocket, `LiveFile` owned by the file's model: changed
-boards get their own render revision, pages swap in place, presence row). Not yet tested
-against a second session: the devenv needs a second account in the file for that.
+boards get their own render revision, pages swap in place, presence row, the others'
+pointers). Tested against a second session simulated by a script (a demo account's cookie,
+`subscribe-file`, `pointer-update`s).
 Penpot links (`PenpotLink` in `core`, every format Penpot makes): `viewerforpenpot://open?url=`
 and "Share → Viewer" are intent filters on `MainActivity` (`singleTask`, `onNewIntent`); the
 dashboard's Open Link sheet; `AppState.open` picks the account (switching, or asks:

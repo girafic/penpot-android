@@ -70,6 +70,10 @@ class LiveChangesTest {
         assertEquals(PenpotNotifications.Event.Left("s2"), PenpotNotifications.event(leave, "f1"))
         assertNull(PenpotNotifications.event(join, "other"))
         assertNull(PenpotNotifications.event("""{"~:type":"~:pointer-update","~:file-id":"~uf1"}""", "f1"))
+        // A pointer as Penpot's workspace sends it (`send-pointer-update`), the server adding who.
+        val pointer = """{"~:type":"~:pointer-update","~:file-id":"~uf1","~:page-id":"~up1","~:position":{"~:x":120.5,"~:y":-8},""" +
+            """"~:zoom":1,"~:zoom-inverse":1,"~:vbox":{"~:x":0,"~:y":0},"~:session-id":"~us2","~:profile-id":"~uu2"}"""
+        assertEquals(PenpotNotifications.Event.Pointer("s2", "u2", "p1", 120.5, -8.0), PenpotNotifications.event(pointer, "f1"))
     }
 
     /** A `file-change` as a Penpot devenv (2.19) sent it after a fill was changed. */

@@ -1,10 +1,5 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
-import io.github.girafic.viewerforpenpot.model.LibraryAsset
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.LazyListScope
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.graphics.Bitmap
@@ -21,6 +16,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,6 +24,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,6 +47,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
@@ -69,6 +68,7 @@ import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.model.Board
 import io.github.girafic.viewerforpenpot.model.FileAssets
 import io.github.girafic.viewerforpenpot.model.FontVariant
+import io.github.girafic.viewerforpenpot.model.LibraryAsset
 import io.github.girafic.viewerforpenpot.model.LibraryColor
 import io.github.girafic.viewerforpenpot.model.LibraryComponent
 import io.github.girafic.viewerforpenpot.model.LibraryMedia
@@ -82,7 +82,9 @@ import io.github.girafic.viewerforpenpot.net.fontVariants
 import io.github.girafic.viewerforpenpot.render.RenderContext
 import io.github.girafic.viewerforpenpot.svg.PenpotSVG
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
+import io.github.girafic.viewerforpenpot.ui.components.ButtonRole
 import io.github.girafic.viewerforpenpot.ui.components.PencilLoader
+import io.github.girafic.viewerforpenpot.ui.components.PenpotButton
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCard
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCardDivider
 import io.github.girafic.viewerforpenpot.ui.components.PenpotCardRow
@@ -201,12 +203,12 @@ fun FileAssetsScreen(model: FileViewerModel, onComponent: (Board) -> Unit, onBac
                         }
                     }
                 } else {
-                    val tokens = assets.tokens
+                    val tokens = TokenThemeChoices.tokens(assets.tokens, model.fileID)
                     val set = tokens?.let { library ->
                         library.sets.firstOrNull { it.name == selectedSet } ?: library.sets.firstOrNull(library::isActive) ?: library.sets.firstOrNull()
                     }
                     if (tokens != null && set != null) {
-                        item { TokenSetCard(tokens, set) { selectedSet = it } }
+                        item { TokenSetCard(tokens, set, model.fileID, assets.tokens?.activeThemes.orEmpty()) { selectedSet = it } }
                         val resolver = tokens.resolver(set)
                         val shown = set.tokens.filter {
                             query.isEmpty() || it.name.contains(query, ignoreCase = true) || it.value.contains(query, ignoreCase = true)
@@ -412,19 +414,42 @@ private fun TypographyRow(typography: LibraryTypography, context: RenderContext?
     }
 }
 
-/** The set shown (the picked one, else the first active, else the first) and the active themes. */
+/**
+ * The set shown (the picked one, else the first active, else the first) and a theme picker per
+ * group, one theme each, as Penpot's theme switch picks them. A theme picked here is only for
+ * looking ([TokenThemeChoices]); [ownThemes] are the file's own.
+ */
 @Composable
-private fun TokenSetCard(tokens: TokenLibrary, set: TokenLibrary.TokenSet, onSelect: (String) -> Unit) {
+private fun TokenSetCard(
+    tokens: TokenLibrary, set: TokenLibrary.TokenSet, fileID: String, ownThemes: List<String>, onSelect: (String) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         PenpotCard {
             PenpotCardRow(trailing = { PenpotMenuPicker(set.name, tokens.sets.map { it.name to it.name }, onSelect) }) {
                 Text(stringResource(R.string.set))
             }
-            if (tokens.activeThemes.isNotEmpty()) {
+            val none = stringResource(R.string.none)
+            for ((group, themes) in tokens.themeGroups) {
                 PenpotCardDivider()
                 PenpotCardRow(trailing = {
-                    Text(tokens.activeThemes.joinToString(", ") { it.substringAfterLast('/') }, style = workSans(TextRole.Footnote))
-                }) { Text(stringResource(R.string.themes)) }
+                    PenpotMenuPicker(
+                        themes.firstOrNull { it.id in tokens.activeThemes }?.id.orEmpty(),
+                        listOf("" to none) + themes.map { it.id to it.name },
+                        { id ->
+                            // `id` becomes its group's theme (none for ""), for looking only.
+                            val others = themes.map { it.id }.toSet()
+                            val active = tokens.activeThemes.filter { it !in others } + listOfNotNull(id.ifEmpty { null })
+                            TokenThemeChoices.set(if (active.toSet() == ownThemes.toSet()) null else active, fileID)
+                        },
+                    )
+                }) { Text(group.ifEmpty { stringResource(R.string.theme) }) }
+            }
+        }
+        if (TokenThemeChoices.themes(fileID) != null) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.only_here_the_file_keeps_its_own_themes), Modifier.weight(1f),
+                    style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText)
+                PenpotButton(stringResource(R.string.file_s_themes), { TokenThemeChoices.set(null, fileID) }, role = ButtonRole.Link)
             }
         }
         // Penpot marks a set no active theme turns on: its tokens apply to nothing.

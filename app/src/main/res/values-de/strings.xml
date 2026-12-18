@@ -36,6 +36,8 @@
     <string name="account_language">Kontosprache</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Die Kontosprache ändert die Penpot-Website und die E-Mails, die Penpot Ihnen sendet – nicht die Sprache dieser App. Penpot teilt Apps die aktuelle Sprache nicht mit, daher werden Name und Sprache zusammen gespeichert.</string>
     <string name="account_options">Kontooptionen</string>
+    <string name="active_sets">Aktive Sets</string>
+    <string name="active_themes">Aktive Themes</string>
     <string name="add_account">Konto hinzufügen</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Fügen Sie ein Konto auf diesem Server hinzu, um den Link hier zu öffnen, oder öffnen Sie ihn im Browser.</string>
     <string name="add_as_shared_library">Hinzufügen als gemeinsam genutzte Bibliothek</string>
@@ -106,6 +108,7 @@
     <string name="compare">Vergleichen</string>
     <string name="component">Komponente</string>
     <string name="components">Komponenten</string>
+    <string name="computed">Berechnet</string>
     <string name="confirm_new_password">Neues Passwort bestätigen</string>
     <string name="connected_libraries">Verknüpfte Bibliotheken</string>
     <string name="connected_server">Verbundener Server</string>
@@ -113,6 +116,7 @@
     <string name="contents">Inhalt</string>
     <string name="continue_text">Weiter</string>
     <string name="copied_to_clipboard">In die Zwischenablage kopiert</string>
+    <string name="copy_css_shorthand_to_clipboard">CSS-Stile kopieren</string>
     <string name="copy_link">Link kopieren</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Kopieren Sie den Token jetzt – aus Sicherheitsgründen zeigt Penpot ihn nicht noch einmal an.</string>
     <string name="copy_to_clipboard">In die Zwischenablage kopieren</string>
@@ -154,6 +158,7 @@
     <string name="deleted_since_this_version">Seit dieser Version gelöscht</string>
     <string name="deselect_all">Auswahl aufheben</string>
     <string name="details">Details</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Anzeigename</string>
     <string name="don_t_show_interactions">Interaktionen nicht anzeigen</string>
     <string name="done">Fertig</string>
@@ -197,6 +202,7 @@
     <string name="file_info_unavailable">Dateiinfo nicht verfügbar</string>
     <string name="file_is_empty">Datei ist leer</string>
     <string name="file_name">Dateiname</string>
+    <string name="file_s_themes">Themes der Datei</string>
     <string name="files_using_this_library">Dateien, die diese Bibliothek nutzen</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Dateien mit verknüpften Bibliotheken werden in den Export aufgenommen, die Verknüpfung bleibt erhalten.</string>
     <string name="fill">Fläche</string>
@@ -243,6 +249,7 @@
     <string name="layer_blur">Ebenen-Weichzeichnung</string>
     <string name="layers">Ebenen</string>
     <string name="layers_by_type">Ebenen nach Typ</string>
+    <string name="layout">Layout</string>
     <string name="leave">Verlassen</string>
     <string name="leave_team">Team verlassen</string>
     <string name="libraries">Bibliotheken</string>
@@ -326,6 +333,7 @@
     <string name="ok">OK</string>
     <string name="offline">Offline</string>
     <string name="one_pdf_with_a_page_for_each_board">Ein PDF mit einer Seite pro Zeichenfläche.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Nur hier: Die Datei behält ihre eigenen Themes.</string>
     <string name="only_mine">Nur meine</string>
     <string name="only_shared_libraries">Nur gemeinsam genutzte Bibliotheken</string>
     <string name="only_team_members">Nur Teammitglieder</string>
@@ -411,6 +419,7 @@
     <string name="reset_your_password">Passwort zurücksetzen</string>
     <string name="resolve">Erledigen</string>
     <string name="resolved">Erledigt</string>
+    <string name="resolved_value_x">Festgelegter Wert: %1$s</string>
     <string name="restore">Wiederherstellen</string>
     <string name="restore_this_version">Diese Version wiederherstellen?</string>
     <string name="retry">Wiederholen</string>
@@ -460,6 +469,7 @@
     <string name="sources">Quellen</string>
     <string name="strikethrough">Durchgestrichen</string>
     <string name="stroke">Rahmen</string>
+    <string name="styles">Stile</string>
     <string name="subscribe_to_penpot_news">Penpot-Neuigkeiten abonnieren</string>
     <string name="suffix">Suffix</string>
     <string name="switch_account">Konto wechseln</string>
@@ -520,6 +530,7 @@
     <string name="this_version">Diese Version</string>
     <string name="thread_actions">Thread-Aktionen</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Um Zugriff auf diese Datei zu erhalten, können Sie den Teambesitzer fragen.</string>
+    <string name="token_sets_themes">Token Sets und Themes</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokens gewähren vollen API-Zugriff auf Ihr Konto. Löschen Sie alle, die Sie nicht mehr verwenden.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -551,6 +562,7 @@
     <string name="use_at_least_x_characters">Verwenden Sie mindestens %1$d Zeichen.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Verwenden Sie mindestens 8 Zeichen, darunter einen Großbuchstaben, einen Kleinbuchstaben, eine Zahl und ein Sonderzeichen.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Nutzt Penpots neue Render-Engine (Beta) für die Canvas-Ansicht. Das kann die Leistung verbessern, ist unter iOS aber möglicherweise instabil – falls der Canvas beim Zoomen versagt, schalten Sie diese Option aus.</string>
+    <string name="variant_properties">Varianteneigenschaften</string>
     <string name="verify">Bestätigen</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Bestätigen Sie zuerst Ihre E-Mail-Adresse – suchen Sie in Ihrem Posteingang nach der Registrierungs-E-Mail.</string>
     <string name="version">Version</string>
@@ -560,6 +572,7 @@
     <string name="view_as_grid">Als Raster anzeigen</string>
     <string name="view_as_list">Als Liste anzeigen</string>
     <string name="viewer">Zuschauer</string>
+    <string name="visibility">Sichtbarkeit</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Wir können an diese Adresse keine E-Mails senden. Wenden Sie sich an Ihren Server-Admin.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Wir haben einen Bestätigungslink an %1$s gesendet. Öffnen Sie ihn, um die Änderung Ihrer E-Mail-Adresse abzuschließen.</string>
     <string name="we_sent_a_verification_link_to_x">Wir haben einen Bestätigungslink an %1$s gesendet.</string>

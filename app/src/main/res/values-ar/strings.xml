@@ -56,6 +56,8 @@
     <string name="account_language">لغة الحساب</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">تغيّر لغة الحساب لغةَ موقع Penpot والرسائل التي يرسلها إليك Penpot عبر البريد الإلكتروني، وليس لغة هذا التطبيق. لا يُبلغ Penpot التطبيقات بلغتك الحالية، لذا يُحفظ الاسم واللغة معًا.</string>
     <string name="account_options">خيارات الحساب</string>
+    <string name="active_sets">المجموعات النشطة</string>
+    <string name="active_themes">السمات النشطة</string>
     <string name="add_account">إضافة حساب</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">أضف حسابًا على هذا الخادم لفتح الرابط هنا، أو افتحه في المتصفح.</string>
     <string name="add_as_shared_library">أضف كمكتبة مشتركة</string>
@@ -126,6 +128,7 @@
     <string name="compare">مقارنة</string>
     <string name="component">مكون</string>
     <string name="components">عناصر</string>
+    <string name="computed">المحسوبة</string>
     <string name="confirm_new_password">أكّد كلمة السر الجديدة</string>
     <string name="connected_libraries">المكتبات المتصلة</string>
     <string name="connected_server">الخادم المتصل</string>
@@ -133,6 +136,7 @@
     <string name="contents">المحتويات</string>
     <string name="continue_text">استمر</string>
     <string name="copied_to_clipboard">تم النسخ إلى الحافظة</string>
+    <string name="copy_css_shorthand_to_clipboard">نسخ اختصار CSS إلى الحافظة</string>
     <string name="copy_link">نسخ الرابط</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">انسخ هذا الرمز الآن — لدواعٍ أمنية، لن يعرضه Penpot مرة أخرى.</string>
     <string name="copy_to_clipboard">نسخ إلى الحافظة</string>
@@ -174,6 +178,7 @@
     <string name="deleted_since_this_version">حُذف منذ هذا الإصدار</string>
     <string name="deselect_all">إلغاء تحديد الكل</string>
     <string name="details">التفاصيل</string>
+    <string name="disc">Disc</string>
     <string name="display_name">الاسم المعروض</string>
     <string name="don_t_show_interactions">لا تطهر التفاعلات</string>
     <string name="done">تم</string>
@@ -217,6 +222,7 @@
     <string name="file_info_unavailable">معلومات الملف غير متاحة</string>
     <string name="file_is_empty">الملف فارغ</string>
     <string name="file_name">اسم الملف</string>
+    <string name="file_s_themes">سمات الملف</string>
     <string name="files_using_this_library">الملفات التي تستخدم هذه المكتبة</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">ستُضمَّن الملفات ذات المكتبات المرتبطة في عملية الاستخراج مع الحفاظ على ارتباطها.</string>
     <string name="fill">املأ</string>
@@ -263,6 +269,7 @@
     <string name="layer_blur">تمويه الطبقة</string>
     <string name="layers">الطبقات</string>
     <string name="layers_by_type">الطبقات حسب النوع</string>
+    <string name="layout">التخطيط</string>
     <string name="leave">غادر</string>
     <string name="leave_team">غادر الفريق</string>
     <string name="libraries">المكتبات</string>
@@ -346,6 +353,7 @@
     <string name="ok">حسنًا</string>
     <string name="offline">بلا اتصال</string>
     <string name="one_pdf_with_a_page_for_each_board">ملف PDF واحد بصفحة لكل لوحة.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">هنا فقط: يحتفظ الملف بسماته.</string>
     <string name="only_mine">ما يخصني فقط</string>
     <string name="only_shared_libraries">المكتبات المشتركة فقط</string>
     <string name="only_team_members">أعضاء الفريق فقط</string>
@@ -431,6 +439,7 @@
     <string name="reset_your_password">أعد تعيين كلمة السر</string>
     <string name="resolve">حلّ</string>
     <string name="resolved">تم الحل</string>
+    <string name="resolved_value_x">القيمة المحلولة: %1$s</string>
     <string name="restore">استعادة</string>
     <string name="restore_this_version">هل تريد استعادة هذا الإصدار؟</string>
     <string name="retry">أعد المحاولة</string>
@@ -480,6 +489,7 @@
     <string name="sources">المصادر</string>
     <string name="strikethrough">يتوسطه خط</string>
     <string name="stroke">لون الحدّ</string>
+    <string name="styles">الأنماط</string>
     <string name="subscribe_to_penpot_news">اشترك في أخبار Penpot</string>
     <string name="suffix">لاحقة</string>
     <string name="switch_account">تبديل الحساب</string>
@@ -540,6 +550,7 @@
     <string name="this_version">هذا الإصدار</string>
     <string name="thread_actions">إجراءات الموضوع</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">للوصول إلى هذا الملف، يمكنك أن تطلب ذلك من مالك الفريق.</string>
+    <string name="token_sets_themes">مجموعات الرموز المميزة والسمات</string>
     <string name="tokens">الرموز المميزة</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">تمنح الرموز وصولًا كاملًا إلى حسابك عبر API. احذف أي رمز لم تعد تستخدمه.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -575,6 +586,7 @@
     <string name="use_at_least_x_characters">استخدم %1$d أحرف على الأقل.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">استخدم 8 أحرف على الأقل، تتضمن حرفًا كبيرًا وحرفًا صغيرًا ورقمًا ورمزًا خاصًا.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">يستخدم محرك العرض الجديد في Penpot (تجريبي) لعرض اللوحة القماشية. قد يحسّن الأداء لكنه قد يكون غير مستقر على iOS — إذا تعطلت اللوحة القماشية أثناء التكبير، فأوقف هذا الخيار.</string>
+    <string name="variant_properties">خصائص المتغير</string>
     <string name="verify">تحقّق</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">تحقّق من عنوان بريدك الإلكتروني أولًا — ابحث في بريدك الوارد عن رسالة التسجيل.</string>
     <string name="version">الإصدار</string>
@@ -584,6 +596,7 @@
     <string name="view_as_grid">عرض كشبكة</string>
     <string name="view_as_list">عرض كقائمة</string>
     <string name="viewer">مشاهد</string>
+    <string name="visibility">الظهور</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">لا يمكننا إرسال بريد إلكتروني إلى هذا العنوان. تواصل مع مشرف الخادم.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">أرسلنا رابط تأكيد إلى %1$s. افتحه لإكمال تغيير بريدك الإلكتروني.</string>
     <string name="we_sent_a_verification_link_to_x">أرسلنا رابط تحقق إلى %1$s.</string>

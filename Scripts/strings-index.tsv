@@ -6,6 +6,8 @@ account	string	Account
 account_language	string	Account language
 account_language_changes_the_penpot_website_and_the_emails	string	Account language changes the Penpot website and the emails Penpot sends you — not this app’s language. Penpot doesn’t report your current language to apps, so name and language are saved together.
 account_options	string	Account options
+active_sets	string	Active sets
+active_themes	string	Active themes
 add_account	string	Add Account
 add_an_account_on_this_server_to_open_the_link_here_or_open	string	Add an account on this server to open the link here, or open it in the browser.
 add_as_shared_library	string	Add as Shared Library
@@ -76,6 +78,7 @@ comments_versions_and_sharing_need_a_connection	string	Comments, versions and sh
 compare	string	Compare
 component	string	Component
 components	string	Components
+computed	string	Computed
 confirm_new_password	string	Confirm new password
 connected_libraries	string	Connected libraries
 connected_server	string	Connected server
@@ -83,6 +86,7 @@ connecting	string	Connecting…
 contents	string	Contents
 continue_text	string	Continue
 copied_to_clipboard	string	Copied to clipboard
+copy_css_shorthand_to_clipboard	string	Copy CSS shorthand to clipboard
 copy_link	string	Copy link
 copy_this_token_now_for_security_penpot_won_t_show_it_again	string	Copy this token now — for security, Penpot won’t show it again.
 copy_to_clipboard	string	Copy to clipboard
@@ -124,6 +128,7 @@ deleted_files_can_be_restored_here_for_a_limited_time	string	Deleted files can b
 deleted_since_this_version	string	Deleted since this version
 deselect_all	string	Deselect All
 details	string	Details
+disc	string	Disc
 display_name	string	Display name
 don_t_show_interactions	string	Don't show interactions
 done	string	Done
@@ -168,6 +173,7 @@ file_info	string	File info
 file_info_unavailable	string	File info unavailable
 file_is_empty	string	File is empty
 file_name	string	File name
+file_s_themes	string	File's themes
 files_using_this_library	string	Files using this library
 files_with_linked_libraries_will_be_included_in_the_export	string	Files with linked libraries will be included in the export, maintaining their linkage.
 fill	string	Fill
@@ -214,6 +220,7 @@ last_modified	string	Last modified
 layer_blur	string	Layer blur
 layers	string	Layers
 layers_by_type	string	Layers by type
+layout	string	Layout
 leave	string	Leave
 leave_team	string	Leave Team
 libraries	string	Libraries
@@ -301,6 +308,7 @@ notifications	string	Notifications
 offline	string	Offline
 ok	string	OK
 one_pdf_with_a_page_for_each_board	string	One PDF with a page for each board.
+only_here_the_file_keeps_its_own_themes	string	Only here: the file keeps its own themes.
 only_mine	string	Only mine
 only_shared_libraries	string	Only shared libraries
 only_team_members	string	Only team members
@@ -387,6 +395,7 @@ reset_to_default	string	Reset to Default
 reset_your_password	string	Reset your password
 resolve	string	Resolve
 resolved	string	Resolved
+resolved_value_x	string	Resolved value: %@
 restore	string	Restore
 restore_this_version	string	Restore this version?
 retry	string	Retry
@@ -435,6 +444,7 @@ something_went_wrong	string	Something went wrong
 sources	string	Sources
 strikethrough	string	Strikethrough
 stroke	string	Stroke
+styles	string	Styles
 subscribe_to_penpot_news	string	Subscribe to Penpot news
 suffix	string	Suffix
 svgs	string	SVGs
@@ -496,6 +506,7 @@ this_team_has_no_projects_yet	string	This team has no projects yet.
 this_version	string	This version
 thread_actions	string	Thread actions
 to_access_this_file_you_can_ask_the_team_owner	string	To access this file, you can ask the team owner.
+token_sets_themes	string	Token Sets & Themes
 tokens	string	Tokens
 tokens_grant_full_api_access_to_your_account_delete_any_you	string	Tokens grant full API access to your account. Delete any you no longer use.
 too_many_failed_attempts_your_account_has_been_locked_for_x	plurals	Too many failed attempts. Your account has been locked for %lld minutes. Please try again later.
@@ -524,6 +535,7 @@ upper_case	string	Upper Case
 use_at_least_8_characters_including_an_uppercase_letter_a	string	Use at least 8 characters, including an uppercase letter, a lowercase letter, a number and a special character.
 use_at_least_x_characters	string	Use at least %lld characters.
 uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it	string	Uses Penpot’s new render engine (Beta) for the canvas view. It can improve performance but may be unstable on iOS — if the canvas fails while zooming, turn this off.
+variant_properties	string	Variant Properties
 verify	string	Verify
 verify_your_email_address_first_check_your_inbox_for_the	string	Verify your email address first — check your inbox for the registration email.
 version	string	Version
@@ -533,6 +545,7 @@ versions	string	Versions
 view_as_grid	string	View as Grid
 view_as_list	string	View as List
 viewer	string	Viewer
+visibility	string	Visibility
 we_can_t_send_email_to_this_address_contact_your_server	string	We can't send email to this address. Contact your server admin.
 we_sent_a_confirmation_link_to_x_open_it_to_finish_changing	string	We sent a confirmation link to %@. Open it to finish changing your email.
 we_sent_a_verification_link_to_x	string	We sent a verification link to %@.

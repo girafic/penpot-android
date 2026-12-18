@@ -41,6 +41,8 @@
     <string name="account_language">שפת החשבון</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">שפת החשבון משנה את אתר Penpot ואת הודעות הדוא״ל ש־Penpot שולח אליך — לא את שפת האפליקציה הזאת. Penpot לא מדווח לאפליקציות על השפה הנוכחית שלך, ולכן השם והשפה נשמרים יחד.</string>
     <string name="account_options">אפשרויות חשבון</string>
+    <string name="active_sets">ערכות פעילות</string>
+    <string name="active_themes">ערכות עיצוב פעילות</string>
     <string name="add_account">הוספת חשבון</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">הוסיפו חשבון בשרת הזה כדי לפתוח את הקישור כאן, או פתחו אותו בדפדפן.</string>
     <string name="add_as_shared_library">הוספת ספרייה משותפת</string>
@@ -111,6 +113,7 @@
     <string name="compare">השוואה</string>
     <string name="component">רכיב</string>
     <string name="components">רכיבים</string>
+    <string name="computed">מחושב</string>
     <string name="confirm_new_password">אישור הסיסמה החדשה</string>
     <string name="connected_libraries">ספריות מקושרות</string>
     <string name="connected_server">שרת מחובר</string>
@@ -118,6 +121,7 @@
     <string name="contents">תוכן</string>
     <string name="continue_text">להמשיך</string>
     <string name="copied_to_clipboard">הועתק ללוח</string>
+    <string name="copy_css_shorthand_to_clipboard">העתקת קיצור CSS ללוח הגזירים</string>
     <string name="copy_link">העתקת קישור</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">יש להעתיק את האסימון עכשיו — מטעמי אבטחה, Penpot לא יציג אותו שוב.</string>
     <string name="copy_to_clipboard">העתקה ללוח הגזירים</string>
@@ -159,6 +163,7 @@
     <string name="deleted_since_this_version">נמחק מאז גרסה זו</string>
     <string name="deselect_all">ביטול הבחירה</string>
     <string name="details">פרטים</string>
+    <string name="disc">Disc</string>
     <string name="display_name">שם תצוגה</string>
     <string name="don_t_show_interactions">לא להציג אינטראקציות</string>
     <string name="done">בוצע</string>
@@ -202,6 +207,7 @@
     <string name="file_info_unavailable">פרטי הקובץ אינם זמינים</string>
     <string name="file_is_empty">הקובץ ריק</string>
     <string name="file_name">שם הקובץ</string>
+    <string name="file_s_themes">ערכות העיצוב של הקובץ</string>
     <string name="files_using_this_library">קבצים שמשתמשים בספרייה הזאת</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">קבצים עם ספריות מקושרות ייכללו בייצוא, והקישור ביניהם יישמר.</string>
     <string name="fill">מילוי</string>
@@ -248,6 +254,7 @@
     <string name="layer_blur">טשטוש שכבה</string>
     <string name="layers">שכבות</string>
     <string name="layers_by_type">שכבות לפי סוג</string>
+    <string name="layout">פריסה</string>
     <string name="leave">עזיבה</string>
     <string name="leave_team">עזיבת הצוות</string>
     <string name="libraries">ספריות משותפות</string>
@@ -331,6 +338,7 @@
     <string name="ok">אישור</string>
     <string name="offline">לא מקוון</string>
     <string name="one_pdf_with_a_page_for_each_board">PDF אחד עם עמוד לכל לוח.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">רק כאן: הקובץ שומר על ערכות העיצוב שלו.</string>
     <string name="only_mine">רק מה שקשור אליי</string>
     <string name="only_shared_libraries">ספריות משותפות בלבד</string>
     <string name="only_team_members">רק חברי צוות</string>
@@ -416,6 +424,7 @@
     <string name="reset_your_password">איפוס הסיסמה</string>
     <string name="resolve">סימון כנפתר</string>
     <string name="resolved">נפתר</string>
+    <string name="resolved_value_x">ערך פתור: %1$s</string>
     <string name="restore">שחזור</string>
     <string name="restore_this_version">לשחזר את הגרסה הזאת?</string>
     <string name="retry">ניסיון חוזר</string>
@@ -465,6 +474,7 @@
     <string name="sources">מקורות</string>
     <string name="strikethrough">קו חוצה</string>
     <string name="stroke">מתאר</string>
+    <string name="styles">סגנונות</string>
     <string name="subscribe_to_penpot_news">הרשמה לחדשות של Penpot</string>
     <string name="suffix">סיומת</string>
     <string name="switch_account">החלפת חשבון</string>
@@ -525,6 +535,7 @@
     <string name="this_version">גרסה זו</string>
     <string name="thread_actions">פעולות על שרשור</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">כדי לגשת לקובץ הזה, אפשר לבקש מבעלי הקבוצה.</string>
+    <string name="token_sets_themes">ערכות אסימונים וערכות עיצוב</string>
     <string name="tokens">טוקנים</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">אסימונים מעניקים גישת API מלאה לחשבון שלך. כדאי למחוק אסימונים שכבר אינם בשימוש.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -557,6 +568,7 @@
     <string name="use_at_least_x_characters">יש להשתמש ב־%1$d תווים לפחות.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">יש להשתמש ב־8 תווים לפחות, כולל אות גדולה, אות קטנה, ספרה ותו מיוחד.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">משתמש במנוע התיצוג החדש של Penpot (בטא) בתצוגת משטח הציור. הוא עשוי לשפר את הביצועים אך עלול להיות לא יציב ב־iOS — אם משטח הציור קורס בזמן התקרבות, יש לכבות את האפשרות הזאת.</string>
+    <string name="variant_properties">מאפייני הגוון</string>
     <string name="verify">אימות</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">יש לאמת קודם את כתובת הדוא״ל — הודעת ההרשמה מחכה בתיבת הדואר הנכנס.</string>
     <string name="version">גרסה</string>
@@ -566,6 +578,7 @@
     <string name="view_as_grid">תצוגת רשת</string>
     <string name="view_as_list">תצוגת רשימה</string>
     <string name="viewer">מציג</string>
+    <string name="visibility">חשיפה</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">אין לנו אפשרות לשלוח דוא״ל לכתובת הזאת. נא לפנות למנהל השרת.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">שלחנו קישור אישור אל %1$s. יש לפתוח אותו כדי להשלים את החלפת כתובת הדוא״ל.</string>
     <string name="we_sent_a_verification_link_to_x">שלחנו קישור אימות אל %1$s.</string>

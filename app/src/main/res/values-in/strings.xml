@@ -31,6 +31,8 @@
     <string name="account_language">Bahasa akun</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Bahasa akun mengubah bahasa situs web Penpot dan surel yang dikirim Penpot kepada Anda — bukan bahasa aplikasi ini. Penpot tidak memberi tahu aplikasi bahasa Anda saat ini, jadi nama dan bahasa disimpan bersamaan.</string>
     <string name="account_options">Opsi akun</string>
+    <string name="active_sets">Set aktif</string>
+    <string name="active_themes">Tema aktif</string>
     <string name="add_account">Tambah Akun</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Tambahkan akun di server ini untuk membuka tautan di sini, atau buka di browser.</string>
     <string name="add_as_shared_library">Tambahkan sebagai Pustaka Bersama</string>
@@ -101,6 +103,7 @@
     <string name="compare">Bandingkan</string>
     <string name="component">Komponen</string>
     <string name="components">Komponen</string>
+    <string name="computed">Terhitung</string>
     <string name="confirm_new_password">Konfirmasi kata sandi baru</string>
     <string name="connected_libraries">Pustaka terhubung</string>
     <string name="connected_server">Server terhubung</string>
@@ -108,6 +111,7 @@
     <string name="contents">Konten</string>
     <string name="continue_text">Lanjutkan</string>
     <string name="copied_to_clipboard">Disalin ke papan klip</string>
+    <string name="copy_css_shorthand_to_clipboard">Salin singkatan CSS ke papan klip</string>
     <string name="copy_link">Salin tautan</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Salin token ini sekarang — demi keamanan, Penpot tidak akan menampilkannya lagi.</string>
     <string name="copy_to_clipboard">Salin ke papan klip</string>
@@ -149,6 +153,7 @@
     <string name="deleted_since_this_version">Dihapus sejak versi ini</string>
     <string name="deselect_all">Batalkan semua pilihan</string>
     <string name="details">Detail</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Nama tampilan</string>
     <string name="don_t_show_interactions">Jangan tampilkan interaksi</string>
     <string name="done">Selesai</string>
@@ -192,6 +197,7 @@
     <string name="file_info_unavailable">Info berkas tidak tersedia</string>
     <string name="file_is_empty">Berkas kosong</string>
     <string name="file_name">Nama berkas</string>
+    <string name="file_s_themes">Tema file</string>
     <string name="files_using_this_library">Berkas yang menggunakan pustaka ini</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Berkas dengan pustaka tertaut akan disertakan dalam ekspor, dengan tautannya tetap dipertahankan.</string>
     <string name="fill">Isian</string>
@@ -238,6 +244,7 @@
     <string name="layer_blur">Buram lapisan</string>
     <string name="layers">Lapisan</string>
     <string name="layers_by_type">Lapisan menurut jenis</string>
+    <string name="layout">Tata letak</string>
     <string name="leave">Tinggalkan</string>
     <string name="leave_team">Tinggalkan tim</string>
     <string name="libraries">Pustaka</string>
@@ -321,6 +328,7 @@
     <string name="ok">Oke</string>
     <string name="offline">Offline</string>
     <string name="one_pdf_with_a_page_for_each_board">Satu PDF dengan satu halaman untuk setiap papan.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Hanya di sini: file tetap memakai temanya sendiri.</string>
     <string name="only_mine">Hanya milik saya</string>
     <string name="only_shared_libraries">Hanya pustaka terbagi</string>
     <string name="only_team_members">Hanya anggota tim</string>
@@ -406,6 +414,7 @@
     <string name="reset_your_password">Atur ulang kata sandi Anda</string>
     <string name="resolve">Selesaikan</string>
     <string name="resolved">Diselesaikan</string>
+    <string name="resolved_value_x">Nilai terselesaikan: %1$s</string>
     <string name="restore">Pulihkan</string>
     <string name="restore_this_version">Pulihkan versi ini?</string>
     <string name="retry">Coba lagi</string>
@@ -455,6 +464,7 @@
     <string name="sources">Sumber daya</string>
     <string name="strikethrough">Coret</string>
     <string name="stroke">Sapuan</string>
+    <string name="styles">Gaya</string>
     <string name="subscribe_to_penpot_news">Berlangganan berita Penpot</string>
     <string name="suffix">Akhiran</string>
     <string name="switch_account">Ganti Akun</string>
@@ -515,6 +525,7 @@
     <string name="this_version">Versi ini</string>
     <string name="thread_actions">Tindakan utasan</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Untuk mengakses berkas ini, Anda dapat menanyakan kepada pemilik tim.</string>
+    <string name="token_sets_themes">Set dan tema token</string>
     <string name="tokens">Token</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Token memberikan akses API penuh ke akun Anda. Hapus token yang tidak lagi Anda gunakan.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -545,6 +556,7 @@
     <string name="use_at_least_x_characters">Gunakan setidaknya %1$d karakter.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Gunakan setidaknya 8 karakter, termasuk huruf besar, huruf kecil, angka, dan karakter khusus.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Menggunakan mesin render baru Penpot (Beta) untuk tampilan kanvas. Dapat meningkatkan performa tetapi mungkin tidak stabil di iOS — jika kanvas gagal saat diperbesar, matikan opsi ini.</string>
+    <string name="variant_properties">Properti varian</string>
     <string name="verify">Verifikasi</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Verifikasi alamat surel Anda terlebih dahulu — periksa kotak masuk untuk surel pendaftaran.</string>
     <string name="version">Versi</string>
@@ -554,6 +566,7 @@
     <string name="view_as_grid">Lihat sebagai kisi</string>
     <string name="view_as_list">Lihat sebagai daftar</string>
     <string name="viewer">Pelihat</string>
+    <string name="visibility">Visibilitas</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Kami tidak dapat mengirim surel ke alamat ini. Hubungi admin server Anda.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Kami telah mengirim tautan konfirmasi ke %1$s. Buka tautan tersebut untuk menyelesaikan perubahan surel Anda.</string>
     <string name="we_sent_a_verification_link_to_x">Kami telah mengirim tautan verifikasi ke %1$s.</string>

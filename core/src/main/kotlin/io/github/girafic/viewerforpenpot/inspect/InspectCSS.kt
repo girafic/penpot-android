@@ -117,6 +117,12 @@ object InspectCSS {
     /** `ctl/any-layout?`: a board with a flex or grid layout. */
     fun isAnyLayout(shape: JSON): Boolean = Generator(emptyMap(), ColorFormat.Hex, null).isAnyLayout(shape)
 
+    /** "blend-mode" → "blendMode", the JSON key. */
+    fun camel(property: String): String = Generator.camel(property)
+
+    /** `stroke-per-side-widths`: top, right, bottom, left when the sides differ. */
+    fun perSideWidths(stroke: JSON?): List<Double?>? = Generator.perSideWidths(stroke)
+
     /** `uc/gradient->css` for a gradient whose points are relative to a box of [width] × [height]. */
     fun gradient(gradient: JSON, width: Double?, height: Double?): String =
         Generator.gradient(gradient, if (width != null && height != null) width to height else null)

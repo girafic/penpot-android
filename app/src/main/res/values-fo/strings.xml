@@ -36,6 +36,8 @@
     <string name="account_language">Kontomál</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Kontomálið broytir Penpot-heimasíðuna og teldupostarnar, sum Penpot sendir tær — ikki málið í hesi appini. Penpot boðar ikki appum frá, hvat títt núverandi mál er, so navn og mál verða goymd saman.</string>
     <string name="account_options">Kontovalmøguleikar</string>
+    <string name="active_sets">Virkin sett</string>
+    <string name="active_themes">Virkin tema</string>
     <string name="add_account">Legg konto afturat</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Legg eina kontu afturat á hesum ambætara fyri at lata leinkið upp her, ella lat tað upp í kagaranum.</string>
     <string name="add_as_shared_library">Legg afturat sum deilt savn</string>
@@ -106,6 +108,7 @@
     <string name="compare">Samanber</string>
     <string name="component">Komponentur</string>
     <string name="components">Komponentar</string>
+    <string name="computed">Útroknað</string>
     <string name="confirm_new_password">Vátta nýtt loyniorð</string>
     <string name="connected_libraries">Sambundin søvn</string>
     <string name="connected_server">Sambundin ambætari</string>
@@ -113,6 +116,7 @@
     <string name="contents">Innihald</string>
     <string name="continue_text">Halt fram</string>
     <string name="copied_to_clipboard">Avritað til setiborðið</string>
+    <string name="copy_css_shorthand_to_clipboard">Avrita CSS-stytting til setiborðið</string>
     <string name="copy_link">Avrita leinki</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Avrita hetta tekinið nú — av trygdarávum vísir Penpot tað ikki aftur.</string>
     <string name="copy_to_clipboard">Avrita til setiborðið</string>
@@ -154,6 +158,7 @@
     <string name="deleted_since_this_version">Strikað síðan hesa útgávuna</string>
     <string name="deselect_all">Strika val</string>
     <string name="details">Smálutir</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Víst navn</string>
     <string name="don_t_show_interactions">Vís ikki samvirkan</string>
     <string name="done">Liðugt</string>
@@ -197,6 +202,7 @@
     <string name="file_info_unavailable">Fíluupplýsingar ikki tøkar</string>
     <string name="file_is_empty">Fílan er tóm</string>
     <string name="file_name">Fílunavn</string>
+    <string name="file_s_themes">Tema hjá fíluni</string>
     <string name="files_using_this_library">Fílur, sum brúka hetta savnið</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Fílur við sambundnum søvnum verða tiknar við í útflytingina, og sambandið verður varðveitt.</string>
     <string name="fill">Fylling</string>
@@ -243,6 +249,7 @@
     <string name="layer_blur">Lagóskýrleiki</string>
     <string name="layers">Løg</string>
     <string name="layers_by_type">Løg eftir slagi</string>
+    <string name="layout">Uppseting</string>
     <string name="leave">Far</string>
     <string name="leave_team">Far úr toymu</string>
     <string name="libraries">Søvn</string>
@@ -326,6 +333,7 @@
     <string name="ok">Ókey</string>
     <string name="offline">Offline</string>
     <string name="one_pdf_with_a_page_for_each_board">Eitt PDF við einari síðu fyri hvørt borð.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Bara her: fílan varðveitir síni egnu tema.</string>
     <string name="only_mine">Bara mínar</string>
     <string name="only_shared_libraries">Bara deild søvn</string>
     <string name="only_team_members">Einans limir í toymi</string>
@@ -411,6 +419,7 @@
     <string name="reset_your_password">Endurset títt loyniorð</string>
     <string name="resolve">Avgreið</string>
     <string name="resolved">Avgreitt</string>
+    <string name="resolved_value_x">Útgreiddur virði: %1$s</string>
     <string name="restore">Endurstovna</string>
     <string name="restore_this_version">Endurstovna hesa útgávuna?</string>
     <string name="retry">Royn aftur</string>
@@ -460,6 +469,7 @@
     <string name="sources">Keldur</string>
     <string name="strikethrough">Gjøgnumstrika</string>
     <string name="stroke">Strikur</string>
+    <string name="styles">Snið</string>
     <string name="subscribe_to_penpot_news">Fá tíðindi frá Penpot</string>
     <string name="suffix">Viðskoyti</string>
     <string name="switch_account">Skift konto</string>
@@ -520,6 +530,7 @@
     <string name="this_version">Henda útgávan</string>
     <string name="thread_actions">Atgerðir fyri tráð</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Fyri at fáa atgongd til hesa fíluna kanst tú spyrja eigaran av liðnum.</string>
+    <string name="token_sets_themes">Tekin-sett og tema</string>
     <string name="tokens">Tekin</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tekin geva fulla API-atgongd til tína konto. Strika tey, ið tú ikki longur brúkar.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -551,6 +562,7 @@
     <string name="use_at_least_x_characters">Brúka minst %1$d stavir.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Brúka minst 8 stavir, harímillum ein stóran bókstav, ein lítlan bókstav, eitt tal og eitt sertekn.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Brúkar nýggja teknimotorin hjá Penpot (Beta) til løriftið. Hann kann bøta um avrikini, men kann vera óstøðugur á iOS — um løriftið svíkur, tá ið tú zoomar, so slekk hetta.</string>
+    <string name="variant_properties">Eginleikar hjá variantinum</string>
     <string name="verify">Vátta</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Vátta fyrst tína teldupostadressu — hygg í postkassan eftir skrásetingarteldupostinum.</string>
     <string name="version">Útgáva</string>
@@ -560,6 +572,7 @@
     <string name="view_as_grid">Vís sum rutanet</string>
     <string name="view_as_list">Vís sum lista</string>
     <string name="viewer">Áskoðari</string>
+    <string name="visibility">Sjónligheit</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Vit kunnu ikki senda teldupost til hesa adressuna. Set teg í samband við umsitaran av ambætaranum.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Vit sendu eitt váttanarleinki til %1$s. Lat tað upp fyri at fullfíggja broytingina av teldupostinum.</string>
     <string name="we_sent_a_verification_link_to_x">Vit sendu eitt váttanarleinki til %1$s.</string>

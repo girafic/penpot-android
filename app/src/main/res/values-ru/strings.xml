@@ -46,6 +46,8 @@
     <string name="account_language">Язык аккаунта</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Язык аккаунта меняет сайт Penpot и письма, которые присылает Penpot, но не язык этого приложения. Penpot не сообщает приложениям ваш текущий язык, поэтому имя и язык сохраняются вместе.</string>
     <string name="account_options">Параметры аккаунта</string>
+    <string name="active_sets">Активные наборы</string>
+    <string name="active_themes">Активные темы</string>
     <string name="add_account">Добавить аккаунт</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Добавьте учётную запись на этом сервере, чтобы открыть ссылку здесь, или откройте её в браузере.</string>
     <string name="add_as_shared_library">Добавить как общую библиотеку</string>
@@ -116,6 +118,7 @@
     <string name="compare">Сравнить</string>
     <string name="component">Компонент</string>
     <string name="components">Компоненты</string>
+    <string name="computed">Вычисленные</string>
     <string name="confirm_new_password">Подтвердите новый пароль</string>
     <string name="connected_libraries">Подключённые библиотеки</string>
     <string name="connected_server">Подключённый сервер</string>
@@ -123,6 +126,7 @@
     <string name="contents">Содержимое</string>
     <string name="continue_text">Продолжить</string>
     <string name="copied_to_clipboard">Скопировано в буфер обмена</string>
+    <string name="copy_css_shorthand_to_clipboard">Копировать CSS-сокращение в буфер обмена</string>
     <string name="copy_link">Скопировать ссылку</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Скопируйте токен сейчас — из соображений безопасности Penpot больше его не покажет.</string>
     <string name="copy_to_clipboard">Копировать в буфер обмена</string>
@@ -164,6 +168,7 @@
     <string name="deleted_since_this_version">Удалена после этой версии</string>
     <string name="deselect_all">Снять выделение</string>
     <string name="details">Подробности</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Отображаемое имя</string>
     <string name="don_t_show_interactions">Не показывать взаимодействия</string>
     <string name="done">Готово</string>
@@ -207,6 +212,7 @@
     <string name="file_info_unavailable">Сведения о файле недоступны</string>
     <string name="file_is_empty">Файл пуст</string>
     <string name="file_name">Имя файла</string>
+    <string name="file_s_themes">Темы файла</string>
     <string name="files_using_this_library">Файлы, использующие эту библиотеку</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Файлы со связанными библиотеками попадут в экспорт и сохранят связи.</string>
     <string name="fill">Заливка</string>
@@ -253,6 +259,7 @@
     <string name="layer_blur">Размытие слоя</string>
     <string name="layers">Слои</string>
     <string name="layers_by_type">Слои по типам</string>
+    <string name="layout">Макет</string>
     <string name="leave">Покинуть</string>
     <string name="leave_team">Покинуть команду</string>
     <string name="libraries">Библиотеки</string>
@@ -336,6 +343,7 @@
     <string name="ok">ОК</string>
     <string name="offline">Офлайн</string>
     <string name="one_pdf_with_a_page_for_each_board">Один PDF, по странице на каждую доску.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Только здесь: файл сохраняет свои темы.</string>
     <string name="only_mine">Только мои</string>
     <string name="only_shared_libraries">Только общие библиотеки</string>
     <string name="only_team_members">Только участники команды</string>
@@ -421,6 +429,7 @@
     <string name="reset_your_password">Сброс пароля</string>
     <string name="resolve">Решить</string>
     <string name="resolved">Решено</string>
+    <string name="resolved_value_x">Полученное значение: %1$s</string>
     <string name="restore">Восстановить</string>
     <string name="restore_this_version">Восстановить эту версию?</string>
     <string name="retry">Повторить</string>
@@ -470,6 +479,7 @@
     <string name="sources">Источники</string>
     <string name="strikethrough">Зачёркнутый</string>
     <string name="stroke">Обводка</string>
+    <string name="styles">Стили</string>
     <string name="subscribe_to_penpot_news">Подписаться на новости Penpot</string>
     <string name="suffix">Суффикс</string>
     <string name="switch_account">Сменить аккаунт</string>
@@ -530,6 +540,7 @@
     <string name="this_version">Эта версия</string>
     <string name="thread_actions">Действия с обсуждением</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Чтобы получить файл, попросите владельца команды.</string>
+    <string name="token_sets_themes">Наборы токенов и темы</string>
     <string name="tokens">Токены</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Токены дают полный доступ к API вашего аккаунта. Удаляйте те, которые больше не используете.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -563,6 +574,7 @@
     <string name="use_at_least_x_characters">Используйте не менее %1$d символов.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Используйте не менее 8 символов, включая заглавную и строчную буквы, цифру и специальный символ.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Использует новый движок рендеринга Penpot (бета) для отображения холста. Он может повысить производительность, но может работать нестабильно на iOS — если холст сбоит при масштабировании, отключите эту функцию.</string>
+    <string name="variant_properties">Вариант свойств</string>
     <string name="verify">Подтвердить</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Сначала подтвердите адрес эл. почты — найдите во входящих письмо о регистрации.</string>
     <string name="version">Версия</string>
@@ -572,6 +584,7 @@
     <string name="view_as_grid">Показать сеткой</string>
     <string name="view_as_list">Показать списком</string>
     <string name="viewer">Наблюдатель</string>
+    <string name="visibility">Видимость</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Мы не можем отправлять письма на этот адрес. Обратитесь к администратору сервера.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Мы отправили ссылку для подтверждения на %1$s. Откройте её, чтобы завершить смену эл. почты.</string>
     <string name="we_sent_a_verification_link_to_x">Мы отправили ссылку для подтверждения на %1$s.</string>

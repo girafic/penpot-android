@@ -304,6 +304,8 @@ class InspectBoard private constructor(val page: PenpotSVG.Page, val boardID: St
         val letterSpacing: Double,
         val textDecoration: String,
         val textTransform: String,
+        /** "disc" for a list paragraph's run (`txt/list-paragraph?`), else "none". */
+        val listStyleType: String = "none",
         val fills: List<Paint>,
     )
 
@@ -353,6 +355,7 @@ class InspectBoard private constructor(val page: PenpotSVG.Page, val boardID: St
                 letterSpacing = style["letterSpacing"]?.toDoubleOrNull() ?: 0.0,
                 textDecoration = style["textDecoration"] ?: "none",
                 textTransform = style["textTransform"] ?: "none",
+                listStyleType = if (style["listStyleType"] == "disc") "disc" else "none",
                 fills = run.fills.ifEmpty { listOf(Paint(Paint.Kind.Color("#000000"), 1.0)) },
             )
         }
@@ -367,6 +370,7 @@ class InspectBoard private constructor(val page: PenpotSVG.Page, val boardID: St
 
         private val TEXT_STYLE_KEYS = listOf(
             "fontId", "fontFamily", "fontStyle", "fontWeight", "fontSize", "lineHeight", "letterSpacing", "textDecoration", "textTransform",
+            "listStyleType",
         )
 
         fun selrect(shape: JSON): Rect {

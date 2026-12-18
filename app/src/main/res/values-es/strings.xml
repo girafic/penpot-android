@@ -41,6 +41,8 @@
     <string name="account_language">Idioma de la cuenta</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">El idioma de la cuenta cambia el sitio web de Penpot y los correos que Penpot te envía, no el idioma de esta app. Penpot no informa a las apps de tu idioma actual, por eso el nombre y el idioma se guardan juntos.</string>
     <string name="account_options">Opciones de cuenta</string>
+    <string name="active_sets">Sets activos</string>
+    <string name="active_themes">Temas activos</string>
     <string name="add_account">Añadir cuenta</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Añade una cuenta en este servidor para abrir el enlace aquí, o ábrelo en el navegador.</string>
     <string name="add_as_shared_library">Añadir como biblioteca compartida</string>
@@ -111,6 +113,7 @@
     <string name="compare">Comparar</string>
     <string name="component">Componente</string>
     <string name="components">Componentes</string>
+    <string name="computed">Calculado</string>
     <string name="confirm_new_password">Confirmar nueva contraseña</string>
     <string name="connected_libraries">Bibliotecas conectadas</string>
     <string name="connected_server">Servidor conectado</string>
@@ -118,6 +121,7 @@
     <string name="contents">Contenido</string>
     <string name="continue_text">Continuar</string>
     <string name="copied_to_clipboard">Copiado al portapapeles</string>
+    <string name="copy_css_shorthand_to_clipboard">Copiar CSS shorthand al portapapeles</string>
     <string name="copy_link">Copiar enlace</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Copia este token ahora: por seguridad, Penpot no volverá a mostrarlo.</string>
     <string name="copy_to_clipboard">Copiar al portapapeles</string>
@@ -159,6 +163,7 @@
     <string name="deleted_since_this_version">Eliminada desde esta versión</string>
     <string name="deselect_all">Deseleccionar todo</string>
     <string name="details">Detalles</string>
+    <string name="disc">Disco</string>
     <string name="display_name">Nombre visible</string>
     <string name="don_t_show_interactions">No mostrar interacciones</string>
     <string name="done">Hecho</string>
@@ -202,6 +207,7 @@
     <string name="file_info_unavailable">Información del archivo no disponible</string>
     <string name="file_is_empty">El archivo está vacío</string>
     <string name="file_name">Nombre del archivo</string>
+    <string name="file_s_themes">Temas del archivo</string>
     <string name="files_using_this_library">Archivos que usan esta biblioteca</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Los ficheros con librerías compartidas se incluirán en el paquete de exportación y mantendrán los enlaces.</string>
     <string name="fill">Relleno</string>
@@ -248,6 +254,7 @@
     <string name="layer_blur">Desenfoque de capa</string>
     <string name="layers">Capas</string>
     <string name="layers_by_type">Capas por tipo</string>
+    <string name="layout">Layout</string>
     <string name="leave">Abandonar</string>
     <string name="leave_team">Abandonar equipo</string>
     <string name="libraries">Bibliotecas</string>
@@ -331,6 +338,7 @@
     <string name="ok">OK</string>
     <string name="offline">Sin conexión</string>
     <string name="one_pdf_with_a_page_for_each_board">Un PDF con una página por tablero.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Solo aquí: el archivo mantiene sus propios temas.</string>
     <string name="only_mine">Solo los míos</string>
     <string name="only_shared_libraries">Solo bibliotecas compartidas</string>
     <string name="only_team_members">Sólo integrantes del equipo</string>
@@ -416,6 +424,7 @@
     <string name="reset_your_password">Restablece tu contraseña</string>
     <string name="resolve">Resolver</string>
     <string name="resolved">Resuelto</string>
+    <string name="resolved_value_x">Valor resuelto: %1$s</string>
     <string name="restore">Restaurar</string>
     <string name="restore_this_version">¿Restaurar esta versión?</string>
     <string name="retry">Reintentar</string>
@@ -465,6 +474,7 @@
     <string name="sources">Recursos</string>
     <string name="strikethrough">Tachado</string>
     <string name="stroke">Borde</string>
+    <string name="styles">Estilos</string>
     <string name="subscribe_to_penpot_news">Suscribirse a las novedades de Penpot</string>
     <string name="suffix">Sufijo</string>
     <string name="switch_account">Cambiar de cuenta</string>
@@ -525,6 +535,7 @@
     <string name="this_version">Esta versión</string>
     <string name="thread_actions">Acciones del hilo</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Para acceder a este archivo, puedes pedir permiso al propietario del equipo.</string>
+    <string name="token_sets_themes">Sets y temas de tokens</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Los tokens otorgan acceso total a la API de tu cuenta. Elimina los que ya no uses.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -557,6 +568,7 @@
     <string name="use_at_least_x_characters">Usa al menos %1$d caracteres.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Usa al menos 8 caracteres, incluidas una mayúscula, una minúscula, un número y un carácter especial.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Usa el nuevo motor de renderizado de Penpot (Beta) para la vista de lienzo. Puede mejorar el rendimiento, pero puede ser inestable en iOS: si el lienzo falla al hacer zoom, desactívalo.</string>
+    <string name="variant_properties">Propiedades de las variantes</string>
     <string name="verify">Verificar</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Verifica primero tu dirección de correo: busca el correo de registro.</string>
     <string name="version">Versión</string>
@@ -566,6 +578,7 @@
     <string name="view_as_grid">Ver como cuadrícula</string>
     <string name="view_as_list">Ver como lista</string>
     <string name="viewer">Lector</string>
+    <string name="visibility">Visibilidad</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">No podemos enviar correos a esta dirección. Contacta con el administrador del servidor.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Enviamos un enlace de confirmación a %1$s. Ábrelo para terminar de cambiar tu correo.</string>
     <string name="we_sent_a_verification_link_to_x">Hemos enviado un enlace de verificación a %1$s.</string>

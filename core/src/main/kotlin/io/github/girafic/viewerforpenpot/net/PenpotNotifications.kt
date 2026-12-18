@@ -22,8 +22,9 @@ import java.util.UUID
  * Penpot's notification websocket (`/ws/notifications`, `app.http.websocket`), the one its
  * workspace keeps open (the iOS app's `PenpotNotifications`): subscribed to a file, it says
  * when someone saves a change (`file-change`, the changes included), who else has the file
- * open (`join-file`, `presence`, `leave-file`, `disconnect`) and when it is restored or
- * deleted. Comments send nothing there.
+ * open (`join-file`, `presence`, `leave-file`, `disconnect`), where their pointer is on which
+ * page (`pointer-update`, what Penpot's workspace draws as their cursors) and when the file is
+ * restored or deleted. Comments send nothing there.
  *
  * The server writes transit `json-verbose`: plain JSON objects whose keys and keyword values
  * carry `~:`, uuids `~u`, tagged values `{"~#tag": value}`. It reads either form, so the app
@@ -44,6 +45,9 @@ object PenpotNotifications {
 
         /** A session closed the file. */
         data class Left(val sessionID: String) : Event
+
+        /** Where another session's pointer is: on a page, in canvas coordinates. */
+        data class Pointer(val sessionID: String, val profileID: String, val pageID: String, val x: Double, val y: Double) : Event
 
         /** A version was restored: everything changed. */
         data object Restored : Event
@@ -130,6 +134,15 @@ object PenpotNotifications {
                 Event.Present(session, profile)
             }
             "leave-file", "disconnect" -> (message["session-id"] as? String)?.let(Event::Left)
+            "pointer-update" -> {
+                val session = message["session-id"] as? String ?: return null
+                val profile = message["profile-id"] as? String ?: return null
+                val page = message["page-id"] as? String ?: return null
+                val position = message["position"] as? Map<*, *> ?: return null
+                val x = (position["x"] as? Number)?.toDouble() ?: return null
+                val y = (position["y"] as? Number)?.toDouble() ?: return null
+                Event.Pointer(session, profile, page, x, y)
+            }
             "file-restored" -> Event.Restored
             "file-deleted" -> Event.Deleted
             else -> null

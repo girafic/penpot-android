@@ -36,6 +36,8 @@
     <string name="account_language">Hesap dili</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Hesap dili, bu uygulamanın dilini değil, Penpot web sitesini ve Penpot\'un size gönderdiği e-postaları değiştirir. Penpot geçerli dilinizi uygulamalara bildirmediği için ad ve dil birlikte kaydedilir.</string>
     <string name="account_options">Hesap seçenekleri</string>
+    <string name="active_sets">Etkin kümeler</string>
+    <string name="active_themes">Etkin temalar</string>
     <string name="add_account">Hesap Ekle</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Bağlantıyı burada açmak için bu sunucuya bir hesap ekleyin veya tarayıcıda açın.</string>
     <string name="add_as_shared_library">Paylaşılan Kütüphane olarak ekle</string>
@@ -106,6 +108,7 @@
     <string name="compare">Karşılaştır</string>
     <string name="component">Bileşen</string>
     <string name="components">Bileşenler</string>
+    <string name="computed">Hesaplanan</string>
     <string name="confirm_new_password">Yeni parolayı onayla</string>
     <string name="connected_libraries">Bağlı kütüphaneler</string>
     <string name="connected_server">Bağlı sunucu</string>
@@ -113,6 +116,7 @@
     <string name="contents">İçerik</string>
     <string name="continue_text">Devam et</string>
     <string name="copied_to_clipboard">Panoya kopyalandı</string>
+    <string name="copy_css_shorthand_to_clipboard">CSS kısaltmasını panoya kopyala</string>
     <string name="copy_link">Bağlantıyı kopyala</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Bu tokeni şimdi kopyalayın — güvenlik nedeniyle Penpot onu tekrar göstermeyecek.</string>
     <string name="copy_to_clipboard">Panoya kopyala</string>
@@ -154,6 +158,7 @@
     <string name="deleted_since_this_version">Bu sürümden sonra silindi</string>
     <string name="deselect_all">Tüm seçimi kaldır</string>
     <string name="details">Ayrıntılar</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Görünen ad</string>
     <string name="don_t_show_interactions">Etkileşimleri gösterme</string>
     <string name="done">Bitti</string>
@@ -197,6 +202,7 @@
     <string name="file_info_unavailable">Dosya bilgisi kullanılamıyor</string>
     <string name="file_is_empty">Dosya boş</string>
     <string name="file_name">Dosya adı</string>
+    <string name="file_s_themes">Dosyanın temaları</string>
     <string name="files_using_this_library">Bu kütüphaneyi kullanan dosyalar</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Bağlantılı kütüphaneler içeren dosyalar, bağlantıları korunacak şekilde dışa aktarıma dahil edilecek.</string>
     <string name="fill">Doldur</string>
@@ -243,6 +249,7 @@
     <string name="layer_blur">Katman bulanıklığı</string>
     <string name="layers">Katmanlar</string>
     <string name="layers_by_type">Türe göre katmanlar</string>
+    <string name="layout">Yerleşim düzeni</string>
     <string name="leave">Ayrıl</string>
     <string name="leave_team">Takımdan ayrıl</string>
     <string name="libraries">Paylaşılan Kütüphaneler</string>
@@ -326,6 +333,7 @@
     <string name="ok">Tamam</string>
     <string name="offline">Çevrimdışı</string>
     <string name="one_pdf_with_a_page_for_each_board">Her çalışma yüzeyi için bir sayfa içeren tek bir PDF.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Yalnızca burada: dosya kendi temalarını korur.</string>
     <string name="only_mine">Yalnızca benimkiler</string>
     <string name="only_shared_libraries">Yalnızca paylaşılan kütüphaneler</string>
     <string name="only_team_members">Yalnızca takım üyeleri</string>
@@ -411,6 +419,7 @@
     <string name="reset_your_password">Parolanızı sıfırlayın</string>
     <string name="resolve">Çöz</string>
     <string name="resolved">Çözüldü</string>
+    <string name="resolved_value_x">Çözülen değer: %1$s</string>
     <string name="restore">Geri yükle</string>
     <string name="restore_this_version">Bu sürüm geri yüklensin mi?</string>
     <string name="retry">Yeniden dene</string>
@@ -460,6 +469,7 @@
     <string name="sources">Kaynaklar</string>
     <string name="strikethrough">Üstü çizili</string>
     <string name="stroke">Çerçeve</string>
+    <string name="styles">Biçimler</string>
     <string name="subscribe_to_penpot_news">Penpot haberlerine abone ol</string>
     <string name="suffix">Son ek</string>
     <string name="switch_account">Hesap Değiştir</string>
@@ -520,6 +530,7 @@
     <string name="this_version">Bu sürüm</string>
     <string name="thread_actions">Mesaj dizisi eylemleri</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Bu dosyaya erişimi takım sahibinden isteyebilirsiniz.</string>
+    <string name="token_sets_themes">Token Kümeleri ve Temalar</string>
     <string name="tokens">Token\'lar</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokenler hesabınıza tam API erişimi sağlar. Artık kullanmadıklarınızı silin.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -551,6 +562,7 @@
     <string name="use_at_least_x_characters">En az %1$d karakter kullanın.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Bir büyük harf, bir küçük harf, bir rakam ve bir özel karakter içeren en az 8 karakter kullanın.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Tuval görünümü için Penpot\'un yeni görselleştirme motorunu (Beta) kullanır. Performansı iyileştirebilir ancak iOS\'ta kararsız olabilir — yakınlaştırırken tuval hata verirse bunu kapatın.</string>
+    <string name="variant_properties">Çeşit özellikleri</string>
     <string name="verify">Doğrula</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Önce e-posta adresinizi doğrulayın — kayıt e-postası için gelen kutunuzu kontrol edin.</string>
     <string name="version">Sürüm</string>
@@ -560,6 +572,7 @@
     <string name="view_as_grid">Izgara olarak görüntüle</string>
     <string name="view_as_list">Liste olarak görüntüle</string>
     <string name="viewer">Görüntüleyici</string>
+    <string name="visibility">Görünürlük</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Bu adrese e-posta gönderemiyoruz. Sunucu yöneticinizle iletişime geçin.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">%1$s adresine bir onay bağlantısı gönderdik. E-posta değişikliğini tamamlamak için bağlantıyı açın.</string>
     <string name="we_sent_a_verification_link_to_x">%1$s adresine bir doğrulama bağlantısı gönderdik.</string>

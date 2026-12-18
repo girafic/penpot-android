@@ -1,6 +1,6 @@
 package io.github.girafic.viewerforpenpot
 
-import io.github.girafic.viewerforpenpot.model.ComponentAnnotations
+import io.github.girafic.viewerforpenpot.model.InspectLibraries
 import io.github.girafic.viewerforpenpot.model.FileAssets
 import io.github.girafic.viewerforpenpot.model.FileOutline
 import io.github.girafic.viewerforpenpot.model.LibraryComponent
@@ -86,7 +86,7 @@ class InspectExportTest {
             LibraryComponent("c3", "Icon"),
         ))
         val library = FileAssets(components = listOf(LibraryComponent("l1", "Badge", annotation = "From the library.")))
-        val annotations = ComponentAnnotations("file") { if (it == "file") own else if (it == "lib") library else null }
+        val annotations = InspectLibraries("file") { if (it == "file") own else if (it == "lib") library else null }
         assertEquals("Tap opens the plant.", annotations.annotation(mapOf("componentId" to "c1")))
         assertNull(annotations.annotation(mapOf("componentId" to "c2")))
         assertNull(annotations.annotation(mapOf("componentId" to "c3")))

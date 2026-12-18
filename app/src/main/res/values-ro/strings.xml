@@ -41,6 +41,8 @@
     <string name="account_language">Limba contului</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Limba contului schimbă site-ul Penpot și e-mailurile pe care ți le trimite Penpot, nu limba acestei aplicații. Penpot nu comunică aplicațiilor limba ta actuală, așa că numele și limba se salvează împreună.</string>
     <string name="account_options">Opțiuni cont</string>
+    <string name="active_sets">Seturi active</string>
+    <string name="active_themes">Teme active</string>
     <string name="add_account">Adaugă un cont</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Adaugă un cont pe acest server pentru a deschide linkul aici sau deschide-l în browser.</string>
     <string name="add_as_shared_library">Adaugă ca bibliotecă partajată</string>
@@ -111,6 +113,7 @@
     <string name="compare">Compară</string>
     <string name="component">Componentă</string>
     <string name="components">Componente</string>
+    <string name="computed">Calculat</string>
     <string name="confirm_new_password">Confirmă parola nouă</string>
     <string name="connected_libraries">Biblioteci conectate</string>
     <string name="connected_server">Server conectat</string>
@@ -118,6 +121,7 @@
     <string name="contents">Conținut</string>
     <string name="continue_text">Continuă</string>
     <string name="copied_to_clipboard">Copiat în clipboard</string>
+    <string name="copy_css_shorthand_to_clipboard">Copiază prescurtarea CSS în clipboard</string>
     <string name="copy_link">Copiază link</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Copiază acum acest token — din motive de securitate, Penpot nu îl va mai afișa.</string>
     <string name="copy_to_clipboard">Copiază în clipboard</string>
@@ -159,6 +163,7 @@
     <string name="deleted_since_this_version">Ștearsă de la această versiune</string>
     <string name="deselect_all">Deselectează tot</string>
     <string name="details">Detalii</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Nume afișat</string>
     <string name="don_t_show_interactions">Nu afişa interacţiunile</string>
     <string name="done">Terminat</string>
@@ -202,6 +207,7 @@
     <string name="file_info_unavailable">Informațiile fișierului nu sunt disponibile</string>
     <string name="file_is_empty">Fișierul este gol</string>
     <string name="file_name">Nume fișier</string>
+    <string name="file_s_themes">Temele fișierului</string>
     <string name="files_using_this_library">Fișiere care folosesc această bibliotecă</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Fișierele cu biblioteci conectate vor fi incluse în export, păstrându-și conexiunile.</string>
     <string name="fill">Umple</string>
@@ -248,6 +254,7 @@
     <string name="layer_blur">Estompare strat</string>
     <string name="layers">Layere</string>
     <string name="layers_by_type">Layere după tip</string>
+    <string name="layout">Aspect</string>
     <string name="leave">Părăsește</string>
     <string name="leave_team">Părăsește echipa</string>
     <string name="libraries">Biblioteci distribuite</string>
@@ -331,6 +338,7 @@
     <string name="ok">OK</string>
     <string name="offline">Offline</string>
     <string name="one_pdf_with_a_page_for_each_board">Un PDF cu câte o pagină pentru fiecare planșă de lucru.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Doar aici: fișierul își păstrează temele.</string>
     <string name="only_mine">Doar ale mele</string>
     <string name="only_shared_libraries">Doar biblioteci partajate</string>
     <string name="only_team_members">Doar membrii echipei</string>
@@ -416,6 +424,7 @@
     <string name="reset_your_password">Resetează-ți parola</string>
     <string name="resolve">Rezolvă</string>
     <string name="resolved">Rezolvat</string>
+    <string name="resolved_value_x">Valoare rezultată: %1$s</string>
     <string name="restore">Restaurează</string>
     <string name="restore_this_version">Restaurezi această versiune?</string>
     <string name="retry">Încearcă din nou</string>
@@ -465,6 +474,7 @@
     <string name="sources">Surse</string>
     <string name="strikethrough">Tăiat</string>
     <string name="stroke">Contur</string>
+    <string name="styles">Stiluri</string>
     <string name="subscribe_to_penpot_news">Abonează-te la noutățile Penpot</string>
     <string name="suffix">Sufix</string>
     <string name="switch_account">Schimbă contul</string>
@@ -525,6 +535,7 @@
     <string name="this_version">Această versiune</string>
     <string name="thread_actions">Acțiuni discuție</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Pentru a accesa acest fișier, poți întreba proprietarul echipei.</string>
+    <string name="token_sets_themes">Seturi și teme de tokenuri</string>
     <string name="tokens">Tokenuri</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Token-urile oferă acces complet la API pentru contul tău. Șterge-le pe cele pe care nu le mai folosești.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -557,6 +568,7 @@
     <string name="use_at_least_x_characters">Folosește cel puțin %1$d caractere.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Folosește cel puțin 8 caractere, inclusiv o literă mare, o literă mică, o cifră și un caracter special.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Folosește noul motor de randare Penpot (Beta) pentru vizualizarea canvasului. Poate îmbunătăți performanța, dar poate fi instabil pe iOS — dacă canvasul nu funcționează corect la zoom, dezactivează opțiunea.</string>
+    <string name="variant_properties">Proprietățile variantei</string>
     <string name="verify">Verifică</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Verifică mai întâi adresa de e-mail — caută e-mailul de înregistrare în căsuța ta.</string>
     <string name="version">Versiune</string>
@@ -566,6 +578,7 @@
     <string name="view_as_grid">Vizualizare grilă</string>
     <string name="view_as_list">Vizualizare listă</string>
     <string name="viewer">Vizitator</string>
+    <string name="visibility">Vizibilitate</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Nu putem trimite e-mailuri la această adresă. Contactează administratorul serverului.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Am trimis un link de confirmare la %1$s. Deschide-l pentru a finaliza schimbarea adresei de e-mail.</string>
     <string name="we_sent_a_verification_link_to_x">Am trimis un link de verificare la %1$s.</string>

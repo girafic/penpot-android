@@ -31,6 +31,8 @@
     <string name="account_language">帳號語言</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">帳號語言會變更 Penpot 網站及 Penpot 寄給你的電子郵件所用的語言，而非此 App 的語言。Penpot 不會向 App 回報你目前的語言，因此名稱和語言會一併儲存。</string>
     <string name="account_options">帳號選項</string>
+    <string name="active_sets">已啟用的集合</string>
+    <string name="active_themes">已啟用的主題</string>
     <string name="add_account">新增帳號</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">在此伺服器上新增帳號即可在這裡打開連結，也可以在瀏覽器中打開。</string>
     <string name="add_as_shared_library">新增為共享資料庫</string>
@@ -101,6 +103,7 @@
     <string name="compare">比較</string>
     <string name="component">元件</string>
     <string name="components">元件</string>
+    <string name="computed">計算結果</string>
     <string name="confirm_new_password">確認新密碼</string>
     <string name="connected_libraries">已連結的資料庫</string>
     <string name="connected_server">已連線的伺服器</string>
@@ -108,6 +111,7 @@
     <string name="contents">內容</string>
     <string name="continue_text">繼續</string>
     <string name="copied_to_clipboard">已複製到剪貼簿</string>
+    <string name="copy_css_shorthand_to_clipboard">複製 CSS 簡寫至剪貼簿</string>
     <string name="copy_link">複製連結</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">請立即複製此權杖——基於安全考量，Penpot 不會再次顯示。</string>
     <string name="copy_to_clipboard">複製至剪貼簿</string>
@@ -149,6 +153,7 @@
     <string name="deleted_since_this_version">此版本之後已刪除</string>
     <string name="deselect_all">取消全選</string>
     <string name="details">詳細資訊</string>
+    <string name="disc">Disc</string>
     <string name="display_name">顯示名稱</string>
     <string name="don_t_show_interactions">隱藏互動</string>
     <string name="done">完成</string>
@@ -192,6 +197,7 @@
     <string name="file_info_unavailable">無法取得檔案資訊</string>
     <string name="file_is_empty">檔案為空白</string>
     <string name="file_name">檔案名稱</string>
+    <string name="file_s_themes">檔案的主題</string>
     <string name="files_using_this_library">使用此資料庫的檔案</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">匯出內容將包含檔案及其連結的資料庫，並保留彼此的連結關係。</string>
     <string name="fill">填充</string>
@@ -238,6 +244,7 @@
     <string name="layer_blur">圖層模糊</string>
     <string name="layers">圖層</string>
     <string name="layers_by_type">依類型分類的圖層</string>
+    <string name="layout">版面佈局</string>
     <string name="leave">離開</string>
     <string name="leave_team">離開團隊</string>
     <string name="libraries">資料庫</string>
@@ -321,6 +328,7 @@
     <string name="ok">確定</string>
     <string name="offline">離線</string>
     <string name="one_pdf_with_a_page_for_each_board">一個 PDF，每個畫板一頁。</string>
+    <string name="only_here_the_file_keeps_its_own_themes">僅限此處：檔案保留自己的主題。</string>
     <string name="only_mine">僅限與我相關</string>
     <string name="only_shared_libraries">僅限共享資料庫</string>
     <string name="only_team_members">僅限團隊成員</string>
@@ -406,6 +414,7 @@
     <string name="reset_your_password">重設密碼</string>
     <string name="resolve">解決</string>
     <string name="resolved">已解決</string>
+    <string name="resolved_value_x">解析後的值： %1$s</string>
     <string name="restore">還原</string>
     <string name="restore_this_version">要還原此版本嗎？</string>
     <string name="retry">重試</string>
@@ -455,6 +464,7 @@
     <string name="sources">來源</string>
     <string name="strikethrough">刪除線</string>
     <string name="stroke">筆畫</string>
+    <string name="styles">樣式</string>
     <string name="subscribe_to_penpot_news">訂閱 Penpot 最新消息</string>
     <string name="suffix">後綴</string>
     <string name="switch_account">切換帳號</string>
@@ -515,6 +525,7 @@
     <string name="this_version">此版本</string>
     <string name="thread_actions">討論串操作</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">如需存取此檔案，請向團隊擁有者申請權限。</string>
+    <string name="token_sets_themes">Token 集合與主題</string>
     <string name="tokens">權杖</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">權杖可完整存取你帳號的 API。請刪除不再使用的權杖。</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -545,6 +556,7 @@
     <string name="use_at_least_x_characters">請至少使用 %1$d 個字元。</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">請使用至少 8 個字元，包括大寫字母、小寫字母、數字和特殊字元。</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">在畫布檢視中使用 Penpot 的新渲染引擎（測試版）。它可提升效能，但在 iOS 上可能不穩定——若縮放時畫布出錯，請關閉此選項。</string>
+    <string name="variant_properties">變體屬性</string>
     <string name="verify">驗證</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">請先驗證你的電子郵件地址——在收件匣中查看註冊郵件。</string>
     <string name="version">版本</string>
@@ -554,6 +566,7 @@
     <string name="view_as_grid">以網格檢視</string>
     <string name="view_as_list">以清單檢視</string>
     <string name="viewer">檢視者</string>
+    <string name="visibility">可見性</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">我們無法寄送電子郵件至此地址。請聯絡你的伺服器管理員。</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">我們已將確認連結傳送至 %1$s。開啟該連結即可完成電子郵件地址變更。</string>
     <string name="we_sent_a_verification_link_to_x">我們已將驗證連結傳送至 %1$s。</string>

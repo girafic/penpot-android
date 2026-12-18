@@ -395,6 +395,23 @@ data class TokenLibrary(
     fun isActive(set: TokenSet): Boolean = set.name in activeSets
 
     /**
+     * The themes one picks from, by group (Penpot allows one active theme per group), in the
+     * file's order; a theme without a group in a group of its own named "".
+     */
+    val themeGroups: List<Pair<String, List<Theme>>>
+        get() = themes.filter { it.id != HIDDEN_THEME_ID }.groupBy { it.group ?: "" }.toList()
+
+    /**
+     * The library with the themes [ids] (`group/name`) active instead of the file's: the sets
+     * they turn on, as Penpot's theme switch turns them on, plus those turned on by hand. Only
+     * for looking; the file keeps its own.
+     */
+    fun activating(ids: List<String>): TokenLibrary {
+        val chosen = (ids + HIDDEN_THEME_ID).toSet()
+        return copy(activeThemes = ids, activeSets = themes.filter { it.id in chosen }.flatMap { it.sets }.distinct())
+    }
+
+    /**
      * The tokens values resolve against: the active sets in order, later ones winning,
      * then [selecting] itself (Penpot's tokens panel merges the selected set over them).
      */
@@ -409,7 +426,7 @@ data class TokenLibrary(
     }
 
     companion object {
-        private const val HIDDEN_THEME = "__PENPOT__HIDDEN__TOKEN__THEME__/__PENPOT__HIDDEN__TOKEN__THEME__"
+        const val HIDDEN_THEME_ID = "__PENPOT__HIDDEN__TOKEN__THEME__/__PENPOT__HIDDEN__TOKEN__THEME__"
 
         /** Reads the DTCG JSON; null without a single set. */
         fun of(dtcg: JsonElement): TokenLibrary? {
@@ -433,7 +450,7 @@ data class TokenLibrary(
                 Theme(name = name, group = obj["group"]?.stringValue, sets = sets.sorted())
             }
             val activeThemes = (metadata["activeThemes"] as? JsonArray)?.mapNotNull { it.stringValue }
-                ?.filter { it != HIDDEN_THEME }.orEmpty()
+                ?.filter { it != HIDDEN_THEME_ID }.orEmpty()
             val explicit = (metadata["activeSets"] as? JsonArray)?.mapNotNull { it.stringValue }
             val activeSets = explicit ?: run {
                 val active = activeThemes.toSet()
@@ -790,22 +807,47 @@ private fun String.trimmingSpaces(): String =
     trim { it == '\t' || Character.getType(it) == Character.SPACE_SEPARATOR.toInt() }
 
 /**
- * The annotations of the components a file's shapes come from, for Inspect (Penpot's
- * `get-component-annotation`): the file's own and those of its libraries, from the outlines
- * the app keeps ([assetsOf]: the outline cache, else a copy kept offline). The file is open,
- * so its own is there; a library only once it was opened here too, since `get-file` of a
- * design system can be hundreds of MB. Each file's are read once. The iOS app's
- * `ComponentAnnotations`.
+ * The libraries Inspect reads beside the page: the file's own and those its shapes come from,
+ * from the outlines the app keeps ([assetsOf]: the outline cache, else a copy kept offline).
+ * The file is open, so its own is there; a library only once it was opened here too, since
+ * `get-file` of a design system can be hundreds of MB. Each file's are read once. They give
+ * the component's annotation (Penpot's `get-component-annotation`) and what the Styles tab
+ * names: the file's tokens, a library color's or typography's name. The iOS app's
+ * `InspectLibraries`.
  */
-class ComponentAnnotations(val fileID: String, private val assetsOf: suspend (String) -> FileAssets?) {
-    private val byFile = HashMap<String, Map<String, String>>()
+class InspectLibraries(val fileID: String, private val assetsOf: suspend (String) -> FileAssets?) {
+    private val byFile = HashMap<String, FileAssets?>()
+
+    /** The assets of the file [id] (the file's own for null), if the app keeps its outline. */
+    suspend fun assets(id: String? = null): FileAssets? {
+        val file = id ?: fileID
+        if (byFile.containsKey(file)) return byFile[file]
+        return assetsOf(file).also { byFile[file] = it }
+    }
 
     /** The annotation of the component [shape] is a copy or the main of, if it has one. */
     suspend fun annotation(shape: Map<String, Any?>): String? {
         val componentID = shape["componentId"] as? String ?: return null
-        val file = shape["componentFile"] as? String ?: fileID
-        val annotations = byFile[file] ?: annotations(assetsOf(file)).also { byFile[file] = it }
-        return annotations[componentID]
+        return annotations(assets(shape["componentFile"] as? String))[componentID]
+    }
+
+    /**
+     * The Styles tab's context: the file's tokens (under [themes], where some were picked in
+     * the token view) and components, the libraries' color and typography names.
+     */
+    suspend fun stylesContext(
+        themes: List<String>? = null, files: Collection<String> = emptyList(),
+    ): io.github.girafic.viewerforpenpot.inspect.InspectStyles.Context {
+        val own = assets()
+        // The libraries [files] (those the shape's colors and typographies come from), read
+        // now: the context's lookups don't suspend.
+        val libraries = files.associateWith { assets(it) }
+        fun library(file: String?): FileAssets? = if (file == null || file == fileID) own else libraries[file]
+        return io.github.girafic.viewerforpenpot.inspect.InspectStyles.Context.of(
+            own, themes,
+            colorName = { id, file -> library(file)?.colors?.firstOrNull { it.id == id }?.name },
+            typographyName = { id, file -> library(file)?.typographies?.firstOrNull { it.id == id }?.name },
+        )
     }
 
     companion object {

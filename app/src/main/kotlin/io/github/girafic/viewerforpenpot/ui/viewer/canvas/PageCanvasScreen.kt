@@ -161,6 +161,11 @@ fun PageCanvasScreen(
                 },
                 onSelectThread = { selectedThread = it },
                 onMoveThread = comments::move,
+                // Penpot's live cursors: where the others' pointers are on this page.
+                cursors = model.live.pointers.values.filter { it.pageID == pageID }.sortedBy { it.sessionID }.map { pointer ->
+                    PresenceCursor(pointer.sessionID, model.live.profiles[pointer.profileID]?.fullname.orEmpty(), pointer.color,
+                        pointer.x, pointer.y)
+                },
             )
             // Over the canvas, so the page doesn't jump when it shows.
             val hint = when {

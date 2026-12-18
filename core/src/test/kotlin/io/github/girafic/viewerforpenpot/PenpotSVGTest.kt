@@ -428,4 +428,43 @@ class PenpotSVGTest {
             "selrect" to sel(0, 0, 10, 10), "fills" to fill("#abcdef"))))
         assertFalse(html.contains("#abcdef"))
     }
+
+    /**
+     * Penpot 2.21's list paragraphs get a bullet as its WebGL renderer draws one: radius 0.16
+     * font sizes, centre 0.32 above the baseline, 0.33 before the text; an empty item borrows
+     * the item before's paint; nothing positioned; the text's bounds hold the bullets.
+     */
+    @Test
+    fun listParagraphsGetBullets() {
+        fun paragraph(text: String?, list: Boolean): Map<String, Any?> = buildMap {
+            put("type", "paragraph")
+            put("children", text?.let { listOf(mapOf("text" to it, "fontSize" to "20", "fills" to fill("#ff0000"))) } ?: emptyList<Any>())
+            if (list) put("listStyleType", "disc")
+        }
+        val text = mapOf(
+            "id" to "t", "type" to "text", "parentId" to "board", "selrect" to sel(50, 10, 200, 100),
+            "content" to mapOf(
+                "type" to "root",
+                "children" to listOf(
+                    mapOf(
+                        "type" to "paragraph-set",
+                        "children" to listOf(paragraph("Intro", false), paragraph("One", true), paragraph(null, true)),
+                    ),
+                ),
+            ),
+        )
+        val html = svg(listOf(text))
+        assertEquals(2, html.split("border-radius:50%").size - 1)
+        assertTrue(
+            html.contains(
+                "display:inline-block;width:6.4px;height:6.4px;margin-inline-start:-13px;margin-inline-end:6.6px;" +
+                    "vertical-align:3.2px;border-radius:50%;background:rgba(255,0,0,1)",
+            ),
+            html,
+        )
+        assertFalse(html.contains("position:"))
+        val page = page(listOf(text))
+        val bounds = io.github.girafic.viewerforpenpot.svg.Writer.visualBounds(page.objects.getValue("t"), page.objects)
+        assertTrue(bounds.minX <= 50 - 13, "$bounds")
+    }
 }

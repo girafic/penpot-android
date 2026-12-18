@@ -49,6 +49,22 @@ class LiveFile(
 ) {
     data class Peer(val sessionID: String, val profileID: String)
 
+    /**
+     * Another session's pointer, as Penpot's workspace draws it (`viewport/presence.cljs`): on
+     * a page, in its session's color, for five seconds after it last moved.
+     */
+    data class Pointer(
+        val sessionID: String, val profileID: String, val pageID: String,
+        val x: Double, val y: Double, val color: String, val movedAt: Long,
+    )
+
+    /** The pointers that moved in the last five seconds, by session. */
+    var pointers by mutableStateOf<Map<String, Pointer>>(emptyMap())
+        private set
+    /** Each session's color: the first of Penpot's presence palette no one else has. */
+    private val colors = HashMap<String, String>()
+    private var prune: Job? = null
+
     /** The other sessions that have the file open, in the order they came. */
     var peers by mutableStateOf<List<Peer>>(emptyList())
         private set
@@ -124,9 +140,27 @@ class LiveFile(
                     Log.i(TAG, "connection closed: $failure")
                 }
                 peers = emptyList()
+                pointers = emptyMap()
                 if (isDeleted) return@launch
                 delay(pause)
                 pause = min(pause * 2, 60_000L)
+            }
+        }
+    }
+
+    /** The session's presence color (`handle-presence`'s `get-next-color`). */
+    private fun color(session: String): String = colors.getOrPut(session) {
+        PRESENCE_PALETTE.firstOrNull { it !in colors.values } ?: "#dee563"
+    }
+
+    /** Penpot hides a pointer five seconds after it last moved. */
+    private fun prunePointers() {
+        if (prune?.isActive == true) return
+        prune = scope.launch {
+            while (pointers.isNotEmpty()) {
+                delay(1_000)
+                val now = System.currentTimeMillis()
+                pointers = pointers.filterValues { now - it.movedAt <= 5_000 }
             }
         }
     }
@@ -139,7 +173,19 @@ class LiveFile(
                     runCatching { client.commentProfiles(fileID) }.onSuccess { profiles = profiles + it }
                 }
             }
-            is PenpotNotifications.Event.Left -> peers = peers.filterNot { it.sessionID == event.sessionID }
+            is PenpotNotifications.Event.Left -> {
+                peers = peers.filterNot { it.sessionID == event.sessionID }
+                pointers = pointers - event.sessionID
+                colors.remove(event.sessionID)
+            }
+            is PenpotNotifications.Event.Pointer -> {
+                pointers = pointers + (event.sessionID to Pointer(event.sessionID, event.profileID, event.pageID,
+                    event.x, event.y, color(event.sessionID), System.currentTimeMillis()))
+                if (event.profileID !in profiles) scope.launch {
+                    runCatching { client.commentProfiles(fileID) }.onSuccess { profiles = profiles + it }
+                }
+                prunePointers()
+            }
             PenpotNotifications.Event.Restored -> {
                 boardRevisions.clear()
                 pageRevisions.clear()
@@ -213,5 +259,8 @@ class LiveFile(
 
     private companion object {
         const val TAG = "LiveFile"
+
+        /** `presence-palette`, `data/workspace/notifications.cljs`; the yellow when all are taken. */
+        val PRESENCE_PALETTE = listOf("#f49ef7", "#75cafc", "#fdcf79", "#a9bdfa", "#faa6b7", "#cbaaff", "#f9b489", "#dee563", "#b1e96f")
     }
 }

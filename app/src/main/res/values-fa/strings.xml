@@ -36,6 +36,8 @@
     <string name="account_language">زبان حساب کاربری</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">زبان حساب کاربری، زبان وب‌سایت Penpot و ایمیل‌هایی را که Penpot برایتان می‌فرستد تغییر می‌دهد — نه زبان این برنامه را. Penpot زبان فعلی شما را به برنامه‌ها اعلام نمی‌کند، به همین دلیل نام و زبان با هم ذخیره می‌شوند.</string>
     <string name="account_options">گزینه‌های حساب کاربری</string>
+    <string name="active_sets">مجموعه‌های فعال</string>
+    <string name="active_themes">پوسته‌های فعال</string>
     <string name="add_account">افزودن حساب</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">برای باز کردن پیوند در اینجا، حسابی در این سرور اضافه کنید، یا آن را در مرورگر باز کنید.</string>
     <string name="add_as_shared_library">افزودن به‌عنوان کتابخانه مشترک</string>
@@ -106,6 +108,7 @@
     <string name="compare">مقایسه</string>
     <string name="component">کامپوننت</string>
     <string name="components">کامپوننت‌ها</string>
+    <string name="computed">محاسبه‌شده</string>
     <string name="confirm_new_password">تأیید رمزعبور جدید</string>
     <string name="connected_libraries">کتابخانه‌های متصل</string>
     <string name="connected_server">سرور متصل</string>
@@ -113,6 +116,7 @@
     <string name="contents">محتویات</string>
     <string name="continue_text">ادامه</string>
     <string name="copied_to_clipboard">در کلیپ‌بورد کپی شد</string>
+    <string name="copy_css_shorthand_to_clipboard">کپی خلاصه‌نویسی CSS در کلیپ‌بورد</string>
     <string name="copy_link">کپی پیوند</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">این توکن را همین حالا کپی کنید — به دلایل امنیتی، Penpot دیگر آن را نشان نمی‌دهد.</string>
     <string name="copy_to_clipboard">کپی در کلیپ‌بورد</string>
@@ -154,6 +158,7 @@
     <string name="deleted_since_this_version">از این نسخه به بعد حذف شده</string>
     <string name="deselect_all">لغو انتخاب همه</string>
     <string name="details">جزئیات</string>
+    <string name="disc">Disc</string>
     <string name="display_name">نام نمایشی</string>
     <string name="don_t_show_interactions">تعاملات را نشان ندهید</string>
     <string name="done">انجام شد</string>
@@ -197,6 +202,7 @@
     <string name="file_info_unavailable">اطلاعات فایل در دسترس نیست</string>
     <string name="file_is_empty">فایل خالی است</string>
     <string name="file_name">نام فایل</string>
+    <string name="file_s_themes">پوسته‌های فایل</string>
     <string name="files_using_this_library">فایل‌هایی که از این کتابخانه استفاده می‌کنند</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">فایل‌های دارای کتابخانه‌های پیوندشده در خروجی قرار می‌گیرند و پیوند آن‌ها حفظ می‌شود.</string>
     <string name="fill">پر</string>
@@ -243,6 +249,7 @@
     <string name="layer_blur">تاری لایه</string>
     <string name="layers">لایه‌ها</string>
     <string name="layers_by_type">لایه‌ها بر اساس نوع</string>
+    <string name="layout">چیدمان</string>
     <string name="leave">خروج</string>
     <string name="leave_team">خروج از تیم</string>
     <string name="libraries">کتابخانه‌های مشترک</string>
@@ -326,6 +333,7 @@
     <string name="ok">تأیید</string>
     <string name="offline">آفلاین</string>
     <string name="one_pdf_with_a_page_for_each_board">یک PDF با یک صفحه برای هر آرت‌بورد.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">فقط اینجا: فایل پوسته‌های خودش را نگه می‌دارد.</string>
     <string name="only_mine">فقط موارد مربوط به من</string>
     <string name="only_shared_libraries">فقط کتابخانه‌های مشترک</string>
     <string name="only_team_members">فقط اعضای تیم</string>
@@ -411,6 +419,7 @@
     <string name="reset_your_password">بازنشانی رمزعبور</string>
     <string name="resolve">حل کردن</string>
     <string name="resolved">حل‌شده</string>
+    <string name="resolved_value_x">مقدار نهایی: %1$s</string>
     <string name="restore">بازیابی</string>
     <string name="restore_this_version">این نسخه بازیابی شود؟</string>
     <string name="retry">امتحان دوباره</string>
@@ -460,6 +469,7 @@
     <string name="sources">منابع</string>
     <string name="strikethrough">خط‌خورده</string>
     <string name="stroke">استروک</string>
+    <string name="styles">سبک‌ها</string>
     <string name="subscribe_to_penpot_news">عضویت در خبرنامهٔ Penpot</string>
     <string name="suffix">پسوند</string>
     <string name="switch_account">تغییر حساب</string>
@@ -520,6 +530,7 @@
     <string name="this_version">این نسخه</string>
     <string name="thread_actions">اقدامات موضوع</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">برای دسترسی به این فایل، می‌توانید از مالک تیم درخواست کنید.</string>
+    <string name="token_sets_themes">مجموعه‌های توکن و پوسته‌ها</string>
     <string name="tokens">توکن‌ها</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">توکن‌ها دسترسی کامل API به حساب شما می‌دهند. هر توکنی را که دیگر استفاده نمی‌کنید حذف کنید.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -551,6 +562,7 @@
     <string name="use_at_least_x_characters">حداقل از %1$d حرف استفاده کنید.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">حداقل از 8 حرف استفاده کنید، شامل یک حرف بزرگ، یک حرف کوچک، یک عدد و یک نماد خاص.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">از موتور رندر جدید Penpot (بتا) برای نمای بوم استفاده می‌کند. ممکن است کارایی را بهبود دهد اما روی iOS ناپایدار باشد — اگر بوم هنگام بزرگ‌نمایی از کار افتاد، این گزینه را خاموش کنید.</string>
+    <string name="variant_properties">ویژگی‌های گونه</string>
     <string name="verify">تأیید</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">ابتدا نشانی ایمیل خود را تأیید کنید — ایمیل ثبت‌نام را در صندوق ورودی خود پیدا کنید.</string>
     <string name="version">نسخه</string>
@@ -560,6 +572,7 @@
     <string name="view_as_grid">نمای شبکه‌ای</string>
     <string name="view_as_list">نمای فهرستی</string>
     <string name="viewer">بیننده</string>
+    <string name="visibility">قابلیت مشاهده</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">نمی‌توانیم به این نشانی ایمیل بفرستیم. با مدیر سرور خود تماس بگیرید.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">یک لینک تأیید به %1$s فرستادیم. برای تکمیل تغییر ایمیل، آن را باز کنید.</string>
     <string name="we_sent_a_verification_link_to_x">یک لینک تأیید به %1$s فرستادیم.</string>

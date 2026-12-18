@@ -1073,6 +1073,8 @@ internal class Writer(
     /** The content tree's paragraph sets as HTML, registering the fonts they use. */
     private fun paragraphs(content: JSON, growType: String?): String {
         val html = StringBuilder()
+        // An empty list item takes the bullet paint of the item before it.
+        var lastBulletColor: String? = null
         for (set in content.objects("children")) {
             val minWidth = if (growType == "auto-width") "" else "min-width:100%;"
             html.append("<div style=\"display:inline-flex;flex-direction:column;justify-content:inherit;${minWidth}margin-right:1px;vertical-align:top\">")
@@ -1081,12 +1083,49 @@ internal class Writer(
                 val textAlign = paragraph.string("textAlign") ?: "start"
                 val direction = paragraph.string("textDirection") ?: "auto"
                 html.append("<p dir=\"${escape(direction)}\" style=\"font-size:0;line-height:${escape(lineHeight)};margin:0;text-align:${escape(textAlign)}\">")
+                if (paragraph.string("listStyleType") == "disc") {
+                    bullet(paragraph, lastBulletColor)?.let { (bulletHtml, color) ->
+                        html.append(bulletHtml)
+                        lastBulletColor = color
+                    }
+                }
                 for (leaf in paragraph.objects("children")) html.append(span(leaf, paragraph, growType))
                 html.append("</p>")
             }
             html.append("</div>")
         }
         return html.toString()
+    }
+
+    /**
+     * A list paragraph's bullet, as Penpot's WebGL renderer draws it (`list_marker`,
+     * render-wasm): a disc of 0.16 font sizes (at least 1.5), its centre 0.32 font sizes above
+     * the first baseline, 0.33 font sizes before the text (after it right to left), in the
+     * paint of the first run. An inline block first on the line, raised from the baseline, its
+     * negative start margin taking back its own advance, so the text doesn't move (the iOS
+     * writer can't position it: WebKit misplaces positioned elements in a `foreignObject`).
+     */
+    private fun bullet(paragraph: JSON, previousColor: String?): Pair<String, String>? {
+        val leaf = paragraph.objects("children").firstOrNull()
+        val fontSize = leaf?.number("fontSize") ?: paragraph.number("fontSize") ?: 14.0
+        val color = leaf?.let { runColor(it, paragraph) } ?: previousColor ?: return null
+        val radius = max(fontSize * LIST_MARKER_RADIUS_FACTOR, LIST_MARKER_MIN_RADIUS)
+        val gap = fontSize * LIST_MARKER_GAP_FACTOR
+        val html = "<span style=\"display:inline-block;width:${num(2 * radius)}px;height:${num(2 * radius)}px;" +
+            "margin-inline-start:${num(-(2 * radius + gap))}px;margin-inline-end:${num(gap)}px;" +
+            "vertical-align:${num(fontSize * LIST_MARKER_CENTER_FACTOR - radius)}px;border-radius:50%;background:$color\"></span>"
+        return html to color
+    }
+
+    /** A run's color as [span] paints it; null for none. */
+    private fun runColor(leaf: JSON, paragraph: JSON): String? {
+        val fill = leaf.objects("fills").ifEmpty { paragraph.objects("fills") }.firstOrNull()
+        if (fill != null) {
+            fill.string("fillColor")?.let { return rgba(it, fill.number("fillOpacity") ?: 1.0) }
+            val stop = fill.obj("fillColorGradient")?.objects("stops")?.firstOrNull() ?: return null
+            return stop.string("color")?.let { rgba(it, stop.number("opacity") ?: 1.0) }
+        }
+        return leaf.string("fillColor")?.let { rgba(it, leaf.number("fillOpacity") ?: 1.0) }
     }
 
     private fun span(leaf: JSON, paragraph: JSON, growType: String?): String {
@@ -1339,6 +1378,7 @@ internal class Writer(
                 margin = max(margin, offset + 2 * (shadow.number("blur") ?: 0.0) + (shadow.number("spread") ?: 0.0))
             }
             shape.obj("blur")?.let { blur -> if (!blur.flag("hidden")) margin = max(margin, 3 * (blur.number("value") ?: 0.0)) }
+            if (shape.string("type") == "text") margin = max(margin, bulletReach(shape))
             return box.insetBy(-margin, -margin)
         }
 
@@ -1354,6 +1394,24 @@ internal class Writer(
                 }
             }
             return box
+        }
+
+        const val LIST_MARKER_RADIUS_FACTOR = 0.16
+        const val LIST_MARKER_MIN_RADIUS = 1.5
+        const val LIST_MARKER_GAP_FACTOR = 0.33
+        const val LIST_MARKER_CENTER_FACTOR = 0.32
+
+        /** How far a text's bullets hang outside its box ([bullet]). */
+        fun bulletReach(shape: JSON): Double {
+            var reach = 0.0
+            for (set in shape.obj("content")?.objects("children").orEmpty()) {
+                for (paragraph in set.objects("children")) {
+                    if (paragraph.string("listStyleType") != "disc") continue
+                    val size = paragraph.objects("children").firstOrNull()?.number("fontSize") ?: paragraph.number("fontSize") ?: 14.0
+                    reach = max(reach, 2 * max(size * LIST_MARKER_RADIUS_FACTOR, LIST_MARKER_MIN_RADIUS) + size * LIST_MARKER_GAP_FACTOR)
+                }
+            }
+            return reach
         }
 
         /** The box a layout places: the selrect, or for a transformed shape its outline's box. */

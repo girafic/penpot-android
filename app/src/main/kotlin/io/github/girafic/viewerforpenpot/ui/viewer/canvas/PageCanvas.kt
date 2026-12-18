@@ -108,9 +108,9 @@ private class TileImages {
 /**
  * A page at its canvas positions (the iOS app's `PageCanvasUIView`): boards and islands
  * (shapes straight on the canvas) in Penpot's paint order, pinched, panned and double-tapped
- * to zoom; board names and comment pins in screen space so they keep their size. In
- * [placing] mode a tap places a comment on the topmost board under it, or on the page's root
- * outside every board, as in Penpot.
+ * to zoom; board names, comment pins and other sessions' pointers in screen space so they keep
+ * their size. In [placing] mode a tap places a comment on the topmost board under it, or on
+ * the page's root outside every board, as in Penpot.
  */
 @Composable
 fun PageCanvas(
@@ -127,6 +127,8 @@ fun PageCanvas(
     onSelectThread: (CommentThread) -> Unit,
     onMoveThread: (CommentThread, Point, String) -> Unit,
     modifier: Modifier = Modifier,
+    /** Other sessions' pointers on the page, over everything. */
+    cursors: List<PresenceCursor> = emptyList(),
 ) {
     val density = LocalDensity.current
     val store = remember(context) { TileImages() }
@@ -238,6 +240,7 @@ fun PageCanvas(
                     )
                 }
             }
+            PresenceCursors(cursors, state)
         }
     }
 }

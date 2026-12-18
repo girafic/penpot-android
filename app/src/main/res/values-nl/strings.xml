@@ -36,6 +36,8 @@
     <string name="account_language">Accounttaal</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">De accounttaal bepaalt de taal van de Penpot-website en van de e-mails die Penpot je stuurt – niet de taal van deze app. Penpot geeft je huidige taal niet door aan apps, daarom worden naam en taal samen opgeslagen.</string>
     <string name="account_options">Accountopties</string>
+    <string name="active_sets">Actieve verzamelingen</string>
+    <string name="active_themes">Actieve thema\'s</string>
     <string name="add_account">Account toevoegen</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Voeg een account op deze server toe om de link hier te openen, of open hem in de browser.</string>
     <string name="add_as_shared_library">Toevoegen als gedeelde bibliotheek</string>
@@ -106,6 +108,7 @@
     <string name="compare">Vergelijken</string>
     <string name="component">Component</string>
     <string name="components">Componenten</string>
+    <string name="computed">Berekend</string>
     <string name="confirm_new_password">Nieuw wachtwoord bevestigen</string>
     <string name="connected_libraries">Gekoppelde bibliotheken</string>
     <string name="connected_server">Verbonden server</string>
@@ -113,6 +116,7 @@
     <string name="contents">Inhoud</string>
     <string name="continue_text">Doorgaan</string>
     <string name="copied_to_clipboard">Gekopieerd naar klembord</string>
+    <string name="copy_css_shorthand_to_clipboard">CSS-code kopiëren naar klembord</string>
     <string name="copy_link">Link kopiëren</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Kopieer dit token nu – om veiligheidsredenen toont Penpot het niet nog een keer.</string>
     <string name="copy_to_clipboard">Kopiëren naar klembord</string>
@@ -154,6 +158,7 @@
     <string name="deleted_since_this_version">Verwijderd sinds deze versie</string>
     <string name="deselect_all">Selectie opheffen</string>
     <string name="details">Details</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Weergavenaam</string>
     <string name="don_t_show_interactions">Interacties niet tonen</string>
     <string name="done">Klaar</string>
@@ -197,6 +202,7 @@
     <string name="file_info_unavailable">Bestandsinfo niet beschikbaar</string>
     <string name="file_is_empty">Bestand is leeg</string>
     <string name="file_name">Bestandsnaam</string>
+    <string name="file_s_themes">Thema\'s van het bestand</string>
     <string name="files_using_this_library">Bestanden die deze bibliotheek gebruiken</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Bestanden met gekoppelde bibliotheken worden in de export opgenomen, waarbij de koppeling behouden blijft.</string>
     <string name="fill">Vullen</string>
@@ -243,6 +249,7 @@
     <string name="layer_blur">Laagvervaging</string>
     <string name="layers">Lagen</string>
     <string name="layers_by_type">Lagen per type</string>
+    <string name="layout">Opmaak</string>
     <string name="leave">Verlaten</string>
     <string name="leave_team">Team verlaten</string>
     <string name="libraries">Bibliotheek</string>
@@ -326,6 +333,7 @@
     <string name="ok">Oké</string>
     <string name="offline">Offline</string>
     <string name="one_pdf_with_a_page_for_each_board">Eén pdf met een pagina per bord.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Alleen hier: het bestand houdt zijn eigen thema\'s.</string>
     <string name="only_mine">Alleen de mijne</string>
     <string name="only_shared_libraries">Alleen gedeelde bibliotheken</string>
     <string name="only_team_members">Alleen teamleden</string>
@@ -411,6 +419,7 @@
     <string name="reset_your_password">Wachtwoord opnieuw instellen</string>
     <string name="resolve">Verwerken</string>
     <string name="resolved">Verwerkt</string>
+    <string name="resolved_value_x">Opgeloste waarde: %1$s</string>
     <string name="restore">Herstellen</string>
     <string name="restore_this_version">Deze versie herstellen?</string>
     <string name="retry">Opnieuw proberen</string>
@@ -460,6 +469,7 @@
     <string name="sources">Bronnen</string>
     <string name="strikethrough">Doorgehaald</string>
     <string name="stroke">Streek</string>
+    <string name="styles">Stijlen</string>
     <string name="subscribe_to_penpot_news">Abonneren op Penpot-nieuws</string>
     <string name="suffix">Achtervoegsel</string>
     <string name="switch_account">Wissel van account</string>
@@ -520,6 +530,7 @@
     <string name="this_version">Deze versie</string>
     <string name="thread_actions">Threadacties</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Je kunt de eigenaar van het team om toegang tot dit bestand vragen.</string>
+    <string name="token_sets_themes">Tokens &amp; thema\'s</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokens geven volledige API-toegang tot je account. Verwijder tokens die je niet meer gebruikt.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -551,6 +562,7 @@
     <string name="use_at_least_x_characters">Gebruik minimaal %1$d tekens.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Gebruik minimaal 8 tekens, waaronder een hoofdletter, een kleine letter, een cijfer en een speciaal teken.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Gebruikt de nieuwe render-engine van Penpot (bèta) voor de canvasweergave. Dit kan de prestaties verbeteren, maar kan instabiel zijn op iOS – als het canvas vastloopt tijdens het zoomen, schakel dit dan uit.</string>
+    <string name="variant_properties">Variant eigenschappen</string>
     <string name="verify">Verifiëren</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Verifieer eerst je e-mailadres – zoek in je inbox naar de registratie-e-mail.</string>
     <string name="version">Versie</string>
@@ -560,6 +572,7 @@
     <string name="view_as_grid">Weergeven als raster</string>
     <string name="view_as_list">Weergeven als lijst</string>
     <string name="viewer">Kijker</string>
+    <string name="visibility">Zichtbaarheid</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">We kunnen geen e-mail naar dit adres sturen. Neem contact op met je serverbeheerder.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">We hebben een bevestigingslink naar %1$s gestuurd. Open die om de wijziging van je e-mailadres te voltooien.</string>
     <string name="we_sent_a_verification_link_to_x">We hebben een verificatielink naar %1$s gestuurd.</string>

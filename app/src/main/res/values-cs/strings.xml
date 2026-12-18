@@ -46,6 +46,8 @@
     <string name="account_language">Jazyk účtu</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">Jazyk účtu mění web Penpot a e-maily, které vám Penpot posílá — ne jazyk této aplikace. Penpot aplikacím nesděluje váš aktuální jazyk, proto se jméno a jazyk ukládají společně.</string>
     <string name="account_options">Možnosti účtu</string>
+    <string name="active_sets">Aktivní sady</string>
+    <string name="active_themes">Aktivní motivy</string>
     <string name="add_account">Přidat účet</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Přidejte účet na tomto serveru a otevřete odkaz zde, nebo jej otevřete v prohlížeči.</string>
     <string name="add_as_shared_library">Přidat jako sdílenou knihovnu</string>
@@ -116,6 +118,7 @@
     <string name="compare">Porovnat</string>
     <string name="component">Komponenta</string>
     <string name="components">Komponenty</string>
+    <string name="computed">Vypočtené</string>
     <string name="confirm_new_password">Potvrďte nové heslo</string>
     <string name="connected_libraries">Připojené knihovny</string>
     <string name="connected_server">Připojený server</string>
@@ -123,6 +126,7 @@
     <string name="contents">Obsah</string>
     <string name="continue_text">Pokračovat</string>
     <string name="copied_to_clipboard">Zkopírováno do schránky</string>
+    <string name="copy_css_shorthand_to_clipboard">Zkopírovat zkrácený zápis CSS do schránky</string>
     <string name="copy_link">Kopírovat odkaz</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Zkopírujte si token hned — z bezpečnostních důvodů ho Penpot znovu nezobrazí.</string>
     <string name="copy_to_clipboard">Kopírovat do schránky</string>
@@ -164,6 +168,7 @@
     <string name="deleted_since_this_version">Smazána od této verze</string>
     <string name="deselect_all">Zrušit výběr</string>
     <string name="details">Podrobnosti</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Zobrazované jméno</string>
     <string name="don_t_show_interactions">Nezobrazovat interakce</string>
     <string name="done">Hotovo</string>
@@ -207,6 +212,7 @@
     <string name="file_info_unavailable">Informace o souboru nejsou k dispozici</string>
     <string name="file_is_empty">Soubor je prázdný</string>
     <string name="file_name">Název souboru</string>
+    <string name="file_s_themes">Motivy souboru</string>
     <string name="files_using_this_library">Soubory používající tuto knihovnu</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Soubory s propojenými knihovnami budou zahrnuty do exportu a jejich propojení zůstane zachováno.</string>
     <string name="fill">Výplň</string>
@@ -253,6 +259,7 @@
     <string name="layer_blur">Rozostření vrstvy</string>
     <string name="layers">Vrstvy</string>
     <string name="layers_by_type">Vrstvy podle typu</string>
+    <string name="layout">Rozvržení</string>
     <string name="leave">Odejít</string>
     <string name="leave_team">Odejít z týmu</string>
     <string name="libraries">Knihovny</string>
@@ -336,6 +343,7 @@
     <string name="ok">OK</string>
     <string name="offline">Offline</string>
     <string name="one_pdf_with_a_page_for_each_board">Jedno PDF se stránkou pro každou tabuli.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Jen zde: soubor si ponechává své motivy.</string>
     <string name="only_mine">Pouze moje</string>
     <string name="only_shared_libraries">Pouze sdílené knihovny</string>
     <string name="only_team_members">Pouze členové týmu</string>
@@ -421,6 +429,7 @@
     <string name="reset_your_password">Obnovení hesla</string>
     <string name="resolve">Vyřešit</string>
     <string name="resolved">Vyřešeno</string>
+    <string name="resolved_value_x">Vyhodnocená hodnota: %1$s</string>
     <string name="restore">Obnovit</string>
     <string name="restore_this_version">Obnovit tuto verzi?</string>
     <string name="retry">Zkusit znovu</string>
@@ -470,6 +479,7 @@
     <string name="sources">Zdroje</string>
     <string name="strikethrough">Přeškrtnutí</string>
     <string name="stroke">Obrys</string>
+    <string name="styles">Styly</string>
     <string name="subscribe_to_penpot_news">Odebírat novinky Penpot</string>
     <string name="suffix">Přípona</string>
     <string name="switch_account">Přepnout účet</string>
@@ -530,6 +540,7 @@
     <string name="this_version">Tato verze</string>
     <string name="thread_actions">Akce vlákna</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Chcete-li získat přístup k tomuto souboru, můžete požádat vlastníka týmu.</string>
+    <string name="token_sets_themes">Sady a motivy tokenů</string>
     <string name="tokens">Tokeny</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokeny poskytují plný přístup k API vašeho účtu. Smažte ty, které už nepoužíváte.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -563,6 +574,7 @@
     <string name="use_at_least_x_characters">Použijte alespoň %1$d znaků.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Použijte alespoň 8 znaků včetně velkého písmene, malého písmene, číslice a speciálního znaku.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Používá nový vykreslovací engine Penpot (beta) pro zobrazení plátna. Může zlepšit výkon, ale v iOS může být nestabilní — pokud plátno při přibližování selhává, tuto volbu vypněte.</string>
+    <string name="variant_properties">Vlastnosti varianty</string>
     <string name="verify">Ověřit</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Nejprve ověřte svou e-mailovou adresu — vyhledejte v doručené poště registrační e-mail.</string>
     <string name="version">Verze</string>
@@ -572,6 +584,7 @@
     <string name="view_as_grid">Zobrazit jako mřížku</string>
     <string name="view_as_list">Zobrazit jako seznam</string>
     <string name="viewer">Prohlížeč</string>
+    <string name="visibility">Viditelnost</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">Na tuto adresu nemůžeme posílat e-maily. Kontaktujte správce serveru.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Na adresu %1$s jsme poslali potvrzovací odkaz. Otevřete ho a dokončete změnu e-mailu.</string>
     <string name="we_sent_a_verification_link_to_x">Na adresu %1$s jsme poslali ověřovací odkaz.</string>

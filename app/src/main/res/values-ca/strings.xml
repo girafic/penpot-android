@@ -36,6 +36,8 @@
     <string name="account_language">Llengua del compte</string>
     <string name="account_language_changes_the_penpot_website_and_the_emails">La llengua del compte canvia el lloc web del Penpot i els correus que us envia el Penpot, no la llengua d’aquesta aplicació. El Penpot no comunica la vostra llengua actual a les aplicacions; per això, el nom i la llengua es desen alhora.</string>
     <string name="account_options">Opcions del compte</string>
+    <string name="active_sets">Sets actius</string>
+    <string name="active_themes">Temes actius</string>
     <string name="add_account">Afegeix un compte</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Afegeix un compte en aquest servidor per obrir l’enllaç aquí, o obre’l al navegador.</string>
     <string name="add_as_shared_library">Afegeix com a biblioteca compartida</string>
@@ -106,6 +108,7 @@
     <string name="compare">Compara</string>
     <string name="component">Component</string>
     <string name="components">Components</string>
+    <string name="computed">Calculat</string>
     <string name="confirm_new_password">Confirmeu la contrasenya nova</string>
     <string name="connected_libraries">Biblioteques connectades</string>
     <string name="connected_server">Servidor connectat</string>
@@ -113,6 +116,7 @@
     <string name="contents">Contingut</string>
     <string name="continue_text">Continua</string>
     <string name="copied_to_clipboard">S\'ha copiat al porta-retalls</string>
+    <string name="copy_css_shorthand_to_clipboard">Copieu la drecera CSS al porta-retalls</string>
     <string name="copy_link">Copia l’enllaç</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Copieu aquest token ara: per seguretat, el Penpot no el tornarà a mostrar.</string>
     <string name="copy_to_clipboard">Copieu al porta-retalls</string>
@@ -154,6 +158,7 @@
     <string name="deleted_since_this_version">Suprimit des d’aquesta versió</string>
     <string name="deselect_all">Desselecciona-ho tot</string>
     <string name="details">Detalls</string>
+    <string name="disc">Disc</string>
     <string name="display_name">Nom visible</string>
     <string name="don_t_show_interactions">No mostris les interaccions</string>
     <string name="done">Fet</string>
@@ -197,6 +202,7 @@
     <string name="file_info_unavailable">La informació del fitxer no està disponible</string>
     <string name="file_is_empty">El fitxer és buit</string>
     <string name="file_name">Nom del fitxer</string>
+    <string name="file_s_themes">Temes del fitxer</string>
     <string name="files_using_this_library">Fitxers que utilitzen aquesta biblioteca</string>
     <string name="files_with_linked_libraries_will_be_included_in_the_export">Els fitxers amb biblioteques vinculades s\'inclouran a l\'exportació i mantindran els vincles.</string>
     <string name="fill">Emplenat</string>
@@ -243,6 +249,7 @@
     <string name="layer_blur">Difuminat de la capa</string>
     <string name="layers">Capes</string>
     <string name="layers_by_type">Capes per tipus</string>
+    <string name="layout">Disposició</string>
     <string name="leave">Abandona</string>
     <string name="leave_team">Abandona l’equip</string>
     <string name="libraries">Biblioteques compartides</string>
@@ -326,6 +333,7 @@
     <string name="ok">D’acord</string>
     <string name="offline">Fora de línia</string>
     <string name="one_pdf_with_a_page_for_each_board">Un PDF amb una pàgina per a cada tauler.</string>
+    <string name="only_here_the_file_keeps_its_own_themes">Només aquí: el fitxer conserva els seus temes.</string>
     <string name="only_mine">Només els meus</string>
     <string name="only_shared_libraries">Només biblioteques compartides</string>
     <string name="only_team_members">Només membres de l’equip</string>
@@ -411,6 +419,7 @@
     <string name="reset_your_password">Restabliu la contrasenya</string>
     <string name="resolve">Resol</string>
     <string name="resolved">Resolt</string>
+    <string name="resolved_value_x">Valor resolt: %1$s</string>
     <string name="restore">Restaura</string>
     <string name="restore_this_version">Voleu restaurar aquesta versió?</string>
     <string name="retry">Tornar a intentar-ho</string>
@@ -460,6 +469,7 @@
     <string name="sources">Recursos</string>
     <string name="strikethrough">Ratllat</string>
     <string name="stroke">Traç</string>
+    <string name="styles">Estils</string>
     <string name="subscribe_to_penpot_news">Subscriviu-vos a les novetats del Penpot</string>
     <string name="suffix">Sufix</string>
     <string name="switch_account">Canvia de compte</string>
@@ -520,6 +530,7 @@
     <string name="this_version">Aquesta versió</string>
     <string name="thread_actions">Accions del fil</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Per a accedir a aquest fitxer, podeu demanar-ho al propietari de l\'equip.</string>
+    <string name="token_sets_themes">Sets i temes de tokens</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Els tokens donen accés complet a l’API del vostre compte. Elimineu els que ja no utilitzeu.</string>
     <plurals name="too_many_failed_attempts_your_account_has_been_locked_for_x">
@@ -551,6 +562,7 @@
     <string name="use_at_least_x_characters">Utilitzeu com a mínim %1$d caràcters.</string>
     <string name="use_at_least_8_characters_including_an_uppercase_letter_a">Utilitzeu com a mínim 8 caràcters, amb una majúscula, una minúscula, un número i un caràcter especial.</string>
     <string name="uses_penpot_s_new_render_engine_beta_for_the_canvas_view_it">Utilitza el nou motor de renderatge del Penpot (Beta) per a la vista del llenç. Pot millorar el rendiment, però pot ser inestable a l’iOS — si el llenç falla en fer zoom, desactiveu-lo.</string>
+    <string name="variant_properties">Propietats de les variants</string>
     <string name="verify">Verifica</string>
     <string name="verify_your_email_address_first_check_your_inbox_for_the">Primer verifiqueu la vostra adreça de correu — cerqueu el correu de registre a la safata d’entrada.</string>
     <string name="version">Versió</string>
@@ -560,6 +572,7 @@
     <string name="view_as_grid">Mostra com a quadrícula</string>
     <string name="view_as_list">Mostra com a llista</string>
     <string name="viewer">Visor</string>
+    <string name="visibility">Visibilitat</string>
     <string name="we_can_t_send_email_to_this_address_contact_your_server">No podem enviar correus a aquesta adreça. Contacteu amb l’administrador del servidor.</string>
     <string name="we_sent_a_confirmation_link_to_x_open_it_to_finish_changing">Hem enviat un enllaç de confirmació a %1$s. Obriu-lo per acabar de canviar el correu.</string>
     <string name="we_sent_a_verification_link_to_x">Hem enviat un enllaç de verificació a %1$s.</string>
