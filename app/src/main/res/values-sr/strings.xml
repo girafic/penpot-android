@@ -528,6 +528,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Додирните и задржите датотеку и изаберите „Учини доступним ван мреже”. Тада се отвара без везе, укључујући прототипове и преглед.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Додирните и задржите ознаку да бисте је померили</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Додирните и задржите други слој да бисте измерили растојање до њега</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Додирните и задржите прототип да бисте показивали на спољном екрану.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Додирните и држите са два прста 2 секунде да бисте изашли из целог екрана.</string>
     <string name="transfer">Пренесите</string>

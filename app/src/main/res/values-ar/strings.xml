@@ -546,6 +546,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">المس ملفًا مع الاستمرار واختر «إتاحة بلا اتصال». عندها يُفتح بلا اتصال، بما في ذلك النماذج المبدئية والتفحص.</string>
     <string name="touch_and_hold_a_pin_to_move_it">المس الدبوس مع الاستمرار لتحريكه</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">المس طبقة أخرى مع الاستمرار لقياس المسافة إليها</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">المس النموذج الأولي مع الاستمرار للإشارة إليه على الشاشة الخارجية.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">المس مع الاستمرار بإصبعين لمدة ثانيتين للخروج من ملء الشاشة.</string>
     <string name="transfer">نقل</string>

@@ -528,6 +528,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Maintenez le doigt sur un fichier et choisissez « Rendre disponible hors ligne ». Il s’ouvrira alors sans connexion, prototypes et inspection compris.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Maintenez le doigt sur une épingle pour la déplacer</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Maintenez le doigt sur un autre calque pour mesurer la distance jusqu’à lui</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Maintenez le doigt sur le prototype pour pointer sur l’écran externe.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Maintenez deux doigts appuyés pendant 2 secondes pour quitter le plein écran.</string>
     <string name="transfer">Transférer</string>

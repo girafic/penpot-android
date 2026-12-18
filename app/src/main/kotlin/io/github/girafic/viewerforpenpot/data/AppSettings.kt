@@ -120,6 +120,16 @@ class AppSettings(context: Context) {
         }
 
     /**
+     * How often Inspect's measuring hint showed: it stops after three, or once someone
+     * measured (`BoardDetailScreen`).
+     */
+    var measureHints: Int
+        get() = prefs.getInt(KEY_MEASURE_HINTS, 0)
+        set(value) {
+            prefs.edit().putInt(KEY_MEASURE_HINTS, value).apply()
+        }
+
+    /**
      * The app's language as a BCP 47 tag, or null for the system's. Android keeps it per app
      * (the system settings show it too); AppCompat stores it on versions before 13.
      */
@@ -142,5 +152,6 @@ class AppSettings(context: Context) {
         const val KEY_WEBGL_RENDERING = "webGLRendering"
         const val KEY_PROTOTYPE_EXTERNAL_DISPLAY = "prototypeOnExternalDisplay"
         const val KEY_PROTOTYPE_INTERACTIONS = "prototypeInteractions"
+        const val KEY_MEASURE_HINTS = "inspectMeasureHints"
     }
 }

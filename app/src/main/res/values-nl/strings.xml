@@ -522,6 +522,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Houd een bestand ingedrukt en kies ‘Offline beschikbaar maken’. Dan opent het zonder verbinding, inclusief prototypes en inspectie.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Houd een pin ingedrukt om hem te verplaatsen</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Houd een andere laag ingedrukt om de afstand ertoe te meten</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Houd het prototype ingedrukt om op het externe scherm aan te wijzen.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Houd twee vingers 2 seconden ingedrukt om volledig scherm te verlaten.</string>
     <string name="transfer">Overdragen</string>

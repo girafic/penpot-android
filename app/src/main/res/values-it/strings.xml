@@ -528,6 +528,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Tieni premuto un file e scegli «Rendi disponibile offline». Così si aprirà senza connessione, prototipi e ispezione inclusi.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Tieni premuto un segnaposto per spostarlo</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Tieni premuto un altro livello per misurare la distanza</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Tieni premuto il prototipo per indicare sullo schermo esterno.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Tieni premuto con due dita per 2 secondi per uscire dallo schermo intero.</string>
     <string name="transfer">Trasferisci</string>

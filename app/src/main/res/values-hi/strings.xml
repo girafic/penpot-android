@@ -522,6 +522,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">किसी फ़ाइल को दबाकर रखें और “ऑफ़लाइन उपलब्ध करें” चुनें। फिर वह बिना कनेक्शन के खुलती है, प्रोटोटाइप और निरीक्षण सहित।</string>
     <string name="touch_and_hold_a_pin_to_move_it">पिन को खिसकाने के लिए उसे दबाकर रखें</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">दूसरी परत तक की दूरी मापने के लिए उसे दबाकर रखें</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">बाहरी डिस्प्ले पर इंगित करने के लिए प्रोटोटाइप को दबाकर रखें।</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">पूर्ण स्क्रीन से बाहर निकलने के लिए दो उंगलियों से 2 सेकंड तक दबाकर रखें।</string>
     <string name="transfer">स्थानांतरित करें</string>

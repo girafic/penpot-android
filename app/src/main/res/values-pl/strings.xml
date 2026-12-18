@@ -534,6 +534,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Dotknij i przytrzymaj plik, a następnie wybierz „Udostępnij offline”. Wtedy otworzy się bez połączenia, łącznie z prototypami i inspekcją.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Dotknij i przytrzymaj pinezkę, aby ją przesunąć</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Dotknij i przytrzymaj inną warstwę, aby zmierzyć odległość do niej</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Dotknij i przytrzymaj prototyp, aby wskazywać na zewnętrznym ekranie.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Przytrzymaj dwoma palcami przez 2 sekundy, aby wyjść z pełnego ekranu.</string>
     <string name="transfer">Przekaż</string>

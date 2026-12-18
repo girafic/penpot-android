@@ -79,7 +79,10 @@ languages, plurals, `locales_config.xml`, `languages.xml`) and writes
 `Scripts/strings-index.tsv` (resource name → English text): look a string's name up
 there. Names are the English text in snake case, placeholders as `x`
 (`Saved %@ · %@` → `saved_x_x`). Never edit the generated files; re-run the script after
-the iOS catalog changes. Strings only Android needs go in `values/strings_android.xml`
+the iOS catalog changes, and check that it only adds lines: a new key that sorts before an
+existing one of the same snake case (`Export Board` before `Export board`) takes its name,
+and the code then shows the wrong text. Strings of iOS-only features (Shortcuts' App
+Intents) are in the script's `IOS_ONLY` and never become resources. Strings only Android needs go in `values/strings_android.xml`
 and need translating into the 34 languages too (Penpot's terminology, German "Sie").
 All of them are translated (AI, no native review; `back` is Penpot's `labels.back`). One
 is the iOS string with "iOS" made "Android" (`…_android`), derived from the catalog's
@@ -179,7 +182,14 @@ gestures and the pagination, the board strip, comments mode, full screen); the n
 canvas (`ui/viewer/canvas`: boards and islands in Penpot's paint order on the page's canvas
 color, each tile drawn at the resolution its size on screen needs, names and pins in
 screen space). Comment pins everywhere come from `FileComments` and `MovableCommentPin`. Inspect
-(`core/inspect`: `InspectCSS`, `InspectBoard`; `ui/viewer/inspect`), the file sheets (info,
+(`core/inspect`: `InspectCSS`, `InspectBoard`, `InspectMeasure`; `ui/viewer/inspect`): a tap
+picks a shape, a touch and hold measures from it to the shape under the finger (Penpot's
+hover), sliding on follows the finger, the last one stays until the selection changes. The
+hold is its own one-finger gesture last in `ZoomableBoard`'s chain, so it sees the finger
+first and consumes it; the zoomed board pans only past the touch slop (a still finger
+trembles, which panned the board and ended the hold) and ignores consumed changes; a
+measuring lift is consumed, so the tap doesn't take it. A hint names the gesture the first
+three times a layer is picked (`AppSettings.measureHints`). The file sheets (info,
 versions, share links), members and invitations, fonts (read from the font's `name`/`OS/2`
 tables in `FontFileMetadata`, chunked upload), Recently Deleted, the team search. The launch
 screen is the iOS lockup (`Scripts/make-launch-logo.sh`; `drawable/splash_icon.xml` sizes it

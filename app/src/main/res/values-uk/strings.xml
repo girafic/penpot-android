@@ -534,6 +534,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Торкніться файлу й утримуйте, потім виберіть «Зробити доступним офлайн». Тоді він відкриватиметься без підключення, разом із прототипами й дослідженням.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Торкніться й утримуйте мітку, щоб перемістити її</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Торкніться іншого шару й утримуйте, щоб виміряти відстань до нього</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Торкніться прототипу й утримуйте, щоб показувати на зовнішньому екрані.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Щоб вийти з повноекранного режиму, утримуйте двома пальцями 2 секунди.</string>
     <string name="transfer">Передати</string>

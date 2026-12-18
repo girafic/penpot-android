@@ -522,6 +522,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Eutsi sakatuta fitxategi bat eta aukeratu «Gorde lineaz kanpo erabiltzeko». Orduan konexiorik gabe irekiko da, prototipoak eta ikuskapena barne.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Eutsi sakatuta pin bat mugitzeko</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Eutsi sakatuta beste geruza bat harainoko distantzia neurtzeko</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Eutsi sakatuta prototipoa kanpoko pantailan seinalatzeko.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Eutsi bi hatzez 2 segundoz pantaila osotik irteteko.</string>
     <string name="transfer">Transferitu</string>

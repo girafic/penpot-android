@@ -522,6 +522,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Bir dosyaya dokunup basılı tutun ve “Çevrimdışı kullanılabilir yap”ı seçin. Böylece bağlantı olmadan açılır, prototipler ve inceleme dahil.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Taşımak için bir yorum işaretine dokunup basılı tutun</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Uzaklığı ölçmek için başka bir katmana dokunup basılı tutun</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Harici ekranda göstermek için prototipe dokunup basılı tutun.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Tam ekrandan çıkmak için iki parmağınızla 2 saniye basılı tutun.</string>
     <string name="transfer">Aktar</string>

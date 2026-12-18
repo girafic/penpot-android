@@ -522,6 +522,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Mantén premido un ficheiro e escolle «Gardar para usar sen conexión». Así abrirase sen conexión, prototipos e inspección incluídos.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Mantén premido un pin para movelo</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Mantén premida outra capa para medir a distancia ata ela</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Mantén premido o prototipo para sinalar na pantalla externa.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Mantén premido con dous dedos durante 2 segundos para saír da pantalla completa.</string>
     <string name="transfer">Transferir</string>

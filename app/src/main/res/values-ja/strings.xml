@@ -516,6 +516,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">ファイルを長押しして「オフラインで使用可能にする」を選ぶと、接続がなくても開けるようになります。プロトタイプとインスペクトも使えます。</string>
     <string name="touch_and_hold_a_pin_to_move_it">ピンを長押しすると移動できます</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">別のレイヤーを長押しすると、そこまでの距離を測定できます</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">プロトタイプを長押しすると、外部ディスプレイ上で指し示せます。</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">フルスクリーンを終了するには、2本の指で2秒間長押しします。</string>
     <string name="transfer">譲渡</string>

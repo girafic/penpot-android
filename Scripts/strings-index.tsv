@@ -495,6 +495,7 @@ tokens_grant_full_api_access_to_your_account_delete_any_you	string	Tokens grant 
 too_many_failed_attempts_your_account_has_been_locked_for_x	plurals	Too many failed attempts. Your account has been locked for %lld minutes. Please try again later.
 touch_and_hold_a_file_and_choose_make_available_offline_it	string	Touch and hold a file and choose Make Available Offline. It then opens without a connection, prototypes and Inspect included.
 touch_and_hold_a_pin_to_move_it	string	Touch and hold a pin to move it
+touch_and_hold_another_layer_to_measure_the_distance_to_it	string	Touch and hold another layer to measure the distance to it
 touch_and_hold_the_prototype_to_point_at_it_on_the_external	string	Touch and hold the prototype to point at it on the external display.
 touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full	string	Touch and hold with two fingers for 2 seconds to leave full screen.
 transfer	string	Transfer

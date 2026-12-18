@@ -528,6 +528,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Țineți apăsat pe un fișier și alegeți „Fă disponibil offline”. Apoi se deschide fără conexiune, inclusiv prototipurile și inspecția.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Ține apăsat un pin pentru a-l muta</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Ține apăsat pe alt layer pentru a măsura distanța până la el</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Țineți apăsat pe prototip pentru a indica pe ecranul extern.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Atingeți și mențineți cu două degete timp de 2 secunde pentru a ieși din ecranul complet.</string>
     <string name="transfer">Transferă</string>

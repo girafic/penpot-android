@@ -42,6 +42,16 @@ KEYWORDS = {"abstract", "assert", "boolean", "break", "byte", "case", "catch", "
             "throws", "transient", "try", "void", "volatile", "while", "true", "false", "null",
             "fun", "val", "var", "object", "typealias", "when", "is", "in", "as"}
 
+# Strings of features only the iOS app has: Shortcuts' App Intents (titles, parameter
+# summaries, errors). Left out, so they take no resource names: "Export Board" would sort
+# before "Export board" and shift the names of the strings Android uses.
+IOS_ONLY = {
+    "Export Board", "Exports a board as an image or PDF. Penpot's exporter draws it on the server.",
+    "File", "From ${file}, export ${board} as ${format}", "Open ${file}", "Open File",
+    "Opens a Penpot file in the app.", "Sign in to this account in the app first.",
+    "The board is not in this file.", "This account is no longer in the app.",
+}
+
 FORMAT = re.compile(r"%(?:(\d+)\$)?(@|lld|ld|d|f|\.\d+f|%)")
 
 
@@ -107,7 +117,7 @@ def main():
 
     taken, names = set(), {}
     for key in sorted(strings):
-        if key in dead_twins or not key.strip():
+        if key in dead_twins or key in IOS_ONLY or not key.strip():
             continue
         names[key] = resource_name(key, taken)
 

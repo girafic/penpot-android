@@ -528,6 +528,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Pieskarieties failam un turiet, tad izvēlieties “Padarīt pieejamu bezsaistē”. Tad tas atvērsies bez savienojuma, ieskaitot prototipus un apskati.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Lai pārvietotu atzīmi, pieskarties tai un turēt</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Lai izmērītu attālumu līdz citam slānim, pieskarties tam un turēt</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Pieskarieties prototipam un turiet, lai rādītu uz to ārējā displejā.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Lai izietu no pilnekrāna, pieskarieties un turiet ar diviem pirkstiem 2 sekundes.</string>
     <string name="transfer">Nodot</string>

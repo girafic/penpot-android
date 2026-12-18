@@ -516,6 +516,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">按住檔案並選擇「設為離線可用」，之後無需連線即可開啟，包括原型和檢視。</string>
     <string name="touch_and_hold_a_pin_to_move_it">按住標記即可移動</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">按住另一個圖層即可測量到它的距離</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">按住原型即可在外接顯示器上指示位置。</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">用兩根手指按住 2 秒即可退出全螢幕。</string>
     <string name="transfer">轉移</string>

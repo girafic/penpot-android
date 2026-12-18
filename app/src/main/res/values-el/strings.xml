@@ -522,6 +522,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Αγγίξτε παρατεταμένα ένα αρχείο και επιλέξτε «Διαθεσιμότητα εκτός σύνδεσης». Τότε ανοίγει χωρίς σύνδεση, μαζί με πρωτότυπα και επιθεώρηση.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Αγγίξτε παρατεταμένα μια πινέζα για να τη μετακινήσετε</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Αγγίξτε παρατεταμένα μια άλλη στρώση για να μετρήσετε την απόσταση από αυτήν</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Αγγίξτε παρατεταμένα το πρωτότυπο για να δείξετε σε αυτό στην εξωτερική οθόνη.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Αγγίξτε παρατεταμένα με δύο δάχτυλα για 2 δευτερόλεπτα για έξοδο από την πλήρη οθόνη.</string>
     <string name="transfer">Μεταβίβαση</string>

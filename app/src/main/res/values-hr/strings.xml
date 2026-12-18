@@ -528,6 +528,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Dodirnite i držite datoteku pa odaberite „Učini dostupnim izvanmrežno”. Tada se otvara bez veze, uključujući prototipove i pregled.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Dodirni i drži oznaku da je premjestiš</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Dodirni i drži drugi layer da izmjeriš udaljenost do njega</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Dodirnite i držite prototip da biste pokazivali na vanjskom zaslonu.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Za izlaz iz cijelog ekrana dodirnite i držite dvama prstima 2 sekunde.</string>
     <string name="transfer">Prenesi</string>

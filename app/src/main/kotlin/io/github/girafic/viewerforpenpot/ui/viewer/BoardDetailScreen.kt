@@ -9,6 +9,9 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
+import androidx.compose.foundation.gestures.drag
+import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -32,6 +35,10 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.style.TextAlign
+import kotlinx.coroutines.delay
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -113,6 +120,11 @@ fun BoardDetailScreen(
     var inspecting by rememberSaveable { mutableStateOf(inspectShapeID != null) }
     var inspectSelection by remember { mutableStateOf(inspectShapeID ?: "") }
     var inspectBoard by remember { mutableStateOf<InspectBoard?>(null) }
+    // The shape the selection is measured against, Penpot's hovered one: picked by a touch
+    // and hold, kept after the finger lifts until the selection changes.
+    var measureTarget by remember { mutableStateOf<String?>(null) }
+    var showMeasureHint by remember { mutableStateOf(false) }
+    val settings = ViewerApp.instance.settings
     val comments = rememberFileComments(model.fileID, model.teamID, paused = selected != null || placing != null)
     val context = LocalContext.current
     val filters = ViewerApp.instance.settings.commentFilters
@@ -129,6 +141,18 @@ fun BoardDetailScreen(
         val board = current ?: return@LaunchedEffect
         if (board.id != openedBoard || inspectShapeID == null) inspectSelection = board.id
         openedBoard = ""
+    }
+    // Another selection measures against the board again; picking a layer says how to measure
+    // the first three times, until someone did.
+    LaunchedEffect(inspectSelection, inspecting) {
+        measureTarget = null
+        showMeasureHint = false
+        if (!inspecting || addMode || inspectSelection.isEmpty() || inspectSelection == current?.id) return@LaunchedEffect
+        if (settings.measureHints >= MEASURE_HINT_LIMIT) return@LaunchedEffect
+        settings.measureHints += 1
+        showMeasureHint = true
+        delay(4000)
+        showMeasureHint = false
     }
 
     PenpotScaffold(
@@ -178,7 +202,18 @@ fun BoardDetailScreen(
                             onZoomChange = { if (index == pager.currentPage) zoomed = it },
                             inspect = inspectBoard?.takeIf { inspecting && it.boardID == board.id },
                             selection = inspectSelection,
-                            onInspect = { inspectSelection = it },
+                            onInspect = { picked ->
+                                if (picked == inspectSelection) measureTarget = null
+                                inspectSelection = picked
+                            },
+                            target = measureTarget,
+                            onMeasure = { picked ->
+                                measureTarget = picked
+                                if (picked != null) {
+                                    settings.measureHints = MEASURE_HINT_LIMIT
+                                    showMeasureHint = false
+                                }
+                            },
                         )
                     }
                     if (addMode) {
@@ -187,6 +222,15 @@ fun BoardDetailScreen(
                             Modifier.align(Alignment.BottomCenter).padding(16.dp)
                                 .background(Penpot.colors.page, RoundedCornerShape(8.dp)).padding(horizontal = 14.dp, vertical = 8.dp),
                             style = workSans(TextRole.Footnote),
+                        )
+                    } else if (showMeasureHint && inspecting) {
+                        // Over the board: it never moves under a finger that is measuring.
+                        Text(
+                            stringResource(R.string.touch_and_hold_another_layer_to_measure_the_distance_to_it),
+                            Modifier.align(Alignment.BottomCenter).padding(16.dp)
+                                .background(Penpot.colors.page, RoundedCornerShape(8.dp)).padding(horizontal = 14.dp, vertical = 8.dp),
+                            style = workSans(TextRole.Footnote),
+                            textAlign = TextAlign.Center,
                         )
                     }
                 }
@@ -243,10 +287,13 @@ private fun BoardPage(
     inspect: InspectBoard?,
     selection: String,
     onInspect: (String) -> Unit,
+    target: String?,
+    onMeasure: (String?) -> Unit,
 ) {
     val context = model.renderContext(board)
     val detail = rememberBoardRender(board, context, RenderKey.Kind.Detail)
-    ZoomableBoard(board, pins, addMode, onPin, onMove, onPlace, onZoomChange, inspect, selection, onInspect, Modifier.padding(16.dp)) {
+    ZoomableBoard(board, pins, addMode, onPin, onMove, onPlace, onZoomChange, inspect, selection, onInspect, target, onMeasure,
+        Modifier.padding(16.dp)) {
         if (detail != null) {
             Image(detail.asImageBitmap(), board.name, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
         } else {
@@ -261,7 +308,9 @@ private fun BoardPage(
  * pins in screen space over it so they keep their size. In [addMode] a tap on the board
  * places a comment there (canvas coordinates); touch and hold moves a pin on the board.
  * Inspecting ([inspect]), a tap picks the innermost shape under it and the selection's box
- * and distances show instead of the pins (Penpot's inspect shows no comments).
+ * and distances show instead of the pins (Penpot's inspect shows no comments). A touch and
+ * hold measures from the selection to the shape under the finger, Penpot's hover, and
+ * sliding on measures to the shapes it passes ([onMeasure]); the last one stays ([target]).
  */
 @Composable
 private fun ZoomableBoard(
@@ -275,9 +324,12 @@ private fun ZoomableBoard(
     inspect: InspectBoard?,
     selection: String,
     onInspect: (String) -> Unit,
+    target: String?,
+    onMeasure: (String?) -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
+    val haptics = LocalHapticFeedback.current
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
     val scope = rememberCoroutineScope()
@@ -340,10 +392,23 @@ private fun ZoomableBoard(
                 .pointerInput(Unit) {
                     awaitEachGesture {
                         awaitFirstDown(requireUnconsumed = false)
+                        // One finger pans a zoomed board only past the touch slop: a finger held
+                        // still always trembles a little, and that moved the board and ended
+                        // Inspect's touch and hold.
+                        var travel = Offset.Zero
+                        var panning = false
                         do {
                             val event = awaitPointerEvent()
+                            // A finger that is measuring (Inspect's touch and hold) isn't panning.
+                            if (event.changes.any { it.isConsumed }) continue
                             val zoom = event.calculateZoom()
                             val pan = event.calculatePan()
+                            if (event.changes.size > 1) panning = true
+                            if (!panning && scale > 1.01f) {
+                                travel += pan
+                                if (travel.getDistance() < viewConfiguration.touchSlop) continue
+                                panning = true
+                            }
                             if (event.changes.size > 1 || scale > 1.01f) {
                                 val newScale = (scale * zoom).coerceIn(1f, 8f)
                                 offset = clamp(offset * (newScale / scale) + pan, newScale)
@@ -357,6 +422,37 @@ private fun ZoomableBoard(
                             offset = Offset.Zero
                             onZoomChange(false)
                         }
+                    }
+                }
+                // Inspect's touch and hold, last in the chain: it sees the finger before the
+                // pan and the tap above, which leave it alone once it measures.
+                .pointerInput(inspect, selection, width, height) {
+                    if (inspect == null) return@pointerInput
+                    val selected = selection.ifEmpty { board.id }
+                    fun pick(at: Offset): String? {
+                        val point = toBoard(at)
+                        val picked = inspect.shapeAt(Pt(rect.x + point.x * rect.width, rect.y + point.y * rect.height))
+                        return picked?.takeUnless { it == selected || it == board.id }
+                    }
+                    awaitEachGesture {
+                        val down = awaitFirstDown(requireUnconsumed = false)
+                        val held = awaitLongPressOrCancellation(down.id) ?: return@awaitEachGesture
+                        // Two fingers resting before they pinch are no touch and hold.
+                        if (currentEvent.changes.count { it.pressed } > 1) return@awaitEachGesture
+                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        var last = pick(held.position)
+                        onMeasure(last)
+                        drag(held.id) { change ->
+                            change.consume()
+                            val picked = pick(change.position)
+                            if (picked != last) {
+                                last = picked
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onMeasure(picked)
+                            }
+                        }
+                        // The tap above must not take the lift for a tap.
+                        currentEvent.changes.forEach { if (it.changedToUp()) it.consume() }
                     }
                 },
         ) {
@@ -379,7 +475,7 @@ private fun ZoomableBoard(
             if (inspect != null) {
                 InspectOverlay(inspect, selection.ifEmpty { board.id }, toScreen = { point ->
                     toScreen(Offset(((point.x - rect.x) / rect.width).toFloat(), ((point.y - rect.y) / rect.height).toFloat()))
-                })
+                }, targetID = target)
             }
             for (thread in if (inspect == null) pins else emptyList()) {
                 val position = thread.position ?: continue
@@ -403,3 +499,6 @@ private fun ZoomableBoard(
         }
     }
 }
+
+/** The measuring hint shows the first three times a layer is picked, until someone measured. */
+private const val MEASURE_HINT_LIMIT = 3

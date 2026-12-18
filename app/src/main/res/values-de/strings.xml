@@ -522,6 +522,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Halten Sie eine Datei gedrückt und wählen Sie „Offline verfügbar machen“. Dann öffnet sie auch ohne Verbindung, Prototypen und Spezifikation inklusive.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Halten Sie einen Pin gedrückt, um ihn zu verschieben</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Halten Sie eine andere Ebene gedrückt, um den Abstand zu ihr zu messen</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Halten Sie den Prototyp gedrückt, um auf dem externen Bildschirm darauf zu zeigen.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Halten Sie zwei Finger 2 Sekunden lang gedrückt, um das Vollbild zu beenden.</string>
     <string name="transfer">Übertragen</string>

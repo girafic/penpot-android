@@ -522,6 +522,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">فایلی را لمس کرده و نگه دارید و «دسترس‌پذیر کردن به‌صورت آفلاین» را انتخاب کنید. سپس بدون اتصال باز می‌شود، همراه با پروتوتایپ‌ها و بازرسی.</string>
     <string name="touch_and_hold_a_pin_to_move_it">برای جابه‌جایی سنجاق، آن را لمس کرده و نگه دارید</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">برای اندازه‌گیری فاصله تا لایه‌ای دیگر، آن را لمس کرده و نگه دارید</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">برای اشاره روی نمایشگر خارجی، نمونه اولیه را لمس کرده و نگه دارید.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">برای خروج از حالت تمام‌صفحه، با دو انگشت ۲ ثانیه لمس کنید و نگه دارید.</string>
     <string name="transfer">انتقال</string>

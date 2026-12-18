@@ -522,6 +522,7 @@
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Taɓa ka riƙe fayil sannan ka zaɓi “Sanya ya kasance ba tare da intanet ba”. Sannan zai buɗe ba tare da haɗi ba, har da samfura da duba.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Taɓa ka riƙe alama don matsar da ita</string>
+    <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Taɓa ka riƙe wani mataki don auna nisa zuwa gare shi</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Taɓa ka riƙe samfurin don nuna wuri a kan allon waje.</string>
     <string name="touch_and_hold_with_two_fingers_for_2_seconds_to_leave_full">Taɓa ka riƙe da yatsu biyu na daƙiƙa 2 don fita daga cika allon.</string>
     <string name="transfer">Canza wuri</string>
