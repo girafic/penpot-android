@@ -39,6 +39,7 @@
     <string name="add_account">Afegeix un compte</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Afegeix un compte en aquest servidor per obrir l’enllaç aquí, o obre’l al navegador.</string>
     <string name="add_as_shared_library">Afegeix com a biblioteca compartida</string>
+    <string name="add_export">Afegeix una exportació</string>
     <string name="add_to_project">Afegeix al projecte</string>
     <string name="added_since_this_version">Afegit des d’aquesta versió</string>
     <string name="admin">Administració</string>
@@ -50,6 +51,7 @@
     <string name="already_installed_skipped">Ja està instal·lada — s’ha omès.</string>
     <string name="also_in_this_file">També en aquest fitxer</string>
     <string name="an_account_with_this_email_already_exists">Ja existeix un compte amb aquest correu electrònic.</string>
+    <string name="annotation">Anotació</string>
     <string name="anyone_with_the_link_can_view_this_file">Qualsevol persona amb l’enllaç pot veure aquest fitxer.</string>
     <string name="app">Aplicació</string>
     <string name="app_language">Llengua de l’aplicació</string>
@@ -184,10 +186,12 @@
     <string name="expired">Ha caducat</string>
     <string name="expires_x">Caduca el %1$s</string>
     <string name="export">Exporta</string>
+    <string name="export_1_element">Exporta 1 element</string>
     <string name="export_board">Exporta el tauler</string>
     <string name="export_boards">Exporta els taulers</string>
     <string name="export_board_2">Exporta el tauler…</string>
     <string name="export_file_libraries">Exporta el fitxer + biblioteques</string>
+    <string name="exporting">S\'està exportant…</string>
     <string name="file_busy">Fitxer ocupat</string>
     <string name="file_info">Informació del fitxer</string>
     <string name="file_info_unavailable">La informació del fitxer no està disponible</string>
@@ -384,6 +388,7 @@
     <string name="remove">Elimina</string>
     <string name="remove_member">Elimina membre</string>
     <string name="remove_offline_copy">Elimina la còpia fora de línia</string>
+    <string name="remove_export">Elimina l\'exportació</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Elimina d’aquest dispositiu les miniatures i els avatars baixats. Es tornen a baixar quan cal.</string>
     <string name="rename">Canvia el nom</string>
     <string name="rename_file">Canvia el nom del fitxer</string>
@@ -456,6 +461,7 @@
     <string name="strikethrough">Ratllat</string>
     <string name="stroke">Traç</string>
     <string name="subscribe_to_penpot_news">Subscriviu-vos a les novetats del Penpot</string>
+    <string name="suffix">Sufix</string>
     <string name="switch_account">Canvia de compte</string>
     <string name="switch_page_current_x">Canvia de pàgina, actual: %1$s</string>
     <string name="system">Sistema</string>

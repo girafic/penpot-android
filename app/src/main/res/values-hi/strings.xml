@@ -39,6 +39,7 @@
     <string name="add_account">खाता जोड़ें</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">लिंक यहाँ खोलने के लिए इस सर्वर पर एक खाता जोड़ें, या इसे ब्राउज़र में खोलें।</string>
     <string name="add_as_shared_library">साझी लाइब्रेरी के रूप में जोड़ें</string>
+    <string name="add_export">निर्यात जोड़ें</string>
     <string name="add_to_project">प्रोजेक्ट में जोड़ें</string>
     <string name="added_since_this_version">इस संस्करण के बाद जोड़ा गया</string>
     <string name="admin">प्रशासक</string>
@@ -50,6 +51,7 @@
     <string name="already_installed_skipped">पहले से इंस्टॉल है — छोड़ दिया गया।</string>
     <string name="also_in_this_file">इस फ़ाइल में भी</string>
     <string name="an_account_with_this_email_already_exists">इस ईमेल से एक खाता पहले से मौजूद है।</string>
+    <string name="annotation">व्याख्या</string>
     <string name="anyone_with_the_link_can_view_this_file">लिंक वाला कोई भी व्यक्ति यह फ़ाइल देख सकता है।</string>
     <string name="app">ऐप</string>
     <string name="app_language">ऐप की भाषा</string>
@@ -184,10 +186,12 @@
     <string name="expired">अवधि समाप्त</string>
     <string name="expires_x">समाप्ति: %1$s</string>
     <string name="export">निर्यात</string>
+    <string name="export_1_element">1 तत्व निर्यात करें</string>
     <string name="export_board">बोर्ड निर्यात करें</string>
     <string name="export_boards">बोर्ड्स निर्यात करें</string>
     <string name="export_board_2">बोर्ड निर्यात करें…</string>
     <string name="export_file_libraries">फ़ाइल + लाइब्रेरीज़ निर्यात करें</string>
+    <string name="exporting">निर्यात हो रहा है…</string>
     <string name="file_busy">फ़ाइल व्यस्त है</string>
     <string name="file_info">फ़ाइल जानकारी</string>
     <string name="file_info_unavailable">फ़ाइल जानकारी उपलब्ध नहीं</string>
@@ -384,6 +388,7 @@
     <string name="remove">हटाना</string>
     <string name="remove_member">सदस्य निकालें</string>
     <string name="remove_offline_copy">ऑफ़लाइन कॉपी हटाएँ</string>
+    <string name="remove_export">निर्यात हटाएँ</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">इस डिवाइस से डाउनलोड किए गए थंबनेल और अवतार हटाता है। ज़रूरत पड़ने पर ये फिर से डाउनलोड हो जाते हैं।</string>
     <string name="rename">नाम बदलें</string>
     <string name="rename_file">फ़ाइल का नाम बदलें</string>
@@ -456,6 +461,7 @@
     <string name="strikethrough">स्ट्राइकथ्रू</string>
     <string name="stroke">स्ट्रोक</string>
     <string name="subscribe_to_penpot_news">Penpot समाचार की सदस्यता लें</string>
+    <string name="suffix">प्रत्यय</string>
     <string name="switch_account">खाता बदलें</string>
     <string name="switch_page_current_x">पृष्ठ बदलें, वर्तमान %1$s</string>
     <string name="system">सिस्टम</string>

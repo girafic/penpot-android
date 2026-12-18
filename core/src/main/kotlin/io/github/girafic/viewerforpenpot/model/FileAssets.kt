@@ -137,6 +137,8 @@ data class LibraryComponent(
     val deleted: Boolean? = null,
     /** The main copy's rect on its page, looked up when the file loads. */
     val mainInstanceRect: Selrect? = null,
+    /** The designer's note for developers (the workspace's "Annotation"), shown by Inspect. */
+    val annotation: String? = null,
 ) : LibraryAsset {
     @Serializable
     data class VariantProperty(val name: String, val value: String)
@@ -786,3 +788,31 @@ private val JsonElement.stringValue: String?
 /** Trimmed of spaces and tabs, as Swift's `trimmingCharacters(in: .whitespaces)`. */
 private fun String.trimmingSpaces(): String =
     trim { it == '\t' || Character.getType(it) == Character.SPACE_SEPARATOR.toInt() }
+
+/**
+ * The annotations of the components a file's shapes come from, for Inspect (Penpot's
+ * `get-component-annotation`): the file's own and those of its libraries, from the outlines
+ * the app keeps ([assetsOf]: the outline cache, else a copy kept offline). The file is open,
+ * so its own is there; a library only once it was opened here too, since `get-file` of a
+ * design system can be hundreds of MB. Each file's are read once. The iOS app's
+ * `ComponentAnnotations`.
+ */
+class ComponentAnnotations(val fileID: String, private val assetsOf: suspend (String) -> FileAssets?) {
+    private val byFile = HashMap<String, Map<String, String>>()
+
+    /** The annotation of the component [shape] is a copy or the main of, if it has one. */
+    suspend fun annotation(shape: Map<String, Any?>): String? {
+        val componentID = shape["componentId"] as? String ?: return null
+        val file = shape["componentFile"] as? String ?: fileID
+        val annotations = byFile[file] ?: annotations(assetsOf(file)).also { byFile[file] = it }
+        return annotations[componentID]
+    }
+
+    companion object {
+        /** Component id → annotation, the empty ones left out. */
+        fun annotations(assets: FileAssets?): Map<String, String> =
+            assets?.components.orEmpty().mapNotNull { component ->
+                component.annotation?.trim()?.takeIf { it.isNotEmpty() }?.let { component.id to it }
+            }.toMap()
+    }
+}

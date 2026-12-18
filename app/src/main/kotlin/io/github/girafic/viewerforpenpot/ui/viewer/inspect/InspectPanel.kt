@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -65,6 +66,28 @@ import io.github.girafic.viewerforpenpot.ui.theme.TextRole
 import io.github.girafic.viewerforpenpot.ui.theme.parseHexColor
 import io.github.girafic.viewerforpenpot.ui.theme.workSans
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import io.github.girafic.viewerforpenpot.ViewerApp
+import io.github.girafic.viewerforpenpot.model.ComponentAnnotations
+import io.github.girafic.viewerforpenpot.net.BoardExportFormat
+import io.github.girafic.viewerforpenpot.net.PenpotError
+import io.github.girafic.viewerforpenpot.net.PenpotExport.ShapeExport
+import io.github.girafic.viewerforpenpot.net.exportShape
+import io.github.girafic.viewerforpenpot.ui.components.ButtonRole
+import io.github.girafic.viewerforpenpot.ui.components.ErrorDialog
+import io.github.girafic.viewerforpenpot.ui.components.PenpotButton
+import io.github.girafic.viewerforpenpot.ui.components.PenpotMenuPicker
+import io.github.girafic.viewerforpenpot.ui.errorMessage
+import io.github.girafic.viewerforpenpot.ui.offline.server
+import io.github.girafic.viewerforpenpot.ui.viewer.ExportedFile
+import io.github.girafic.viewerforpenpot.ui.viewer.ExportingOverlay
+import io.github.girafic.viewerforpenpot.ui.viewer.shareFiles
+import java.util.UUID
 
 private enum class InspectTab { Layers, Info, Code }
 
@@ -80,9 +103,19 @@ private enum class InspectTab { Layers, Info, Code }
  * Penpot's layers sidebar is the first tab here ([InspectLayerList]); the path above the
  * tabs selects a shape's parents too. Either is the way to a group, which is never under a
  * finger by itself.
+ *
+ * Below the panels, as in Penpot: the component's annotation, and the shape's exports
+ * (`inspect/exports.cljs`), run by Penpot's exporter ([exportTarget]; none, no exports).
  */
 @Composable
-fun InspectPanel(board: InspectBoard, selectedID: String, onSelect: (String) -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier) {
+fun InspectPanel(
+    board: InspectBoard,
+    selectedID: String,
+    onSelect: (String) -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+    exportTarget: InspectExportTarget? = null,
+) {
     var tab by rememberSaveable { mutableStateOf(InspectTab.Info) }
     /** The layer list's collapsed shapes, kept while another tab is open. */
     var collapsed by remember(board.boardID) { mutableStateOf(emptySet<String>()) }
@@ -103,6 +136,55 @@ fun InspectPanel(board: InspectBoard, selectedID: String, onSelect: (String) -> 
             haptics.performHapticFeedback(HapticFeedbackType.Confirm)
             // Android 13 and later confirm a copy themselves.
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) copiedCount += 1
+        }
+    }
+
+    // The components' annotations, read once per file from the outlines the app keeps.
+    val app = ViewerApp.instance
+    val annotations = remember(exportTarget?.fileID) {
+        exportTarget?.let { target ->
+            ComponentAnnotations(target.fileID) { file ->
+                val client = app.appState.client ?: return@ComponentAnnotations null
+                app.outlines.entry(client.baseURL, file)?.outline?.assets
+                    ?: kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        app.offlineStore.outline(client.server, file)?.outline?.assets
+                    }
+            }
+        }
+    }
+    var annotation by remember(selectedID) { mutableStateOf<String?>(null) }
+    LaunchedEffect(selectedID, annotations) { annotation = annotations?.annotation(board.shape(selectedID).orEmpty()) }
+    // The exports edited here, by shape, as Penpot keeps them while the view mode is open;
+    // a shape not edited shows its own.
+    var exportsByShape by remember(board.boardID) { mutableStateOf(emptyMap<String, List<ShapeExport>>()) }
+    val exportRows = exportsByShape[selectedID] ?: ShapeExport.of(board.shape(selectedID).orEmpty())
+    var exporting by remember { mutableStateOf(false) }
+    var exportError by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    val exportSection: (@Composable () -> Unit)? = exportTarget?.let { target ->
+        {
+            ExportSection(exportRows, { exportsByShape = exportsByShape + (selectedID to it) }, exporting) {
+                val client = app.appState.client ?: return@ExportSection
+                exporting = true
+                scope.launch {
+                    try {
+                        target.teamID?.let { app.appState.resolveProfileIfNeeded(it) }
+                        // Only the exporter's progress topic, not checked: any uuid will do.
+                        val profileID = app.appState.profile?.id ?: UUID.randomUUID().toString()
+                        val (data, filename) = client.exportShape(target.fileID, target.pageID, selectedID,
+                            board.name(selectedID), exportRows, profileID)
+                        val mime = if (exportRows.size == 1) exportRows[0].format.mimeType else "application/zip"
+                        context.shareFiles(listOf(ExportedFile(data, filename, mime)))
+                    } catch (failure: PenpotError.Unauthorized) {
+                        app.appState.logout()
+                    } catch (failure: Exception) {
+                        if (failure is kotlinx.coroutines.CancellationException) throw failure
+                        exportError = context.errorMessage(failure)
+                    } finally {
+                        exporting = false
+                    }
+                }
+            }
         }
     }
 
@@ -127,7 +209,7 @@ fun InspectPanel(board: InspectBoard, selectedID: String, onSelect: (String) -> 
                 // Another tab or shape starts at its top.
                 InspectTab.Info -> key(selectedID) {
                     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
-                        Info(board, selectedID, format, copy)
+                        Info(board, selectedID, format, copy, annotation, exportSection)
                     }
                 }
                 InspectTab.Code -> key(selectedID) {
@@ -137,10 +219,64 @@ fun InspectPanel(board: InspectBoard, selectedID: String, onSelect: (String) -> 
                 }
             }
         }
+        if (exporting) ExportingOverlay()
         AnimatedVisibility(showsCopied, Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp), enter = fadeIn(), exit = fadeOut()) {
             Text(stringResource(R.string.copied_to_clipboard),
                 Modifier.background(Penpot.colors.surface, RoundedCornerShape(50)).padding(horizontal = 14.dp, vertical = 8.dp),
                 style = workSans(TextRole.Footnote, FontWeight.Medium))
+        }
+    }
+    ErrorDialog(exportError) { exportError = null }
+}
+
+/** Where the inspected shape is, for its exports. */
+data class InspectExportTarget(val fileID: String, val pageID: String, val teamID: String?)
+
+/**
+ * `exports`: the shape's exports, each a format, a scale (bitmaps) and a suffix; "+" adds
+ * one, the button runs them all, one file or a ZIP.
+ */
+@Composable
+private fun ExportSection(rows: List<ShapeExport>, onChange: (List<ShapeExport>) -> Unit, exporting: Boolean, onExport: () -> Unit) {
+    val colors = Penpot.colors
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            PenpotLabel(stringResource(R.string.export), Modifier.weight(1f))
+            PenpotIconButton(AppIcon.Add, stringResource(R.string.add_export), { onChange(rows + ShapeExport.DEFAULT) }, Modifier.size(32.dp))
+        }
+        if (rows.isEmpty()) return@Column
+        PenpotCard {
+            rows.forEachIndexed { index, export ->
+                if (index > 0) PenpotCardDivider()
+                fun replace(changed: ShapeExport) = onChange(rows.mapIndexed { i, row -> if (i == index) changed else row })
+                // The pickers in the field's size: they take the surrounding text style.
+                ProvideTextStyle(workSans(TextRole.Footnote)) { Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    PenpotMenuPicker(export.format, BoardExportFormat.entries.map { it to it.displayName },
+                        { replace(export.copy(format = it)) }, prominent = true)
+                    if (export.format.supportsScale) {
+                        PenpotMenuPicker(export.scale, export.scaleOptions.map { it to "${InspectBoard.trim(it)}x" },
+                            { replace(export.copy(scale = it)) }, prominent = true)
+                    }
+                    val style = workSans(TextRole.Footnote).copy(color = colors.foreground)
+                    BasicTextField(
+                        export.suffix, { replace(export.copy(suffix = it)) }, Modifier.weight(1f),
+                        singleLine = true, textStyle = style, cursorBrush = SolidColor(colors.accent),
+                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
+                        decorationBox = { field ->
+                            Box {
+                                if (export.suffix.isEmpty()) Text(stringResource(R.string.suffix), style = style, color = colors.secondaryText)
+                                field()
+                            }
+                        },
+                    )
+                    PenpotIconButton(AppIcon.Remove, stringResource(R.string.remove_export),
+                        { onChange(rows.filterIndexed { i, _ -> i != index }) }, Modifier.size(40.dp))
+                } }
+            }
+        }
+        PenpotButton(onExport, role = ButtonRole.Secondary, enabled = !exporting, fullWidth = true) {
+            Text(stringResource(if (exporting) R.string.exporting else R.string.export_1_element))
         }
     }
 }
@@ -220,12 +356,19 @@ private fun ColorFormatMenu(format: InspectCSS.ColorFormat, onSelect: (InspectCS
 // Info
 
 /**
- * Penpot's panels for the shape's type, in its order ([InspectCSS.panels]). Penpot shows none
- * for images, boolean groups and imported SVG, only their exports, which the app doesn't
- * have: they get their size and position.
+ * Penpot's panels for the shape's type, in its order ([InspectCSS.panels]), then the
+ * component's [annotation] and the [exports]. Penpot shows no panel for images, boolean
+ * groups and imported SVG, only their exports; they get their size and position here too.
  */
 @Composable
-private fun Info(board: InspectBoard, id: String, format: InspectCSS.ColorFormat, copy: (String) -> Unit) {
+private fun Info(
+    board: InspectBoard,
+    id: String,
+    format: InspectCSS.ColorFormat,
+    copy: (String) -> Unit,
+    annotation: String?,
+    exports: (@Composable () -> Unit)?,
+) {
     val shape = board.shape(id).orEmpty()
     val objects = board.objects
     val panels = InspectCSS.panels(board.type(id)).ifEmpty { listOf("geometry") }
@@ -251,6 +394,16 @@ private fun Info(board: InspectBoard, id: String, format: InspectCSS.ColorFormat
                 "text" -> Typography(board, id, rows)
             }
         }
+        // `annotation*`: the designer's note on the component, its title copying it.
+        if (annotation != null) {
+            rows.Section(stringResource(R.string.annotation), annotation) {
+                SelectionContainer {
+                    Text(annotation, Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+                        style = workSans(TextRole.Footnote), color = Penpot.colors.foreground)
+                }
+            }
+        }
+        exports?.invoke()
     }
 }
 

@@ -39,6 +39,7 @@
     <string name="add_account">Legg til konto</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Legg til en konto på denne serveren for å åpne lenken her, eller åpne den i nettleseren.</string>
     <string name="add_as_shared_library">Legg til som delt bibliotek</string>
+    <string name="add_export">Legg til eksport</string>
     <string name="add_to_project">Legg til i prosjekt</string>
     <string name="added_since_this_version">Lagt til siden denne versjonen</string>
     <string name="admin">Admin</string>
@@ -50,6 +51,7 @@
     <string name="already_installed_skipped">Allerede installert – hoppet over.</string>
     <string name="also_in_this_file">Også i denne filen</string>
     <string name="an_account_with_this_email_already_exists">Det finnes allerede en konto med denne e-postadressen.</string>
+    <string name="annotation">Merknad</string>
     <string name="anyone_with_the_link_can_view_this_file">Alle med lenken kan se denne filen.</string>
     <string name="app">App</string>
     <string name="app_language">Appspråk</string>
@@ -184,10 +186,12 @@
     <string name="expired">Utløpt</string>
     <string name="expires_x">Utløper %1$s</string>
     <string name="export">Eksporter</string>
+    <string name="export_1_element">Eksporter 1 element</string>
     <string name="export_board">Eksporter tegnebrett</string>
     <string name="export_boards">Eksporter tegnebrett</string>
     <string name="export_board_2">Eksporter tegnebrett …</string>
     <string name="export_file_libraries">Eksporter fil og biblioteker</string>
+    <string name="exporting">Eksporterer …</string>
     <string name="file_busy">Filen er opptatt</string>
     <string name="file_info">Filinfo</string>
     <string name="file_info_unavailable">Filinfo er ikke tilgjengelig</string>
@@ -384,6 +388,7 @@
     <string name="remove">Fjern</string>
     <string name="remove_member">Fjern medlem</string>
     <string name="remove_offline_copy">Fjern frakoblet kopi</string>
+    <string name="remove_export">Fjern eksport</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Fjerner nedlastede miniatyrbilder og avatarer fra denne enheten. De lastes ned på nytt ved behov.</string>
     <string name="rename">Gi nytt navn</string>
     <string name="rename_file">Gi filen nytt navn</string>
@@ -456,6 +461,7 @@
     <string name="strikethrough">Gjennomstreking</string>
     <string name="stroke">Strek</string>
     <string name="subscribe_to_penpot_news">Abonner på nyheter fra Penpot</string>
+    <string name="suffix">Suffiks</string>
     <string name="switch_account">Bytt konto</string>
     <string name="switch_page_current_x">Bytt side, gjeldende: %1$s</string>
     <string name="system">System</string>

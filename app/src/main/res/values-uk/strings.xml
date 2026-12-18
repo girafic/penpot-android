@@ -49,6 +49,7 @@
     <string name="add_account">Додати обліковий запис</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Додайте обліковий запис на цьому сервері, щоб відкрити посилання тут, або відкрийте його в браузері.</string>
     <string name="add_as_shared_library">Додати як спільну бібліотеку</string>
+    <string name="add_export">Додати експортування</string>
     <string name="add_to_project">Додати до проєкту</string>
     <string name="added_since_this_version">Додано після цієї версії</string>
     <string name="admin">Адміністратор</string>
@@ -60,6 +61,7 @@
     <string name="already_installed_skipped">Уже встановлено — пропущено.</string>
     <string name="also_in_this_file">Також у цьому файлі</string>
     <string name="an_account_with_this_email_already_exists">Обліковий запис із цією електронною поштою вже існує.</string>
+    <string name="annotation">Анотація</string>
     <string name="anyone_with_the_link_can_view_this_file">Будь-хто з посиланням може переглядати цей файл.</string>
     <string name="app">Застосунок</string>
     <string name="app_language">Мова застосунку</string>
@@ -194,10 +196,12 @@
     <string name="expired">Сплинув термін дії</string>
     <string name="expires_x">Діє до %1$s</string>
     <string name="export">Експорт</string>
+    <string name="export_1_element">Експортувати 1 елемент</string>
     <string name="export_board">Експорт дошки</string>
     <string name="export_boards">Експортувати дошки</string>
     <string name="export_board_2">Експорт дошки…</string>
     <string name="export_file_libraries">Експорт файлу та бібліотек</string>
+    <string name="exporting">Експортую…</string>
     <string name="file_busy">Файл зайнятий</string>
     <string name="file_info">Відомості про файл</string>
     <string name="file_info_unavailable">Відомості про файл недоступні</string>
@@ -394,6 +398,7 @@
     <string name="remove">Видалити</string>
     <string name="remove_member">Вилучити учасника</string>
     <string name="remove_offline_copy">Видалити офлайн-копію</string>
+    <string name="remove_export">Видалити експортування</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Видаляє завантажені мініатюри й аватари з цього пристрою. За потреби їх буде завантажено знову.</string>
     <string name="rename">Перейменувати</string>
     <string name="rename_file">Перейменувати файл</string>
@@ -466,6 +471,7 @@
     <string name="strikethrough">Закреслений</string>
     <string name="stroke">Обведення</string>
     <string name="subscribe_to_penpot_news">Підписатися на новини Penpot</string>
+    <string name="suffix">Суфікс</string>
     <string name="switch_account">Змінити обліковий запис</string>
     <string name="switch_page_current_x">Змінити сторінку, поточна: %1$s</string>
     <string name="system">Як у системі</string>

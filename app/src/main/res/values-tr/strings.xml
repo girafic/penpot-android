@@ -39,6 +39,7 @@
     <string name="add_account">Hesap Ekle</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Bağlantıyı burada açmak için bu sunucuya bir hesap ekleyin veya tarayıcıda açın.</string>
     <string name="add_as_shared_library">Paylaşılan Kütüphane olarak ekle</string>
+    <string name="add_export">Dışa aktarım ekle</string>
     <string name="add_to_project">Projeye ekle</string>
     <string name="added_since_this_version">Bu sürümden sonra eklendi</string>
     <string name="admin">Yönetici</string>
@@ -50,6 +51,7 @@
     <string name="already_installed_skipped">Zaten yüklü — atlandı.</string>
     <string name="also_in_this_file">Bu dosyada da</string>
     <string name="an_account_with_this_email_already_exists">Bu e-posta adresine sahip bir hesap zaten var.</string>
+    <string name="annotation">Açıklama</string>
     <string name="anyone_with_the_link_can_view_this_file">Bağlantıya sahip herkes bu dosyayı görüntüleyebilir.</string>
     <string name="app">Uygulama</string>
     <string name="app_language">Uygulama dili</string>
@@ -184,10 +186,12 @@
     <string name="expired">Süresi doldu</string>
     <string name="expires_x">Sona erme: %1$s</string>
     <string name="export">Dışa aktar</string>
+    <string name="export_1_element">1 ögeyi dışa aktar</string>
     <string name="export_board">Çalışma yüzeyini dışa aktar</string>
     <string name="export_boards">Çalışma yüzeylerini dışa aktar</string>
     <string name="export_board_2">Çalışma yüzeyini dışa aktar…</string>
     <string name="export_file_libraries">Dosyayı ve kütüphaneleri dışa aktar</string>
+    <string name="exporting">Dışa aktarılıyor…</string>
     <string name="file_busy">Dosya meşgul</string>
     <string name="file_info">Dosya bilgisi</string>
     <string name="file_info_unavailable">Dosya bilgisi kullanılamıyor</string>
@@ -384,6 +388,7 @@
     <string name="remove">Kaldır</string>
     <string name="remove_member">Üyeyi kaldır</string>
     <string name="remove_offline_copy">Çevrimdışı kopyayı kaldır</string>
+    <string name="remove_export">Dışa aktarımı kaldır</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">İndirilen küçük resimleri ve avatarları bu cihazdan kaldırır. Gerektiğinde yeniden indirilirler.</string>
     <string name="rename">Yeniden adlandır</string>
     <string name="rename_file">Dosyayı yeniden adlandır</string>
@@ -456,6 +461,7 @@
     <string name="strikethrough">Üstü çizili</string>
     <string name="stroke">Çerçeve</string>
     <string name="subscribe_to_penpot_news">Penpot haberlerine abone ol</string>
+    <string name="suffix">Son ek</string>
     <string name="switch_account">Hesap Değiştir</string>
     <string name="switch_page_current_x">Sayfa değiştir, geçerli: %1$s</string>
     <string name="system">Sistem</string>

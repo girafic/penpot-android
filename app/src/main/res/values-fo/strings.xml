@@ -39,6 +39,7 @@
     <string name="add_account">Legg konto afturat</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Legg eina kontu afturat á hesum ambætara fyri at lata leinkið upp her, ella lat tað upp í kagaranum.</string>
     <string name="add_as_shared_library">Legg afturat sum deilt savn</string>
+    <string name="add_export">Legg útflyting afturat</string>
     <string name="add_to_project">Legg afturat verkætlan</string>
     <string name="added_since_this_version">Lagt afturat síðan hesa útgávuna</string>
     <string name="admin">Umsitari</string>
@@ -50,6 +51,7 @@
     <string name="already_installed_skipped">Longu innlagt — leypt um.</string>
     <string name="also_in_this_file">Eisini í hesi fíluni</string>
     <string name="an_account_with_this_email_already_exists">Ein konto við hesum teldupostinum er longu til.</string>
+    <string name="annotation">Viðmerking</string>
     <string name="anyone_with_the_link_can_view_this_file">Ein og hvør við leinkinum kann síggja hesa fíluna.</string>
     <string name="app">App</string>
     <string name="app_language">Mál í appini</string>
@@ -184,10 +186,12 @@
     <string name="expired">Útgingið</string>
     <string name="expires_x">Gongur út %1$s</string>
     <string name="export">Útflyt</string>
+    <string name="export_1_element">Útflyt 1 lut</string>
     <string name="export_board">Útflyt borð</string>
     <string name="export_boards">Útflyt borð</string>
     <string name="export_board_2">Útflyt borð…</string>
     <string name="export_file_libraries">Útflyt fílu + søvn</string>
+    <string name="exporting">Útflytur…</string>
     <string name="file_busy">Fílan er í brúk</string>
     <string name="file_info">Fíluupplýsingar</string>
     <string name="file_info_unavailable">Fíluupplýsingar ikki tøkar</string>
@@ -384,6 +388,7 @@
     <string name="remove">Tak burtur</string>
     <string name="remove_member">Tak lim burtur</string>
     <string name="remove_offline_copy">Strika offline-avrit</string>
+    <string name="remove_export">Strika útflyting</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Strikar heintaðar smámyndir og avatarar á hesum tólinum. Tey verða heintað aftur, tá ið tørvur er á.</string>
     <string name="rename">Broyt navn</string>
     <string name="rename_file">Broyt navn á fílu</string>
@@ -456,6 +461,7 @@
     <string name="strikethrough">Gjøgnumstrika</string>
     <string name="stroke">Strikur</string>
     <string name="subscribe_to_penpot_news">Fá tíðindi frá Penpot</string>
+    <string name="suffix">Viðskoyti</string>
     <string name="switch_account">Skift konto</string>
     <string name="switch_page_current_x">Skift síðu, núverandi %1$s</string>
     <string name="system">Kervi</string>

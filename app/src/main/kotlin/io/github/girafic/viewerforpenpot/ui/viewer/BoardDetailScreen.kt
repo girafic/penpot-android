@@ -71,6 +71,7 @@ import androidx.compose.runtime.key
 import io.github.girafic.viewerforpenpot.inspect.InspectBoard
 import io.github.girafic.viewerforpenpot.svg.Pt
 import io.github.girafic.viewerforpenpot.ui.viewer.inspect.InspectOverlay
+import io.github.girafic.viewerforpenpot.ui.viewer.inspect.InspectExportTarget
 import io.github.girafic.viewerforpenpot.ui.viewer.inspect.InspectPanel
 import io.github.girafic.viewerforpenpot.ui.components.PencilLoader
 import androidx.compose.foundation.layout.Column
@@ -240,7 +241,8 @@ fun BoardDetailScreen(
                     val inspect = inspectBoard
                     if (inspect != null && inspect.boardID == current?.id) {
                         InspectPanel(inspect, inspectSelection.ifEmpty { inspect.boardID }, { inspectSelection = it }, { inspecting = false },
-                            Modifier.fillMaxWidth().height(panelHeight))
+                            Modifier.fillMaxWidth().height(panelHeight),
+                            exportTarget = current?.let { InspectExportTarget(model.fileID, it.pageID, model.teamID) })
                     } else {
                         Box(Modifier.fillMaxWidth().height(panelHeight).background(Penpot.colors.page), contentAlignment = Alignment.Center) {
                             PencilLoader(Modifier.width(44.dp))

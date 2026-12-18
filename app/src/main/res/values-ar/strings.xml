@@ -59,6 +59,7 @@
     <string name="add_account">إضافة حساب</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">أضف حسابًا على هذا الخادم لفتح الرابط هنا، أو افتحه في المتصفح.</string>
     <string name="add_as_shared_library">أضف كمكتبة مشتركة</string>
+    <string name="add_export">إضافة تصدير</string>
     <string name="add_to_project">أضف إلى مشروع</string>
     <string name="added_since_this_version">أُضيف منذ هذا الإصدار</string>
     <string name="admin">مشرف</string>
@@ -70,6 +71,7 @@
     <string name="already_installed_skipped">مثبّت بالفعل — تم التخطي.</string>
     <string name="also_in_this_file">أيضًا في هذا الملف</string>
     <string name="an_account_with_this_email_already_exists">يوجد حساب بهذا البريد الإلكتروني بالفعل.</string>
+    <string name="annotation">حاشية</string>
     <string name="anyone_with_the_link_can_view_this_file">يمكن لأي شخص لديه الرابط عرض هذا الملف.</string>
     <string name="app">التطبيق</string>
     <string name="app_language">لغة التطبيق</string>
@@ -204,10 +206,12 @@
     <string name="expired">منتهي الصلاحية</string>
     <string name="expires_x">تنتهي الصلاحية: %1$s</string>
     <string name="export">استخراج</string>
+    <string name="export_1_element">تصدير عنصر واحد</string>
     <string name="export_board">استخراج اللوحة</string>
     <string name="export_boards">تصدير اللوحات</string>
     <string name="export_board_2">استخراج اللوحة…</string>
     <string name="export_file_libraries">استخراج الملف + المكتبات</string>
+    <string name="exporting">جاري التصدير…</string>
     <string name="file_busy">الملف مشغول</string>
     <string name="file_info">معلومات الملف</string>
     <string name="file_info_unavailable">معلومات الملف غير متاحة</string>
@@ -404,6 +408,7 @@
     <string name="remove">إزالة</string>
     <string name="remove_member">إزالة العضو</string>
     <string name="remove_offline_copy">إزالة النسخة المتاحة بلا اتصال</string>
+    <string name="remove_export">إزالة التصدير</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">يزيل الصور المصغّرة والصور الرمزية التي تم تنزيلها من هذا الجهاز. يُعاد تنزيلها عند الحاجة.</string>
     <string name="rename">إعادة تسمية</string>
     <string name="rename_file">إعادة تسمية الملف</string>
@@ -476,6 +481,7 @@
     <string name="strikethrough">يتوسطه خط</string>
     <string name="stroke">لون الحدّ</string>
     <string name="subscribe_to_penpot_news">اشترك في أخبار Penpot</string>
+    <string name="suffix">لاحقة</string>
     <string name="switch_account">تبديل الحساب</string>
     <string name="switch_page_current_x">تبديل الصفحة، الحالية: %1$s</string>
     <string name="system">النظام</string>

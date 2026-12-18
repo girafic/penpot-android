@@ -9,6 +9,7 @@ account_options	string	Account options
 add_account	string	Add Account
 add_an_account_on_this_server_to_open_the_link_here_or_open	string	Add an account on this server to open the link here, or open it in the browser.
 add_as_shared_library	string	Add as Shared Library
+add_export	string	Add export
 add_to_project	string	Add to project
 added_since_this_version	string	Added since this version
 admin	string	Admin
@@ -20,6 +21,7 @@ already_installed_skipped	string	Already installed — skipped.
 already_members	string	Already Members
 also_in_this_file	string	Also in this file
 an_account_with_this_email_already_exists	string	An account with this email already exists.
+annotation	string	Annotation
 anyone_with_the_link_can_view_this_file	string	Anyone with the link can view this file.
 app	string	App
 app_language	string	App Language
@@ -155,10 +157,12 @@ expiration	string	Expiration
 expired	string	Expired
 expires_x	string	Expires %@
 export	string	Export
+export_1_element	string	Export 1 element
 export_board	string	Export board
 export_board_2	string	Export board…
 export_boards	string	Export boards
 export_file_libraries	string	Export file + libraries
+exporting	string	Exporting…
 file_busy	string	File busy
 file_info	string	File info
 file_info_unavailable	string	File info unavailable
@@ -358,6 +362,7 @@ rectangle	string	Rectangle
 rectangles	string	Rectangles
 register_on_the_website	string	Register on the website
 remove	string	Remove
+remove_export	string	Remove export
 remove_member	string	Remove Member
 remove_offline_copy	string	Remove Offline Copy
 removes_downloaded_thumbnails_and_avatars_from_this_device	string	Removes downloaded thumbnails and avatars from this device. They re-download when needed.
@@ -431,6 +436,7 @@ sources	string	Sources
 strikethrough	string	Strikethrough
 stroke	string	Stroke
 subscribe_to_penpot_news	string	Subscribe to Penpot news
+suffix	string	Suffix
 svgs	string	SVGs
 switch_account	string	Switch Account
 switch_page_current_x	string	Switch page, current %@

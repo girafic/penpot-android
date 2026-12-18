@@ -39,6 +39,7 @@
     <string name="add_account">Account toevoegen</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Voeg een account op deze server toe om de link hier te openen, of open hem in de browser.</string>
     <string name="add_as_shared_library">Toevoegen als gedeelde bibliotheek</string>
+    <string name="add_export">Export toevoegen</string>
     <string name="add_to_project">Aan project toevoegen</string>
     <string name="added_since_this_version">Toegevoegd sinds deze versie</string>
     <string name="admin">Admin</string>
@@ -50,6 +51,7 @@
     <string name="already_installed_skipped">Al geïnstalleerd – overgeslagen.</string>
     <string name="also_in_this_file">Ook in dit bestand</string>
     <string name="an_account_with_this_email_already_exists">Er bestaat al een account met dit e-mailadres.</string>
+    <string name="annotation">Aantekening</string>
     <string name="anyone_with_the_link_can_view_this_file">Iedereen met de link kan dit bestand bekijken.</string>
     <string name="app">App</string>
     <string name="app_language">App-taal</string>
@@ -184,10 +186,12 @@
     <string name="expired">Verlopen</string>
     <string name="expires_x">Verloopt op %1$s</string>
     <string name="export">Exporteren</string>
+    <string name="export_1_element">1 Element exporteren</string>
     <string name="export_board">Bord exporteren</string>
     <string name="export_boards">Borden exporteren</string>
     <string name="export_board_2">Bord exporteren…</string>
     <string name="export_file_libraries">Bestand + bibliotheken exporteren</string>
+    <string name="exporting">Exporteren…</string>
     <string name="file_busy">Bestand bezet</string>
     <string name="file_info">Bestandsinfo</string>
     <string name="file_info_unavailable">Bestandsinfo niet beschikbaar</string>
@@ -384,6 +388,7 @@
     <string name="remove">Verwijderen</string>
     <string name="remove_member">Lid verwijderen</string>
     <string name="remove_offline_copy">Offline kopie verwijderen</string>
+    <string name="remove_export">Export verwijderen</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Verwijdert gedownloade miniaturen en avatars van dit apparaat. Ze worden opnieuw gedownload wanneer dat nodig is.</string>
     <string name="rename">Hernoemen</string>
     <string name="rename_file">Bestand hernoemen</string>
@@ -456,6 +461,7 @@
     <string name="strikethrough">Doorgehaald</string>
     <string name="stroke">Streek</string>
     <string name="subscribe_to_penpot_news">Abonneren op Penpot-nieuws</string>
+    <string name="suffix">Achtervoegsel</string>
     <string name="switch_account">Wissel van account</string>
     <string name="switch_page_current_x">Pagina wisselen, huidige: %1$s</string>
     <string name="system">Systeem</string>

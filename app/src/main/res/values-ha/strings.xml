@@ -39,6 +39,7 @@
     <string name="add_account">Ƙara asusu</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Ƙara asusu a wannan sabar don buɗe hanyar haɗin a nan, ko buɗe shi a cikin burauza.</string>
     <string name="add_as_shared_library">Ƙara a matsayin rababben ɗakin karatu</string>
+    <string name="add_export">Ƙara fitarwa</string>
     <string name="add_to_project">Ƙara zuwa aiki</string>
     <string name="added_since_this_version">An ƙara tun wannan siga</string>
     <string name="admin">Shugaba</string>
@@ -50,6 +51,7 @@
     <string name="already_installed_skipped">An riga an saka — an tsallake.</string>
     <string name="also_in_this_file">Har ila yau a wannan fayil</string>
     <string name="an_account_with_this_email_already_exists">Akwai asusu mai wannan imel ɗin tuni.</string>
+    <string name="annotation">Yin sharhin rubutu</string>
     <string name="anyone_with_the_link_can_view_this_file">Duk wanda ke da hanyar zai iya ganin wannan kundi.</string>
     <string name="app">Manhaja</string>
     <string name="app_language">Harshen manhaja</string>
@@ -184,10 +186,12 @@
     <string name="expired">Daina aiki</string>
     <string name="expires_x">Zai ƙare %1$s</string>
     <string name="export">Fitarwa</string>
+    <string name="export_1_element">Fitarwa 1 Sashi</string>
     <string name="export_board">Fitar da allo</string>
     <string name="export_boards">Fitar da allunan</string>
     <string name="export_board_2">Fitar da allo…</string>
     <string name="export_file_libraries">Fitar da kundi + taskoki</string>
+    <string name="exporting">Ana fitarwa</string>
     <string name="file_busy">Kundi yana cikin aiki</string>
     <string name="file_info">Bayanin kundi</string>
     <string name="file_info_unavailable">Ba a samun bayanin kundi</string>
@@ -384,6 +388,7 @@
     <string name="remove">Cire</string>
     <string name="remove_member">Cire mamba</string>
     <string name="remove_offline_copy">Cire kwafin da babu intanet</string>
+    <string name="remove_export">Cire fitarwa</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Yana cire ƙananan hotuna da avatars da aka sauke daga wannan na\'urar. Za a sake sauke su idan ana buƙata.</string>
     <string name="rename">Sake suna</string>
     <string name="rename_file">Sake sunan kundi</string>
@@ -456,6 +461,7 @@
     <string name="strikethrough">Layin tsakiya</string>
     <string name="stroke">yankewa</string>
     <string name="subscribe_to_penpot_news">Karɓi labaran Penpot</string>
+    <string name="suffix">Kari na bayan baki</string>
     <string name="switch_account">Canza asusu</string>
     <string name="switch_page_current_x">Canza shafi, na yanzu %1$s</string>
     <string name="system">Tsarin na\'ura</string>

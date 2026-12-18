@@ -34,6 +34,7 @@ ICONS = [
     "arrow-right", "close", "files", "reload", "boards-thumbnail", "component", "swatches",
     "text-palette", "tokens",
     "shown", "hide",  # a password field's eye: show what was typed, hide it again
+    "remove",  # remove a row (Inspect's exports)
     # The Inspect mode's layer list: Penpot's shape icons (`util/shape_icon.cljs`).
     "flex-horizontal", "flex-vertical", "flex-grid", "variant", "component-copy", "rectangle",
     "ellipse", "path", "mask", "group", "boolean-difference", "boolean-exclude",

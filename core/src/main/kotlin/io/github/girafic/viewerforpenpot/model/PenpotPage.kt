@@ -38,7 +38,9 @@ class PenpotFile(
         }
 
     /** What the board grid needs of this file, small enough to cache. */
-    val outline: FileOutline get() = FileOutline(revision = revn, pages = pages, name = name, projectID = projectId, assets = assets)
+    val outline: FileOutline
+        get() = FileOutline(revision = revn, pages = pages, name = name, projectID = projectId, assets = assets,
+            assetsVersion = FileOutline.CURRENT_ASSETS_VERSION)
 
     /** page id → fragment id for every `pagesIndex` entry that arrived as a pointer. */
     val unresolvedPointerPages: Map<String, String>

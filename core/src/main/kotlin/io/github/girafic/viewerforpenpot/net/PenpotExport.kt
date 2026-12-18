@@ -50,6 +50,59 @@ object PenpotExport {
     /** One board of an export: where it is and what its file is called. */
     data class Item(val pageID: String, val boardID: String, val name: String)
 
+    /**
+     * One of a shape's exports, as Penpot keeps them on the shape (`:exports`) and its Inspect
+     * lists them: a format, a scale (bitmaps only) and a suffix for the file name.
+     */
+    data class ShapeExport(val format: BoardExportFormat, val scale: Double, val suffix: String) {
+        /** Penpot's scale choices (`de/scale-options`), with the export's own in its place. */
+        val scaleOptions: List<Double>
+            get() = if (scale in PRESET_SCALES) PRESET_SCALES else (PRESET_SCALES + scale).sorted()
+
+        companion object {
+            /** The row Penpot's "Add export" adds. */
+            val DEFAULT = ShapeExport(BoardExportFormat.Png, 1.0, "")
+            val PRESET_SCALES = listOf(0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0)
+
+            /** The shape's own exports (set in Penpot's workspace), the formats the exporter knows only. */
+            fun of(shape: Map<String, Any?>): List<ShapeExport> =
+                (shape["exports"] as? List<*>).orEmpty().mapNotNull { export ->
+                    val map = export as? Map<*, *> ?: return@mapNotNull null
+                    val format = BoardExportFormat.entries.firstOrNull { it.raw == map["type"] } ?: return@mapNotNull null
+                    val scale = (map["scale"] as? Number)?.toDouble()?.takeIf { it > 0 } ?: 1.0
+                    ShapeExport(format, scale, map["suffix"] as? String ?: "")
+                }
+        }
+    }
+
+    /**
+     * The transit body of Penpot's Inspect export (`inspect/exports.cljs`): one entry per
+     * export of the shape, each with its own format, scale and suffix (`export-shapes`). The
+     * exporter names one file after its entry's `name` alone, so a single export carries its
+     * suffix in the name too, as Penpot does; several come as a ZIP of "name + suffix" files.
+     */
+    fun shapeExportBody(fileID: String, pageID: String, objectID: String, name: String,
+                        exports: List<ShapeExport>, profileID: String): String {
+        val filename = if (exports.size == 1) name + exports[0].suffix else name
+        return buildJsonObject {
+            put("~:wait", true)
+            put("~:cmd", "~:export-shapes")
+            put("~:profile-id", transitUUID(profileID))
+            put("~:exports", buildJsonArray {
+                for (export in exports) add(buildJsonObject {
+                    put("~:file-id", transitUUID(fileID))
+                    put("~:page-id", transitUUID(pageID))
+                    put("~:object-id", transitUUID(objectID))
+                    put("~:name", transitString(filename))
+                    put("~:type", export.format.transitType)
+                    put("~:scale", export.scale)
+                    put("~:suffix", transitString(export.suffix))
+                })
+            })
+            put("~:is-wasm", false)
+        }.toString()
+    }
+
     /** Transit's uuid tag, lowercased. */
     fun transitUUID(uuid: String) = "~u" + uuid.lowercase()
 
@@ -170,6 +223,24 @@ suspend fun PenpotClient.exportBoards(
     val single = items.size == 1 || format == BoardExportFormat.Pdf
     val fallback = if (items.size == 1) "${items[0].name}$suffix" else name
     return data to (filename ?: "$fallback.${if (single) format.fileExtension else "zip"}")
+}
+
+/**
+ * Exports a shape as Inspect's export section says ([PenpotExport.shapeExportBody]): one file,
+ * or a ZIP of several. The bytes and the file name.
+ */
+suspend fun PenpotClient.exportShape(
+    fileID: String,
+    pageID: String,
+    objectID: String,
+    name: String,
+    exports: List<PenpotExport.ShapeExport>,
+    profileID: String,
+): Pair<ByteArray, String> {
+    val body = PenpotExport.shapeExportBody(fileID, pageID, objectID, name, exports, profileID)
+    val (data, filename) = runExport(body, if (exports.size > 1) 600 else 180)
+    val fallback = if (exports.size == 1) "$name${exports[0].suffix}.${exports[0].format.fileExtension}" else "$name.zip"
+    return data to (filename ?: fallback)
 }
 
 /** Sends an exporter job and downloads what it made, with the server's file name if it gave one. */

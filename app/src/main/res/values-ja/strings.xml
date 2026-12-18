@@ -34,6 +34,7 @@
     <string name="add_account">アカウントを追加</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">このサーバーのアカウントを追加するとここでリンクを開けます。ブラウザで開くこともできます。</string>
     <string name="add_as_shared_library">共有ライブラリとして追加</string>
+    <string name="add_export">エクスポートを追加</string>
     <string name="add_to_project">プロジェクトに追加</string>
     <string name="added_since_this_version">このバージョン以降に追加</string>
     <string name="admin">管理者</string>
@@ -45,6 +46,7 @@
     <string name="already_installed_skipped">インストール済みのためスキップしました。</string>
     <string name="also_in_this_file">このファイルを開いている人</string>
     <string name="an_account_with_this_email_already_exists">このメールアドレスのアカウントはすでに存在します。</string>
+    <string name="annotation">注釈</string>
     <string name="anyone_with_the_link_can_view_this_file">リンクを知っている人は誰でもこのファイルを閲覧できます。</string>
     <string name="app">アプリ</string>
     <string name="app_language">アプリの言語</string>
@@ -179,10 +181,12 @@
     <string name="expired">期限切れ</string>
     <string name="expires_x">有効期限：%1$s</string>
     <string name="export">エクスポート</string>
+    <string name="export_1_element">1個の要素をエクスポート</string>
     <string name="export_board">ボードをエクスポート</string>
     <string name="export_boards">ボードをエクスポート</string>
     <string name="export_board_2">ボードをエクスポート…</string>
     <string name="export_file_libraries">ファイルとライブラリをエクスポート</string>
+    <string name="exporting">エクスポート中…</string>
     <string name="file_busy">ファイルは使用中です</string>
     <string name="file_info">ファイル情報</string>
     <string name="file_info_unavailable">ファイル情報を利用できません</string>
@@ -379,6 +383,7 @@
     <string name="remove">削除</string>
     <string name="remove_member">メンバーを削除</string>
     <string name="remove_offline_copy">オフラインコピーを削除</string>
+    <string name="remove_export">エクスポートを削除</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">ダウンロードしたサムネイルとアバターをこのデバイスから削除します。必要に応じて再ダウンロードされます。</string>
     <string name="rename">名前を変更</string>
     <string name="rename_file">ファイル名を変更</string>
@@ -451,6 +456,7 @@
     <string name="strikethrough">取り消し線</string>
     <string name="stroke">線</string>
     <string name="subscribe_to_penpot_news">Penpotのニュースを購読する</string>
+    <string name="suffix">接尾辞</string>
     <string name="switch_account">アカウントを切り替え</string>
     <string name="switch_page_current_x">ページを切り替え、現在：%1$s</string>
     <string name="system">システム</string>

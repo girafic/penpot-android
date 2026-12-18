@@ -293,7 +293,17 @@ data class FileOutline(
      * and is loaded anew once.
      */
     val assets: FileAssets? = null,
-)
+    /** What of the library the outline keeps ([CURRENT_ASSETS_VERSION]); older ones are loaded anew once. */
+    val assetsVersion: Int? = null,
+) {
+    /** Whether it keeps all the app shows of a file now; otherwise it is loaded anew once. */
+    val isCurrent: Boolean get() = assets != null && name != null && assetsVersion == CURRENT_ASSETS_VERSION
+
+    companion object {
+        /** 2: components keep their annotation (Inspect shows it). */
+        const val CURRENT_ASSETS_VERSION = 2
+    }
+}
 
 // MARK: Comments
 

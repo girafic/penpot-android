@@ -199,7 +199,7 @@ class FileViewerModel(
         try {
             val thumbs = viewModelScope.async { client.objectThumbnails(fileID) }
             // An outline cached before the name, project and library were kept is loaded anew once.
-            val etag = cached?.takeIf { it.outline.name != null && it.outline.assets != null }?.etag
+            val etag = cached?.takeIf { it.outline.isCurrent }?.etag
             when (val result = client.fileOutline(fileID, etag)) {
                 PenpotClient.FileOutlineResult.NotModified -> {
                     if (searchIndex == null) searchIndex = app.outlines.search(client.baseURL, fileID)?.takeIf { it.revision == revision }

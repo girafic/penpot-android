@@ -39,6 +39,7 @@
     <string name="add_account">Engadir unha conta</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Engade unha conta neste servidor para abrir a ligazón aquí, ou ábrea no navegador.</string>
     <string name="add_as_shared_library">Engadir como biblioteca compartida</string>
+    <string name="add_export">Engadir exportación</string>
     <string name="add_to_project">Engadir ao proxecto</string>
     <string name="added_since_this_version">Engadido desde esta versión</string>
     <string name="admin">Administración</string>
@@ -50,6 +51,7 @@
     <string name="already_installed_skipped">Xa instalada — omitida.</string>
     <string name="also_in_this_file">Tamén neste ficheiro</string>
     <string name="an_account_with_this_email_already_exists">Xa existe unha conta con este correo electrónico.</string>
+    <string name="annotation">Anotación</string>
     <string name="anyone_with_the_link_can_view_this_file">Calquera persoa coa ligazón pode ver este ficheiro.</string>
     <string name="app">App</string>
     <string name="app_language">Lingua da app</string>
@@ -184,10 +186,12 @@
     <string name="expired">Caducada</string>
     <string name="expires_x">Caduca %1$s</string>
     <string name="export">Exportar</string>
+    <string name="export_1_element">Exportar 1 elemento</string>
     <string name="export_board">Exportar taboleiro</string>
     <string name="export_boards">Exportar taboleiros</string>
     <string name="export_board_2">Exportar taboleiro…</string>
     <string name="export_file_libraries">Exportar ficheiro + bibliotecas</string>
+    <string name="exporting">Exportando…</string>
     <string name="file_busy">Ficheiro ocupado</string>
     <string name="file_info">Información do ficheiro</string>
     <string name="file_info_unavailable">Información do ficheiro non dispoñible</string>
@@ -384,6 +388,7 @@
     <string name="remove">Retirar</string>
     <string name="remove_member">Retirar integrante</string>
     <string name="remove_offline_copy">Eliminar a copia sen conexión</string>
+    <string name="remove_export">Eliminar exportación</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Elimina deste dispositivo as miniaturas e os avatares descargados. Volven descargarse cando se necesitan.</string>
     <string name="rename">Mudar o nome</string>
     <string name="rename_file">Mudar o nome do ficheiro</string>
@@ -456,6 +461,7 @@
     <string name="strikethrough">Riscado</string>
     <string name="stroke">Bordo</string>
     <string name="subscribe_to_penpot_news">Subscribirse ás novidades de Penpot</string>
+    <string name="suffix">Sufixo</string>
     <string name="switch_account">Cambiar de conta</string>
     <string name="switch_page_current_x">Cambiar de páxina, actual %1$s</string>
     <string name="system">Sistema</string>

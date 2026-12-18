@@ -44,6 +44,7 @@
     <string name="add_account">Adaugă un cont</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Adaugă un cont pe acest server pentru a deschide linkul aici sau deschide-l în browser.</string>
     <string name="add_as_shared_library">Adaugă ca bibliotecă partajată</string>
+    <string name="add_export">Adaugă export</string>
     <string name="add_to_project">Adaugă în proiect</string>
     <string name="added_since_this_version">Adăugată de la această versiune</string>
     <string name="admin">Administrator</string>
@@ -55,6 +56,7 @@
     <string name="already_installed_skipped">Deja instalat — omis.</string>
     <string name="also_in_this_file">De asemenea în acest fișier</string>
     <string name="an_account_with_this_email_already_exists">Există deja un cont cu această adresă de e-mail.</string>
+    <string name="annotation">Notă</string>
     <string name="anyone_with_the_link_can_view_this_file">Oricine are linkul poate vedea acest fișier.</string>
     <string name="app">Aplicație</string>
     <string name="app_language">Limba aplicației</string>
@@ -189,10 +191,12 @@
     <string name="expired">Expirat</string>
     <string name="expires_x">Expiră %1$s</string>
     <string name="export">Exportă</string>
+    <string name="export_1_element">Exportă 1 element</string>
     <string name="export_board">Exportă planșa de lucru</string>
     <string name="export_boards">Exportă planșele de lucru</string>
     <string name="export_board_2">Exportă planșa de lucru…</string>
     <string name="export_file_libraries">Exportă fișierul și bibliotecile</string>
+    <string name="exporting">Se exportă…</string>
     <string name="file_busy">Fișier ocupat</string>
     <string name="file_info">Informații fișier</string>
     <string name="file_info_unavailable">Informațiile fișierului nu sunt disponibile</string>
@@ -389,6 +393,7 @@
     <string name="remove">Elimină</string>
     <string name="remove_member">Elimină membru</string>
     <string name="remove_offline_copy">Elimină copia offline</string>
+    <string name="remove_export">Elimină export</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Elimină de pe acest dispozitiv miniaturile și avatarele descărcate. Se descarcă din nou când este nevoie.</string>
     <string name="rename">Redenumire</string>
     <string name="rename_file">Redenumește fișierul</string>
@@ -461,6 +466,7 @@
     <string name="strikethrough">Tăiat</string>
     <string name="stroke">Contur</string>
     <string name="subscribe_to_penpot_news">Abonează-te la noutățile Penpot</string>
+    <string name="suffix">Sufix</string>
     <string name="switch_account">Schimbă contul</string>
     <string name="switch_page_current_x">Schimbă pagina, pagina curentă: %1$s</string>
     <string name="system">Sistem</string>

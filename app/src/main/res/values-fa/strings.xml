@@ -39,6 +39,7 @@
     <string name="add_account">افزودن حساب</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">برای باز کردن پیوند در اینجا، حسابی در این سرور اضافه کنید، یا آن را در مرورگر باز کنید.</string>
     <string name="add_as_shared_library">افزودن به‌عنوان کتابخانه مشترک</string>
+    <string name="add_export">افزودن خروجی</string>
     <string name="add_to_project">افزودن به پروژه</string>
     <string name="added_since_this_version">از این نسخه به بعد افزوده شده</string>
     <string name="admin">مدیر</string>
@@ -50,6 +51,7 @@
     <string name="already_installed_skipped">از قبل نصب شده — رد شد.</string>
     <string name="also_in_this_file">همچنین در این فایل</string>
     <string name="an_account_with_this_email_already_exists">حسابی با این ایمیل از قبل وجود دارد.</string>
+    <string name="annotation">حاشیه‌نویسی</string>
     <string name="anyone_with_the_link_can_view_this_file">هر کسی که لینک را داشته باشد می‌تواند این فایل را ببیند.</string>
     <string name="app">برنامه</string>
     <string name="app_language">زبان برنامه</string>
@@ -184,10 +186,12 @@
     <string name="expired">منقضی شده</string>
     <string name="expires_x">انقضا: %1$s</string>
     <string name="export">اکسپورت</string>
+    <string name="export_1_element">خروجی ۱ عنصر</string>
     <string name="export_board">اکسپورت آرت‌بورد</string>
     <string name="export_boards">خروجی آرت‌بوردها</string>
     <string name="export_board_2">اکسپورت آرت‌بورد…</string>
     <string name="export_file_libraries">خروجی گرفتن از فایل + کتابخانه‌ها</string>
+    <string name="exporting">درحال گرفتن خروجی…</string>
     <string name="file_busy">فایل مشغول است</string>
     <string name="file_info">اطلاعات فایل</string>
     <string name="file_info_unavailable">اطلاعات فایل در دسترس نیست</string>
@@ -384,6 +388,7 @@
     <string name="remove">حذف</string>
     <string name="remove_member">حذف عضو</string>
     <string name="remove_offline_copy">حذف نسخهٔ آفلاین</string>
+    <string name="remove_export">حذف خروجی</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">تصاویر بندانگشتی و آواتارهای دانلودشده را از این دستگاه حذف می‌کند. در صورت نیاز دوباره دانلود می‌شوند.</string>
     <string name="rename">تغییرنام</string>
     <string name="rename_file">تغییر نام فایل</string>
@@ -456,6 +461,7 @@
     <string name="strikethrough">خط‌خورده</string>
     <string name="stroke">استروک</string>
     <string name="subscribe_to_penpot_news">عضویت در خبرنامهٔ Penpot</string>
+    <string name="suffix">پسوند</string>
     <string name="switch_account">تغییر حساب</string>
     <string name="switch_page_current_x">تغییر صفحه، صفحهٔ فعلی: %1$s</string>
     <string name="system">سیستم</string>

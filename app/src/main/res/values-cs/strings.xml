@@ -49,6 +49,7 @@
     <string name="add_account">Přidat účet</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Přidejte účet na tomto serveru a otevřete odkaz zde, nebo jej otevřete v prohlížeči.</string>
     <string name="add_as_shared_library">Přidat jako sdílenou knihovnu</string>
+    <string name="add_export">Přidat export</string>
     <string name="add_to_project">Přidat do projektu</string>
     <string name="added_since_this_version">Přidána od této verze</string>
     <string name="admin">Správce</string>
@@ -60,6 +61,7 @@
     <string name="already_installed_skipped">Již nainstalováno — přeskočeno.</string>
     <string name="also_in_this_file">Také v tomto souboru</string>
     <string name="an_account_with_this_email_already_exists">Účet s tímto e-mailem již existuje.</string>
+    <string name="annotation">Anotace</string>
     <string name="anyone_with_the_link_can_view_this_file">Kdokoli s odkazem může tento soubor zobrazit.</string>
     <string name="app">Aplikace</string>
     <string name="app_language">Jazyk aplikace</string>
@@ -194,10 +196,12 @@
     <string name="expired">Platnost vypršela</string>
     <string name="expires_x">Vyprší %1$s</string>
     <string name="export">Exportovat</string>
+    <string name="export_1_element">Exportovat 1 prvek</string>
     <string name="export_board">Exportovat tabuli</string>
     <string name="export_boards">Exportovat tabule</string>
     <string name="export_board_2">Exportovat tabuli…</string>
     <string name="export_file_libraries">Exportovat soubor a knihovny</string>
+    <string name="exporting">Exportování…</string>
     <string name="file_busy">Soubor je zaneprázdněn</string>
     <string name="file_info">Informace o souboru</string>
     <string name="file_info_unavailable">Informace o souboru nejsou k dispozici</string>
@@ -394,6 +398,7 @@
     <string name="remove">Odstranit</string>
     <string name="remove_member">Odebrat člena</string>
     <string name="remove_offline_copy">Odstranit offline kopii</string>
+    <string name="remove_export">Odebrat export</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Odstraní stažené náhledy a avatary z tohoto zařízení. V případě potřeby se znovu stáhnou.</string>
     <string name="rename">Přejmenovat</string>
     <string name="rename_file">Přejmenovat soubor</string>
@@ -466,6 +471,7 @@
     <string name="strikethrough">Přeškrtnutí</string>
     <string name="stroke">Obrys</string>
     <string name="subscribe_to_penpot_news">Odebírat novinky Penpot</string>
+    <string name="suffix">Přípona</string>
     <string name="switch_account">Přepnout účet</string>
     <string name="switch_page_current_x">Přepnout stránku, aktuální: %1$s</string>
     <string name="system">Systém</string>

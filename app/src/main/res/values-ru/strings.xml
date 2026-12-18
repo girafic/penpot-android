@@ -49,6 +49,7 @@
     <string name="add_account">Добавить аккаунт</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Добавьте учётную запись на этом сервере, чтобы открыть ссылку здесь, или откройте её в браузере.</string>
     <string name="add_as_shared_library">Добавить как общую библиотеку</string>
+    <string name="add_export">Добавить экспорт</string>
     <string name="add_to_project">Добавить в проект</string>
     <string name="added_since_this_version">Добавлена после этой версии</string>
     <string name="admin">Администратор</string>
@@ -60,6 +61,7 @@
     <string name="already_installed_skipped">Уже установлен — пропущен.</string>
     <string name="also_in_this_file">Также в этом файле</string>
     <string name="an_account_with_this_email_already_exists">Аккаунт с такой эл. почтой уже существует.</string>
+    <string name="annotation">Аннотация</string>
     <string name="anyone_with_the_link_can_view_this_file">Любой, у кого есть ссылка, может просматривать этот файл.</string>
     <string name="app">Приложение</string>
     <string name="app_language">Язык приложения</string>
@@ -194,10 +196,12 @@
     <string name="expired">Истекло</string>
     <string name="expires_x">Истекает %1$s</string>
     <string name="export">Экспорт</string>
+    <string name="export_1_element">Экспорт 1 элемента</string>
     <string name="export_board">Экспорт доски</string>
     <string name="export_boards">Экспорт досок</string>
     <string name="export_board_2">Экспорт доски…</string>
     <string name="export_file_libraries">Экспорт файла и библиотек</string>
+    <string name="exporting">Экспортирование…</string>
     <string name="file_busy">Файл занят</string>
     <string name="file_info">Сведения о файле</string>
     <string name="file_info_unavailable">Сведения о файле недоступны</string>
@@ -394,6 +398,7 @@
     <string name="remove">Удалить</string>
     <string name="remove_member">Удалить участника</string>
     <string name="remove_offline_copy">Удалить офлайн-копию</string>
+    <string name="remove_export">Удалить экспорт</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Удаляет загруженные миниатюры и аватары с этого устройства. При необходимости они загрузятся снова.</string>
     <string name="rename">Переименовать</string>
     <string name="rename_file">Переименовать файл</string>
@@ -466,6 +471,7 @@
     <string name="strikethrough">Зачёркнутый</string>
     <string name="stroke">Обводка</string>
     <string name="subscribe_to_penpot_news">Подписаться на новости Penpot</string>
+    <string name="suffix">Суффикс</string>
     <string name="switch_account">Сменить аккаунт</string>
     <string name="switch_page_current_x">Сменить страницу, текущая: %1$s</string>
     <string name="system">Как в системе</string>

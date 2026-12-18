@@ -189,7 +189,12 @@ hold is its own one-finger gesture last in `ZoomableBoard`'s chain, so it sees t
 first and consumes it; the zoomed board pans only past the touch slop (a still finger
 trembles, which panned the board and ended the hold) and ignores consumed changes; a
 measuring lift is consumed, so the tap doesn't take it. A hint names the gesture the first
-three times a layer is picked (`AppSettings.measureHints`). The file sheets (info,
+three times a layer is picked (`AppSettings.measureHints`). Below the panels, as in
+Penpot's `attributes.cljs`: the component's annotation (`ComponentAnnotations`, from the kept
+outlines: the file's own, a library's once opened or kept offline; outlines keep annotations
+since `FileOutline.CURRENT_ASSETS_VERSION` 2, older ones are loaded anew once) and the
+shape's exports (`PenpotExport.ShapeExport`, `exportShape`: one `export-shapes` job, a single
+export carries its suffix in the name as Penpot's does, several come as a ZIP). The file sheets (info,
 versions, share links), members and invitations, fonts (read from the font's `name`/`OS/2`
 tables in `FontFileMetadata`, chunked upload), Recently Deleted, the team search. The launch
 screen is the iOS lockup (`Scripts/make-launch-logo.sh`; `drawable/splash_icon.xml` sizes it

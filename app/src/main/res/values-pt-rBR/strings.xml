@@ -44,6 +44,7 @@
     <string name="add_account">Adicionar conta</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Adicione uma conta neste servidor para abrir o link aqui, ou abra-o no navegador.</string>
     <string name="add_as_shared_library">Adicionar a biblioteca compartilhada</string>
+    <string name="add_export">Adicionar exportação</string>
     <string name="add_to_project">Adicionar ao projeto</string>
     <string name="added_since_this_version">Adicionado desde esta versão</string>
     <string name="admin">Administrador</string>
@@ -55,6 +56,7 @@
     <string name="already_installed_skipped">Já instalada — ignorada.</string>
     <string name="also_in_this_file">Também neste arquivo</string>
     <string name="an_account_with_this_email_already_exists">Já existe uma conta com este e-mail.</string>
+    <string name="annotation">Anotação</string>
     <string name="anyone_with_the_link_can_view_this_file">Qualquer pessoa com o link pode ver este arquivo.</string>
     <string name="app">App</string>
     <string name="app_language">Idioma do app</string>
@@ -189,10 +191,12 @@
     <string name="expired">Expirado</string>
     <string name="expires_x">Expira em %1$s</string>
     <string name="export">Exportar</string>
+    <string name="export_1_element">Exportar 1 elemento</string>
     <string name="export_board">Exportar tela</string>
     <string name="export_boards">Exportar telas</string>
     <string name="export_board_2">Exportar tela…</string>
     <string name="export_file_libraries">Exportar arquivo + bibliotecas</string>
+    <string name="exporting">Exportando…</string>
     <string name="file_busy">Arquivo ocupado</string>
     <string name="file_info">Informações do arquivo</string>
     <string name="file_info_unavailable">Informações do arquivo indisponíveis</string>
@@ -389,6 +393,7 @@
     <string name="remove">Remover</string>
     <string name="remove_member">Remover membro</string>
     <string name="remove_offline_copy">Remover cópia offline</string>
+    <string name="remove_export">Remover exportação</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Remove miniaturas e avatares baixados deste dispositivo. Eles são baixados novamente quando necessário.</string>
     <string name="rename">Renomear</string>
     <string name="rename_file">Renomear arquivo</string>
@@ -461,6 +466,7 @@
     <string name="strikethrough">Tachado</string>
     <string name="stroke">Traçado</string>
     <string name="subscribe_to_penpot_news">Assinar as novidades do Penpot</string>
+    <string name="suffix">Sufixo</string>
     <string name="switch_account">Trocar de conta</string>
     <string name="switch_page_current_x">Trocar de página, atual %1$s</string>
     <string name="system">Sistema</string>

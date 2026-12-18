@@ -44,6 +44,7 @@
     <string name="add_account">הוספת חשבון</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">הוסיפו חשבון בשרת הזה כדי לפתוח את הקישור כאן, או פתחו אותו בדפדפן.</string>
     <string name="add_as_shared_library">הוספת ספרייה משותפת</string>
+    <string name="add_export">הוספת ייצוא</string>
     <string name="add_to_project">הוספה למיזם</string>
     <string name="added_since_this_version">נוסף מאז גרסה זו</string>
     <string name="admin">ניהול</string>
@@ -55,6 +56,7 @@
     <string name="already_installed_skipped">כבר מותקן — דולג.</string>
     <string name="also_in_this_file">גם בקובץ הזה</string>
     <string name="an_account_with_this_email_already_exists">כבר קיים חשבון עם כתובת הדוא״ל הזאת.</string>
+    <string name="annotation">הסבר</string>
     <string name="anyone_with_the_link_can_view_this_file">כל מי שמחזיק בקישור יכול לצפות בקובץ הזה.</string>
     <string name="app">אפליקציה</string>
     <string name="app_language">שפת האפליקציה</string>
@@ -189,10 +191,12 @@
     <string name="expired">התוקף פג</string>
     <string name="expires_x">התוקף יפוג ב־%1$s</string>
     <string name="export">ייצוא</string>
+    <string name="export_1_element">ייצוא רכיב</string>
     <string name="export_board">ייצוא לוח</string>
     <string name="export_boards">ייצוא לוחות</string>
     <string name="export_board_2">ייצוא לוח…</string>
     <string name="export_file_libraries">ייצוא קובץ + ספריות</string>
+    <string name="exporting">מתבצע ייצוא…</string>
     <string name="file_busy">הקובץ תפוס</string>
     <string name="file_info">פרטי הקובץ</string>
     <string name="file_info_unavailable">פרטי הקובץ אינם זמינים</string>
@@ -389,6 +393,7 @@
     <string name="remove">הסרה</string>
     <string name="remove_member">הסרת חבר</string>
     <string name="remove_offline_copy">הסרת העותק הלא מקוון</string>
+    <string name="remove_export">הסרת ייצוא</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">מסיר מהמכשיר הזה תמונות ממוזערות ותמונות פרופיל שהורדו. הן יורדו שוב בעת הצורך.</string>
     <string name="rename">שינוי שם</string>
     <string name="rename_file">שינוי שם לקובץ</string>
@@ -461,6 +466,7 @@
     <string name="strikethrough">קו חוצה</string>
     <string name="stroke">מתאר</string>
     <string name="subscribe_to_penpot_news">הרשמה לחדשות של Penpot</string>
+    <string name="suffix">סיומת</string>
     <string name="switch_account">החלפת חשבון</string>
     <string name="switch_page_current_x">החלפת עמוד, נוכחי: %1$s</string>
     <string name="system">מערכת</string>

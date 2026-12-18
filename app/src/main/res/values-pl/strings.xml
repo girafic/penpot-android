@@ -49,6 +49,7 @@
     <string name="add_account">Dodaj konto</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Dodaj konto na tym serwerze, aby otworzyć link tutaj, lub otwórz go w przeglądarce.</string>
     <string name="add_as_shared_library">Dodaj jako udostępnioną bibliotekę</string>
+    <string name="add_export">Dodaj eksport</string>
     <string name="add_to_project">Dodaj do projektu</string>
     <string name="added_since_this_version">Dodany od tej wersji</string>
     <string name="admin">Admin</string>
@@ -60,6 +61,7 @@
     <string name="already_installed_skipped">Już zainstalowano — pominięto.</string>
     <string name="also_in_this_file">Również w tym pliku</string>
     <string name="an_account_with_this_email_already_exists">Konto z tym adresem email już istnieje.</string>
+    <string name="annotation">Adnotacja</string>
     <string name="anyone_with_the_link_can_view_this_file">Każdy, kto ma link, może wyświetlić ten plik.</string>
     <string name="app">Aplikacja</string>
     <string name="app_language">Język aplikacji</string>
@@ -194,10 +196,12 @@
     <string name="expired">Wygasły</string>
     <string name="expires_x">Wygasa %1$s</string>
     <string name="export">Eksportuj</string>
+    <string name="export_1_element">Eksportuj 1 element</string>
     <string name="export_board">Eksportuj obszar kompozycji</string>
     <string name="export_boards">Eksportuj obszary kompozycji</string>
     <string name="export_board_2">Eksportuj obszar kompozycji…</string>
     <string name="export_file_libraries">Eksportuj plik i biblioteki</string>
+    <string name="exporting">Eksportowanie…</string>
     <string name="file_busy">Plik zajęty</string>
     <string name="file_info">Informacje o pliku</string>
     <string name="file_info_unavailable">Informacje o pliku niedostępne</string>
@@ -394,6 +398,7 @@
     <string name="remove">Usuń</string>
     <string name="remove_member">Usuń członka zespołu</string>
     <string name="remove_offline_copy">Usuń kopię offline</string>
+    <string name="remove_export">Usuń eksport</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Usuwa pobrane miniatury i awatary z tego urządzenia. W razie potrzeby zostaną pobrane ponownie.</string>
     <string name="rename">Zmień nazwę</string>
     <string name="rename_file">Zmień nazwę pliku</string>
@@ -466,6 +471,7 @@
     <string name="strikethrough">Przekreślenie</string>
     <string name="stroke">Obrys</string>
     <string name="subscribe_to_penpot_news">Subskrybuj nowości Penpot</string>
+    <string name="suffix">Przyrostek</string>
     <string name="switch_account">Przełącz konto</string>
     <string name="switch_page_current_x">Zmień stronę, bieżąca: %1$s</string>
     <string name="system">Systemowy</string>

@@ -124,9 +124,12 @@ fun <T> PenpotMenuPicker(
     options: List<Pair<T, String>>,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
+    /** The value in the text color, where the picker is the row's control itself (Inspect's exports). */
+    prominent: Boolean = false,
 ) {
     var open by remember { mutableStateOf(false) }
     val colors = Penpot.colors
+    val tint = if (prominent) colors.foreground else colors.secondaryText
     Box(modifier) {
         Row(
             Modifier
@@ -135,9 +138,9 @@ fun <T> PenpotMenuPicker(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Text(options.firstOrNull { it.first == selection }?.second.orEmpty(), color = colors.secondaryText,
+            Text(options.firstOrNull { it.first == selection }?.second.orEmpty(), color = tint,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
-            PenpotIcon(AppIcon.ChevronDown, null, size = 12.dp, tint = colors.secondaryText)
+            PenpotIcon(AppIcon.ChevronDown, null, size = 12.dp, tint = tint)
         }
         DropdownMenu(open, { open = false }, containerColor = colors.surface) {
             for ((value, label) in options) {

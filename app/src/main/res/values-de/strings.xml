@@ -39,6 +39,7 @@
     <string name="add_account">Konto hinzufügen</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Fügen Sie ein Konto auf diesem Server hinzu, um den Link hier zu öffnen, oder öffnen Sie ihn im Browser.</string>
     <string name="add_as_shared_library">Hinzufügen als gemeinsam genutzte Bibliothek</string>
+    <string name="add_export">Export hinzufügen</string>
     <string name="add_to_project">Zu Projekt hinzufügen</string>
     <string name="added_since_this_version">Seit dieser Version hinzugefügt</string>
     <string name="admin">Admin</string>
@@ -50,6 +51,7 @@
     <string name="already_installed_skipped">Bereits installiert – übersprungen.</string>
     <string name="also_in_this_file">Ebenfalls in dieser Datei</string>
     <string name="an_account_with_this_email_already_exists">Ein Konto mit dieser E-Mail-Adresse existiert bereits.</string>
+    <string name="annotation">Anmerkung</string>
     <string name="anyone_with_the_link_can_view_this_file">Jeder mit dem Link kann diese Datei ansehen.</string>
     <string name="app">App</string>
     <string name="app_language">App-Sprache</string>
@@ -184,10 +186,12 @@
     <string name="expired">Abgelaufen</string>
     <string name="expires_x">Läuft ab: %1$s</string>
     <string name="export">Exportieren</string>
+    <string name="export_1_element">Ein Element exportieren</string>
     <string name="export_board">Zeichenfläche exportieren</string>
     <string name="export_boards">Zeichenflächen exportieren</string>
     <string name="export_board_2">Zeichenfläche exportieren…</string>
     <string name="export_file_libraries">Datei + Bibliotheken exportieren</string>
+    <string name="exporting">Exportiere…</string>
     <string name="file_busy">Datei belegt</string>
     <string name="file_info">Dateiinfo</string>
     <string name="file_info_unavailable">Dateiinfo nicht verfügbar</string>
@@ -384,6 +388,7 @@
     <string name="remove">Entfernen</string>
     <string name="remove_member">Mitglied entfernen</string>
     <string name="remove_offline_copy">Offline-Kopie entfernen</string>
+    <string name="remove_export">Export entfernen</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Entfernt heruntergeladene Vorschaubilder und Avatare von diesem Gerät. Diese werden bei Bedarf erneut geladen.</string>
     <string name="rename">Umbenennen</string>
     <string name="rename_file">Datei umbenennen</string>
@@ -456,6 +461,7 @@
     <string name="strikethrough">Durchgestrichen</string>
     <string name="stroke">Rahmen</string>
     <string name="subscribe_to_penpot_news">Penpot-Neuigkeiten abonnieren</string>
+    <string name="suffix">Suffix</string>
     <string name="switch_account">Konto wechseln</string>
     <string name="switch_page_current_x">Seite wechseln, aktuell %1$s</string>
     <string name="system">System</string>

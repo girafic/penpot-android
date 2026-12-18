@@ -41,6 +41,7 @@
     <string name="add_account">Add Account</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Add an account on this server to open the link here, or open it in the browser.</string>
     <string name="add_as_shared_library">Add as Shared Library</string>
+    <string name="add_export">Add export</string>
     <string name="add_to_project">Add to project</string>
     <string name="added_since_this_version">Added since this version</string>
     <string name="admin">Admin</string>
@@ -52,6 +53,7 @@
     <string name="already_installed_skipped">Already installed — skipped.</string>
     <string name="also_in_this_file">Also in this file</string>
     <string name="an_account_with_this_email_already_exists">An account with this email already exists.</string>
+    <string name="annotation">Annotation</string>
     <string name="anyone_with_the_link_can_view_this_file">Anyone with the link can view this file.</string>
     <string name="app">App</string>
     <string name="app_language">App Language</string>
@@ -186,10 +188,12 @@
     <string name="expired">Expired</string>
     <string name="expires_x">Expires %1$s</string>
     <string name="export">Export</string>
+    <string name="export_1_element">Export 1 element</string>
     <string name="export_board">Export board</string>
     <string name="export_boards">Export boards</string>
     <string name="export_board_2">Export board…</string>
     <string name="export_file_libraries">Export file + libraries</string>
+    <string name="exporting">Exporting…</string>
     <string name="file_busy">File busy</string>
     <string name="file_info">File info</string>
     <string name="file_info_unavailable">File info unavailable</string>
@@ -387,6 +391,7 @@
     <string name="remove">Remove</string>
     <string name="remove_member">Remove Member</string>
     <string name="remove_offline_copy">Remove Offline Copy</string>
+    <string name="remove_export">Remove export</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Removes downloaded thumbnails and avatars from this device. They re-download when needed.</string>
     <string name="rename">Rename</string>
     <string name="rename_file">Rename File</string>
@@ -459,6 +464,7 @@
     <string name="strikethrough">Strikethrough</string>
     <string name="stroke">Stroke</string>
     <string name="subscribe_to_penpot_news">Subscribe to Penpot news</string>
+    <string name="suffix">Suffix</string>
     <string name="switch_account">Switch Account</string>
     <string name="switch_page_current_x">Switch page, current %1$s</string>
     <string name="system">System</string>

@@ -224,7 +224,7 @@ class OfflineFiles(
         // loaded a newer one just now; that one is asked about then.
         val kept = withContext(Dispatchers.IO) { store.outline(server, given.id) }
         val cached = outlines.entry(client.baseURL, given.id)?.let { OfflineStore.KeptOutline(it.etag, it.outline) }
-        val base = listOfNotNull(cached, kept).filter { it.outline.assets != null && it.etag.isNotEmpty() }
+        val base = listOfNotNull(cached, kept).filter { it.outline.isCurrent && it.etag.isNotEmpty() }
             .maxByOrNull { it.outline.revision ?: -1 }
         val outline: FileOutline
         val etag: String

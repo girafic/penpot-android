@@ -44,6 +44,7 @@
     <string name="add_account">Dodaj račun</string>
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Dodajte račun na ovom poslužitelju da biste poveznicu otvorili ovdje ili je otvorite u pregledniku.</string>
     <string name="add_as_shared_library">Dodaj kao zajedničku biblioteku</string>
+    <string name="add_export">Dodaj izvoz</string>
     <string name="add_to_project">Dodaj u projekt</string>
     <string name="added_since_this_version">Dodana od ove verzije</string>
     <string name="admin">Administrator</string>
@@ -55,6 +56,7 @@
     <string name="already_installed_skipped">Već instalirano — preskočeno.</string>
     <string name="also_in_this_file">Također u ovoj datoteci</string>
     <string name="an_account_with_this_email_already_exists">Račun s ovom e-mail adresom već postoji.</string>
+    <string name="annotation">Bilješka</string>
     <string name="anyone_with_the_link_can_view_this_file">Svatko s poveznicom može pregledati ovu datoteku.</string>
     <string name="app">Aplikacija</string>
     <string name="app_language">Jezik aplikacije</string>
@@ -189,10 +191,12 @@
     <string name="expired">Isteklo</string>
     <string name="expires_x">Ističe %1$s</string>
     <string name="export">Izvezi</string>
+    <string name="export_1_element">Izvezi 1 element</string>
     <string name="export_board">Izvezi ploču</string>
     <string name="export_boards">Izvezi ploče</string>
     <string name="export_board_2">Izvezi ploču…</string>
     <string name="export_file_libraries">Izvezi datoteku i biblioteke</string>
+    <string name="exporting">Izvoz…</string>
     <string name="file_busy">Datoteka je zauzeta</string>
     <string name="file_info">Informacije o datoteci</string>
     <string name="file_info_unavailable">Informacije o datoteci nisu dostupne</string>
@@ -389,6 +393,7 @@
     <string name="remove">Ukloni</string>
     <string name="remove_member">Ukloni člana</string>
     <string name="remove_offline_copy">Ukloni izvanmrežnu kopiju</string>
+    <string name="remove_export">Ukloni izvoz</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Uklanja preuzete minijature i avatare s ovog uređaja. Po potrebi se ponovno preuzimaju.</string>
     <string name="rename">Preimenuj</string>
     <string name="rename_file">Preimenuj datoteku</string>
@@ -461,6 +466,7 @@
     <string name="strikethrough">Precrtano</string>
     <string name="stroke">Potez</string>
     <string name="subscribe_to_penpot_news">Pretplati se na Penpot novosti</string>
+    <string name="suffix">Sufiks</string>
     <string name="switch_account">Promijeni račun</string>
     <string name="switch_page_current_x">Promijeni stranicu, trenutačna: %1$s</string>
     <string name="system">Sustav</string>
