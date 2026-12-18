@@ -243,4 +243,20 @@ class PenpotLinkTest {
         val missing = assertFailsWith<PenpotError.Server> { client.pageJSON("file-1", "p3") }
         assertEquals(404, missing.status)
     }
+
+    /** A recent file's launcher shortcut: the file's workspace link, through the app's URL scheme. */
+    @Test
+    fun fileLinkForAShortcut() {
+        val link = assertNotNull(PenpotLink.file("http://localhost:3450/", "file-1", "team-1"))
+        assertEquals("http://localhost:3450", link.server)
+        assertEquals(PenpotLink.Destination.Workspace, link.destination)
+        assertEquals("file-1", link.fileID)
+        assertEquals("team-1", link.teamID)
+        val opened = assertNotNull(PenpotLink.ofAppURL(link.appURL))
+        assertEquals(link.fileID, opened.fileID)
+        assertEquals(link.teamID, opened.teamID)
+        assertEquals(link.server, opened.server)
+        // Without a team the link still names the file.
+        assertEquals("file-1", PenpotLink.file("https://design.penpot.app", "file-1", null)?.fileID)
+    }
 }

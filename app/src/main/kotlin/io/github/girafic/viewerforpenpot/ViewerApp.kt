@@ -79,6 +79,8 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
         offlineFiles = io.github.girafic.viewerforpenpot.ui.offline.OfflineFiles(offlineStore, network, boardRenderer, boardCache, outlines, scope)
         // The user's own Log Out: nothing of the account stays, its offline copies included.
         appState.onForgetAccount = offlineFiles::forget
+        // Forgetting or removing an account takes its recent files off the app icon.
+        appState.onForgetKnownFiles = { RecentFileShortcuts.forget(this, it) }
     }
 
     /** Images (avatars, thumbnails, media) go through the app's client, with its session. */

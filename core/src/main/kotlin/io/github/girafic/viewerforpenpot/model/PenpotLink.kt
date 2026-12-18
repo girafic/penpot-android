@@ -150,6 +150,15 @@ data class PenpotLink(
         }
 
         /**
+         * The link to a file in Penpot's workspace (the hash route every server takes), what
+         * a recent file's launcher shortcut opens.
+         */
+        fun file(server: String, fileID: String, teamID: String?): PenpotLink? {
+            val team = teamID?.let { "team-id=$it&" } ?: ""
+            return of("${server.trimEnd('/')}/#/workspace?${team}file-id=$fileID")
+        }
+
+        /**
          * A link handed to the app itself: `viewerforpenpot://open?url=<Penpot link>`, as
          * shortcuts and other apps can send it.
          */

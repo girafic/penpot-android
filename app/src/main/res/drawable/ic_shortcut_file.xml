@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A recently opened file in the launcher's shortcuts (RecentFileShortcuts): Penpot's
+     document icon (ic_document) in the accent color on white, as an adaptive icon the
+     launcher cuts to its shape. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@android:color/white" />
+    <foreground android:drawable="@drawable/ic_shortcut_file_foreground" />
+    <monochrome android:drawable="@drawable/ic_shortcut_file_foreground" />
+</adaptive-icon>

@@ -152,6 +152,21 @@ class PenpotClient(
 
     private fun identified(request: Request) = request.newBuilder().header("x-client", clientHeader).build()
 
+    /**
+     * A resource a page links to (an image, a font) with its content type, the session's
+     * cookie along: "Copy all code" puts it inside as a data URI. Null where it can't be loaded.
+     */
+    suspend fun resource(url: String): Pair<String, ByteArray>? {
+        val httpUrl = url.toHttpUrlOrNull() ?: return null
+        return runInterruptible(Dispatchers.IO) {
+            http.newCall(identified(Request.Builder().url(httpUrl).get().build())).execute().use { response ->
+                if (!response.isSuccessful) return@use null
+                val type = response.header("Content-Type")?.substringBefore(";")?.trim()?.ifEmpty { null }
+                (type ?: "application/octet-stream") to response.body.bytes()
+            }
+        }
+    }
+
     /** A websocket on the server, with the session's cookie ([notifications]). */
     fun webSocket(request: Request, listener: okhttp3.WebSocketListener): okhttp3.WebSocket = http.newWebSocket(identified(request), listener)
 

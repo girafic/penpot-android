@@ -180,16 +180,22 @@ class AppState(
      * link's server, else another one there (signed in, preferably), switched to. In the app's
      * scope: an account switch replaces the screens that asked.
      */
-    fun open(link: PenpotLink) {
-        scope.launch { route(link) }
+    fun open(link: PenpotLink, accountID: String? = null) {
+        scope.launch { route(link, accountID) }
     }
 
-    private suspend fun route(link: PenpotLink) {
+    /** [accountID]: the account a recent file's shortcut opens it with, while it is on the link's server. */
+    private suspend fun route(link: PenpotLink, accountID: String? = null) {
         // Also before `bootstrap()` has run: a link can be what launched the app.
         val onServer = store.accounts.filter { StoredAccount.sameServer(it.server, link.server) }
+        val named = onServer.firstOrNull { it.id == accountID }
         val other = onServer.firstOrNull(store::isSignedIn) ?: onServer.firstOrNull()
         when {
             link.shareID != null -> openShareLink(link, onServer)
+            named != null -> {
+                pendingLink = link
+                if (named.id != store.activeAccountID) switchAccount(named.id)
+            }
             onServer.any { it.id == store.activeAccountID } -> pendingLink = link
             other != null -> {
                 pendingLink = link
@@ -268,6 +274,7 @@ class AppState(
         val account = store.accounts.firstOrNull { it.id == id } ?: return
         store.token(id)?.let { token -> scope.launch { runCatching { clientFor(account.server).logout(token) } } }
         store.remove(id)
+        onForgetKnownFiles(id)
         deleteLocalData()
         accounts = store.accounts
     }
@@ -337,6 +344,7 @@ class AppState(
             if (leaving != null) {
                 store.remove(leaving.id)
                 onForgetAccount(leaving.id)
+                onForgetKnownFiles(leaving.id)
             }
             deleteLocalData()
         } else {
@@ -360,6 +368,9 @@ class AppState(
 
     /** Called with an account the user forgets (its offline copies go with it). */
     var onForgetAccount: (String) -> Unit = {}
+
+    /** Called with an account the user forgets or removes: its recent files' shortcuts go. */
+    var onForgetKnownFiles: (String) -> Unit = {}
 
     // Prefills of the login form.
     val lastServer: String get() = store.server

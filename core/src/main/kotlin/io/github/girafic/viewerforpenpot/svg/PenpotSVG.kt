@@ -178,6 +178,39 @@ object PenpotSVG {
         }
 
         /**
+         * Penpot's Code tab SVG of the shape [id] (`markup_svg.cljs`, `render/object-svg`): the
+         * shape alone, children included, in an `<svg>` of what it paints on. Unlike the
+         * renders, texts are SVG `<text>` from their stored `positionData`, as Penpot's
+         * classic renderer exports them (HTML only where Penpot never measured the text), and
+         * nothing is laid out again. Null for a hidden shape or one without a size.
+         */
+        fun markup(id: String): String? {
+            val shape = objects[id] ?: return null
+            if (shape.flag("hidden") || !Writer.isValid(shape)) return null
+            val bounds = Writer.markupBounds(shape, objects)
+            if (bounds.width <= 0 || bounds.height <= 0) return null
+            return Writer(objects, server, customFonts, shareID, codeMarkup = true).svgElement(id, bounds)
+        }
+
+        /**
+         * The fonts the texts of [ids] and their subtrees use, as CSS: `@font-face` rules for
+         * Penpot's own and the team's fonts, and the URLs of Google fonts' stylesheets
+         * (`/internal/gfonts/css`), which the caller fetches (Penpot's `fetch-font-css`).
+         */
+        fun fonts(ids: List<String>): Pair<String, List<String>> {
+            val writer = Writer(objects, server, customFonts, shareID)
+            val seen = mutableSetOf<String>()
+            fun walk(id: String) {
+                if (!seen.add(id)) return
+                val shape = objects[id] ?: return
+                if (shape.string("type") == "text") writer.registerFonts(shape)
+                shape.strings("shapes").forEach(::walk)
+            }
+            ids.forEach(::walk)
+            return writer.fontCSS()
+        }
+
+        /**
          * The shapes of a board fixed when scrolling, as the prototype model finds them: a
          * frame's direct child with `fixedScroll`, the outermost ones.
          */
@@ -383,6 +416,8 @@ internal class Writer(
     val documentBoard: String? = null,
     private val tracksBackdrop: Boolean = false,
     layout: Map<String, Rect> = emptyMap(),
+    /** Markup for Penpot's Code tab, not a render: texts with `positionData` as SVG text. */
+    private val codeMarkup: Boolean = false,
 ) {
     val objects: Map<String, JSON>
 
@@ -452,6 +487,40 @@ internal class Writer(
             "fill=\"none\">$body</svg>"
         val html = "<!doctype html><html><head>${head()}</head><body>$svg</body></html>"
         return PenpotSVG.Drawing(html, bounds.origin, bounds.size, boards)
+    }
+
+    /** The shape [id] alone as Penpot's `object-svg` writes it: an `<svg>` showing [bounds]. */
+    fun svgElement(id: String, bounds: Rect): String =
+        "<svg id=\"screenshot-${escape(id)}\" viewBox=\"${num(bounds.minX)} ${num(bounds.minY)} ${num(bounds.width)} ${num(bounds.height)}\" " +
+            "width=\"${num(bounds.width)}\" height=\"${num(bounds.height)}\" version=\"1.1\" " +
+            "xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" fill=\"none\">" +
+            render(id) + "</svg>"
+
+    /** Registers the fonts a text's runs use ([registerFont]). */
+    fun registerFonts(shape: JSON) {
+        for (set in shape.obj("content")?.objects("children").orEmpty()) {
+            for (paragraph in set.objects("children")) {
+                for (leaf in paragraph.objects("children")) {
+                    // A run without its own font takes its paragraph's, as [span].
+                    fun value(key: String): String? =
+                        leaf.string(key) ?: leaf.number(key)?.let(::num) ?: paragraph.string(key) ?: paragraph.number(key)?.let(::num)
+                    registerFont(
+                        value("fontId") ?: "sourcesanspro", value("fontFamily") ?: "sourcesanspro",
+                        value("fontVariantId") ?: "regular", value("fontWeight") ?: "400", value("fontStyle") ?: "normal",
+                    )
+                }
+            }
+        }
+    }
+
+    /** The fonts registered so far: `@font-face` rules, one per line, and the Google fonts' stylesheet URLs. */
+    fun fontCSS(): Pair<String, List<String>> {
+        val urls = googleFonts.map { (family, variants) ->
+            val familyParam = family.replace(" ", "+")
+            val query = percentEncodeQuery("$familyParam:${variants.sorted().joinToString(",")}")
+            "$base/internal/gfonts/css?family=$query&display=block"
+        }
+        return fontFaces.joinToString("\n") to urls
     }
 
     /** [text] alone in one font, centred in [box]: a typography's sample. */
@@ -946,6 +1015,7 @@ internal class Writer(
      * (`fo_text.cljs`, `text/styles.cljs`), so the web view lays it out with the real fonts.
      */
     private fun text(shape: JSON, stripEffects: Boolean): String {
+        if (codeMarkup && shape.objects("positionData").isNotEmpty()) return svgText(shape, stripEffects)
         val id = shape.string("id") ?: return ""
         val content = shape.obj("content") ?: return ""
         val rid = nextRID()
@@ -959,6 +1029,44 @@ internal class Writer(
         return "<g id=\"shape-$id\"${wrapperStyle(shape)}><defs>${filters.defs}</defs>" +
             "<g class=\"text-container\"${transformAttribute(shape)}$filterAttribute>" +
             (if (filters.all == null) shadowed(foreign, filters) else foreign) +
+            "</g></g>"
+    }
+
+    /**
+     * A text as Penpot's classic renderer exports it (`svg_text.cljs`): a `<text>` per entry
+     * of its stored `positionData`, stretched to the measured width, each with its fills.
+     */
+    private fun svgText(shape: JSON, stripEffects: Boolean): String {
+        val id = shape.string("id") ?: return ""
+        val rid = nextRID()
+        val rect = selrect(shape)
+        val filters = if (stripEffects) Filters() else filters(shape, rid)
+        val defs = StringBuilder()
+        val texts = StringBuilder()
+        shape.objects("positionData").forEachIndexed { index, data ->
+            val paint = fillPaint(mapOf("type" to "text", "fills" to (data["fills"] ?: emptyList<Any>())), "$rid-$index", rect, null)
+            defs.append(paint.defs)
+            fun value(key: String): String? = data.string(key) ?: data.number(key)?.let(::num)
+            val width = data.number("width") ?: 0.0
+            val x = (data.number("x") ?: 0.0) + if (data.string("direction") == "rtl") width else 0.0
+            val style = StringBuilder()
+            for ((property, key) in listOf(
+                "font-family" to "fontFamily", "font-size" to "fontSize", "font-weight" to "fontWeight",
+                "text-transform" to "textTransform", "text-decoration" to "textDecoration",
+                "letter-spacing" to "letterSpacing", "font-style" to "fontStyle", "direction" to "direction",
+            )) value(key)?.let { style.append("$property:${escape(it)};") }
+            style.append("white-space:pre;").append(paint.style)
+            texts.append(
+                "<text x=\"${num(x)}\" y=\"${num(data.number("y") ?: 0.0)}\" dominant-baseline=\"ideographic\" " +
+                    "textLength=\"${num(width)}\" lengthAdjust=\"spacingAndGlyphs\" style=\"$style\">" +
+                    escape(data.string("text") ?: "") + "</text>",
+            )
+        }
+        val filterAttribute = filters.all?.let { " filter=\"url(#$it)\"" } ?: ""
+        val body = "<defs>$defs</defs>$texts"
+        return "<g id=\"shape-$id\"${wrapperStyle(shape)}><defs>${filters.defs}</defs>" +
+            "<g class=\"text-container\"${transformAttribute(shape)}$filterAttribute>" +
+            (if (filters.all == null) shadowed(body, filters) else body) +
             "</g></g>"
     }
 
@@ -1232,6 +1340,20 @@ internal class Writer(
             }
             shape.obj("blur")?.let { blur -> if (!blur.flag("hidden")) margin = max(margin, 3 * (blur.number("value") ?: 0.0)) }
             return box.insetBy(-margin, -margin)
+        }
+
+        /**
+         * What `object-svg` shows of a shape (`gsb/get-object-bounds`): what it paints on, and
+         * for a board that doesn't clip, its children too.
+         */
+        fun markupBounds(shape: JSON, objects: Map<String, JSON>): Rect {
+            var box = visualBounds(shape, objects)
+            if (shape.string("type") == "frame" && shape["showContent"] == true) {
+                for (child in shape.strings("shapes").mapNotNull { objects[it] }) {
+                    if (!child.flag("hidden") && isValid(child)) box = box.union(markupBounds(child, objects))
+                }
+            }
+            return box
         }
 
         /** The box a layout places: the selrect, or for a transformed shape its outline's box. */

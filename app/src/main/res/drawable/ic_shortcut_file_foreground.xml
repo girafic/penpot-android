@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ic_document (Penpot's 16 x 16 icon) at 44 x 44 in the middle of an adaptive icon's
+     108 x 108, inside its 66 x 66 safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="2.75"
+        android:scaleY="2.75"
+        android:translateX="32"
+        android:translateY="32">
+        <path
+            android:pathData="m8.667 1.334h-4.667c-.353 0 -.692 .14 -.942 .39 -.251 .25 -.391 .589 -.391 .943v10.667c0 .353 .14 .692 .391 .942 .25 .25 .589 .391 .942 .391h8c.354 0 .693 -.141 .943 -.391s.391 -.589 .391 -.942v-7.334zm0 0v4.666h4.667"
+            android:fillColor="#00000000"
+            android:strokeColor="#FF6911D4"
+            android:strokeWidth="1.33"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

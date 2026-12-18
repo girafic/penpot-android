@@ -194,7 +194,22 @@ Penpot's `attributes.cljs`: the component's annotation (`ComponentAnnotations`, 
 outlines: the file's own, a library's once opened or kept offline; outlines keep annotations
 since `FileOutline.CURRENT_ASSETS_VERSION` 2, older ones are loaded anew once) and the
 shape's exports (`PenpotExport.ShapeExport`, `exportShape`: one `export-shapes` job, a single
-export carries its suffix in the name as Penpot's does, several come as a ZIP). The file sheets (info,
+export carries its suffix in the name as Penpot's does, several come as a ZIP). The Code tab
+is Penpot's `code.cljs`, as on iOS: "Copy all code", the CSS, the markup with the HTML / SVG
+switch, sections folding and scrolling sideways, long code cut for display
+(`InspectMarkup.preview`). `core/inspect/InspectMarkup` writes the HTML exactly as Penpot's
+frontend does (tests hold its output) and formats the SVG of `PenpotSVG.Page.markup` (texts
+as SVG `<text>` from `positionData`); code is made off the main thread (`produceState`).
+"Copy all code" embeds images and fonts as data URIs (`PenpotClient.resource`, with the
+session); a clip travels through a binder transaction, so a page over ~700 KB keeps its URLs,
+and the copy is guarded. `InspectCSS` has upstream's gradient CSS (angles, ellipses,
+`border-image`). Recent files are launcher shortcuts (`RecentFileShortcuts`, the iOS app's
+Spotlight and Shortcuts): a dynamic shortcut `<account id>/<file id>` per file opened
+(`pushDynamicShortcut` keeps the newest), opening `viewerforpenpot://open?url=` with
+`EXTRA_ACCOUNT_ID`, so `AppState.open(link, accountID)` switches to that account; a file the
+server says is gone leaves, forgetting or removing an account (`onForgetKnownFiles`) takes
+its files. Icon: `ic_shortcut_file` (adaptive, Penpot's document glyph). The emulator also
+carries the debug build (`….debug`): its icon shows no shortcuts of the github build. The file sheets (info,
 versions, share links), members and invitations, fonts (read from the font's `name`/`OS/2`
 tables in `FontFileMetadata`, chunked upload), Recently Deleted, the team search. The launch
 screen is the iOS lockup (`Scripts/make-launch-logo.sh`; `drawable/splash_icon.xml` sizes it

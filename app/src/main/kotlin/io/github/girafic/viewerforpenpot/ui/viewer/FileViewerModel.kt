@@ -1,6 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
 import io.github.girafic.viewerforpenpot.net.requestAccess
+import io.github.girafic.viewerforpenpot.RecentFileShortcuts
 import io.github.girafic.viewerforpenpot.net.fileExists
 import androidx.compose.runtime.snapshotFlow
 import io.github.girafic.viewerforpenpot.model.FileStream
@@ -218,6 +219,10 @@ class FileViewerModel(
             }
             thumbnails = thumbs.await()
             isOffline = false
+            // The newest of the files on the app icon's shortcuts.
+            app.appState.accountID?.let { account ->
+                RecentFileShortcuts.noteOpened(app, account, client.server, fileID, teamID, name)
+            }
             // A copy kept offline catches up (a 304 when unchanged).
             if (!offlineRefreshed) {
                 offlineRefreshed = true
@@ -237,6 +242,8 @@ class FileViewerModel(
             // permission" page when the file exists (`get-file-info`).
             if (failure is PenpotError && failure.serverErrorCode == "object-not-found" && !hasContent) {
                 noAccess = runCatching { client.fileExists(fileID) }.getOrDefault(false)
+                // Gone, or no longer one's own: its shortcut leaves.
+                app.appState.accountID?.let { RecentFileShortcuts.remove(app, it, fileID) }
             }
         } finally {
             firstPage?.cancel()

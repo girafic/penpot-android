@@ -554,13 +554,13 @@ class InspectCSSTest {
                 "endX" to 0.5, "endY" to 1, "width" to 1, "stops" to stops,
             ),
         )
-        // Penpot ignores the gradient's angle, and prints the offset as JavaScript computes it.
+        // Without a box (no selrect) the points are relative to 1×1; offsets rounded to 2 decimals.
         assertEquals(
-            "linear-gradient(to bottom, rgba(255, 0, 0, 1) 0%,rgba(0, 0, 255, 0.5) 56.99999999999999%,rgba(0, 255, 0, 1) 100%)",
+            "linear-gradient(180deg, rgba(255, 0, 0, 1) 0%,rgba(0, 0, 255, 0.5) 57%,rgba(0, 255, 0, 1) 100%)",
             InspectCSS.value("background", mapOf("fills" to listOf(fill("linear"))), emptyMap()),
         )
         assertEquals(
-            "radial-gradient(circle, rgba(255, 0, 0, 1) 0%,rgba(0, 0, 255, 0.5) 56.99999999999999%,rgba(0, 255, 0, 1) 100%)",
+            "radial-gradient(ellipse 100% 100% at 50% 0%, rgba(255, 0, 0, 1) 0%,rgba(0, 0, 255, 0.5) 57%,rgba(0, 255, 0, 1) 100%)",
             InspectCSS.value("background", mapOf("fills" to listOf(fill("radial"))), emptyMap()),
         )
 
@@ -574,13 +574,98 @@ class InspectCSSTest {
             ),
         )
         assertEquals(
-            "linear-gradient(to bottom, rgba(255, 255, 255, 0.5) 0%,rgba(255, 255, 255, 0.5) 0%), " +
+            "linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%,rgba(255, 255, 255, 0.5) 0%), " +
                 "url(https://penpot.test/assets/by-file-media-id/img1) no-repeat center center / cover",
             InspectCSS.value(
                 "background", mapOf("fills" to listOf(mapOf("fillImage" to image, "fillOpacity" to 0.5))),
                 emptyMap(), server = server,
             ),
         )
+    }
+
+
+    /**
+     * Expected values from Penpot's `uc/gradient->css` and `style-css` (penpot/penpot@develop,
+     * run in its frontend).
+     */
+    @Test
+    fun gradientGeometryAndBorderImage() {
+        val stops = listOf(
+            mapOf("color" to "#ff0000", "opacity" to 1, "offset" to 0),
+            mapOf("color" to "#0000ff", "opacity" to 0.5, "offset" to 0.57),
+            mapOf("color" to "#00ff00", "opacity" to 1, "offset" to 1),
+        )
+        fun gradient(type: String, sx: Double, sy: Double, ex: Double, ey: Double, width: Double = 1.0): JSON =
+            mapOf("type" to type, "startX" to sx, "startY" to sy, "endX" to ex, "endY" to ey, "width" to width, "stops" to stops)
+        assertEquals(
+            "linear-gradient(116.57deg, rgba(255, 0, 0, 1) 0%,rgba(0, 0, 255, 0.5) 57%,rgba(0, 255, 0, 1) 100%)",
+            InspectCSS.gradient(gradient("linear", 0.0, 0.0, 1.0, 1.0), 200.0, 100.0),
+        )
+        assertEquals(
+            "linear-gradient(14.04deg, rgba(255, 0, 0, 1) 10.91%,rgba(0, 0, 255, 0.5) 54.95%,rgba(0, 255, 0, 1) 88.18%)",
+            InspectCSS.gradient(gradient("linear", 0.2, 0.9, 0.7, 0.1), 120.0, 300.0),
+        )
+        // A negative width reflects the ellipse: same size.
+        assertEquals(
+            "radial-gradient(ellipse 50% 120% at 50% 50%, rgba(255, 0, 0, 1) 0%,rgba(0, 0, 255, 0.5) 57%,rgba(0, 255, 0, 1) 100%)",
+            InspectCSS.gradient(gradient("radial", 0.5, 0.5, 1.0, 0.5, width = -0.6), 200.0, 100.0),
+        )
+        assertEquals(
+            "radial-gradient(ellipse 140.36% 70.18% at 30% 20%, rgba(255, 0, 0, 1) 0%,rgba(0, 0, 255, 0.5) 57%,rgba(0, 255, 0, 1) 100%)",
+            InspectCSS.gradient(gradient("radial", 0.3, 0.2, 0.4, 0.9, width = 2.0), 80.0, 160.0),
+        )
+
+        // A fill's gradient is relative to the shape's box.
+        val box = box(0.0, 0.0, 200.0, 100.0)
+        val radialFill = mapOf(
+            "fillOpacity" to 1,
+            "fillColorGradient" to mapOf(
+                "type" to "radial", "startX" to 0.5, "startY" to 0.5, "endX" to 0.5, "endY" to 1, "width" to 1,
+                "stops" to listOf(
+                    mapOf("color" to "#ffffff", "opacity" to 1, "offset" to 0),
+                    mapOf("color" to "#000000", "opacity" to 1, "offset" to 1),
+                ),
+            ),
+        )
+        assertEquals(
+            "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, 1) 0%,rgba(0, 0, 0, 1) 100%)",
+            InspectCSS.value("background", mapOf("type" to "rect", "selrect" to box, "fills" to listOf(radialFill)), emptyMap()),
+        )
+
+        // A gradient stroke: a transparent border and the gradient as `border-image`…
+        val stroke = mapOf(
+            "strokeWidth" to 2, "strokeOpacity" to 1, "strokeAlignment" to "inner", "strokeStyle" to "solid",
+            "strokeColorGradient" to mapOf(
+                "type" to "linear", "startX" to 0, "startY" to 0, "endX" to 1, "endY" to 1, "width" to 1,
+                "stops" to listOf(
+                    mapOf("color" to "#ff0000", "opacity" to 1, "offset" to 0),
+                    mapOf("color" to "#0000ff", "opacity" to 0.5, "offset" to 1),
+                ),
+            ),
+        )
+        val rect = mapOf(
+            "type" to "rect", "selrect" to box, "strokes" to listOf(stroke), "r1" to 0, "r2" to 0, "r3" to 0, "r4" to 0,
+        )
+        assertEquals("2px solid transparent", InspectCSS.value("border", rect, emptyMap()))
+        assertEquals(
+            "linear-gradient(116.57deg, rgba(255, 0, 0, 1) 0%,rgba(0, 0, 255, 0.5) 100%) 1",
+            InspectCSS.value("border-image", rect, emptyMap()),
+        )
+        // …unless it can't draw it (round corners, a dashed line): then the shape is SVG.
+        assertNull(InspectCSS.value("border", rect + ("r2" to 3), emptyMap()))
+        assertNull(InspectCSS.value("border-image", rect + ("strokes" to listOf(stroke + ("strokeStyle" to "dashed"))), emptyMap()))
+        // A solid color keeps its border, and no border-image.
+        val solid = mapOf(
+            "type" to "rect", "selrect" to box,
+            "strokes" to listOf(
+                mapOf(
+                    "strokeWidth" to 2, "strokeOpacity" to 1, "strokeAlignment" to "inner",
+                    "strokeStyle" to "solid", "strokeColor" to "#ff0000",
+                ),
+            ),
+        )
+        assertEquals("2px solid #ff0000FF", InspectCSS.value("border", solid, emptyMap()))
+        assertNull(InspectCSS.value("border-image", solid, emptyMap()))
     }
 
     // MARK: - Names and numbers

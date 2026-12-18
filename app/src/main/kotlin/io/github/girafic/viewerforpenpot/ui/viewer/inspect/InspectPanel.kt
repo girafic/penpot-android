@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -33,6 +34,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -43,6 +45,9 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -52,6 +57,7 @@ import androidx.compose.ui.unit.sp
 import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.inspect.InspectBoard
 import io.github.girafic.viewerforpenpot.inspect.InspectCSS
+import io.github.girafic.viewerforpenpot.inspect.InspectMarkup
 import io.github.girafic.viewerforpenpot.svg.JSON
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
 import io.github.girafic.viewerforpenpot.ui.components.MenuItem
@@ -87,14 +93,22 @@ import io.github.girafic.viewerforpenpot.ui.offline.server
 import io.github.girafic.viewerforpenpot.ui.viewer.ExportedFile
 import io.github.girafic.viewerforpenpot.ui.viewer.ExportingOverlay
 import io.github.girafic.viewerforpenpot.ui.viewer.shareFiles
+import io.github.girafic.viewerforpenpot.ui.components.PencilLoader
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.util.UUID
 
 private enum class InspectTab { Layers, Info, Code }
 
+/** The Code tab's sections, which Penpot's arrows fold away. */
+private enum class CodeSection { Css, Markup }
+
 /**
  * Penpot's inspect sidebar (`ui/inspect/right_sidebar.cljs`) for one shape, after the iOS
  * app's `InspectPanel`: its "Info" tab, the attribute panels in Penpot's order for its type
- * (`attributes.cljs` `type->options`), and its "Code" tab, the shape's CSS ([InspectCSS]).
+ * (`attributes.cljs` `type->options`), and its "Code" tab (`code.cljs`): the CSS of the shape
+ * and everything in it ([InspectCSS]), its HTML or SVG ([InspectMarkup]) and "Copy all code",
+ * a page of both with the fonts and images inside.
  *
  * Every row copies what Penpot's copy button beside it copies (`property: value;`), a
  * section's title copies the whole section. Penpot leaves CSS property names and a few titles
@@ -131,8 +145,11 @@ fun InspectPanel(
         showsCopied = false
     }
     val copy: (String) -> Unit = { text ->
-        if (text.isNotEmpty()) {
-            context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("CSS", text))
+        // A clip travels through a binder transaction, which fails past about a megabyte.
+        if (text.isNotEmpty() && runCatching {
+                context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("CSS", text))
+            }.isSuccess
+        ) {
             haptics.performHapticFeedback(HapticFeedbackType.Confirm)
             // Android 13 and later confirm a copy themselves.
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) copiedCount += 1
@@ -188,6 +205,21 @@ fun InspectPanel(
         }
     }
 
+    // The Code tab: Penpot's HTML / SVG switch and folded sections, kept across shapes.
+    var markupKind by rememberSaveable { mutableStateOf(InspectMarkup.Kind.Html) }
+    var collapsedCode by remember { mutableStateOf(emptySet<CodeSection>()) }
+    var copyingAll by remember { mutableStateOf(false) }
+    val copyAllCode: () -> Unit = {
+        copyingAll = true
+        scope.launch {
+            try {
+                copy(allCode(board, selectedID, markupKind, app.appState.client))
+            } finally {
+                copyingAll = false
+            }
+        }
+    }
+
     Box(modifier.background(Penpot.colors.page)) {
         Column(Modifier.fillMaxSize()) {
             Header(board, selectedID, onSelect, onClose)
@@ -214,7 +246,11 @@ fun InspectPanel(
                 }
                 InspectTab.Code -> key(selectedID) {
                     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
-                        Code(board, selectedID, copy)
+                        Code(
+                            board, selectedID, copy, markupKind, { markupKind = it }, collapsedCode,
+                            { section -> collapsedCode = if (section in collapsedCode) collapsedCode - section else collapsedCode + section },
+                            copyingAll, copyAllCode,
+                        )
                     }
                 }
             }
@@ -613,18 +649,114 @@ private fun Typography(board: InspectBoard, id: String, rows: Rows) {
 
 // Code
 
+/** The Code tab's code for one shape and markup kind, made off the main thread. */
+private class GeneratedCode(val css: String, val markup: String) {
+    val cssPreview = InspectMarkup.preview(css)
+    val markupPreview = InspectMarkup.preview(markup)
+}
+
+private fun markup(board: InspectBoard, id: String, kind: InspectMarkup.Kind): String =
+    if (kind == InspectMarkup.Kind.Svg) InspectMarkup.svg(id, board) else InspectMarkup.html(id, board, board.page.server)
+
+/**
+ * Penpot's "Copy all code": a page with the fonts, Penpot's base styles and the shape's CSS in
+ * its head, the markup in its body, images and fonts inside as data URIs (their URLs need a
+ * session or a CORS header a page elsewhere doesn't get). A page too big for the clipboard
+ * keeps the URLs.
+ */
+private suspend fun allCode(
+    board: InspectBoard, id: String, kind: InspectMarkup.Kind, client: io.github.girafic.viewerforpenpot.net.PenpotClient?,
+): String {
+    val server = board.page.server
+    val (faces, stylesheets) = withContext(Dispatchers.Default) { board.page.fonts(listOf(id)) }
+    var fonts = faces
+    for (url in stylesheets) {
+        val css = runCatching { client?.resource(url) }.getOrNull()?.second?.toString(Charsets.UTF_8) ?: continue
+        fonts += (if (fonts.isEmpty()) "" else "\n") + css
+    }
+    val page = withContext(Dispatchers.Default) {
+        InspectMarkup.page(fonts + "\n" + InspectCSS.stylesheet(listOf(id), board.objects, server = server), markup(board, id, kind))
+    }
+    client ?: return page
+    val embedded = InspectMarkup.embeddingResources(page) { url -> client.resource(url) }
+    return if (embedded.length <= 700_000) embedded else page
+}
+
 @Composable
-private fun Code(board: InspectBoard, id: String, copy: (String) -> Unit) {
-    val css = InspectCSS.stylesheet(listOf(id), board.objects, prelude = false)
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            PenpotLabel("CSS", Modifier.weight(1f))
-            PenpotIconButton(AppIcon.Copy, stringResource(R.string.copy_to_clipboard), { copy(css) })
+private fun Code(
+    board: InspectBoard, id: String, copy: (String) -> Unit,
+    markupKind: InspectMarkup.Kind, onMarkupKind: (InspectMarkup.Kind) -> Unit,
+    collapsed: Set<CodeSection>, onToggle: (CodeSection) -> Unit,
+    copyingAll: Boolean, onCopyAll: () -> Unit,
+) {
+    val generated by produceState<GeneratedCode?>(null, board, id, markupKind) {
+        value = withContext(Dispatchers.Default) {
+            GeneratedCode(
+                InspectCSS.stylesheet(listOf(id), board.objects, prelude = false, server = board.page.server),
+                markup(board, id, markupKind),
+            )
         }
-        SelectionContainer {
-            Text(css, Modifier.fillMaxWidth().background(Penpot.colors.surface, RoundedCornerShape(8.dp)).padding(14.dp),
-                fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = Penpot.colors.foreground)
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        // Penpot doesn't translate it either.
+        PenpotButton("Copy all code", onCopyAll, role = ButtonRole.Secondary, enabled = !copyingAll, fullWidth = true)
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CollapseArrow(CodeSection.Css in collapsed, "CSS") { onToggle(CodeSection.Css) }
+                PenpotLabel("CSS", Modifier.weight(1f).clickable { onToggle(CodeSection.Css) })
+                PenpotIconButton(AppIcon.Copy, stringResource(R.string.copy_to_clipboard), { generated?.let { copy(it.css) } })
+            }
+            if (CodeSection.Css !in collapsed) CodeBlock(generated?.cssPreview)
         }
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CollapseArrow(CodeSection.Markup in collapsed, if (markupKind == InspectMarkup.Kind.Svg) "SVG" else "HTML") {
+                    onToggle(CodeSection.Markup)
+                }
+                PenpotSegmentedPicker(
+                    markupKind, onMarkupKind,
+                    listOf(InspectMarkup.Kind.Html to "HTML", InspectMarkup.Kind.Svg to "SVG"),
+                    Modifier.width(150.dp),
+                )
+                Spacer(Modifier.weight(1f))
+                PenpotIconButton(AppIcon.Copy, stringResource(R.string.copy_to_clipboard), { generated?.let { copy(it.markup) } })
+            }
+            if (CodeSection.Markup !in collapsed) CodeBlock(generated?.markupPreview)
+        }
+    }
+}
+
+/** Penpot's arrow before a code section: right when folded, down when open. */
+@Composable
+private fun CollapseArrow(collapsed: Boolean, title: String, onToggle: () -> Unit) {
+    val state = stringResource(if (collapsed) R.string.collapsed else R.string.expanded)
+    Box(
+        Modifier.size(32.dp).clickable(onClick = onToggle).semantics {
+            contentDescription = title
+            stateDescription = state
+        },
+        contentAlignment = Alignment.Center,
+    ) {
+        PenpotIcon(if (collapsed) AppIcon.ChevronRight else AppIcon.ChevronDown, null, size = 12.dp, tint = Penpot.colors.iconGray)
+    }
+}
+
+/** Code in its box; lines keep their indentation, so the box scrolls sideways instead of wrapping. */
+@Composable
+private fun CodeBlock(code: String?) {
+    val shape = RoundedCornerShape(8.dp)
+    if (code == null) {
+        Box(Modifier.fillMaxWidth().background(Penpot.colors.surface, shape).padding(14.dp), contentAlignment = Alignment.Center) {
+            PencilLoader(Modifier.size(width = 72.dp, height = 20.dp))
+        }
+        return
+    }
+    SelectionContainer {
+        Text(
+            code,
+            Modifier.fillMaxWidth().background(Penpot.colors.surface, shape).horizontalScroll(rememberScrollState()).padding(14.dp),
+            fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = Penpot.colors.foreground, softWrap = false,
+        )
     }
 }
 

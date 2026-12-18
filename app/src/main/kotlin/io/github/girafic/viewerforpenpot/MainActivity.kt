@@ -59,6 +59,7 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.this_isn_t_a_link_to_penpot, Toast.LENGTH_LONG).show()
             return
         }
-        ViewerApp.instance.appState.open(link)
+        // A recent file's shortcut names the account it was opened with.
+        ViewerApp.instance.appState.open(link, intent.getStringExtra(RecentFileShortcuts.EXTRA_ACCOUNT_ID))
     }
 }

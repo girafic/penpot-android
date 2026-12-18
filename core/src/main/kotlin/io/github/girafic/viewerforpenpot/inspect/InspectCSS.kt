@@ -11,12 +11,16 @@ import io.github.girafic.viewerforpenpot.svg.strings
 import java.math.BigDecimal
 import java.math.RoundingMode
 import kotlin.math.abs
+import kotlin.math.atan2
 import kotlin.math.ceil
+import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
+import kotlin.math.sin
+import kotlin.math.sqrt
 
 /**
  * Penpot's inspect values and CSS (`app.util.code-gen.style-css*`) for shapes of a page's
@@ -27,12 +31,14 @@ import kotlin.math.pow
  * - numbers print the way JavaScript prints them (`1`, `0.5`, `30.000000000000004`); sizes
  *   and positions are rounded to 2 decimals first (`fmt/format-pixels`);
  * - a color is the stored hex plus the opacity in hex (`#ff0000FF`), or `rgba(…)`/`hsla(…)`
- *   in those color spaces; gradients are always `to bottom` / `circle`, stops joined
- *   without a space;
+ *   in those color spaces; a linear gradient keeps its angle and where its stops fall, a
+ *   radial one its centre and ellipse (`uc/gradient->css`), stops joined without a space;
+ *   a stroke with a gradient is a transparent border and a `border-image`;
  * - `left`/`top` are relative to the parent (minus its border), and absent for root boards
  *   and for children of a flex or grid layout that aren't absolute;
  * - shapes Penpot draws as SVG (paths, booleans, imported SVG, masks, several fills, a stroke
- *   that isn't inner, a text with shadows or strokes) get no background, border, shadow or
+ *   that isn't inner, a gradient stroke on round corners or not solid, a text with shadows
+ *   or strokes) get no background, border, shadow or
  *   blur; every shadow and a layer blur count even when hidden, as in Penpot.
  *
  * Deliberate differences: declarations without a value (Penpot writes a line of two spaces
@@ -100,6 +106,21 @@ object InspectCSS {
     fun color(hex: String, opacity: Double, format: ColorFormat): String =
         Generator(emptyMap(), format, null).color(Paint(color = hex, opacity = opacity)) ?: hex
 
+    /** `cgc/svg-markup?`: Penpot's code draws the shape as SVG, not HTML and CSS. */
+    fun isSVGMarkup(shape: JSON, objects: Map<String, JSON>): Boolean =
+        Generator(objects, ColorFormat.Hex, null).isSVGMarkup(shape)
+
+    /** `cgc/has-wrapper?`: a layout child with a transform goes in a wrapper of its box. */
+    fun hasWrapper(shape: JSON, objects: Map<String, JSON>): Boolean =
+        Generator(objects, ColorFormat.Hex, null).hasWrapper(shape)
+
+    /** `ctl/any-layout?`: a board with a flex or grid layout. */
+    fun isAnyLayout(shape: JSON): Boolean = Generator(emptyMap(), ColorFormat.Hex, null).isAnyLayout(shape)
+
+    /** `uc/gradient->css` for a gradient whose points are relative to a box of [width] × [height]. */
+    fun gradient(gradient: JSON, width: Double?, height: Double?): String =
+        Generator.gradient(gradient, if (width != null && height != null) width to height else null)
+
     /** `get-css-rule-humanized`: "Width", "Border radius". */
     fun humanized(property: String): String {
         val text = property.split("-").joinToString(" ")
@@ -132,7 +153,7 @@ object InspectCSS {
     /** The properties of a shape's rule, in order (`shape-css-properties`). */
     val shapeProperties = listOf(
         "position", "left", "top", "width", "height", "transform", "background", "border",
-        "border-block-start-width", "border-inline-end-width", "border-block-end-width",
+        "border-image", "border-block-start-width", "border-inline-end-width", "border-block-end-width",
         "border-inline-start-width", "border-start-start-radius", "border-start-end-radius",
         "border-end-start-radius", "border-end-end-radius", "box-shadow", "filter",
         "backdrop-filter", "opacity", "overflow", "blend-mode",
@@ -345,13 +366,19 @@ private sealed interface Raw {
     class Tracks(val tracks: List<JSON>) : Raw
 }
 
-/** `{:color :opacity :gradient :image}`. */
+/**
+ * `{:color :opacity :gradient :image :size}`; [size] is the box a gradient's points are
+ * relative to (`uc/get-gradient-size`), a 1×1 box when absent.
+ */
 private class Paint(
     val color: String? = null,
     val opacity: Double? = null,
     val gradient: JSON? = null,
     val image: JSON? = null,
-)
+    val size: Pair<Double, Double>? = null,
+) {
+    fun sized(size: Pair<Double, Double>?) = Paint(color, opacity, gradient, image, size)
+}
 
 /** `get-stroke-data`: `{:color :style :width}`. */
 private class Stroke(val color: Paint, val style: String?, val width: Double?)
@@ -493,7 +520,20 @@ private class Generator(
         val strokes = shape.objects("strokes")
         if (type == "text" && (shadows > 0 || strokes.isNotEmpty())) return true
         if ((shape.array("fills")?.size ?: 0) > 1) return true
-        return strokes.size > 1 || (strokes.size == 1 && strokes[0].string("strokeAlignment") != "inner")
+        if (strokes.size > 1 || (strokes.size == 1 && strokes[0].string("strokeAlignment") != "inner")) return true
+        return gradientBorderImageUnfit(shape)
+    }
+
+    /**
+     * `gradient-border-image-unfit?`: a gradient stroke `border-image` can't draw, since it
+     * ignores the radius and the border's style.
+     */
+    private fun gradientBorderImageUnfit(shape: JSON): Boolean {
+        val stroke = shape.objects("strokes").firstOrNull() ?: return false
+        if (stroke.obj("strokeColorGradient") == null) return false
+        return type(shape) == "circle" ||
+            listOf("r1", "r2", "r3", "r4").any { (shape.num(it) ?: 0.0) > 0 } ||
+            (stroke.string("strokeStyle") ?: "solid") != "solid"
     }
 
     /** `cgc/has-wrapper?`: a layout child with a transform goes in a wrapper of its box. */
@@ -569,8 +609,9 @@ private class Generator(
         "padding-inline-end" -> paddingSide(shape, "p2")
         "padding-block-end" -> paddingSide(shape, "p3")
         "padding-inline-start" -> paddingSide(shape, "p4")
-        "border" ->
-            if (isSVGMarkup(shape)) null else strokeData(shape.objects("strokes").firstOrNull())?.let { Raw.StrokeValue(it) }
+        "border" -> border(shape)?.let { Raw.StrokeValue(it) }
+        // `get-border-image`: CSS can't paint a gradient with `border`.
+        "border-image" -> border(shape)?.takeIf { it.color.gradient != null }?.let { Raw.StrokeValue(it) }
         "border-style", "border-width", "border-color" ->
             if (isSVGMarkup(shape)) null else strokeData(shape)?.let { Raw.StrokeValue(it) }
         "border-block-start-width" -> sideWidth(shape, 0)
@@ -760,7 +801,14 @@ private class Generator(
         if ((shape.array("fills")?.size ?: 0) != 1 || fill == null || isSVGMarkup(shape) || type(shape) == "group") {
             return null
         }
-        return Raw.PaintValue(paint(fill))
+        return Raw.PaintValue(paint(fill).sized(gradientSize(shape)))
+    }
+
+    /** `get-border`: the first stroke, its gradient relative to the shape's box. */
+    private fun border(shape: JSON): Stroke? {
+        if (isSVGMarkup(shape)) return null
+        val stroke = strokeData(shape.objects("strokes").firstOrNull()) ?: return null
+        return Stroke(stroke.color.sized(gradientSize(shape)), stroke.style, stroke.width)
     }
 
     private fun flex(shape: JSON): Raw? {
@@ -869,7 +917,7 @@ private class Generator(
     // MARK: Formats (`style-css-formats/format-value`)
 
     private enum class Formatter {
-        Position, Size, Color, Border, BorderStyle, BorderWidth, BorderColor,
+        Position, Size, Color, Border, BorderImage, BorderStyle, BorderWidth, BorderColor,
         SizeArray, StringOrSizeArray, Tracks, Shadows, Blur,
     }
 
@@ -881,9 +929,12 @@ private class Generator(
             formatter == Formatter.Size && raw == Raw.Keyword("auto") -> "auto"
             formatter == Formatter.Size && raw is Raw.Number -> InspectCSS.pixels(raw.value)
             formatter == Formatter.Color && raw is Raw.PaintValue -> color(raw.paint)
+            // A gradient goes to `border-image`; the border stays transparent.
             formatter == Formatter.Border && raw is Raw.StrokeValue -> listOf(
-                raw.stroke.width?.let(InspectCSS::pixels) ?: "", raw.stroke.style ?: "", color(raw.stroke.color) ?: "",
+                raw.stroke.width?.let(InspectCSS::pixels) ?: "", raw.stroke.style ?: "",
+                if (raw.stroke.color.gradient == null) color(raw.stroke.color) ?: "" else "transparent",
             ).joinToString(" ")
+            formatter == Formatter.BorderImage && raw is Raw.StrokeValue -> "${color(raw.stroke.color) ?: ""} 1"
             formatter == Formatter.BorderStyle && raw is Raw.StrokeValue -> raw.stroke.style
             formatter == Formatter.BorderWidth && raw is Raw.StrokeValue -> raw.stroke.width?.let(InspectCSS::pixels)
             formatter == Formatter.BorderWidth && raw is Raw.Width -> raw.width?.let(InspectCSS::pixels)
@@ -926,9 +977,9 @@ private class Generator(
                     mapOf("color" to "#FFFFFF", "opacity" to opacity),
                 ),
             )
-            return "${gradient(veil)}, url($url) no-repeat center center / cover"
+            return "${gradient(veil, null)}, url($url) no-repeat center center / cover"
         }
-        paint.gradient?.let { return gradient(it) }
+        paint.gradient?.let { return gradient(it, paint.size) }
         val hex = paint.color ?: return null
         val opacity = paint.opacity ?: 1.0
         return when (format) {
@@ -1234,7 +1285,8 @@ private class Generator(
             putAll(
                 mapOf(
                     "left" to Formatter.Position, "top" to Formatter.Position, "background" to Formatter.Color,
-                    "border" to Formatter.Border, "border-style" to Formatter.BorderStyle,
+                    "border" to Formatter.Border, "border-image" to Formatter.BorderImage,
+                    "border-style" to Formatter.BorderStyle,
                     "border-color" to Formatter.BorderColor, "box-shadow" to Formatter.Shadows,
                     "filter" to Formatter.Blur, "backdrop-filter" to Formatter.Blur,
                     "grid-template-rows" to Formatter.Tracks, "grid-template-columns" to Formatter.Tracks,
@@ -1278,18 +1330,81 @@ private class Generator(
             }
         }
 
-        /** `uc/gradient->css`: always top to bottom or a circle, whatever the gradient's geometry. */
-        fun gradient(gradient: JSON): String {
-            val stops = gradient.objects("stops").joinToString(",") { stop ->
-                val (r, g, b) = rgb(stop.string("color") ?: "")
-                val opacity = stop.num("opacity")?.let(InspectCSS::js) ?: ""
-                "rgba($r, $g, $b, $opacity) ${InspectCSS.js((stop.num("offset") ?: 0.0) * 100)}%"
-            }
-            return if (gradient.string("type") == "linear") {
-                "linear-gradient(to bottom, $stops)"
-            } else {
-                "radial-gradient(circle, $stops)"
-            }
+        /** `uc/get-gradient-size`: the size of the shape's `selrect`. */
+        fun gradientSize(shape: JSON): Pair<Double, Double>? {
+            val selrect = shape.obj("selrect") ?: return null
+            return (selrect.num("width") ?: 0.0) to (selrect.num("height") ?: 0.0)
+        }
+
+        /**
+         * `uc/gradient->css`: the gradient's points are relative to a box of [size] (a 1×1 box
+         * when null). A linear gradient keeps its angle and where its stops fall on the CSS
+         * gradient line; a radial one its centre and the size of its ellipse, turned to the
+         * closest axis (CSS can't rotate it). Stops sorted by offset, as CSS needs them.
+         */
+        fun gradient(gradient: JSON, size: Pair<Double, Double>?): String {
+            val width = size?.first ?: 1.0
+            val height = size?.second ?: 1.0
+            val linear = gradient.string("type") == "linear"
+            val line = if (linear) linearGradientLine(gradient, width, height) else null
+            val stops = gradient.objects("stops")
+                .sortedBy { it.num("offset") ?: 0.0 }
+                .joinToString(",") { stop ->
+                    val (r, g, b) = rgb(stop.string("color") ?: "")
+                    val opacity = stop.num("opacity")?.let(InspectCSS::js) ?: ""
+                    val offset = stop.num("offset") ?: 0.0
+                    val place = line?.let { it.start + offset * (it.end - it.start) } ?: offset
+                    "rgba($r, $g, $b, $opacity) ${InspectCSS.js(InspectCSS.precision(place * 100, 2))}%"
+                }
+            if (line != null) return "linear-gradient(${InspectCSS.js(InspectCSS.precision(line.angle, 2))}deg, $stops)"
+            val (rx, ry, cx, cy) = radialGradientShape(gradient, width, height)
+            fun pct(value: Double) = InspectCSS.js(InspectCSS.precision(value, 2)) + "%"
+            return "radial-gradient(ellipse ${pct(rx)} ${pct(ry)} at ${pct(cx)} ${pct(cy)}, $stops)"
+        }
+
+        private class GradientLine(val angle: Double, val start: Double, val end: Double)
+
+        /**
+         * `linear-gradient-line`: the CSS angle in degrees and where the start and end points
+         * fall on the CSS gradient line (0 and 1 are its ends). No points: top to bottom.
+         */
+        private fun linearGradientLine(gradient: JSON, width: Double, height: Double): GradientLine {
+            val sx = gradient.num("startX")
+            val sy = gradient.num("startY")
+            val ex = gradient.num("endX")
+            val ey = gradient.num("endY")
+            if (sx == null || sy == null || ex == null || ey == null) return GradientLine(180.0, 0.0, 1.0)
+            val dx = (ex - sx) * width
+            val dy = (ey - sy) * height
+            if (dx == 0.0 && dy == 0.0) return GradientLine(180.0, 0.0, 1.0)
+            val angle = atan2(dx, -dy)
+            val ux = sin(angle)
+            val uy = -cos(angle)
+            val length = abs(width * ux) + abs(height * uy)
+            fun place(x: Double, y: Double) =
+                0.5 + ((x * width - width / 2) * ux + (y * height - height / 2) * uy) / length
+            // `mod` takes the divisor's sign.
+            val degrees = Math.toDegrees(angle)
+            return GradientLine(degrees - 360 * floor(degrees / 360), place(sx, sy), place(ex, ey))
+        }
+
+        /**
+         * `radial-gradient-shape`: the ellipse's radii and centre in percent of the box. One
+         * radius runs from the centre to the end point, the other across it, the gradient's
+         * `width` (its absolute value) times as long and scaled by the box's proportion.
+         */
+        private fun radialGradientShape(gradient: JSON, width: Double, height: Double): List<Double> {
+            val sx = gradient.num("startX")
+            val sy = gradient.num("startY")
+            val ex = gradient.num("endX")
+            val ey = gradient.num("endY")
+            if (sx == null || sy == null || ex == null || ey == null) return listOf(50.0, 50.0, 50.0, 50.0)
+            val dx = (ex - sx) * width
+            val dy = (ey - sy) * height
+            val radius = sqrt(dx * dx + dy * dy)
+            val across = radius * abs(gradient.num("width") ?: 1.0) * (width / height)
+            val (rx, ry) = if (abs(dx) > abs(dy)) radius to across else across to radius
+            return listOf(rx / width * 100, ry / height * 100, sx * 100, sy * 100)
         }
 
         /** `d/opacity-to-hex`: "ff" for 1. */
@@ -1386,11 +1501,13 @@ private class Generator(
             )
         }
 
-        private fun textColor(data: JSON): Pair<String?, Boolean> {
+        private fun textColor(shape: JSON, data: JSON): Pair<String?, Boolean> {
             val fill = data.objects("fills").firstOrNull()
             val color = fill?.string("fillColor") ?: data.string("fillColor")
             val opacity = fill?.num("fillOpacity") ?: data.num("fillOpacity")
-            (fill?.obj("fillColorGradient") ?: data.obj("fillColorGradient"))?.let { return gradient(it) to true }
+            (fill?.obj("fillColorGradient") ?: data.obj("fillColorGradient"))?.let {
+                return gradient(it, gradientSize(shape)) to true
+            }
             if (color == null || opacity == null) return null to false
             val (r, g, b) = rgb(color)
             return "rgba($r, $g, $b, ${InspectCSS.js(opacity)})" to false
@@ -1398,7 +1515,7 @@ private class Generator(
 
         /** `generate-text-styles` for a run, in Penpot's key order. */
         private fun textStyles(shape: JSON, data: JSON): List<Pair<String, Any?>> {
-            val (color, gradient) = textColor(data)
+            val (color, gradient) = textColor(shape, data)
             val styles = mutableListOf<Pair<String, Any?>>(
                 "textDecoration" to data["textDecoration"],
                 "textTransform" to data["textTransform"],
