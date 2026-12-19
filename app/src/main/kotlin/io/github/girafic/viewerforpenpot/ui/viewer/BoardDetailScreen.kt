@@ -406,13 +406,12 @@ fun BoardDetailScreen(
     }
 }
 
-/** Penpot's sidebars are 318 px wide (`right-sidebar-default-width`, `left-…`). */
-private val SIDEBAR_WIDTH = 318.dp
+private val SIDEBAR_WIDTH = WideLayout.sidebarWidth
 /** The inspect panel with its layers tab. */
 private val INSPECT_PANEL_WIDTH = 360.dp
 private val BOARD_COLUMN_WIDTH = 200.dp
 /** Wide enough for a sidebar: a tablet, a foldable, landscape. */
-private val WIDE_LAYOUT = 600.dp
+private val WIDE_LAYOUT = WideLayout.minimumWidth
 /** What the board keeps at least beside the sidebars. */
 private val MIN_BOARD_WIDTH = 360.dp
 

@@ -145,6 +145,15 @@ class CanvasViewState(private val density: Float) {
         animate(target, position, Offset(size.width / 2f, size.height / 2f))
     }
 
+    /** Fits a board (canvas units) into the screen, with a little room around it. */
+    suspend fun fit(x: Double, y: Double, width: Double, height: Double) {
+        if (!isReady || width <= 0 || height <= 0) return
+        hasMoved = true
+        val fitted = min(size.width / (width * 1.16), size.height / (height * 1.16)).toFloat()
+        val target = (fitted / baseScale).coerceIn(minZoom, maxZoom)
+        animate(target, Pt(x + width / 2, y + height / 2), Offset(size.width / 2f, size.height / 2f))
+    }
+
     /** Zooms to [target] while [point] (canvas units) moves to [to] on screen. */
     private suspend fun animate(target: Float, point: Pt, to: Offset) {
         val startZoom = zoom

@@ -1,5 +1,9 @@
 package io.github.girafic.viewerforpenpot.ui.viewer.canvas
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material3.VerticalDivider
+import io.github.girafic.viewerforpenpot.ui.comments.CommentListSidebar
+import io.github.girafic.viewerforpenpot.ui.viewer.WideLayout
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import android.app.Activity
@@ -122,6 +126,20 @@ fun PageCanvasScreen(
     BackHandler(placing) { placing = false }
 
     val pins = app.settings.commentFilters.apply(comments.threads.filter { it.pageId == pageID }, appState.profile?.id)
+    // Penpot's "Show comments list": a sidebar beside the canvas on wide screens; the pages
+    // and boards on the left where the canvas keeps room enough (a tablet, not a phone).
+    val windowWidth = WideLayout.windowWidth()
+    val wide = WideLayout.isWide(windowWidth)
+    val commentSidebar = wide && app.settings.showsCommentsList
+    val pageSidebar = wide &&
+        windowWidth - PAGE_SIDEBAR_WIDTH - (if (commentSidebar) WideLayout.sidebarWidth(windowWidth) else 0.dp) >= MIN_CANVAS_WIDTH
+    val showThread: (CommentThread) -> Unit = { thread ->
+        val position = thread.position
+        if (thread.pageId == pageID && position != null) {
+            scope.launch { state.focus(io.github.girafic.viewerforpenpot.svg.Pt(position.x, position.y)) }
+        }
+        selectedThread = thread
+    }
 
     Column(Modifier.fillMaxSize().background(canvasColor)) {
         PenpotTheme(dark = isDark) {
@@ -145,13 +163,38 @@ fun PageCanvasScreen(
                         tint = if (placing) Penpot.colors.accent else Penpot.colors.iconGray,
                     )
                     IconMenuButton(AppIcon.More, stringResource(R.string.options)) { dismiss ->
-                        MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); showsThreadList = true })
+                        if (wide) {
+                            // Penpot's view mode: a sidebar beside the canvas.
+                            MenuItem(stringResource(R.string.show_comments_list), AppIcon.Comments, {
+                                dismiss()
+                                app.settings.showsCommentsList = !app.settings.showsCommentsList
+                            }, checked = app.settings.showsCommentsList)
+                        } else {
+                            MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); showsThreadList = true })
+                        }
                         MenuItem(stringResource(R.string.open_live_canvas), AppIcon.ExternalLink, { dismiss(); onLiveCanvas(pageID) })
                     }
                 }
             }
         }
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Row(Modifier.weight(1f).fillMaxWidth()) {
+        if (pageSidebar) {
+            PageSidebar(
+                model.pages, pageID,
+                onPage = {
+                    placing = false
+                    pageID = it
+                },
+                boards = page?.boards.orEmpty(),
+                onBoard = { board ->
+                    val rect = board.selrect
+                    scope.launch { state.fit(rect.x, rect.y, rect.width, rect.height) }
+                },
+                modifier = Modifier.width(PAGE_SIDEBAR_WIDTH).fillMaxHeight(),
+            )
+            VerticalDivider(color = Penpot.colors.foreground.copy(alpha = 0.12f))
+        }
+        Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
             PageCanvas(
                 state, tiles, svgPage?.layers.orEmpty(), model.thumbnails.filterKeys { model.live.revision(it) == null }, renderContext,
                 { tile -> if (tile.islandLayer != null) pageContext else model.renderContext(tile.board) }, pins, placing,
@@ -187,6 +230,18 @@ fun PageCanvasScreen(
                 }
             }
         }
+        if (commentSidebar) {
+            VerticalDivider(color = Penpot.colors.foreground.copy(alpha = 0.12f))
+            CommentListSidebar(
+                comments.threads, comments.profiles, belongsToBoard = { it.pageId == pageID },
+                onPick = showThread,
+                onClose = { app.settings.showsCommentsList = false },
+                modifier = Modifier.width(WideLayout.sidebarWidth(windowWidth)).fillMaxHeight(),
+                byPage = true,
+                fileID = model.fileID,
+            )
+        }
+        }
     }
 
     selectedThread?.let { thread ->
@@ -211,11 +266,7 @@ fun PageCanvasScreen(
             belongsToBoard = { it.pageId == pageID },
             onPick = { thread ->
                 showsThreadList = false
-                val position = thread.position
-                if (thread.pageId == pageID && position != null) {
-                    scope.launch { state.focus(io.github.girafic.viewerforpenpot.svg.Pt(position.x, position.y)) }
-                }
-                selectedThread = thread
+                showThread(thread)
             },
             onDismiss = { showsThreadList = false },
             byPage = true,
@@ -224,6 +275,11 @@ fun PageCanvasScreen(
     }
     ErrorDialog(comments.moveError?.let { context.errorMessage(it) }) { comments.moveError = null }
 }
+
+/** The pages and boards on the left, Penpot's workspace sidebar. */
+private val PAGE_SIDEBAR_WIDTH = 260.dp
+/** What the canvas keeps beside the pages and boards: room a tablet has, a phone doesn't. */
+private val MIN_CANVAS_WIDTH = 640.dp
 
 /** Penpot's canvas color when a page sets none (`clr/canvas`). */
 private const val DEFAULT_CANVAS = "#E8E9EA"

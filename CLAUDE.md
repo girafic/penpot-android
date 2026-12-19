@@ -217,7 +217,12 @@ its Layers tab beside the layer sidebar, 360 dp with it) or the comments list
 (`CommentListSidebar`, Penpot's "Show comments list", a checkable ⋮ entry replacing "Comments
 in this file" there, `AppSettings.showsCommentsList`). Sidebars are Penpot's 318 px, at most
 45 % of the width; the board keeps at least 360 dp. The panel's color space menu sits beside
-its X, as on iOS, so four tabs fit a sidebar.
+its X, as on iOS, so four tabs fit a sidebar. The page canvas has the comments list on the right
+too and, where the canvas keeps 640 dp beside it, Penpot's workspace sidebar on the left
+(`canvas/PageSidebar`: the pages, then the page's root boards; a board is fitted into the view,
+`CanvasViewState.fit`). The player shows the comments list beside the stage in comments mode
+only, never in full screen. One setting for all three (`AppSettings.showsCommentsList`); the
+widths are `ui/viewer/WideLayout`'s.
 Below the panels, as in
 Penpot's `attributes.cljs`: the component's annotation (`InspectLibraries`, from the kept
 outlines: the file's own, a library's once opened or kept offline; outlines keep annotations

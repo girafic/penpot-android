@@ -1,5 +1,9 @@
 package io.github.girafic.viewerforpenpot.ui.viewer.prototype
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material3.VerticalDivider
+import io.github.girafic.viewerforpenpot.ui.comments.CommentListSidebar
+import io.github.girafic.viewerforpenpot.ui.viewer.WideLayout
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import android.app.Activity
@@ -240,7 +244,16 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                             })
                             if (!model.isShareLink) {
                                 MenuDivider()
-                                MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); showsThreadList = true })
+                                if (WideLayout.isWide(WideLayout.windowWidth())) {
+                                    // Penpot's view mode: a sidebar beside the stage, in comments mode.
+                                    MenuItem(stringResource(R.string.show_comments_list), AppIcon.Comments, {
+                                        dismiss()
+                                        settings.showsCommentsList = !settings.showsCommentsList
+                                        if (settings.showsCommentsList) stage.isCommenting = true
+                                    }, checked = settings.showsCommentsList)
+                                } else {
+                                    MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); showsThreadList = true })
+                                }
                             }
                             // With the navigation showing, the flows have their own menu at the bottom.
                             val flows = prototype?.flows.orEmpty()
@@ -263,8 +276,14 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                     )
                 }
             }
+            // As in Penpot's view mode, the comments list only in comments mode; full screen shows
+            // the prototype alone.
+            val windowWidth = WideLayout.windowWidth()
+            val commentSidebar = stage.isCommenting && !isFullScreen && !model.isShareLink &&
+                WideLayout.isWide(windowWidth) && settings.showsCommentsList
+            Row(Modifier.weight(1f).fillMaxWidth()) {
             Box(
-                Modifier.weight(1f).fillMaxWidth()
+                Modifier.weight(1f).fillMaxHeight()
                     .then(if (isFullScreen && fullScreenSafeArea) Modifier.windowInsetsPadding(WindowInsets.safeDrawing) else Modifier),
             ) {
                 // When a display joins: the laser pointer's gesture.
@@ -318,6 +337,18 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                         contentAlignment = Alignment.Center,
                     ) { PencilLoader(Modifier.width(36.dp)) }
                 }
+            }
+            if (commentSidebar) {
+                VerticalDivider(color = Penpot.colors.foreground.copy(alpha = 0.12f))
+                CommentListSidebar(
+                    comments.threads, comments.profiles, belongsToBoard = { thread -> thread.pageId == selectedPageID },
+                    onPick = ::showThread,
+                    onClose = { settings.showsCommentsList = false },
+                    modifier = Modifier.width(WideLayout.sidebarWidth(windowWidth)).fillMaxHeight(),
+                    byPage = true,
+                    fileID = model.fileID,
+                )
+            }
             }
             val boards = prototype?.let { current -> current.viewerBoards.mapNotNull(current::board) }.orEmpty()
             AnimatedVisibility(showsBoards && boards.isNotEmpty() && !isFullScreen, enter = slideInVertically { it }, exit = slideOutVertically { it }) {
