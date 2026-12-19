@@ -1,5 +1,8 @@
 package io.github.girafic.viewerforpenpot.ui.dashboard
 
+import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
+import io.github.girafic.viewerforpenpot.ui.viewer.readableListPadding
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -91,7 +94,7 @@ fun TeamRole.label(): String = stringResource(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MembersScreen(teamID: String, teamName: String, onTeamLeft: () -> Unit, onBack: () -> Unit) {
+fun MembersScreen(teamID: String, teamName: String, onTeamLeft: () -> Unit, onBack: (() -> Unit)?) {
     val appState = ViewerApp.instance.appState
     val client = appState.client
     val context = LocalContext.current
@@ -171,77 +174,79 @@ fun MembersScreen(teamID: String, teamName: String, onTeamLeft: () -> Unit, onBa
             loading && members.isEmpty() -> LoadingView(Modifier.padding(padding), stringResource(R.string.loading_members))
             loadError != null && members.isEmpty() -> ErrorStateView(context.errorMessage(loadError!!), Modifier.padding(padding)) { attempt += 1 }
             else -> PullToRefreshBox(loading, { attempt += 1 }, Modifier.padding(padding)) {
-                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    item {
-                        PenpotCard {
-                            sorted.forEachIndexed { index, member ->
-                                if (index > 0) PenpotCardDivider()
-                                val mine = isSelf(member)
-                                ContextMenuBox(onClick = {}, menu = when {
-                                    // A sole owner can't leave (the server refuses): the team is deleted instead.
-                                    mine && !(isOwner && members.size <= 1) -> { dismiss ->
-                                        MenuItem(stringResource(R.string.leave_team), AppIcon.Leave, { dismiss(); startLeave() }, destructive = true)
-                                    }
-                                    !mine && isAdmin && member.role != TeamRole.OWNER -> { dismiss ->
-                                        MenuItem(stringResource(R.string.remove_member), AppIcon.Delete, { dismiss(); removing = member }, destructive = true)
-                                    }
-                                    else -> null
-                                }) {
-                                    PenpotCardRow(trailing = {
-                                        RoleControl(member, canEditRole(member), isOwner,
-                                            onRole = { role -> if (role != member.role) act { client?.updateTeamMemberRole(teamID, memberID(member), role) } },
-                                            onTransfer = { transferring = member })
+                BoxWithConstraints(Modifier.fillMaxSize()) {
+                    LazyColumn(Modifier.fillMaxSize(), contentPadding = readableListPadding(maxWidth, ReadableWidth.Table), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        item {
+                            PenpotCard {
+                                sorted.forEachIndexed { index, member ->
+                                    if (index > 0) PenpotCardDivider()
+                                    val mine = isSelf(member)
+                                    ContextMenuBox(onClick = {}, menu = when {
+                                        // A sole owner can't leave (the server refuses): the team is deleted instead.
+                                        mine && !(isOwner && members.size <= 1) -> { dismiss ->
+                                            MenuItem(stringResource(R.string.leave_team), AppIcon.Leave, { dismiss(); startLeave() }, destructive = true)
+                                        }
+                                        !mine && isAdmin && member.role != TeamRole.OWNER -> { dismiss ->
+                                            MenuItem(stringResource(R.string.remove_member), AppIcon.Delete, { dismiss(); removing = member }, destructive = true)
+                                        }
+                                        else -> null
                                     }) {
-                                        PenpotAvatar(member.photoId, client?.baseURL?.toString(), size = 36.dp, initials = member.displayName)
-                                        Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                                Text(member.displayName.orEmpty(), style = workSans(TextRole.Subheadline), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                                if (mine) Text(stringResource(R.string.you), style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+                                        PenpotCardRow(trailing = {
+                                            RoleControl(member, canEditRole(member), isOwner,
+                                                onRole = { role -> if (role != member.role) act { client?.updateTeamMemberRole(teamID, memberID(member), role) } },
+                                                onTransfer = { transferring = member })
+                                        }) {
+                                            PenpotAvatar(member.photoId, client?.baseURL?.toString(), size = 36.dp, initials = member.displayName)
+                                            Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                                    Text(member.displayName.orEmpty(), style = workSans(TextRole.Subheadline), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                    if (mine) Text(stringResource(R.string.you), style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+                                                }
+                                                member.email?.let { Text(it, style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                                             }
-                                            member.email?.let { Text(it, style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                                         }
                                     }
                                 }
                             }
                         }
-                    }
-                    invitations?.let { pending ->
-                        item {
-                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                PenpotLabel(stringResource(R.string.pending_invitations))
-                                PenpotCard {
-                                    if (pending.isEmpty()) {
-                                        PenpotCardRow { Text(stringResource(R.string.no_pending_invitations), color = Penpot.colors.secondaryText) }
-                                    }
-                                    pending.forEachIndexed { index, invitation ->
-                                        if (index > 0) PenpotCardDivider()
-                                        ContextMenuBox(onClick = {}, menu = if (!isAdmin) null else { dismiss ->
-                                            // Penpot has no resend: inviting again sends it again, and revives an expired one.
-                                            MenuItem(stringResource(R.string.resend_invitation), AppIcon.Send, {
-                                                dismiss()
-                                                act { client?.createTeamInvitations(teamID, listOf(invitation.email), invitation.teamRole) }
-                                            })
-                                            MenuDivider()
-                                            for (role in TeamRole.assignable) {
-                                                MenuItem(role.label(), null, {
+                        invitations?.let { pending ->
+                            item {
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    PenpotLabel(stringResource(R.string.pending_invitations))
+                                    PenpotCard {
+                                        if (pending.isEmpty()) {
+                                            PenpotCardRow { Text(stringResource(R.string.no_pending_invitations), color = Penpot.colors.secondaryText) }
+                                        }
+                                        pending.forEachIndexed { index, invitation ->
+                                            if (index > 0) PenpotCardDivider()
+                                            ContextMenuBox(onClick = {}, menu = if (!isAdmin) null else { dismiss ->
+                                                // Penpot has no resend: inviting again sends it again, and revives an expired one.
+                                                MenuItem(stringResource(R.string.resend_invitation), AppIcon.Send, {
                                                     dismiss()
-                                                    if (role != invitation.teamRole) act { client?.updateTeamInvitationRole(teamID, invitation.email, role) }
-                                                }, checked = role == invitation.teamRole)
-                                            }
-                                            MenuDivider()
-                                            MenuItem(stringResource(R.string.delete_invitation), AppIcon.Delete, { dismiss(); deletingInvitation = invitation },
-                                                destructive = true)
-                                        }) {
-                                            PenpotCardRow(trailing = {
-                                                if (invitation.expired == true) {
-                                                    Text(stringResource(R.string.expired),
-                                                        Modifier.background(Penpot.colors.surfacePressed, RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 3.dp),
-                                                        style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+                                                    act { client?.createTeamInvitations(teamID, listOf(invitation.email), invitation.teamRole) }
+                                                })
+                                                MenuDivider()
+                                                for (role in TeamRole.assignable) {
+                                                    MenuItem(role.label(), null, {
+                                                        dismiss()
+                                                        if (role != invitation.teamRole) act { client?.updateTeamInvitationRole(teamID, invitation.email, role) }
+                                                    }, checked = role == invitation.teamRole)
                                                 }
+                                                MenuDivider()
+                                                MenuItem(stringResource(R.string.delete_invitation), AppIcon.Delete, { dismiss(); deletingInvitation = invitation },
+                                                    destructive = true)
                                             }) {
-                                                Column(Modifier.weight(1f)) {
-                                                    Text(invitation.email, style = workSans(TextRole.Subheadline), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                                    Text(invitation.teamRole.label(), style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+                                                PenpotCardRow(trailing = {
+                                                    if (invitation.expired == true) {
+                                                        Text(stringResource(R.string.expired),
+                                                            Modifier.background(Penpot.colors.surfacePressed, RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 3.dp),
+                                                            style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+                                                    }
+                                                }) {
+                                                    Column(Modifier.weight(1f)) {
+                                                        Text(invitation.email, style = workSans(TextRole.Subheadline), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                        Text(invitation.teamRole.label(), style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+                                                    }
                                                 }
                                             }
                                         }

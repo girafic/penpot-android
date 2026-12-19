@@ -1,5 +1,8 @@
 package io.github.girafic.viewerforpenpot.ui.dashboard
 
+import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
+import io.github.girafic.viewerforpenpot.ui.viewer.readableListPadding
+import androidx.compose.foundation.layout.BoxWithConstraints
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -83,7 +86,7 @@ private class FontUpload(val filename: String, val metadata: FontFileMetadata?, 
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FontsScreen(teamID: String, isDefault: Boolean, onBack: () -> Unit) {
+fun FontsScreen(teamID: String, isDefault: Boolean, onBack: (() -> Unit)?) {
     val appState = ViewerApp.instance.appState
     val client = appState.client
     val context = LocalContext.current
@@ -166,41 +169,43 @@ fun FontsScreen(teamID: String, isDefault: Boolean, onBack: () -> Unit) {
                 description = stringResource(if (isDefault) R.string.fonts_you_upload_will_appear_here else R.string.fonts_uploaded_to_this_team_will_appear_here),
             )
             else -> PullToRefreshBox(loading, { attempt += 1 }, Modifier.padding(padding)) {
-                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    if (uploads.isNotEmpty()) item { UploadsSection(uploads) }
-                    items(families.entries.toList(), key = { it.key }) { (family, list) ->
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            PenpotLabel(family)
-                            PenpotCard {
-                                list.forEachIndexed { index, variant ->
-                                    if (index > 0) PenpotCardDivider()
-                                    val fontID = variant.fontId
-                                    ContextMenuBox(onClick = {}, menu = { dismiss ->
-                                        if (fontID != null) {
-                                            MenuItem(stringResource(R.string.rename_font_family), AppIcon.Edit, { dismiss(); renaming = fontID to family })
-                                            MenuItem(stringResource(R.string.download_font_family), AppIcon.Download, {
-                                                dismiss()
-                                                scope.launch {
-                                                    try {
-                                                        val (bytes, name) = client?.downloadFontFamilyArchive(fontID) ?: return@launch
-                                                        archive = bytes
-                                                        saveArchive.launch(name)
-                                                    } catch (failure: PenpotError.Unauthorized) {
-                                                        appState.logout()
-                                                    } catch (failure: Exception) {
-                                                        if (failure is kotlinx.coroutines.CancellationException) throw failure
-                                                        actionError = context.errorMessage(failure)
+                BoxWithConstraints(Modifier.fillMaxSize()) {
+                    LazyColumn(Modifier.fillMaxSize(), contentPadding = readableListPadding(maxWidth, ReadableWidth.Table), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        if (uploads.isNotEmpty()) item { UploadsSection(uploads) }
+                        items(families.entries.toList(), key = { it.key }) { (family, list) ->
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                PenpotLabel(family)
+                                PenpotCard {
+                                    list.forEachIndexed { index, variant ->
+                                        if (index > 0) PenpotCardDivider()
+                                        val fontID = variant.fontId
+                                        ContextMenuBox(onClick = {}, menu = { dismiss ->
+                                            if (fontID != null) {
+                                                MenuItem(stringResource(R.string.rename_font_family), AppIcon.Edit, { dismiss(); renaming = fontID to family })
+                                                MenuItem(stringResource(R.string.download_font_family), AppIcon.Download, {
+                                                    dismiss()
+                                                    scope.launch {
+                                                        try {
+                                                            val (bytes, name) = client?.downloadFontFamilyArchive(fontID) ?: return@launch
+                                                            archive = bytes
+                                                            saveArchive.launch(name)
+                                                        } catch (failure: PenpotError.Unauthorized) {
+                                                            appState.logout()
+                                                        } catch (failure: Exception) {
+                                                            if (failure is kotlinx.coroutines.CancellationException) throw failure
+                                                            actionError = context.errorMessage(failure)
+                                                        }
                                                     }
-                                                }
-                                            })
+                                                })
+                                            }
+                                            MenuItem(stringResource(R.string.delete_variant), AppIcon.Delete, { dismiss(); deletingVariant = variant }, destructive = true)
+                                            if (fontID != null) {
+                                                MenuItem(stringResource(R.string.delete_font_family), AppIcon.Delete, { dismiss(); deletingFamily = fontID to family },
+                                                    destructive = true)
+                                            }
+                                        }) {
+                                            PenpotCardRow { Text(variantLabel(variant)) }
                                         }
-                                        MenuItem(stringResource(R.string.delete_variant), AppIcon.Delete, { dismiss(); deletingVariant = variant }, destructive = true)
-                                        if (fontID != null) {
-                                            MenuItem(stringResource(R.string.delete_font_family), AppIcon.Delete, { dismiss(); deletingFamily = fontID to family },
-                                                destructive = true)
-                                        }
-                                    }) {
-                                        PenpotCardRow { Text(variantLabel(variant)) }
                                     }
                                 }
                             }

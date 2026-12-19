@@ -49,7 +49,7 @@ import io.github.girafic.viewerforpenpot.ui.theme.workSans
  * project (`clone-template`), the only thing a template id is for.
  */
 @Composable
-fun TemplatesScreen(teamID: String, onBack: () -> Unit) {
+fun TemplatesScreen(teamID: String, onBack: (() -> Unit)?) {
     val appState = ViewerApp.instance.appState
     val loader = rememberLoader("templates") { (appState.client ?: error("signed out")).builtinTemplates() }
     var pending by remember { mutableStateOf<BuiltinTemplate?>(null) }

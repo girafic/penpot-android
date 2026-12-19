@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.auth
 
+import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
+import io.github.girafic.viewerforpenpot.ui.viewer.penpotReadableWidth
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -198,7 +200,7 @@ fun RegisterScreen(server: String, config: ServerAuthConfig, onClose: () -> Unit
     ) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).imePadding().verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp).penpotReadableWidth(ReadableWidth.Auth),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (prepareToken == null) {
@@ -406,7 +408,7 @@ fun RecoveryScreen(server: String, initialEmail: String, onClose: () -> Unit, on
     PenpotScaffold(title = stringResource(R.string.reset_your_password), onBack = onClose) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).imePadding().verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp).penpotReadableWidth(ReadableWidth.Auth),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             val alreadyHaveLink: @Composable () -> Unit = {

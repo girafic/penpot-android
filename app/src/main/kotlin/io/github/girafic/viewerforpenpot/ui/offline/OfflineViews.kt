@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.offline
 
+import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
+import io.github.girafic.viewerforpenpot.ui.viewer.penpotReadableWidth
 import android.graphics.BitmapFactory
 import android.text.format.Formatter
 import androidx.compose.foundation.Canvas
@@ -201,7 +203,7 @@ private fun KeptFileThumbnail(manifest: OfflineStore.Manifest, modifier: Modifie
 
 /** The account's files kept offline (the dashboard's "Offline" row). */
 @Composable
-fun OfflineFilesScreen(onOpen: (FileListItem) -> Unit, onBack: () -> Unit) {
+fun OfflineFilesScreen(onOpen: (FileListItem) -> Unit, onBack: (() -> Unit)?) {
     val appState = ViewerApp.instance.appState
     val files = ViewerApp.instance.offlineFiles.files(appState.accountID, appState.client?.server)
     PenpotScaffold(stringResource(R.string.offline), subtitle = appState.accountSubtitle, onBack = onBack) { padding ->
@@ -212,7 +214,8 @@ fun OfflineFilesScreen(onOpen: (FileListItem) -> Unit, onBack: () -> Unit) {
             )
         } else {
             Column(
-                Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+                Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)
+                    .penpotReadableWidth(ReadableWidth.List),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OfflineFileCards(files, onOpen)

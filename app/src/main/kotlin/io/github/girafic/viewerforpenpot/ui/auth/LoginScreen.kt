@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.auth
 
+import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
+import io.github.girafic.viewerforpenpot.ui.viewer.penpotReadableWidth
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -150,7 +152,8 @@ fun LoginScreen(
                 .padding(padding)
                 .imePadding()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .penpotReadableWidth(ReadableWidth.Auth),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

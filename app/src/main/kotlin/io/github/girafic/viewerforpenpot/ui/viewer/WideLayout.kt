@@ -1,9 +1,16 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.min
 
 /**
@@ -26,3 +33,29 @@ object WideLayout {
     @Composable
     fun windowWidth(): Dp = LocalConfiguration.current.screenWidthDp.dp
 }
+
+/**
+ * The widest a column of content gets on a wide screen, centred there; on a phone it is the
+ * screen's width anyway. Penpot's own widths where it has one (the iOS app's `ReadableWidth`).
+ */
+enum class ReadableWidth(val width: Dp) {
+    /** Penpot's sign-in and sign-up forms (`.auth-content`, 412 px). */
+    Auth(412.dp),
+    /** Penpot's settings forms (`$sz-500`). */
+    Form(500.dp),
+    /** A column of cards Penpot has no page for (the team's menu, the inbox): Penpot's `$sz-712`. */
+    List(712.dp),
+    /** Penpot's team tables: members, invitations, fonts (`$sz-1000`). */
+    Table(1000.dp),
+}
+
+/**
+ * At the end of a scrolling column's modifiers (after its scroll and padding): the content at
+ * a readable width, centred, while the column still scrolls across the screen.
+ */
+fun Modifier.penpotReadableWidth(width: ReadableWidth): Modifier =
+    fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = width.width).fillMaxWidth()
+
+/** A lazy list's padding that keeps its items at a readable width in a list [listWidth] wide. */
+fun readableListPadding(listWidth: Dp, width: ReadableWidth, padding: Dp = 16.dp): PaddingValues =
+    PaddingValues(horizontal = max(padding, (listWidth - width.width) / 2), vertical = padding)

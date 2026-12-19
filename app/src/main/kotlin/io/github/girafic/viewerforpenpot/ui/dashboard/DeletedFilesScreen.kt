@@ -1,5 +1,8 @@
 package io.github.girafic.viewerforpenpot.ui.dashboard
 
+import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
+import io.github.girafic.viewerforpenpot.ui.viewer.readableListPadding
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -58,7 +61,7 @@ import kotlinx.coroutines.launch
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DeletedFilesScreen(teamID: String, onBack: () -> Unit) {
+fun DeletedFilesScreen(teamID: String, onBack: (() -> Unit)?) {
     val appState = ViewerApp.instance.appState
     val client = appState.client
     val context = LocalContext.current
@@ -112,30 +115,32 @@ fun DeletedFilesScreen(teamID: String, onBack: () -> Unit) {
                 description = stringResource(R.string.deleted_files_can_be_restored_here_for_a_limited_time),
             )
             else -> PullToRefreshBox(loading, { attempt += 1 }, Modifier.padding(padding)) {
-                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    items(groups, key = { it.first }) { (projectID, group) ->
-                        val project = projects.firstOrNull { it.id == projectID }
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            PenpotLabel(when {
-                                project == null -> stringResource(R.string.project)
-                                project.isDefaultProject -> stringResource(R.string.drafts)
-                                else -> project.name
-                            })
-                            PenpotCard {
-                                group.forEachIndexed { index, file ->
-                                    if (index > 0) PenpotCardDivider()
-                                    ContextMenuBox(onClick = {}, menu = { dismiss ->
-                                        MenuItem(stringResource(R.string.restore), AppIcon.Restore, {
-                                            dismiss()
-                                            act { client?.restoreDeletedFiles(teamID, listOf(file.id)) }
-                                        })
-                                        MenuItem(stringResource(R.string.delete_forever), AppIcon.Delete, { dismiss(); deleting = file }, destructive = true)
-                                    }) {
-                                        PenpotCardRow {
-                                            Column {
-                                                Text(file.name)
-                                                Text(stringResource(R.string.will_be_permanently_deleted_x, relativeDate(file.willBeDeletedAt)),
-                                                    style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+                BoxWithConstraints(Modifier.fillMaxSize()) {
+                    LazyColumn(Modifier.fillMaxSize(), contentPadding = readableListPadding(maxWidth, ReadableWidth.List), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        items(groups, key = { it.first }) { (projectID, group) ->
+                            val project = projects.firstOrNull { it.id == projectID }
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                PenpotLabel(when {
+                                    project == null -> stringResource(R.string.project)
+                                    project.isDefaultProject -> stringResource(R.string.drafts)
+                                    else -> project.name
+                                })
+                                PenpotCard {
+                                    group.forEachIndexed { index, file ->
+                                        if (index > 0) PenpotCardDivider()
+                                        ContextMenuBox(onClick = {}, menu = { dismiss ->
+                                            MenuItem(stringResource(R.string.restore), AppIcon.Restore, {
+                                                dismiss()
+                                                act { client?.restoreDeletedFiles(teamID, listOf(file.id)) }
+                                            })
+                                            MenuItem(stringResource(R.string.delete_forever), AppIcon.Delete, { dismiss(); deleting = file }, destructive = true)
+                                        }) {
+                                            PenpotCardRow {
+                                                Column {
+                                                    Text(file.name)
+                                                    Text(stringResource(R.string.will_be_permanently_deleted_x, relativeDate(file.willBeDeletedAt)),
+                                                        style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+                                                }
                                             }
                                         }
                                     }

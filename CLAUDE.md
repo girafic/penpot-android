@@ -223,6 +223,18 @@ too and, where the canvas keeps 640 dp beside it, Penpot's workspace sidebar on 
 `CanvasViewState.fit`). The player shows the comments list beside the stage in comments mode
 only, never in full screen. One setting for all three (`AppSettings.showsCommentsList`); the
 widths are `ui/viewer/WideLayout`'s.
+The dashboard, in a window at least 700 dp wide, has Penpot's dashboard sidebar beside the
+`NavHost` (`dashboard/DashboardSidebar`, as on iOS: the inbox and files kept offline, the team
+selector with the team's actions (`TeamActions`, shared with the teams screen), then the team's
+search, recent files, projects, drafts, members, sources, recently deleted and pinned projects,
+counts from `loadTeamOverview`). The NavHost's root (`TeamsRoute`) is then the section picked
+(`WideDashboardSection`; the section screens take a null `onBack` there), a pick pops back to
+it, and the pick is saved across rotation. Unlike iOS (whose sidebar the system's button
+hides) the sidebar steps aside by itself while a file's screens are open (`FILE_ROUTES`), as
+Penpot leaves its dashboard for a file. Lists and forms keep Penpot's widths on wide screens
+(`penpotReadableWidth`, `readableListPadding` for lazy lists: 412 sign-in, 500 settings, 712
+lists, 1000 team tables), and a `PenpotSheet` opens as a window in the middle (at most 600 by
+760 dp, a tap beside it closes it) where the window is at least 600 dp wide and high.
 Below the panels, as in
 Penpot's `attributes.cljs`: the component's annotation (`InspectLibraries`, from the kept
 outlines: the file's own, a library's once opened or kept offline; outlines keep annotations

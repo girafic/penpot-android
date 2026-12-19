@@ -68,7 +68,7 @@ fun ProjectFilesScreen(
     teamID: String?,
     title: String,
     onOpen: (FileListItem) -> Unit,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
 ) {
     val loader = rememberLoader("project-$projectID") { client.projectFiles(projectID) }
     val actions = rememberFileActions { loader.load() }
@@ -142,7 +142,7 @@ fun ProjectFilesScreen(
 
 /** The team's shared libraries (`get-team-shared-files`): rename, duplicate, unpublish. */
 @Composable
-fun LibrariesScreen(teamID: String, onOpen: (FileListItem) -> Unit, onBack: () -> Unit) {
+fun LibrariesScreen(teamID: String, onOpen: (FileListItem) -> Unit, onBack: (() -> Unit)?) {
     val loader = rememberLoader("libraries-$teamID") { client.sharedLibraries(teamID) }
     val actions = rememberFileActions { loader.load() }
     PenpotScaffold(
@@ -168,7 +168,7 @@ fun LibrariesScreen(teamID: String, onOpen: (FileListItem) -> Unit, onBack: () -
 
 /** Every recent file of the team, each with its project (the dashboard's "Show All"). */
 @Composable
-fun RecentFilesScreen(teamID: String, onOpen: (FileListItem) -> Unit, onBack: () -> Unit) {
+fun RecentFilesScreen(teamID: String, onOpen: (FileListItem) -> Unit, onBack: (() -> Unit)?) {
     val loader = rememberLoader("recent-$teamID") {
         client.recentFiles(teamID) to client.projects(teamID)
     }

@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.dashboard
 
+import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
+import io.github.girafic.viewerforpenpot.ui.viewer.penpotReadableWidth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -52,7 +54,7 @@ import kotlinx.coroutines.launch
  * dashboard.
  */
 @Composable
-fun ProjectsScreen(teamID: String, onOpen: (Project) -> Unit, onBack: () -> Unit) {
+fun ProjectsScreen(teamID: String, onOpen: (Project) -> Unit, onBack: (() -> Unit)?) {
     val appState = ViewerApp.instance.appState
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -88,7 +90,8 @@ fun ProjectsScreen(teamID: String, onOpen: (Project) -> Unit, onBack: () -> Unit
             loader, padding, stringResource(R.string.loading_projects), isEmpty = { it.isEmpty() },
             empty = { EmptyStateView(stringResource(R.string.no_projects), AppIcon.Folder) },
         ) { projects ->
-            PenpotCard(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)) {
+            PenpotCard(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)
+                .penpotReadableWidth(ReadableWidth.List)) {
                 projects.forEachIndexed { index, project ->
                     if (index > 0) PenpotCardDivider()
                     ContextMenuBox(

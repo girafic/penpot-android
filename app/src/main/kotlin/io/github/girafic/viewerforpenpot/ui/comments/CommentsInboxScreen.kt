@@ -1,5 +1,8 @@
 package io.github.girafic.viewerforpenpot.ui.comments
 
+import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
+import io.github.girafic.viewerforpenpot.ui.viewer.readableListPadding
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,7 +48,7 @@ import kotlinx.coroutines.launch
  * lists only unread threads team-wide; read ones are in their file.
  */
 @Composable
-fun CommentsInboxScreen(onBack: () -> Unit, onChange: () -> Unit = {}) {
+fun CommentsInboxScreen(onBack: (() -> Unit)?, onChange: () -> Unit = {}) {
     val appState = ViewerApp.instance.appState
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -88,14 +91,16 @@ fun CommentsInboxScreen(onBack: () -> Unit, onChange: () -> Unit = {}) {
             // By file, the file with the newest thread first (threads come newest first).
             val groups = threads.groupBy { it.fileId.orEmpty() }.values
                 .sortedByDescending { PenpotDate.sortKey(it.first().modifiedAt ?: it.first().createdAt) }
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                items(groups, key = { it.first().fileId.orEmpty() }) { group ->
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        PenpotLabel(group.first().fileName.orEmpty())
-                        PenpotCard {
-                            group.forEachIndexed { index, thread ->
-                                if (index > 0) PenpotCardDivider()
-                                CommentThreadRow(thread, Modifier.clickable { selected = thread }.padding(horizontal = 14.dp, vertical = 8.dp))
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                LazyColumn(Modifier.fillMaxSize(), contentPadding = readableListPadding(maxWidth, ReadableWidth.List), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    items(groups, key = { it.first().fileId.orEmpty() }) { group ->
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            PenpotLabel(group.first().fileName.orEmpty())
+                            PenpotCard {
+                                group.forEachIndexed { index, thread ->
+                                    if (index > 0) PenpotCardDivider()
+                                    CommentThreadRow(thread, Modifier.clickable { selected = thread }.padding(horizontal = 14.dp, vertical = 8.dp))
+                                }
                             }
                         }
                     }

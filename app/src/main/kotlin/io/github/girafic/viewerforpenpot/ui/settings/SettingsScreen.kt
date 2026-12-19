@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.settings
 
+import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
+import io.github.girafic.viewerforpenpot.ui.viewer.penpotReadableWidth
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -62,7 +64,8 @@ enum class SettingsPage { Profile, Password, Notifications, AccessTokens, Appear
 @Composable
 fun SettingsPageColumn(padding: androidx.compose.foundation.layout.PaddingValues, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+        Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)
+            .penpotReadableWidth(ReadableWidth.Form),
         verticalArrangement = Arrangement.spacedBy(16.dp), content = content,
     )
 }
@@ -91,7 +94,7 @@ private fun IconRow(icon: AppIcon, label: String, onClick: () -> Unit) {
  * subscription or pricing pages.
  */
 @Composable
-fun SettingsScreen(onOpen: (SettingsPage) -> Unit, onBack: () -> Unit) {
+fun SettingsScreen(onOpen: (SettingsPage) -> Unit, onBack: (() -> Unit)?) {
     val appState = ViewerApp.instance.appState
     val scope = rememberCoroutineScope()
     var addingAccount by remember { mutableStateOf(false) }

@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.dashboard
 
+import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
+import io.github.girafic.viewerforpenpot.ui.viewer.penpotReadableWidth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -70,6 +72,25 @@ interface TeamNavigation {
     fun openSearch()
 }
 
+/** A team's overview: its projects, recent files and counts (the team screen's, the wide dashboard's sidebar's). */
+suspend fun loadTeamOverview(teamID: String, isDefault: Boolean): TeamOverview {
+    val client = ViewerApp.instance.appState.client ?: error("signed out")
+    return coroutineScope {
+        val deleted = async { runCatching { client.deletedFiles(teamID).size }.getOrNull() }
+        val fonts = async { runCatching { client.fontVariants(teamID).map { it.fontId ?: it.fontFamily }.toSet().size }.getOrNull() }
+        val libraries = async { runCatching { client.sharedLibraries(teamID).size }.getOrNull() }
+        val templates = async { runCatching { client.builtinTemplates().size }.getOrNull() }
+        val recent = async { runCatching { client.recentFiles(teamID) }.getOrDefault(emptyList()) }
+        // The personal team has no members page (the server refuses invitations there).
+        val members = async { if (isDefault) null else runCatching { client.teamMembers(teamID).size }.getOrNull() }
+        TeamOverview(
+            projects = client.projects(teamID), recentFiles = recent.await(), memberCount = members.await(),
+            deletedCount = deleted.await(), fontCount = fonts.await(), libraryCount = libraries.await(),
+            templateCount = templates.await(),
+        )
+    }
+}
+
 /**
  * A team's dashboard as a menu of its parts, like Penpot's web sidebar: recent files,
  * projects, drafts, members, sources (fonts, libraries, templates), recently deleted and
@@ -77,23 +98,7 @@ interface TeamNavigation {
  */
 @Composable
 fun TeamScreen(teamID: String, name: String, isDefault: Boolean, navigation: TeamNavigation, onBack: () -> Unit) {
-    val loader = rememberLoader("team-$teamID") {
-        val client = ViewerApp.instance.appState.client ?: error("signed out")
-        coroutineScope {
-            val deleted = async { runCatching { client.deletedFiles(teamID).size }.getOrNull() }
-            val fonts = async { runCatching { client.fontVariants(teamID).map { it.fontId ?: it.fontFamily }.toSet().size }.getOrNull() }
-            val libraries = async { runCatching { client.sharedLibraries(teamID).size }.getOrNull() }
-            val templates = async { runCatching { client.builtinTemplates().size }.getOrNull() }
-            val recent = async { runCatching { client.recentFiles(teamID) }.getOrDefault(emptyList()) }
-            // The personal team has no members page (the server refuses invitations there).
-            val members = async { if (isDefault) null else runCatching { client.teamMembers(teamID).size }.getOrNull() }
-            TeamOverview(
-                projects = client.projects(teamID), recentFiles = recent.await(), memberCount = members.await(),
-                deletedCount = deleted.await(), fontCount = fonts.await(), libraryCount = libraries.await(),
-                templateCount = templates.await(),
-            )
-        }
-    }
+    val loader = rememberLoader("team-$teamID") { loadTeamOverview(teamID, isDefault) }
     PenpotScaffold(
         title = teamName(name, isDefault),
         subtitle = ViewerApp.instance.appState.accountSubtitle,
@@ -102,7 +107,8 @@ fun TeamScreen(teamID: String, name: String, isDefault: Boolean, navigation: Tea
     ) { padding ->
         LoaderContent(loader, padding, stringResource(R.string.loading_projects)) { team ->
             Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)
+                    .penpotReadableWidth(ReadableWidth.List),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 if (team.recentFiles.isNotEmpty()) RecentFilesStrip(team.recentFiles, navigation)

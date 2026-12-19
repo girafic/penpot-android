@@ -111,7 +111,7 @@ data class SearchFilters(val projectID: String? = null, val librariesOnly: Boole
  * libraries. A term is kept when searched for and when a result opens.
  */
 @Composable
-fun TeamSearchScreen(teamID: String, onOpen: (FileListItem) -> Unit, onBack: () -> Unit) {
+fun TeamSearchScreen(teamID: String, onOpen: (FileListItem) -> Unit, onBack: (() -> Unit)?) {
     val appState = ViewerApp.instance.appState
     val context = LocalContext.current
     /** The team's projects: the results' captions and the project filter. */

@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.dashboard
 
+import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
+import io.github.girafic.viewerforpenpot.ui.viewer.penpotReadableWidth
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -145,42 +147,9 @@ fun TeamsScreen(
 ) {
     val appState = ViewerApp.instance.appState
     val offlineFiles = ViewerApp.instance.offlineFiles.files(appState.accountID, appState.client?.server)
-    val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var creating by remember { mutableStateOf(false) }
-    var renaming by remember { mutableStateOf<Team?>(null) }
-    var deleting by remember { mutableStateOf<Team?>(null) }
-    var photoTeam by remember { mutableStateOf<Team?>(null) }
-    var actionError by remember { mutableStateOf<String?>(null) }
+    val actions = rememberTeamActions(model)
     var showsOpenLink by remember { mutableStateOf(false) }
-    fun act(action: suspend (io.github.girafic.viewerforpenpot.net.PenpotClient) -> Unit) {
-        val client = appState.client ?: return
-        scope.launch {
-            try {
-                action(client)
-                model.load()
-            } catch (failure: PenpotError.Unauthorized) {
-                appState.logout()
-            } catch (failure: Exception) {
-                actionError = context.errorMessage(failure)
-            }
-        }
-    }
-    // Penpot's team photo: a real image type, re-encoded by the server; admins and owners only.
-    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        val team = photoTeam
-        photoTeam = null
-        if (uri == null || team == null) return@rememberLauncherForActivityResult
-        act { client ->
-            val jpeg = withContext(Dispatchers.IO) {
-                val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, _, _ ->
-                    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-                }
-                ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it) }.toByteArray()
-            }
-            client.updateTeamPhoto(team.id, jpeg, "image/jpeg", "team.jpg")
-        }
-    }
     PenpotScaffold(
         title = stringResource(R.string.dashboard),
         subtitle = appState.accountSubtitle,
@@ -197,7 +166,7 @@ fun TeamsScreen(
         },
         actions = {
             PenpotIconButton(AppIcon.ExternalLink, stringResource(R.string.open_link), { showsOpenLink = true })
-            PenpotIconButton(AppIcon.Add, stringResource(R.string.new_team), { creating = true })
+            PenpotIconButton(AppIcon.Add, stringResource(R.string.new_team), { actions.creating = true })
         },
     ) { padding ->
         val error = model.error
@@ -205,7 +174,8 @@ fun TeamsScreen(
             model.loading && model.teams.isEmpty() -> LoadingView(Modifier.padding(padding), stringResource(R.string.loading_teams))
             // No server, but files kept offline: those, right away.
             error != null && model.teams.isEmpty() && offlineFiles.isNotEmpty() -> Column(
-                Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+                Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)
+                    .penpotReadableWidth(ReadableWidth.List),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 ConnectionNotice(errorMessage(error)) { scope.launch { model.load() } }
@@ -218,7 +188,8 @@ fun TeamsScreen(
             model.teams.isEmpty() -> EmptyStateView(stringResource(R.string.no_teams), AppIcon.Teams, Modifier.padding(padding))
             else -> PullToRefreshBox(model.loading, { scope.launch { model.load() } }, Modifier.padding(padding)) {
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)
+                        .penpotReadableWidth(ReadableWidth.List),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     PenpotCard {
@@ -250,17 +221,7 @@ fun TeamsScreen(
                             // refuses both); a photo needs admin or owner rights.
                             ContextMenuBox(
                                 onClick = { onTeam(team) },
-                                menu = if (isDefault) null else { dismiss ->
-                                    MenuItem(stringResource(R.string.rename), AppIcon.Edit, { dismiss(); renaming = team })
-                                    if (team.permissions?.isAdminOrOwner == true) {
-                                        MenuItem(stringResource(R.string.change_photo), AppIcon.Image, {
-                                            dismiss()
-                                            photoTeam = team
-                                            photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                                        })
-                                    }
-                                    MenuItem(stringResource(R.string.delete), AppIcon.Delete, { dismiss(); deleting = team }, destructive = true)
-                                },
+                                menu = if (isDefault) null else { dismiss -> TeamMenuItems(team, actions, dismiss) },
                             ) {
                                 PenpotCardRow(showsChevron = true) {
                                     PenpotAvatar(
@@ -278,31 +239,112 @@ fun TeamsScreen(
             }
         }
     }
-    if (creating) {
-        TextInputDialog(
-            stringResource(R.string.new_team), stringResource(R.string.create),
-            onConfirm = { name -> act { it.createTeam(name) } }, onDismiss = { creating = false },
-            placeholder = stringResource(R.string.team_name), message = stringResource(R.string.enter_a_name_for_the_new_team),
-        )
-    }
-    renaming?.let { team ->
-        TextInputDialog(
-            stringResource(R.string.rename_team), stringResource(R.string.save),
-            onConfirm = { name -> act { it.renameTeam(team.id, name) } }, onDismiss = { renaming = null },
-            initial = team.name, placeholder = stringResource(R.string.name),
-        )
-    }
-    deleting?.let { team ->
-        ConfirmDialog(
-            stringResource(R.string.delete_team), stringResource(R.string.x_and_all_of_its_projects_and_files_will_be_deleted, team.name),
-            stringResource(R.string.delete), onConfirm = { act { it.deleteTeam(team.id) } }, onDismiss = { deleting = null },
-        )
-    }
-    ErrorDialog(actionError) { actionError = null }
+    TeamActionDialogs(actions)
     if (showsOpenLink) {
         OpenLinkSheet(onDismiss = { showsOpenLink = false }) { link ->
             showsOpenLink = false
             appState.open(link)
         }
     }
+}
+
+
+/**
+ * Creating a team, renaming and deleting one, changing its photo: the dashboard's team rows
+ * and the wide dashboard's team selector offer the same, with the same dialogs.
+ */
+class TeamActions internal constructor(
+    private val act: (suspend (io.github.girafic.viewerforpenpot.net.PenpotClient) -> Unit) -> Unit,
+    private val pickPhoto: (Team) -> Unit,
+) {
+    var creating by mutableStateOf(false)
+    var renaming by mutableStateOf<Team?>(null)
+    var deleting by mutableStateOf<Team?>(null)
+    var error by mutableStateOf<String?>(null)
+
+    fun create(name: String) = act { it.createTeam(name) }
+    fun rename(team: Team, name: String) = act { it.renameTeam(team.id, name) }
+    fun delete(team: Team) = act { it.deleteTeam(team.id) }
+    fun changePhoto(team: Team) = pickPhoto(team)
+}
+
+/** The team actions of [model]'s teams; they load the teams again when done. */
+@Composable
+fun rememberTeamActions(model: TeamsModel): TeamActions {
+    val appState = ViewerApp.instance.appState
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var photoTeam by remember { mutableStateOf<Team?>(null) }
+    var actions: TeamActions? = null
+    val act: (suspend (io.github.girafic.viewerforpenpot.net.PenpotClient) -> Unit) -> Unit = { action ->
+        appState.client?.let { client ->
+            scope.launch {
+                try {
+                    action(client)
+                    model.load()
+                } catch (failure: PenpotError.Unauthorized) {
+                    appState.logout()
+                } catch (failure: Exception) {
+                    actions?.error = context.errorMessage(failure)
+                }
+            }
+        }
+    }
+    // Penpot's team photo: a real image type, re-encoded by the server; admins and owners only.
+    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        val team = photoTeam
+        photoTeam = null
+        if (uri == null || team == null) return@rememberLauncherForActivityResult
+        act { client ->
+            val jpeg = withContext(Dispatchers.IO) {
+                val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, _, _ ->
+                    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                }
+                ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it) }.toByteArray()
+            }
+            client.updateTeamPhoto(team.id, jpeg, "image/jpeg", "team.jpg")
+        }
+    }
+    return remember(model) {
+        TeamActions(act) { team ->
+            photoTeam = team
+            photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
+    }.also { actions = it }
+}
+
+/** Rename, change the photo, delete: hidden for the default team, which the server keeps as it is. */
+@Composable
+fun TeamMenuItems(team: Team, actions: TeamActions, dismiss: () -> Unit) {
+    if (team.isDefault == true) return
+    MenuItem(stringResource(R.string.rename), AppIcon.Edit, { dismiss(); actions.renaming = team })
+    if (team.permissions?.isAdminOrOwner == true) {
+        MenuItem(stringResource(R.string.change_photo), AppIcon.Image, { dismiss(); actions.changePhoto(team) })
+    }
+    MenuItem(stringResource(R.string.delete), AppIcon.Delete, { dismiss(); actions.deleting = team }, destructive = true)
+}
+
+@Composable
+fun TeamActionDialogs(actions: TeamActions) {
+    if (actions.creating) {
+        TextInputDialog(
+            stringResource(R.string.new_team), stringResource(R.string.create),
+            onConfirm = { name -> actions.create(name) }, onDismiss = { actions.creating = false },
+            placeholder = stringResource(R.string.team_name), message = stringResource(R.string.enter_a_name_for_the_new_team),
+        )
+    }
+    actions.renaming?.let { team ->
+        TextInputDialog(
+            stringResource(R.string.rename_team), stringResource(R.string.save),
+            onConfirm = { name -> actions.rename(team, name) }, onDismiss = { actions.renaming = null },
+            initial = team.name, placeholder = stringResource(R.string.name),
+        )
+    }
+    actions.deleting?.let { team ->
+        ConfirmDialog(
+            stringResource(R.string.delete_team), stringResource(R.string.x_and_all_of_its_projects_and_files_will_be_deleted, team.name),
+            stringResource(R.string.delete), onConfirm = { actions.delete(team) }, onDismiss = { actions.deleting = null },
+        )
+    }
+    ErrorDialog(actions.error) { actions.error = null }
 }

@@ -1,5 +1,23 @@
 package io.github.girafic.viewerforpenpot.ui.dashboard
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.listSaver
+import io.github.girafic.viewerforpenpot.ui.offline.server
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import io.github.girafic.viewerforpenpot.ui.components.LoadingView
+import io.github.girafic.viewerforpenpot.ui.rememberLoader
+import io.github.girafic.viewerforpenpot.ui.theme.Penpot
+import io.github.girafic.viewerforpenpot.ui.viewer.WideLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.lifecycle.ViewModelProvider
@@ -119,21 +137,46 @@ fun NavController.openFile(file: FileListItem) =
 fun NavController.openProject(project: Project, teamID: String?) =
     navigate(ProjectFilesRoute(project.id, project.teamId ?: teamID, project.name, project.isDefaultProject))
 
-/** The signed-in app: the dashboard and everything pushed over it. */
+/**
+ * The signed-in app: the dashboard and everything pushed over it. On a wide screen (a tablet,
+ * a foldable; the iOS app's split view) Penpot's dashboard sidebar sits beside it
+ * ([DashboardSidebar]) and the dashboard's own screen is the section picked there; the sidebar
+ * goes while a file is open, as Penpot leaves its dashboard for the file.
+ */
 @Composable
 fun DashboardFlow() {
     val nav = rememberNavController()
     val back: () -> Unit = { nav.popBackStack() }
-    OpensPendingLink(nav)
+    val wide = WideLayout.windowWidth() >= DASHBOARD_SIDEBAR_LAYOUT
+    val dashboard = rememberWideDashboard()
+    OpensPendingLink(nav, if (wide) dashboard else null)
+    val stack by nav.currentBackStack.collectAsState()
+    val current = stack.lastOrNull()?.destination
+    val inFile = current != null && FILE_ROUTES.any { current.hasRoute(it) }
+    val teamsModel = stack.firstOrNull { it.destination.hasRoute<TeamsRoute>() }?.let { ViewModelProvider(it)[TeamsModel::class.java] }
+    val showsSidebar = wide && !inFile && teamsModel != null && teamsModel.teams.isNotEmpty()
+    Row(Modifier.fillMaxSize()) {
+        if (showsSidebar && teamsModel != null) {
+            WideDashboardSidebar(dashboard, teamsModel, nav, Modifier.width(DASHBOARD_SIDEBAR_WIDTH).fillMaxHeight())
+            VerticalDivider(color = Penpot.colors.foreground.copy(alpha = 0.12f))
+        }
+        Box(Modifier.weight(1f).fillMaxHeight()) {
     NavHost(nav, startDestination = TeamsRoute) {
         composable<TeamsRoute> {
-            TeamsScreen(
-                onTeam = { team -> nav.navigate(TeamRoute(team.id, team.name, team.isDefault == true)) },
-                onSettings = { nav.navigate(SettingsRoute) },
-                onComments = { nav.navigate(CommentsRoute) },
-                onOffline = { nav.navigate(OfflineRoute) },
-                onOpenFile = nav::openFile,
-            )
+            val model: TeamsModel = viewModel()
+            if (wide && model.teams.isNotEmpty()) {
+                // The section the sidebar picked, without a way back: it is the dashboard.
+                WideDashboardSection(dashboard, model, nav)
+            } else {
+                TeamsScreen(
+                    onTeam = { team -> nav.navigate(TeamRoute(team.id, team.name, team.isDefault == true)) },
+                    onSettings = { nav.navigate(SettingsRoute) },
+                    onComments = { nav.navigate(CommentsRoute) },
+                    onOffline = { nav.navigate(OfflineRoute) },
+                    onOpenFile = nav::openFile,
+                    model = model,
+                )
+            }
         }
         composable<OfflineRoute> {
             io.github.girafic.viewerforpenpot.ui.offline.OfflineFilesScreen(onOpen = nav::openFile, onBack = back)
@@ -275,6 +318,8 @@ fun DashboardFlow() {
             PrototypePlayerScreen(model, route.pageId, route.boardId, onBack = back)
         }
     }
+        }
+    }
 }
 
 /**
@@ -284,7 +329,7 @@ fun DashboardFlow() {
  * these screens are still there, and they would take the link along when they go.
  */
 @Composable
-private fun OpensPendingLink(nav: NavHostController) {
+private fun OpensPendingLink(nav: NavHostController, dashboard: WideDashboard?) {
     val appState = ViewerApp.instance.appState
     val accountID = remember { appState.accountID }
     val stack by nav.currentBackStack.collectAsState()
@@ -297,7 +342,14 @@ private fun OpensPendingLink(nav: NavHostController) {
         if (!StoredAccount.sameServer(account.server, link.server)) return@LaunchedEffect
         appState.pendingLink = null
         nav.popBackStack(TeamsRoute, inclusive = false)
-        teams.teams.firstOrNull { it.id == link.teamID }?.let { nav.navigate(TeamRoute(it.id, it.name, it.isDefault == true)) }
+        val team = teams.teams.firstOrNull { it.id == link.teamID }
+        if (dashboard != null) {
+            // The team is the sidebar's; the file opens beside it.
+            team?.let { dashboard.teamID = it.id }
+            if (team != null || !dashboard.section.isTeamSection) dashboard.select(DashboardSection.Projects, null)
+        } else {
+            team?.let { nav.navigate(TeamRoute(it.id, it.name, it.isDefault == true)) }
+        }
         link.fileID?.let { nav.navigate(FileRoute(it, "", link.projectID, link.teamID, link.url)) }
     }
 }
@@ -311,4 +363,117 @@ private fun fileModel(nav: NavHostController, entry: NavBackStackEntry, fileId: 
         }
     } ?: return null
     return viewModel(owner, key = "file-$fileId") { FileViewerModel(fileId, "", null) }
+}
+
+
+/** The sidebar's width and the window width from which the dashboard has it (the iOS app's 700 pt). */
+private val DASHBOARD_SIDEBAR_WIDTH = 300.dp
+private val DASHBOARD_SIDEBAR_LAYOUT = 700.dp
+
+/** A file's screens: the dashboard's sidebar steps aside for them. */
+private val FILE_ROUTES = listOf(
+    FileRoute::class, BoardRoute::class, CanvasRoute::class, PrototypeRoute::class, AssetsRoute::class,
+    ComponentRoute::class, LiveCanvasRoute::class,
+)
+
+/** What the wide dashboard's sidebar has picked: a team and one of its sections, or the account's. */
+class WideDashboard {
+    var teamID by mutableStateOf<String?>(null)
+    var section by mutableStateOf(DashboardSection.Projects)
+        private set
+    /** The pinned project of [DashboardSection.Project]. */
+    var projectID by mutableStateOf<String?>(null)
+        private set
+
+    fun select(section: DashboardSection, projectID: String?) {
+        this.section = section
+        this.projectID = projectID
+    }
+}
+
+/** Kept across rotation and the activity being made anew, as the screens below it are. */
+@Composable
+private fun rememberWideDashboard(): WideDashboard = rememberSaveable(saver = listSaver(
+    save = { listOf(it.teamID.orEmpty(), it.section.name, it.projectID.orEmpty()) },
+    restore = { saved ->
+        WideDashboard().apply {
+            teamID = saved[0].ifEmpty { null }
+            select(DashboardSection.valueOf(saved[1]), saved[2].ifEmpty { null })
+        }
+    },
+)) { WideDashboard() }
+
+/** The sidebar of [dashboard], its team's overview loaded beside it. */
+@Composable
+private fun WideDashboardSidebar(dashboard: WideDashboard, model: TeamsModel, nav: NavHostController, modifier: Modifier) {
+    val appState = ViewerApp.instance.appState
+    val team = model.teams.firstOrNull { it.id == dashboard.teamID } ?: model.teams.firstOrNull()
+    val overview = team?.let { rememberLoader("sidebar-team-${it.id}") { loadTeamOverview(it.id, it.isDefault == true) }.value }
+    val actions = rememberTeamActions(model)
+    var showsOpenLink by remember { mutableStateOf(false) }
+    val offlineCount = ViewerApp.instance.offlineFiles.files(appState.accountID, appState.client?.server).size
+    // Another pick is another dashboard: nothing pushed over the last one stays.
+    val pick: () -> Unit = { nav.popBackStack(TeamsRoute, inclusive = false) }
+    DashboardSidebar(
+        model.teams, team, overview, dashboard.section, dashboard.projectID,
+        unreadCount = model.unreadThreads.size, offlineCount = offlineCount, actions = actions,
+        onSelectTeam = { item ->
+            if (item.id != team?.id || !dashboard.section.isTeamSection) {
+                dashboard.teamID = item.id
+                dashboard.select(DashboardSection.Projects, null)
+                pick()
+            }
+        },
+        onSelect = { section, project ->
+            dashboard.select(section, project)
+            pick()
+        },
+        onOpenLink = { showsOpenLink = true },
+        modifier = modifier,
+    )
+    TeamActionDialogs(actions)
+    if (showsOpenLink) {
+        OpenLinkSheet(onDismiss = { showsOpenLink = false }) { link ->
+            showsOpenLink = false
+            appState.open(link)
+        }
+    }
+}
+
+/** The section the sidebar picked, the dashboard's own screen on a wide screen. */
+@Composable
+private fun WideDashboardSection(dashboard: WideDashboard, model: TeamsModel, nav: NavHostController) {
+    val team = model.teams.firstOrNull { it.id == dashboard.teamID } ?: model.teams.firstOrNull() ?: return
+    val isDefault = team.isDefault == true
+    val overview = rememberLoader("sidebar-team-${team.id}") { loadTeamOverview(team.id, isDefault) }
+    key(team.id, dashboard.section, dashboard.projectID) {
+        when (dashboard.section) {
+            DashboardSection.Comments -> CommentsInboxScreen(onBack = null)
+            DashboardSection.Offline -> io.github.girafic.viewerforpenpot.ui.offline.OfflineFilesScreen(onOpen = nav::openFile, onBack = null)
+            DashboardSection.Settings -> SettingsScreen(onOpen = { nav.navigate(SettingsPageRoute(it.name)) }, onBack = null)
+            DashboardSection.Search -> TeamSearchScreen(team.id, onOpen = nav::openFile, onBack = null)
+            DashboardSection.Recent -> RecentFilesScreen(team.id, onOpen = nav::openFile, onBack = null)
+            DashboardSection.Members -> MembersScreen(team.id, teamName(team.name, isDefault), onBack = null, onTeamLeft = {
+                dashboard.teamID = null
+                dashboard.select(DashboardSection.Projects, null)
+                model.reload()
+            })
+            DashboardSection.Fonts -> FontsScreen(team.id, isDefault, onBack = null)
+            DashboardSection.Libraries -> LibrariesScreen(team.id, onOpen = nav::openFile, onBack = null)
+            DashboardSection.Templates -> TemplatesScreen(team.id, onBack = null)
+            DashboardSection.Deleted -> DeletedFilesScreen(team.id, onBack = null)
+            DashboardSection.Drafts, DashboardSection.Project -> {
+                val project = overview.value?.let { value ->
+                    if (dashboard.section == DashboardSection.Drafts) value.drafts else value.active.firstOrNull { it.id == dashboard.projectID }
+                }
+                if (project == null) {
+                    LoadingView(Modifier.fillMaxSize(), stringResource(R.string.loading_projects))
+                } else {
+                    val title = if (project.isDefaultProject) stringResource(R.string.drafts) else project.name
+                    ProjectFilesScreen(project.id, team.id, title, onOpen = nav::openFile, onBack = null)
+                }
+            }
+            DashboardSection.Projects -> ProjectsScreen(team.id, onOpen = { nav.openProject(it, team.id) }, onBack = null)
+        }
+    }
 }
