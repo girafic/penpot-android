@@ -470,6 +470,7 @@
     <string name="show">表示</string>
     <string name="show_all">すべて表示</string>
     <string name="show_board">ボードを表示</string>
+    <string name="show_comments_list">コメント一覧を表示</string>
     <string name="show_guides">ガイドを表示</string>
     <string name="show_interactions">インタラクションを表示</string>
     <string name="show_interactions_on_click">クリック時にインタラクションを表示</string>

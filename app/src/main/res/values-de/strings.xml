@@ -475,6 +475,7 @@
     <string name="show">Anzeigen</string>
     <string name="show_all">Alle anzeigen</string>
     <string name="show_board">Zeichenfläche anzeigen</string>
+    <string name="show_comments_list">Kommentarliste anzeigen</string>
     <string name="show_guides">Hilfslinien anzeigen</string>
     <string name="show_interactions">Interaktionen anzeigen</string>
     <string name="show_interactions_on_click">Interaktionen beim Klicken anzeigen</string>

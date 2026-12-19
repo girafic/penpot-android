@@ -470,6 +470,7 @@
     <string name="show">Tampilkan</string>
     <string name="show_all">Tampilkan semua</string>
     <string name="show_board">Tampilkan papan</string>
+    <string name="show_comments_list">Tampilkan daftar komentar</string>
     <string name="show_guides">Tampilkan panduan</string>
     <string name="show_interactions">Tampilkan interaksi</string>
     <string name="show_interactions_on_click">Tampilkan interaksi pada klik</string>

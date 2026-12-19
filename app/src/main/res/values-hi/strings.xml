@@ -475,6 +475,7 @@
     <string name="show">दिखाएँ</string>
     <string name="show_all">सभी दिखाएँ</string>
     <string name="show_board">बोर्ड दिखाएँ</string>
+    <string name="show_comments_list">टिप्पणियाँ सूची दिखाएँ</string>
     <string name="show_guides">गाइड दिखाएँ</string>
     <string name="show_interactions">इंटरैक्शन दिखाएँ</string>
     <string name="show_interactions_on_click">क्लिक पर इंटरैक्शन दिखाएं</string>

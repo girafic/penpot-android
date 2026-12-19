@@ -480,6 +480,7 @@
     <string name="show">Afișează</string>
     <string name="show_all">Afișează tot</string>
     <string name="show_board">Afișează placa</string>
+    <string name="show_comments_list">Arată lista de comentarii</string>
     <string name="show_guides">Afișează reperele de aliniere</string>
     <string name="show_interactions">Afişează interacţiunile</string>
     <string name="show_interactions_on_click">Afişează interacţiunile la click</string>

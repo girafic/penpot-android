@@ -475,6 +475,7 @@
     <string name="show">Mostra</string>
     <string name="show_all">Mostra-ho tot</string>
     <string name="show_board">Mostra el tauler</string>
+    <string name="show_comments_list">Mostra la llista de comentaris</string>
     <string name="show_guides">Mostra les guies</string>
     <string name="show_interactions">Mostra les interaccions</string>
     <string name="show_interactions_on_click">Mostra les interaccions en fer clic</string>

@@ -470,6 +470,7 @@
     <string name="show">표시</string>
     <string name="show_all">모두 보기</string>
     <string name="show_board">보드 표시</string>
+    <string name="show_comments_list">댓글 목록 보기</string>
     <string name="show_guides">가이드 표시</string>
     <string name="show_interactions">인터랙션 표시</string>
     <string name="show_interactions_on_click">클릭 시 인터랙션 표시</string>

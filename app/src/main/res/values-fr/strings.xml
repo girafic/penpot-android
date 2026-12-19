@@ -480,6 +480,7 @@
     <string name="show">Afficher</string>
     <string name="show_all">Tout afficher</string>
     <string name="show_board">Afficher le plan de travail</string>
+    <string name="show_comments_list">Afficher la liste des commentaires</string>
     <string name="show_guides">Afficher les repères</string>
     <string name="show_interactions">Afficher les interactions</string>
     <string name="show_interactions_on_click">Afficher les interactions au clic</string>

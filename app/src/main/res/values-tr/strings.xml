@@ -475,6 +475,7 @@
     <string name="show">Göster</string>
     <string name="show_all">Tümünü göster</string>
     <string name="show_board">Çalışma yüzeyini göster</string>
+    <string name="show_comments_list">Yorum listesini göster</string>
     <string name="show_guides">Kılavuzları göster</string>
     <string name="show_interactions">Etkileşimleri göster</string>
     <string name="show_interactions_on_click">Tıklamada etkileşimleri göster</string>

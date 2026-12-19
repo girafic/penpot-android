@@ -134,9 +134,13 @@ fun InspectPanel(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     exportTarget: InspectExportTarget? = null,
+    /** The layer list is a tab here; off where it is a sidebar beside the board. */
+    showsLayersTab: Boolean = true,
 ) {
     // Penpot opens Inspect on Styles (`inspect-styles`, on since 2.12).
-    var tab by rememberSaveable { mutableStateOf(InspectTab.Styles) }
+    var chosenTab by rememberSaveable { mutableStateOf(InspectTab.Styles) }
+    // Styles while the layer list is a sidebar of its own.
+    val tab = if (!showsLayersTab && chosenTab == InspectTab.Layers) InspectTab.Styles else chosenTab
     /** The Styles tab's panels folded away, as Penpot's arrows fold them. */
     var collapsedStyles by remember { mutableStateOf(emptySet<InspectStyles.PanelKind>()) }
     /** The layer list's collapsed shapes, kept while another tab is open. */
@@ -244,23 +248,25 @@ fun InspectPanel(
 
     Box(modifier.background(Penpot.colors.page)) {
         Column(Modifier.fillMaxSize()) {
-            Header(board, selectedID, onSelect, onClose)
+            // The color space sits beside the X, as in the iOS app: the four tabs keep the row.
+            Header(board, selectedID, onSelect, onClose) {
+                if (tab == InspectTab.Styles || tab == InspectTab.Computed) ColorFormatMenu(format) { format = it }
+            }
             Row(Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 PenpotSegmentedPicker(
-                    tab, { tab = it },
-                    listOf(
-                        InspectTab.Layers to stringResource(R.string.layers),
+                    tab, { chosenTab = it },
+                    listOfNotNull(
+                        (InspectTab.Layers to stringResource(R.string.layers)).takeIf { showsLayersTab },
                         InspectTab.Styles to stringResource(R.string.styles),
                         InspectTab.Computed to stringResource(R.string.computed),
                         InspectTab.Code to stringResource(R.string.code),
                     ),
                     Modifier.weight(1f),
                 )
-                if (tab == InspectTab.Styles || tab == InspectTab.Computed) ColorFormatMenu(format) { format = it }
             }
             when (tab) {
-                InspectTab.Layers -> InspectLayerList(board, selectedID, onSelect, collapsed, { collapsed = it }, onShowInfo = { tab = InspectTab.Styles })
+                InspectTab.Layers -> InspectLayerList(board, selectedID, onSelect, collapsed, { collapsed = it }, onShowInfo = { chosenTab = InspectTab.Styles })
                 // Another tab or shape starts at its top.
                 InspectTab.Styles -> key(selectedID) {
                     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
@@ -352,7 +358,7 @@ private fun ExportSection(rows: List<ShapeExport>, onChange: (List<ShapeExport>)
 
 /** The shape's name and kind, a close button, and the board down to it, each a tap away. */
 @Composable
-private fun Header(board: InspectBoard, selectedID: String, onSelect: (String) -> Unit, onClose: () -> Unit) {
+private fun Header(board: InspectBoard, selectedID: String, onSelect: (String) -> Unit, onClose: () -> Unit, trailing: @Composable () -> Unit) {
     // The X ends where the content below ends: its 20 dp icon 16 dp from the edge, in its 48 dp box.
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 2.dp, top = 6.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -363,6 +369,7 @@ private fun Header(board: InspectBoard, selectedID: String, onSelect: (String) -
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(typeName(board, selectedID), style = workSans(TextRole.Caption, FontWeight.Medium), color = Penpot.colors.iconGray, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
+            trailing()
             PenpotIconButton(AppIcon.Close, stringResource(R.string.close), onClose)
         }
         val path = board.path(selectedID)

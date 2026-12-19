@@ -485,6 +485,7 @@
     <string name="show">Pokaż</string>
     <string name="show_all">Pokaż wszystko</string>
     <string name="show_board">Pokaż obszar kompozycji</string>
+    <string name="show_comments_list">Pokaż listę komentarzy</string>
     <string name="show_guides">Pokaż prowadnice</string>
     <string name="show_interactions">Pokaż interakcje</string>
     <string name="show_interactions_on_click">Pokaż interakcje po kliknięciu</string>

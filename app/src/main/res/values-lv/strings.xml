@@ -480,6 +480,7 @@
     <string name="show">Parādīt</string>
     <string name="show_all">Rādīt visu</string>
     <string name="show_board">Rādīt plātni</string>
+    <string name="show_comments_list">Rādīt komentāru sarakstu</string>
     <string name="show_guides">Parādīt vadlīnijas</string>
     <string name="show_interactions">Rādīt mijiedarbības</string>
     <string name="show_interactions_on_click">Rādīt mijiedarbības pēc klikšķa</string>

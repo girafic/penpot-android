@@ -475,6 +475,7 @@
     <string name="show">Erakutsi</string>
     <string name="show_all">Erakutsi guztiak</string>
     <string name="show_board">Erakutsi arbela</string>
+    <string name="show_comments_list">Erakutsi iruzkinen zerrenda</string>
     <string name="show_guides">Erakutsi gidak</string>
     <string name="show_interactions">Erakutsi interakzioak</string>
     <string name="show_interactions_on_click">Erakutsi interakzioak klik egitean</string>

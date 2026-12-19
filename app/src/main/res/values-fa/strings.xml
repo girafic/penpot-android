@@ -475,6 +475,7 @@
     <string name="show">نمایش</string>
     <string name="show_all">نمایش همه</string>
     <string name="show_board">نمایش آرت‌بورد</string>
+    <string name="show_comments_list">نمایش لیست نظرات</string>
     <string name="show_guides">نمایش راهنماها</string>
     <string name="show_interactions">نشان دادن تعاملات</string>
     <string name="show_interactions_on_click">نمایش تعاملات در کلیک</string>

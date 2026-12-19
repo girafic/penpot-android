@@ -480,6 +480,7 @@
     <string name="show">Prikaži</string>
     <string name="show_all">Prikaži sve</string>
     <string name="show_board">Prikaži ploču</string>
+    <string name="show_comments_list">Prikaži listu komentara</string>
     <string name="show_guides">Prikaži vodiče</string>
     <string name="show_interactions">Prikaži interakcije</string>
     <string name="show_interactions_on_click">Prikaži interakcije na klik</string>

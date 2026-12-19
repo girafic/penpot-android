@@ -480,6 +480,7 @@
     <string name="show">הצגה</string>
     <string name="show_all">הצגת הכול</string>
     <string name="show_board">הצגת הלוח</string>
+    <string name="show_comments_list">הצגת רשימת הערות</string>
     <string name="show_guides">הצגת קווים מנחים</string>
     <string name="show_interactions">הצגת פעילויות</string>
     <string name="show_interactions_on_click">הצגת פעילויות בקליק</string>

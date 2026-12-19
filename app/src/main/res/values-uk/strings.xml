@@ -485,6 +485,7 @@
     <string name="show">Показати</string>
     <string name="show_all">Показати всі</string>
     <string name="show_board">Показати дошку</string>
+    <string name="show_comments_list">Показати список коментарів</string>
     <string name="show_guides">Показати орієнтири</string>
     <string name="show_interactions">Показати взаємодії</string>
     <string name="show_interactions_on_click">Показати взаємодії при натискані</string>

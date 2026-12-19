@@ -475,6 +475,7 @@
     <string name="show">Weergeven</string>
     <string name="show_all">Alles weergeven</string>
     <string name="show_board">Bord tonen</string>
+    <string name="show_comments_list">Commentaarlijst tonen</string>
     <string name="show_guides">Hulplijnen weergeven</string>
     <string name="show_interactions">Interacties tonen</string>
     <string name="show_interactions_on_click">Interacties tonen bij aanklikken</string>

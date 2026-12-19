@@ -475,6 +475,7 @@
     <string name="show">Mostrar</string>
     <string name="show_all">Mostrar todo</string>
     <string name="show_board">Mostrar o taboleiro</string>
+    <string name="show_comments_list">Mostrar a lista de comentarios</string>
     <string name="show_guides">Amosar guías</string>
     <string name="show_interactions">Mostrar as interaccións</string>
     <string name="show_interactions_on_click">Mostrar as interaccións ao premer</string>

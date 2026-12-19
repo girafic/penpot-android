@@ -209,6 +209,15 @@ WCAG 2's ratio cut to two places, AA / AAA; an image behind can't be measured.
 `:display-guides`): the layout grids of the board and the boards inside it and the page's
 ruler guides (`core/inspect/LayoutGuides`, a port of `grid.cljc` / `frame_grid.cljs`; the
 page's `guides` read by `PenpotSVG.Page`), drawn 1 dp wide over the board.
+Wide screens (≥ 600 dp: a tablet, a foldable, landscape) give the board detail Penpot's
+view-mode sidebars, as on iOS, decided by the width: left the page's boards (`BoardColumn`,
+200 dp; a tap moves the pager) or, inspecting with room for both sidebars, the layers
+(`InspectLayerList`, Penpot's `inspect/left_sidebar.cljs`); right the inspect panel (without
+its Layers tab beside the layer sidebar, 360 dp with it) or the comments list
+(`CommentListSidebar`, Penpot's "Show comments list", a checkable ⋮ entry replacing "Comments
+in this file" there, `AppSettings.showsCommentsList`). Sidebars are Penpot's 318 px, at most
+45 % of the width; the board keeps at least 360 dp. The panel's color space menu sits beside
+its X, as on iOS, so four tabs fit a sidebar.
 Below the panels, as in
 Penpot's `attributes.cljs`: the component's annotation (`InspectLibraries`, from the kept
 outlines: the file's own, a library's once opened or kept offline; outlines keep annotations

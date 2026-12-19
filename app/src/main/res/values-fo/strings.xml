@@ -475,6 +475,7 @@
     <string name="show">Vís</string>
     <string name="show_all">Vís alt</string>
     <string name="show_board">Vís borðið</string>
+    <string name="show_comments_list">Vís viðmerkingarlistan</string>
     <string name="show_guides">Vís leiðarlinjur</string>
     <string name="show_interactions">Vís samvirkan</string>
     <string name="show_interactions_on_click">Vís samvirkan við klikk</string>

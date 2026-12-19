@@ -470,6 +470,7 @@
     <string name="show">顯示</string>
     <string name="show_all">顯示全部</string>
     <string name="show_board">顯示畫板</string>
+    <string name="show_comments_list">顯示留言清單</string>
     <string name="show_guides">顯示參考線</string>
     <string name="show_interactions">顯示互動</string>
     <string name="show_interactions_on_click">點選時顯示互動</string>

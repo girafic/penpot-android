@@ -7,6 +7,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import io.github.girafic.viewerforpenpot.ui.components.PenpotIconButton
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -175,6 +178,48 @@ fun CommentThreadListSheet(
     /** The file's comments waiting in the outbox, listed first. */
     fileID: String? = null,
 ) {
+    PenpotSheet(stringResource(R.string.comments_in_this_file), onDismiss, actions = { CommentFilterMenu() }) { padding ->
+        CommentThreadList(threads, profiles, belongsToBoard, onPick, Modifier.padding(padding), byPage, fileID)
+    }
+}
+
+/**
+ * The same list as a sidebar beside the board on a wide screen, as Penpot's view mode shows
+ * it with "Show comments list" (`viewer/comments.cljs`, `comments-sidebar*`): its title, the
+ * filter and a way to close it above the threads.
+ */
+@Composable
+fun CommentListSidebar(
+    threads: List<CommentThread>,
+    profiles: Map<String, Profile>,
+    belongsToBoard: (CommentThread) -> Boolean,
+    onPick: (CommentThread) -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+    byPage: Boolean = false,
+    fileID: String? = null,
+) {
+    Column(modifier.background(Penpot.colors.page)) {
+        Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 2.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.comments), Modifier.weight(1f), style = workSans(TextRole.Headline), maxLines = 1)
+            CommentFilterMenu()
+            PenpotIconButton(AppIcon.Close, stringResource(R.string.close), onClose)
+        }
+        CommentThreadList(threads, profiles, belongsToBoard, onPick, Modifier.weight(1f), byPage, fileID)
+    }
+}
+
+/** The threads of the sheet and the sidebar, the waiting comments first. */
+@Composable
+private fun CommentThreadList(
+    threads: List<CommentThread>,
+    profiles: Map<String, Profile>,
+    belongsToBoard: (CommentThread) -> Boolean,
+    onPick: (CommentThread) -> Unit,
+    modifier: Modifier,
+    byPage: Boolean,
+    fileID: String?,
+) {
     val settings = ViewerApp.instance.settings
     val shown = settings.commentFilters.apply(threads, ViewerApp.instance.appState.profile?.id)
         .sortedByDescending { it.seqn ?: 0 }
@@ -183,37 +228,35 @@ fun CommentThreadListSheet(
     val pending = fileID?.let {
         PendingComments.ofFile(ViewerApp.instance.commentOutbox.items, ViewerApp.instance.appState.accountID, it)
     }.orEmpty()
-    PenpotSheet(stringResource(R.string.comments_in_this_file), onDismiss, actions = { CommentFilterMenu() }) { padding ->
-        if (shown.isEmpty() && pending.isEmpty()) {
-            EmptyStateView(stringResource(R.string.no_comments_match_the_filters), AppIcon.Comments, Modifier.padding(padding))
-        } else {
-            LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                if (pending.isNotEmpty()) {
-                    item(key = "pending") {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            PenpotLabel(stringResource(R.string.not_sent_yet))
-                            PenpotCard {
-                                pending.forEachIndexed { index, item ->
-                                    if (index > 0) PenpotCardDivider()
-                                    PendingCommentRow(item, Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
-                                }
+    if (shown.isEmpty() && pending.isEmpty()) {
+        EmptyStateView(stringResource(R.string.no_comments_match_the_filters), AppIcon.Comments, modifier)
+    } else {
+        LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            if (pending.isNotEmpty()) {
+                item(key = "pending") {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PenpotLabel(stringResource(R.string.not_sent_yet))
+                        PenpotCard {
+                            pending.forEachIndexed { index, item ->
+                                if (index > 0) PenpotCardDivider()
+                                PendingCommentRow(item, Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
                             }
                         }
                     }
                 }
-                val titles = if (byPage) R.string.this_page to R.string.other_pages else R.string.this_board to R.string.other_boards
-                for ((title, group) in listOf(titles.first to here, titles.second to elsewhere)) {
-                    if (group.isEmpty()) continue
-                    item(key = title) {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            PenpotLabel(stringResource(title))
-                            PenpotCard {
-                                group.forEachIndexed { index, thread ->
-                                    if (index > 0) PenpotCardDivider()
-                                    CommentThreadRow(thread, Modifier.clickable { onPick(thread) }.padding(horizontal = 14.dp, vertical = 8.dp),
-                                        fallbackProfile = profiles[thread.ownerId.orEmpty()])
-                                }
+            }
+            val titles = if (byPage) R.string.this_page to R.string.other_pages else R.string.this_board to R.string.other_boards
+            for ((title, group) in listOf(titles.first to here, titles.second to elsewhere)) {
+                if (group.isEmpty()) continue
+                item(key = title) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PenpotLabel(stringResource(title))
+                        PenpotCard {
+                            group.forEachIndexed { index, thread ->
+                                if (index > 0) PenpotCardDivider()
+                                CommentThreadRow(thread, Modifier.clickable { onPick(thread) }.padding(horizontal = 14.dp, vertical = 8.dp),
+                                    fallbackProfile = profiles[thread.ownerId.orEmpty()])
                             }
                         }
                     }

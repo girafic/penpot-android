@@ -66,6 +66,15 @@ class AppSettings(context: Context) {
             prefs.edit().putBoolean(KEY_SHOWS_GUIDES, value).apply()
         }
 
+    /** Penpot's "Show comments list": the threads in a sidebar beside the board, on wide screens. */
+    private var showsCommentsListState by mutableStateOf(prefs.getBoolean(KEY_SHOWS_COMMENTS_LIST, false))
+    var showsCommentsList: Boolean
+        get() = showsCommentsListState
+        set(value) {
+            showsCommentsListState = value
+            prefs.edit().putBoolean(KEY_SHOWS_COMMENTS_LIST, value).apply()
+        }
+
     private var prototypeNavigationState by mutableStateOf(prefs.getBoolean(KEY_PROTOTYPE_NAVIGATION, true))
 
     /**
@@ -164,5 +173,6 @@ class AppSettings(context: Context) {
         const val KEY_PROTOTYPE_INTERACTIONS = "prototypeInteractions"
         const val KEY_MEASURE_HINTS = "inspectMeasureHints"
         const val KEY_SHOWS_GUIDES = "boardShowsGuides"
+        const val KEY_SHOWS_COMMENTS_LIST = "boardShowsCommentsList"
     }
 }

@@ -480,6 +480,7 @@
     <string name="show">Mostrar</string>
     <string name="show_all">Mostrar todo</string>
     <string name="show_board">Mostrar tablero</string>
+    <string name="show_comments_list">Mostrar lista de comentarios</string>
     <string name="show_guides">Mostrar guías</string>
     <string name="show_interactions">Mostrar interacciones</string>
     <string name="show_interactions_on_click">Mostrar interacciones al hacer click</string>

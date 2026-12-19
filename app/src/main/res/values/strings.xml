@@ -478,6 +478,7 @@
     <string name="show">Show</string>
     <string name="show_all">Show All</string>
     <string name="show_board">Show board</string>
+    <string name="show_comments_list">Show comments list</string>
     <string name="show_guides">Show guides</string>
     <string name="show_interactions">Show interactions</string>
     <string name="show_interactions_on_click">Show interactions on click</string>

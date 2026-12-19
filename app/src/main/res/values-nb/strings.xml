@@ -475,6 +475,7 @@
     <string name="show">Vis</string>
     <string name="show_all">Vis alle</string>
     <string name="show_board">Vis tegnebrettet</string>
+    <string name="show_comments_list">Vis kommentarliste</string>
     <string name="show_guides">Vis hjelpelinjer</string>
     <string name="show_interactions">Vis interaksjoner</string>
     <string name="show_interactions_on_click">Vis interaksjoner ved klikk</string>

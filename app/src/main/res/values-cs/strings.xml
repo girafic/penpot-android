@@ -485,6 +485,7 @@
     <string name="show">Zobrazit</string>
     <string name="show_all">Zobrazit vše</string>
     <string name="show_board">Zobrazit tabuli</string>
+    <string name="show_comments_list">Zobrazit seznam komentářů</string>
     <string name="show_guides">Zobrazit vodící linky</string>
     <string name="show_interactions">Zobrazit interakce</string>
     <string name="show_interactions_on_click">Zobrazit interakce po kliknutí</string>

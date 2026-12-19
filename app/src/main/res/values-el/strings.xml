@@ -475,6 +475,7 @@
     <string name="show">προβολή</string>
     <string name="show_all">Εμφάνιση όλων</string>
     <string name="show_board">Εμφάνιση τραπεζιού εργασίας</string>
+    <string name="show_comments_list">Εμφάνιση λίστας σχολίων</string>
     <string name="show_guides">Εμφάνιση οδηγών</string>
     <string name="show_interactions">Εμφάνιση αλληλεπιδράσεων</string>
     <string name="show_interactions_on_click">Εμφάνιση αλληλεπιδράσεων με click</string>

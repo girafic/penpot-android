@@ -485,6 +485,7 @@
     <string name="show">Показать</string>
     <string name="show_all">Показать все</string>
     <string name="show_board">Показать доску</string>
+    <string name="show_comments_list">Показать список комментариев</string>
     <string name="show_guides">Показать направляющие</string>
     <string name="show_interactions">Показывать взаимодействия</string>
     <string name="show_interactions_on_click">Показывать взаимодействия по клику</string>

@@ -91,11 +91,35 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.unit.max
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.min
+import io.github.girafic.viewerforpenpot.ui.comments.CommentListSidebar
+import io.github.girafic.viewerforpenpot.ui.viewer.inspect.InspectLayerList
 
 /**
  * A board on its own, as large as it goes, its page's other boards a swipe away, with the
  * comment pins over it (the iOS app's `BoardDetailView`). "New Comment" places a comment
  * with a tap; the file's threads are a menu away.
+ *
+ * On a wide screen (a tablet, a foldable, landscape) the board has sidebars as in Penpot's
+ * view mode: on the left the page's boards, or the layers while inspecting
+ * (`inspect/left_sidebar.cljs`) where there is room for both sidebars; on the right the
+ * inspect panel, or the comments list (Penpot's "Show comments list").
  */
 @Composable
 fun BoardDetailScreen(
@@ -134,7 +158,11 @@ fun BoardDetailScreen(
     var showMeasureHint by remember { mutableStateOf(false) }
     // A comment written without a connection, its pin tapped.
     var pendingSelection by remember { mutableStateOf<PendingComment?>(null) }
+    // The layer sidebar's collapsed shapes.
+    var collapsedLayers by remember(current?.id) { mutableStateOf(emptySet<String>()) }
     val settings = ViewerApp.instance.settings
+    // The menu's comments entry: a sidebar where there is room for one.
+    val wideWindow = LocalConfiguration.current.screenWidthDp.dp >= WIDE_LAYOUT
     val comments = rememberFileComments(model.fileID, model.teamID, paused = selected != null || placing != null)
     val context = LocalContext.current
     val filters = ViewerApp.instance.settings.commentFilters
@@ -198,15 +226,38 @@ fun BoardDetailScreen(
                 }, checked = inspecting)
                 MenuItem(stringResource(if (showsGuides) R.string.hide_guides else R.string.show_guides), AppIcon.LayoutGuides,
                     { dismiss(); settings.showsGuides = !showsGuides })
-                MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); listing = true })
+                if (wideWindow) {
+                    // Penpot's view mode: a sidebar beside the board.
+                    MenuItem(stringResource(R.string.show_comments_list), AppIcon.Comments, {
+                        dismiss()
+                        settings.showsCommentsList = !settings.showsCommentsList
+                        if (settings.showsCommentsList) inspecting = false
+                    }, checked = settings.showsCommentsList)
+                } else {
+                    MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); listing = true })
+                }
                 MenuItem(stringResource(R.string.open_live_canvas), AppIcon.Expand, { dismiss(); onLiveCanvas(current?.pageID ?: pageID) })
             }
         },
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
             val panelHeight = max(240.dp, maxHeight * 0.45f)
-            Column(Modifier.fillMaxSize()) {
-                Box(Modifier.weight(1f).fillMaxWidth().background(Penpot.colors.surface)) {
+            val wide = maxWidth >= WIDE_LAYOUT
+            val commentSidebar = wide && settings.showsCommentsList && !inspecting
+            // Inspecting with room for both of Penpot's sidebars: the layers on the left, the
+            // panel's other tabs on the right.
+            val layerSidebar = wide && inspecting && maxWidth - SIDEBAR_WIDTH * 2 >= MIN_BOARD_WIDTH
+            // With the layers as its fourth tab, the panel needs a little more than Penpot's
+            // sidebar: the tabs and the color space menu share a row here.
+            val rightWidth = when {
+                inspecting && !layerSidebar -> min(INSPECT_PANEL_WIDTH, maxWidth * 0.45f)
+                else -> min(SIDEBAR_WIDTH, maxWidth * 0.45f)
+            }
+            val boardColumn = wide && boards.size > 1 && !layerSidebar &&
+                maxWidth - BOARD_COLUMN_WIDTH - (if (inspecting || commentSidebar) rightWidth else 0.dp) >= MIN_BOARD_WIDTH
+            val divider = Penpot.colors.foreground.copy(alpha = 0.12f)
+            val boardArea = @Composable { modifier: Modifier ->
+                Box(modifier.background(Penpot.colors.surface)) {
                     HorizontalPager(pager, Modifier.fillMaxSize(), userScrollEnabled = !zoomed && !addMode && !inspecting, key = { boards[it].id }) { index ->
                         val board = boards[index]
                         val pins = filters.apply(comments.threads.filter { PinMath.isOn(it, board, pageBoardIDs) }, appState.profile?.id)
@@ -264,18 +315,64 @@ fun BoardDetailScreen(
                         )
                     }
                 }
-                if (inspecting) {
-                    HorizontalDivider(color = Penpot.colors.foreground.copy(alpha = 0.12f))
-                    // The board keeps the larger part, the panel scrolls.
-                    val inspect = inspectBoard
-                    if (inspect != null && inspect.boardID == current?.id) {
-                        InspectPanel(inspect, inspectSelection.ifEmpty { inspect.boardID }, { inspectSelection = it }, { inspecting = false },
-                            Modifier.fillMaxWidth().height(panelHeight),
-                            exportTarget = current?.let { InspectExportTarget(model.fileID, it.pageID, model.teamID) })
-                    } else {
-                        Box(Modifier.fillMaxWidth().height(panelHeight).background(Penpot.colors.page), contentAlignment = Alignment.Center) {
-                            PencilLoader(Modifier.width(44.dp))
+            }
+            val inspectPanel = @Composable { modifier: Modifier ->
+                val inspect = inspectBoard
+                if (inspect != null && inspect.boardID == current?.id) {
+                    InspectPanel(inspect, inspectSelection.ifEmpty { inspect.boardID }, { inspectSelection = it }, { inspecting = false },
+                        modifier, exportTarget = current?.let { InspectExportTarget(model.fileID, it.pageID, model.teamID) },
+                        showsLayersTab = !layerSidebar)
+                } else {
+                    Box(modifier.background(Penpot.colors.page), contentAlignment = Alignment.Center) {
+                        PencilLoader(Modifier.width(44.dp))
+                    }
+                }
+            }
+            if (wide) {
+                Row(Modifier.fillMaxSize()) {
+                    if (layerSidebar) {
+                        Box(Modifier.width(SIDEBAR_WIDTH).fillMaxHeight().background(Penpot.colors.page)) {
+                            val inspect = inspectBoard
+                            // The panel beside it shows the selection: a second tap has nothing to open.
+                            if (inspect != null && inspect.boardID == current?.id) {
+                                InspectLayerList(inspect, inspectSelection.ifEmpty { inspect.boardID }, { inspectSelection = it },
+                                    collapsedLayers, { collapsedLayers = it }, onShowInfo = {})
+                            }
                         }
+                        VerticalDivider(color = divider)
+                    } else if (boardColumn) {
+                        BoardColumn(boards, current?.id, model, Modifier.width(BOARD_COLUMN_WIDTH).fillMaxHeight()) { index ->
+                            addMode = false
+                            scope.launch { pager.scrollToPage(index) }
+                        }
+                        VerticalDivider(color = divider)
+                    }
+                    boardArea(Modifier.weight(1f).fillMaxHeight())
+                    if (inspecting) {
+                        VerticalDivider(color = divider)
+                        inspectPanel(Modifier.width(rightWidth).fillMaxHeight())
+                    } else if (commentSidebar && current != null) {
+                        VerticalDivider(color = divider)
+                        CommentListSidebar(
+                            comments.threads, comments.profiles, belongsToBoard = { PinMath.isOn(it, current, pageBoardIDs) },
+                            onPick = { thread ->
+                                val target = boards.indexOfFirst { PinMath.isOn(thread, it, pageBoardIDs) }
+                                if (target >= 0) scope.launch { pager.scrollToPage(target) }
+                                selected = thread
+                            },
+                            onClose = { settings.showsCommentsList = false },
+                            modifier = Modifier.width(rightWidth).fillMaxHeight(),
+                            fileID = model.fileID,
+                        )
+                    }
+                }
+            } else {
+                Column(Modifier.fillMaxSize()) {
+                    boardArea(Modifier.weight(1f).fillMaxWidth())
+                    if (inspecting) {
+                        HorizontalDivider(color = divider)
+                        // The board keeps the larger part, the panel scrolls.
+                        inspectPanel(Modifier.fillMaxWidth().height(panelHeight))
                     }
                 }
             }
@@ -306,6 +403,45 @@ fun BoardDetailScreen(
             onDismiss = { listing = false },
             fileID = model.fileID,
         )
+    }
+}
+
+/** Penpot's sidebars are 318 px wide (`right-sidebar-default-width`, `left-…`). */
+private val SIDEBAR_WIDTH = 318.dp
+/** The inspect panel with its layers tab. */
+private val INSPECT_PANEL_WIDTH = 360.dp
+private val BOARD_COLUMN_WIDTH = 200.dp
+/** Wide enough for a sidebar: a tablet, a foldable, landscape. */
+private val WIDE_LAYOUT = 600.dp
+/** What the board keeps at least beside the sidebars. */
+private val MIN_BOARD_WIDTH = 360.dp
+
+/** The page's boards, a tap away (wide screens only). */
+@Composable
+private fun BoardColumn(boards: List<Board>, currentID: String?, model: FileViewerModel, modifier: Modifier, onPick: (Int) -> Unit) {
+    val colors = Penpot.colors
+    val shape = RoundedCornerShape(8.dp)
+    val list = rememberLazyListState(boards.indexOfFirst { it.id == currentID }.coerceAtLeast(0))
+    LaunchedEffect(currentID) {
+        val index = boards.indexOfFirst { it.id == currentID }
+        if (index >= 0 && list.layoutInfo.visibleItemsInfo.none { it.index == index }) list.animateScrollToItem(index)
+    }
+    LazyColumn(modifier.background(colors.page), list, contentPadding = PaddingValues(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        itemsIndexed(boards, key = { _, board -> board.id }) { index, board ->
+            val isCurrent = board.id == currentID
+            Column(Modifier.fillMaxWidth().clickable { onPick(index) }.semantics { selected = isCurrent },
+                verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                BoardImage(
+                    board, model.thumbnail(board), model.renderContext(board),
+                    Modifier.fillMaxWidth().height(96.dp).clip(shape).background(colors.surface)
+                        .border(if (isCurrent) 2.dp else 1.dp, if (isCurrent) colors.accent else colors.foreground.copy(alpha = 0.15f), shape)
+                        .padding(8.dp),
+                )
+                Text(board.name, style = workSans(TextRole.Caption, if (isCurrent) FontWeight.SemiBold else FontWeight.Normal),
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
     }
 }
 
