@@ -56,6 +56,16 @@ class AppSettings(context: Context) {
             prefs.edit().putString(KEY_COMMENT_MODE, value.mode.name).putBoolean(KEY_SHOW_RESOLVED, value.showResolved).apply()
         }
 
+    private var showsGuidesState by mutableStateOf(prefs.getBoolean(KEY_SHOWS_GUIDES, false))
+
+    /** Penpot's "Show guides" in the board detail: the boards' layout grids and the page's guides. */
+    var showsGuides: Boolean
+        get() = showsGuidesState
+        set(value) {
+            showsGuidesState = value
+            prefs.edit().putBoolean(KEY_SHOWS_GUIDES, value).apply()
+        }
+
     private var prototypeNavigationState by mutableStateOf(prefs.getBoolean(KEY_PROTOTYPE_NAVIGATION, true))
 
     /**
@@ -153,5 +163,6 @@ class AppSettings(context: Context) {
         const val KEY_PROTOTYPE_EXTERNAL_DISPLAY = "prototypeOnExternalDisplay"
         const val KEY_PROTOTYPE_INTERACTIONS = "prototypeInteractions"
         const val KEY_MEASURE_HINTS = "inspectMeasureHints"
+        const val KEY_SHOWS_GUIDES = "boardShowsGuides"
     }
 }

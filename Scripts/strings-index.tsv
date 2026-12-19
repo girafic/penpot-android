@@ -23,6 +23,7 @@ already_installed_skipped	string	Already installed — skipped.
 already_members	string	Already Members
 also_in_this_file	string	Also in this file
 an_account_with_this_email_already_exists	string	An account with this email already exists.
+an_image_lies_behind_the_text_its_contrast_can_t_be_measured	string	An image lies behind the text: its contrast can't be measured.
 annotation	string	Annotation
 anyone_with_the_link_can_view_this_file	string	Anyone with the link can view this file.
 app	string	App
@@ -31,12 +32,14 @@ appearance	string	Appearance
 application	string	Application
 assets	string	Assets
 at_least_8_characters	string	At least 8 characters.
+at_least_x	string	At least %@
 at_least_x_characters	string	At least %@ characters.
 at_least_x_characters_2	string	At least %lld characters.
 auto_detect	string	Auto-detect
 autosaved_versions	string	Autosaved versions
 autosaved_x	string	Autosaved %@
 available_offline	string	Available Offline
+background	string	Background
 background_blur	string	Background blur
 blur	string	Blur
 board	string	Board
@@ -57,6 +60,7 @@ change_password_2	string	Change password
 change_photo	string	Change Photo
 change_role	string	Change Role
 changed	string	Changed
+changed_pixels_are_marked_in_pink	string	Changed pixels are marked in pink
 changed_since_this_version	string	Changed since this version
 check_your_email	string	Check your email
 check_your_inbox	string	Check your inbox
@@ -85,6 +89,8 @@ connected_server	string	Connected server
 connecting	string	Connecting…
 contents	string	Contents
 continue_text	string	Continue
+contrast	string	Contrast
+contrast_ratio	string	Contrast ratio
 copied_to_clipboard	string	Copied to clipboard
 copy_css_shorthand_to_clipboard	string	Copy CSS shorthand to clipboard
 copy_link	string	Copy link
@@ -92,6 +98,7 @@ copy_this_token_now_for_security_penpot_won_t_show_it_again	string	Copy this tok
 copy_to_clipboard	string	Copy to clipboard
 could_not_read_the_server_response_x	string	Could not read the server response: %@
 couldn_t_add_template	string	Couldn’t add template
+couldn_t_be_sent	string	Couldn't be sent
 couldn_t_leave_team	string	Couldn’t leave team
 couldn_t_load_the_canvas	string	Couldn't load the canvas.
 couldn_t_load_the_presentation	string	Couldn't load the presentation.
@@ -128,8 +135,10 @@ deleted_files_can_be_restored_here_for_a_limited_time	string	Deleted files can b
 deleted_since_this_version	string	Deleted since this version
 deselect_all	string	Deselect All
 details	string	Details
+differences	string	Differences
 disc	string	Disc
 display_name	string	Display name
+divider	string	Divider
 don_t_show_interactions	string	Don't show interactions
 done	string	Done
 download_files	string	Download files
@@ -168,6 +177,7 @@ export_board_2	string	Export board…
 export_boards	string	Export boards
 export_file_libraries	string	Export file + libraries
 exporting	string	Exporting…
+fails	string	Fails
 file_busy	string	File busy
 file_info	string	File info
 file_info_unavailable	string	File info unavailable
@@ -198,6 +208,7 @@ group	string	Group
 groups	string	Groups
 help_documentation	string	Help & Documentation
 hide	string	Hide
+hide_guides	string	Hide guides
 i_accept_the_terms_of_service_and_privacy_policy	string	I accept the Terms of Service and Privacy Policy.
 i_already_have_a_link	string	I already have a link
 i_clicked_the_link_log_in	string	I clicked the link — log in
@@ -216,6 +227,7 @@ invalid_email_address_x	string	Invalid email address: %@
 invalid_server_url	string	Invalid server URL.
 invite_members	string	Invite Members
 language	string	Language
+large_text	string	Large text
 last_modified	string	Last modified
 layer_blur	string	Layer blur
 layers	string	Layers
@@ -282,6 +294,7 @@ no_assets	string	No assets
 no_boards_on_this_page	string	No boards on this page
 no_changes_since_this_version	string	No changes since this version
 no_comments_match_the_filters	string	No comments match the filters
+no_connection	string	No connection
 no_connection_this_is_the_copy_saved_x	string	No connection. This is the copy saved %@.
 no_connection_this_is_the_file_as_it_was_last_loaded	string	No connection. This is the file as it was last loaded.
 no_deleted_items	string	No deleted items
@@ -303,6 +316,7 @@ none	string	None
 not_a_supported_font_file	string	Not a supported font file.
 not_inside_a_board_open_the_canvas_to_view_them	string	Not inside a board — open the canvas to view them.
 not_saved_completely_saving_continues_when_there_is_a	string	Not saved completely. Saving continues when there is a connection.
+not_sent_yet	string	Not sent yet
 not_verified_yet_click_the_link_in_the_email_first	string	Not verified yet — click the link in the email first.
 notifications	string	Notifications
 offline	string	Offline
@@ -313,6 +327,7 @@ only_mine	string	Only mine
 only_shared_libraries	string	Only shared libraries
 only_team_members	string	Only team members
 only_yours	string	Only yours
+opacity_of_the_current_version	string	Opacity of the current version
 open	string	Open
 open_canvas	string	Open canvas
 open_in_browser	string	Open in Browser
@@ -326,9 +341,11 @@ options	string	Options
 organizations_that_will_be_deleted	string	Organizations that will be deleted
 other_boards	string	Other boards
 other_pages	string	Other pages
+overlay	string	Overlay
 owner	string	Owner
 page	string	Page
 pages	string	Pages
+passes	string	Passes
 password	string	Password
 password_changed	string	Password changed
 password_changed_log_in_with_your_new_password	string	Password changed — log in with your new password.
@@ -419,6 +436,7 @@ select_all	string	Select All
 select_color_space	string	Select color space
 select_new_owner	string	Select New Owner
 send	string	Send
+send_now	string	Send now
 send_recovery_email	string	Send recovery email
 separate_multiple_addresses_with_commas	string	Separate multiple addresses with commas.
 set	string	Set
@@ -432,6 +450,7 @@ shared_library	string	Shared Library
 show	string	Show
 show_all	string	Show All
 show_board	string	Show board
+show_guides	string	Show guides
 show_interactions	string	Show interactions
 show_interactions_on_click	string	Show interactions on click
 show_on_external_display	string	Show on external display
@@ -584,6 +603,7 @@ you_don_t_have_permission_to_upload_fonts_to_this_team	string	You don't have per
 you_have_already_requested_access_to_this_file	string	You have already requested access to this file.
 you_own_one_or_more_teams_with_other_members_transfer	string	You own one or more teams with other members. Transfer ownership or remove those members in Penpot, then try again.
 you_will_lose_access_to_x	string	You will lose access to “%@”.
+your_comment_will_be_posted_as_soon_as_you_re_online	string	Your comment will be posted as soon as you're online.
 your_email_is_now_x	string	Your email is now %@.
 your_file_will_be_exported_with_library_asset_merged_into	string	Your file will be exported with library asset merged into the local library.
 your_password_can_t_be_the_same_as_your_email	string	Your password can’t be the same as your email.

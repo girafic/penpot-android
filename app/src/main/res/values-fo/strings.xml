@@ -53,6 +53,7 @@
     <string name="already_installed_skipped">Longu innlagt — leypt um.</string>
     <string name="also_in_this_file">Eisini í hesi fíluni</string>
     <string name="an_account_with_this_email_already_exists">Ein konto við hesum teldupostinum er longu til.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">Ein mynd er aftan fyri tekstin: kontrasturin kann ikki mátast.</string>
     <string name="annotation">Viðmerking</string>
     <string name="anyone_with_the_link_can_view_this_file">Ein og hvør við leinkinum kann síggja hesa fíluna.</string>
     <string name="app">App</string>
@@ -60,6 +61,7 @@
     <string name="appearance">Útsjónd</string>
     <string name="application">Forrit</string>
     <string name="assets">Tilfeingi</string>
+    <string name="at_least_x">Í minsta lagi %1$s</string>
     <string name="at_least_x_characters">Minst %1$s stavir.</string>
     <string name="at_least_x_characters_2">Minst %1$d stavir.</string>
     <string name="at_least_8_characters">Minst 8 stavir.</string>
@@ -67,6 +69,7 @@
     <string name="autosaved_x">Sjálvgoymt %1$s</string>
     <string name="autosaved_versions">Sjálvgoymdar útgávur</string>
     <string name="available_offline">Tøkt offline</string>
+    <string name="background">Bakgrund</string>
     <string name="background_blur">Bakgrundsóskýrleiki</string>
     <string name="blur">Óskýrleiki</string>
     <string name="board">Borð</string>
@@ -87,6 +90,7 @@
     <string name="change_in_system_settings">Broyt í kervisstillingunum</string>
     <string name="change_password_2">Broyt loyniorð</string>
     <string name="changed">Broytt</string>
+    <string name="changed_pixels_are_marked_in_pink">Broyttir pixlar eru merktir við ljósareyðum</string>
     <string name="changed_since_this_version">Broytt síðan hesa útgávuna</string>
     <string name="check_your_email">Hygg í teldupostin</string>
     <string name="check_your_inbox">Hygg í postkassan</string>
@@ -115,12 +119,15 @@
     <string name="connecting">Sambindur…</string>
     <string name="contents">Innihald</string>
     <string name="continue_text">Halt fram</string>
+    <string name="contrast">Kontrastur</string>
+    <string name="contrast_ratio">Kontrastlutfall</string>
     <string name="copied_to_clipboard">Avritað til setiborðið</string>
     <string name="copy_css_shorthand_to_clipboard">Avrita CSS-stytting til setiborðið</string>
     <string name="copy_link">Avrita leinki</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Avrita hetta tekinið nú — av trygdarávum vísir Penpot tað ikki aftur.</string>
     <string name="copy_to_clipboard">Avrita til setiborðið</string>
     <string name="could_not_read_the_server_response_x">Kundi ikki lesa svarið frá ambætaranum: %1$s</string>
+    <string name="couldn_t_be_sent">Kundi ikki sendast</string>
     <string name="couldn_t_load_the_canvas">Kundi ikki lesa løriftið inn.</string>
     <string name="couldn_t_load_the_presentation">Kundi ikki lesa framløguna inn.</string>
     <string name="couldn_t_add_template">Kundi ikki leggja skabelón afturat</string>
@@ -158,8 +165,10 @@
     <string name="deleted_since_this_version">Strikað síðan hesa útgávuna</string>
     <string name="deselect_all">Strika val</string>
     <string name="details">Smálutir</string>
+    <string name="differences">Munur</string>
     <string name="disc">Disc</string>
     <string name="display_name">Víst navn</string>
+    <string name="divider">Skiljilinja</string>
     <string name="don_t_show_interactions">Vís ikki samvirkan</string>
     <string name="done">Liðugt</string>
     <string name="download_font_family">Heinta stavsniðsfamilju</string>
@@ -197,6 +206,7 @@
     <string name="export_board_2">Útflyt borð…</string>
     <string name="export_file_libraries">Útflyt fílu + søvn</string>
     <string name="exporting">Útflytur…</string>
+    <string name="fails">Stóðst ikki</string>
     <string name="file_busy">Fílan er í brúk</string>
     <string name="file_info">Fíluupplýsingar</string>
     <string name="file_info_unavailable">Fíluupplýsingar ikki tøkar</string>
@@ -227,6 +237,7 @@
     <string name="groups">Bólkar</string>
     <string name="help_documentation">Hjálp og skjalfesting</string>
     <string name="hide">Fjal</string>
+    <string name="hide_guides">Fjal leiðarlinjur</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Eg góðtaki treytirnar og privat politikkin.</string>
     <string name="i_already_have_a_link">Eg havi longu eitt leinki</string>
     <string name="i_clicked_the_link_log_in">Eg havi trýst á leinkið — rita inn</string>
@@ -245,6 +256,7 @@
     <string name="invalid_server_url">Ógildugt URL til ambætaran.</string>
     <string name="invite_members">Bjóða limum við</string>
     <string name="language">Mál</string>
+    <string name="large_text">Stórur tekstur</string>
     <string name="last_modified">Seinast broytt</string>
     <string name="layer_blur">Lagóskýrleiki</string>
     <string name="layers">Løg</string>
@@ -307,6 +319,7 @@
     <string name="no_boards_on_this_page">Eingi borð á hesi síðuni</string>
     <string name="no_changes_since_this_version">Ongar broytingar síðan hesa útgávuna</string>
     <string name="no_comments_match_the_filters">Ongar viðmerkingar samsvara við síurnar</string>
+    <string name="no_connection">Einki samband</string>
     <string name="no_connection_this_is_the_copy_saved_x">Einki samband. Hetta er avritið, sum varð goymt %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Einki samband. Hetta er fílan, sum hon seinast varð innlisin.</string>
     <string name="no_deleted_items">Eingir strikaðir lutir</string>
@@ -328,6 +341,7 @@
     <string name="not_a_supported_font_file">Ikki ein stuðlað stavsniðsfíla.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">Ikki inni í einum borði — lat løriftið upp fyri at síggja teir.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">Ikki goymt til fulnar. Goymslan heldur fram, tá ið samband er.</string>
+    <string name="not_sent_yet">Ikki sent enn</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">Ikki váttað enn — trýst fyrst á leinkið í teldupostinum.</string>
     <string name="notifications">Fráboðanir</string>
     <string name="ok">Ókey</string>
@@ -338,6 +352,7 @@
     <string name="only_shared_libraries">Bara deild søvn</string>
     <string name="only_team_members">Einans limir í toymi</string>
     <string name="only_yours">Bara tínar</string>
+    <string name="opacity_of_the_current_version">Ógjøgnumskygni á núverandi útgávu</string>
     <string name="open">Lat upp</string>
     <string name="open_link">Lat leinki upp</string>
     <string name="open_canvas">Lat lørift upp</string>
@@ -351,9 +366,11 @@
     <string name="organizations_that_will_be_deleted">Felagsskapir, sum verða strikaðir</string>
     <string name="other_boards">Onnur borð</string>
     <string name="other_pages">Aðrar síður</string>
+    <string name="overlay">Yvirlag</string>
     <string name="owner">Eigari</string>
     <string name="page">Síða</string>
     <string name="pages">Síður</string>
+    <string name="passes">Stóðst</string>
     <string name="password">Loyniorð</string>
     <string name="password_changed">Loyniorðið er broytt</string>
     <string name="password_changed_log_in_with_your_new_password">Loyniorðið er broytt — rita inn við nýggja loyniorðinum.</string>
@@ -444,6 +461,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">Vel eitt skap, eitt borð ella ein bólk fyri at kanna eginleikar og kotu teirra</string>
     <string name="select_color_space">Vel litrúm</string>
     <string name="send">Send</string>
+    <string name="send_now">Send nú</string>
     <string name="send_recovery_email">Send teldupost til endurstovning</string>
     <string name="separate_multiple_addresses_with_commas">Skil fleiri adressur sundur við komma.</string>
     <string name="set">Sett</string>
@@ -457,6 +475,7 @@
     <string name="show">Vís</string>
     <string name="show_all">Vís alt</string>
     <string name="show_board">Vís borðið</string>
+    <string name="show_guides">Vís leiðarlinjur</string>
     <string name="show_interactions">Vís samvirkan</string>
     <string name="show_interactions_on_click">Vís samvirkan við klikk</string>
     <string name="show_on_external_display">Vís á uttanhýsis skermi</string>
@@ -588,6 +607,7 @@
     <string name="you_have_already_requested_access_to_this_file">Tú hevur longu biðið um atgongd til hesa fíluna.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Tú eigur eitt ella fleiri toymi við øðrum limum. Flyt eigaraskapið ella tak hesar limirnar burtur í Penpot, og royn so aftur.</string>
     <string name="you_will_lose_access_to_x">Tú missir atgongdina til „%1$s“.</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">Viðmerkingin verður send, so skjótt sum tú ert á netinum.</string>
     <string name="your_email_is_now_x">Tín teldupostur er nú %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">Tín fíla verður útflutt, og savnstilfarið verður lagt saman við staðbundna savnið.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">Loyniorðið kann ikki vera tað sama sum tín teldupostur.</string>

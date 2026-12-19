@@ -122,9 +122,13 @@ object PenpotSVG {
         /** A share link's id: Penpot ≥ 2.18 serves a file's images to a link's viewers by it. */
         var shareID: String? = null
 
+        /** The page's ruler guides ([io.github.girafic.viewerforpenpot.inspect.LayoutGuides]). */
+        val guides: List<io.github.girafic.viewerforpenpot.inspect.LayoutGuides.Guide>
+
         init {
             @Suppress("UNCHECKED_CAST")
             val page = parsePlainJson(pageJSON) as? JSON ?: throw PenpotError.InvalidResponse
+            guides = io.github.girafic.viewerforpenpot.inspect.LayoutGuides.guides(page)
             @Suppress("UNCHECKED_CAST")
             objects = (page["objects"] as? Map<String, Any?>)?.mapNotNull { (id, shape) ->
                 (shape as? JSON)?.let { id to it }

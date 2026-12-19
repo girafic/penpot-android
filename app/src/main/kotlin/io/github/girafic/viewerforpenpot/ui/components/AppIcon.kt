@@ -42,6 +42,8 @@ enum class AppIcon(@DrawableRes val res: Int) {
     Shown(R.drawable.ic_shown), Hide(R.drawable.ic_hide),
     // Remove a row (Inspect's exports), beside Add.
     Remove(R.drawable.ic_remove),
+    // A board's layout grids and the page's guides ("Show guides").
+    LayoutGuides(R.drawable.ic_grid),
     Offline(R.drawable.ic_download_circle), NoConnection(R.drawable.ic_cloud_off),
     // Penpot's shape icons, for the Inspect mode's layers (`util/shape_icon.cljs`).
     FlexHorizontal(R.drawable.ic_flex_horizontal), FlexVertical(R.drawable.ic_flex_vertical),

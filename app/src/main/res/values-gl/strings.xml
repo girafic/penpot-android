@@ -53,6 +53,7 @@
     <string name="already_installed_skipped">Xa instalada — omitida.</string>
     <string name="also_in_this_file">Tamén neste ficheiro</string>
     <string name="an_account_with_this_email_already_exists">Xa existe unha conta con este correo electrónico.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">Hai unha imaxe detrás do texto: non se pode medir o seu contraste.</string>
     <string name="annotation">Anotación</string>
     <string name="anyone_with_the_link_can_view_this_file">Calquera persoa coa ligazón pode ver este ficheiro.</string>
     <string name="app">App</string>
@@ -60,6 +61,7 @@
     <string name="appearance">Aparencia</string>
     <string name="application">Aplicación</string>
     <string name="assets">Recursos</string>
+    <string name="at_least_x">Polo menos %1$s</string>
     <string name="at_least_x_characters">Un mínimo de %1$s caracteres.</string>
     <string name="at_least_x_characters_2">Un mínimo de %1$d caracteres.</string>
     <string name="at_least_8_characters">Un mínimo de 8 caracteres.</string>
@@ -67,6 +69,7 @@
     <string name="autosaved_x">Gardado automaticamente %1$s</string>
     <string name="autosaved_versions">Versións gardadas automaticamente</string>
     <string name="available_offline">Dispoñible sen conexión</string>
+    <string name="background">Fondo</string>
     <string name="background_blur">Desenfoque do fondo</string>
     <string name="blur">Desenfoque</string>
     <string name="board">taboleiro</string>
@@ -87,6 +90,7 @@
     <string name="change_in_system_settings">Cambiar nos axustes do sistema</string>
     <string name="change_password_2">Cambiar contrasinal</string>
     <string name="changed">Modificado</string>
+    <string name="changed_pixels_are_marked_in_pink">Os píxeles cambiados márcanse en rosa</string>
     <string name="changed_since_this_version">Modificado desde esta versión</string>
     <string name="check_your_email">Revisa o teu correo</string>
     <string name="check_your_inbox">Revisa a túa caixa de entrada</string>
@@ -115,12 +119,15 @@
     <string name="connecting">Conectando…</string>
     <string name="contents">Contido</string>
     <string name="continue_text">Continuar</string>
+    <string name="contrast">Contraste</string>
+    <string name="contrast_ratio">Relación de contraste</string>
     <string name="copied_to_clipboard">Copiado no portapapeis</string>
     <string name="copy_css_shorthand_to_clipboard">Copiar a abreviatura CSS no portapapeis</string>
     <string name="copy_link">Copiar ligazón</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Copia este token agora: por seguridade, Penpot non o volverá mostrar.</string>
     <string name="copy_to_clipboard">Copiar no portapapeis</string>
     <string name="could_not_read_the_server_response_x">Non se puido ler a resposta do servidor: %1$s</string>
+    <string name="couldn_t_be_sent">Non se puido enviar</string>
     <string name="couldn_t_load_the_canvas">Non se puido cargar o lenzo.</string>
     <string name="couldn_t_load_the_presentation">Non se puido cargar a presentación.</string>
     <string name="couldn_t_add_template">Non se puido engadir o modelo</string>
@@ -158,8 +165,10 @@
     <string name="deleted_since_this_version">Eliminado desde esta versión</string>
     <string name="deselect_all">Deseleccionar todo</string>
     <string name="details">Detalles</string>
+    <string name="differences">Diferenzas</string>
     <string name="disc">Disc</string>
     <string name="display_name">Nome visible</string>
+    <string name="divider">Divisor</string>
     <string name="don_t_show_interactions">Non mostrar as interaccións</string>
     <string name="done">Feito</string>
     <string name="download_font_family">Descargar familia de fontes</string>
@@ -197,6 +206,7 @@
     <string name="export_board_2">Exportar taboleiro…</string>
     <string name="export_file_libraries">Exportar ficheiro + bibliotecas</string>
     <string name="exporting">Exportando…</string>
+    <string name="fails">Non cumpre</string>
     <string name="file_busy">Ficheiro ocupado</string>
     <string name="file_info">Información do ficheiro</string>
     <string name="file_info_unavailable">Información do ficheiro non dispoñible</string>
@@ -227,6 +237,7 @@
     <string name="groups">Grupos</string>
     <string name="help_documentation">Axuda e documentación</string>
     <string name="hide">Ocultar</string>
+    <string name="hide_guides">Agochar guías</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Acepto as condicións de servizo e a política de privacidade.</string>
     <string name="i_already_have_a_link">Xa teño unha ligazón</string>
     <string name="i_clicked_the_link_log_in">Xa premín a ligazón: iniciar sesión</string>
@@ -245,6 +256,7 @@
     <string name="invalid_server_url">O URL do servidor non é válido.</string>
     <string name="invite_members">Invitar integrantes</string>
     <string name="language">Lingua</string>
+    <string name="large_text">Texto grande</string>
     <string name="last_modified">Última modificación</string>
     <string name="layer_blur">Desenfoque da capa</string>
     <string name="layers">Capas</string>
@@ -307,6 +319,7 @@
     <string name="no_boards_on_this_page">Non hai taboleiros nesta páxina</string>
     <string name="no_changes_since_this_version">Sen cambios desde esta versión</string>
     <string name="no_comments_match_the_filters">Ningún comentario coincide cos filtros</string>
+    <string name="no_connection">Sen conexión</string>
     <string name="no_connection_this_is_the_copy_saved_x">Sen conexión. Esta é a copia gardada %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Sen conexión. Este é o ficheiro tal como se cargou a última vez.</string>
     <string name="no_deleted_items">Non hai elementos eliminados</string>
@@ -328,6 +341,7 @@
     <string name="not_a_supported_font_file">Non é un ficheiro de fonte compatible.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">Fóra dun taboleiro: abre o lenzo para velos.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">Non se gardou por completo. Seguirase gardando cando haxa conexión.</string>
+    <string name="not_sent_yet">Aínda sen enviar</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">Aínda non verificado: preme primeiro a ligazón do correo.</string>
     <string name="notifications">Notificacións</string>
     <string name="ok">De acordo</string>
@@ -338,6 +352,7 @@
     <string name="only_shared_libraries">Só bibliotecas compartidas</string>
     <string name="only_team_members">Só membros do equipo</string>
     <string name="only_yours">Só os teus</string>
+    <string name="opacity_of_the_current_version">Opacidade da versión actual</string>
     <string name="open">Abrir</string>
     <string name="open_link">Abrir ligazón</string>
     <string name="open_canvas">Abrir lenzo</string>
@@ -351,9 +366,11 @@
     <string name="organizations_that_will_be_deleted">Organizacións que se eliminarán</string>
     <string name="other_boards">Outros taboleiros</string>
     <string name="other_pages">Outras páxinas</string>
+    <string name="overlay">Superposición</string>
     <string name="owner">Propietario</string>
     <string name="page">Páxina</string>
     <string name="pages">Páxinas</string>
+    <string name="passes">Cumpre</string>
     <string name="password">Contrasinal</string>
     <string name="password_changed">Contrasinal cambiado</string>
     <string name="password_changed_log_in_with_your_new_password">Contrasinal cambiado: inicia sesión co novo contrasinal.</string>
@@ -444,6 +461,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">Selecciona unha forma, un taboleiro ou un grupo para inspeccionar as súas propiedades e o seu código</string>
     <string name="select_color_space">Seleccionar espazo de cor</string>
     <string name="send">Enviar</string>
+    <string name="send_now">Enviar agora</string>
     <string name="send_recovery_email">Enviar correo de recuperación</string>
     <string name="separate_multiple_addresses_with_commas">Separa varios enderezos con comas.</string>
     <string name="set">Conxunto</string>
@@ -457,6 +475,7 @@
     <string name="show">Mostrar</string>
     <string name="show_all">Mostrar todo</string>
     <string name="show_board">Mostrar o taboleiro</string>
+    <string name="show_guides">Amosar guías</string>
     <string name="show_interactions">Mostrar as interaccións</string>
     <string name="show_interactions_on_click">Mostrar as interaccións ao premer</string>
     <string name="show_on_external_display">Mostrar na pantalla externa</string>
@@ -588,6 +607,7 @@
     <string name="you_have_already_requested_access_to_this_file">Xa solicitaches acceso a este ficheiro.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Tes a propiedade dun ou máis equipos con outros integrantes. Transfire a propiedade ou retira eses integrantes en Penpot e téntao de novo.</string>
     <string name="you_will_lose_access_to_x">Perderás o acceso a «%1$s».</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">O teu comentario publicarase en canto esteas en liña.</string>
     <string name="your_email_is_now_x">O teu correo electrónico agora é %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">O teu ficheiro exportarase cos recursos da biblioteca combinados na biblioteca local.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">O teu contrasinal non pode ser igual ao teu correo electrónico.</string>

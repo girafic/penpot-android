@@ -156,7 +156,8 @@ class InspectStylesTest {
             )))),
         )
         val result = panels("t", objects(listOf(text)), context)
-        assertEquals(listOf(PanelKind.Geometry, PanelKind.Text), result.map { it.kind })
+        // The app's own contrast check follows Penpot's text panel.
+        assertEquals(listOf(PanelKind.Geometry, PanelKind.Text, PanelKind.Contrast), result.map { it.kind })
         val panel = result[1]
         assertEquals(2, panel.groups.size)
         val first = panel.groups[0]

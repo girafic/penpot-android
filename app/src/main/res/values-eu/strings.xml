@@ -53,6 +53,7 @@
     <string name="already_installed_skipped">Instalatuta dago jada — saltatu da.</string>
     <string name="also_in_this_file">Fitxategi honetan ere bai</string>
     <string name="an_account_with_this_email_already_exists">Badago kontu bat eposta honekin.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">Testuaren atzean irudi bat dago: ezin da haren kontrastea neurtu.</string>
     <string name="annotation">Oharra</string>
     <string name="anyone_with_the_link_can_view_this_file">Esteka duen edonork ikus dezake fitxategi hau.</string>
     <string name="app">Aplikazioa</string>
@@ -60,6 +61,7 @@
     <string name="appearance">Itxura</string>
     <string name="application">Aplikazioa</string>
     <string name="assets">Baliabideak</string>
+    <string name="at_least_x">Gutxienez %1$s</string>
     <string name="at_least_x_characters">Gutxienez %1$s karaktere.</string>
     <string name="at_least_x_characters_2">Gutxienez %1$d karaktere.</string>
     <string name="at_least_8_characters">Gutxienez 8 karaktere.</string>
@@ -67,6 +69,7 @@
     <string name="autosaved_x">Automatikoki gordea %1$s</string>
     <string name="autosaved_versions">Automatikoki gordetako bertsioak</string>
     <string name="available_offline">Lineaz kanpo erabilgarri</string>
+    <string name="background">Atzeko planoa</string>
     <string name="background_blur">Atzeko planoaren lausotzea</string>
     <string name="blur">Lausotzea</string>
     <string name="board">Mahaigaina</string>
@@ -87,6 +90,7 @@
     <string name="change_in_system_settings">Aldatu sistemaren ezarpenetan</string>
     <string name="change_password_2">Aldatu pasahitza</string>
     <string name="changed">Aldatua</string>
+    <string name="changed_pixels_are_marked_in_pink">Aldatutako pixelak arrosaz markatuta daude</string>
     <string name="changed_since_this_version">Bertsio honetatik aldatua</string>
     <string name="check_your_email">Begiratu zure eposta</string>
     <string name="check_your_inbox">Begiratu zure sarrera-ontzia</string>
@@ -115,12 +119,15 @@
     <string name="connecting">Konektatzen…</string>
     <string name="contents">Edukia</string>
     <string name="continue_text">Jarraitu</string>
+    <string name="contrast">Kontrastea</string>
+    <string name="contrast_ratio">Kontraste-ratioa</string>
     <string name="copied_to_clipboard">Arbelean kopiatu da</string>
     <string name="copy_css_shorthand_to_clipboard">Kopiatu CSS laburdura arbelean</string>
     <string name="copy_link">Kopiatu esteka</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Kopiatu token hau orain: segurtasunagatik, Penpotek ez du berriro erakutsiko.</string>
     <string name="copy_to_clipboard">Kopiatu arbelean</string>
     <string name="could_not_read_the_server_response_x">Ezin izan da zerbitzariaren erantzuna irakurri: %1$s</string>
+    <string name="couldn_t_be_sent">Ezin izan da bidali</string>
     <string name="couldn_t_load_the_canvas">Ezin izan da mihisea kargatu.</string>
     <string name="couldn_t_load_the_presentation">Ezin izan da aurkezpena kargatu.</string>
     <string name="couldn_t_add_template">Ezin izan da txantiloia gehitu</string>
@@ -158,8 +165,10 @@
     <string name="deleted_since_this_version">Bertsio honetatik ezabatua</string>
     <string name="deselect_all">Desautatu guztia</string>
     <string name="details">Xehetasunak</string>
+    <string name="differences">Desberdintasunak</string>
     <string name="disc">Disc</string>
     <string name="display_name">Bistaratzeko izena</string>
+    <string name="divider">Zatitzailea</string>
     <string name="don_t_show_interactions">Ez erakutsi interakzioak</string>
     <string name="done">Eginda</string>
     <string name="download_font_family">Deskargatu letra-tipo familia</string>
@@ -197,6 +206,7 @@
     <string name="export_board_2">Esportatu arbela…</string>
     <string name="export_file_libraries">Esportatu fitxategia + liburutegiak</string>
     <string name="exporting">Esportazen…</string>
+    <string name="fails">Ez du betetzen</string>
     <string name="file_busy">Fitxategia lanpetuta</string>
     <string name="file_info">Fitxategiaren informazioa</string>
     <string name="file_info_unavailable">Fitxategiaren informazioa ez dago erabilgarri</string>
@@ -227,6 +237,7 @@
     <string name="groups">Taldeak</string>
     <string name="help_documentation">Laguntza eta dokumentazioa</string>
     <string name="hide">Ezkutatu</string>
+    <string name="hide_guides">Ezkutatu gidak</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Zerbitzuaren erabilpen-baldintzak eta pribatutasun politika onartzen ditut.</string>
     <string name="i_already_have_a_link">Badut esteka bat</string>
     <string name="i_clicked_the_link_log_in">Estekan klik egin dut: hasi saioa</string>
@@ -245,6 +256,7 @@
     <string name="invalid_server_url">Zerbitzariaren URL baliogabea.</string>
     <string name="invite_members">Gonbidatu kideak</string>
     <string name="language">Hizkuntza</string>
+    <string name="large_text">Testu handia</string>
     <string name="last_modified">Azken aldaketa</string>
     <string name="layer_blur">Geruzaren lausotzea</string>
     <string name="layers">Geruzak</string>
@@ -307,6 +319,7 @@
     <string name="no_boards_on_this_page">Ez dago arbelik orrialde honetan</string>
     <string name="no_changes_since_this_version">Aldaketarik ez bertsio honetatik</string>
     <string name="no_comments_match_the_filters">Ez dago iragazkiekin bat datorren iruzkinik</string>
+    <string name="no_connection">Konexiorik ez</string>
     <string name="no_connection_this_is_the_copy_saved_x">Konexiorik ez. Hau %1$s gordetako kopia da.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Konexiorik ez. Hau azken aldiz kargatu zen bezalako fitxategia da.</string>
     <string name="no_deleted_items">Ez dago ezabatutako elementurik</string>
@@ -328,6 +341,7 @@
     <string name="not_a_supported_font_file">Ez da onartutako letra-tipo fitxategi bat.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">Ez daude arbela baten barruan — ireki mihisea ikusteko.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">Ez da osorik gorde. Konexioa dagoenean jarraituko du gordetzen.</string>
+    <string name="not_sent_yet">Oraindik ez da bidali</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">Oraindik ez da egiaztatu — egin klik lehenik epostako estekan.</string>
     <string name="notifications">Jakinarazpenak</string>
     <string name="ok">OK</string>
@@ -338,6 +352,7 @@
     <string name="only_shared_libraries">Partekatutako liburutegiak bakarrik</string>
     <string name="only_team_members">Taldeko kideak bakarrik</string>
     <string name="only_yours">Zureak bakarrik</string>
+    <string name="opacity_of_the_current_version">Uneko bertsioaren opakutasuna</string>
     <string name="open">Ireki</string>
     <string name="open_link">Ireki esteka</string>
     <string name="open_canvas">Ireki mihisea</string>
@@ -351,9 +366,11 @@
     <string name="organizations_that_will_be_deleted">Ezabatuko diren erakundeak</string>
     <string name="other_boards">Beste arbelak</string>
     <string name="other_pages">Beste orrialdeak</string>
+    <string name="overlay">Gainjartzea</string>
     <string name="owner">Jabea</string>
     <string name="page">Orrialdea</string>
     <string name="pages">Orrialdeak</string>
+    <string name="passes">Betetzen du</string>
     <string name="password">Pasahitza</string>
     <string name="password_changed">Pasahitza aldatu da</string>
     <string name="password_changed_log_in_with_your_new_password">Pasahitza aldatu da — hasi saioa pasahitz berriarekin.</string>
@@ -444,6 +461,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">Aukeratu forma bat, taula bat edo talde bat beren propietateak eta kodea ikuskatzeko</string>
     <string name="select_color_space">Hautatu kolore-espazioa</string>
     <string name="send">Bidali</string>
+    <string name="send_now">Bidali orain</string>
     <string name="send_recovery_email">Bidali berreskuratze-eposta</string>
     <string name="separate_multiple_addresses_with_commas">Bereizi helbideak komaz.</string>
     <string name="set">Multzoa</string>
@@ -457,6 +475,7 @@
     <string name="show">Erakutsi</string>
     <string name="show_all">Erakutsi guztiak</string>
     <string name="show_board">Erakutsi arbela</string>
+    <string name="show_guides">Erakutsi gidak</string>
     <string name="show_interactions">Erakutsi interakzioak</string>
     <string name="show_interactions_on_click">Erakutsi interakzioak klik egitean</string>
     <string name="show_on_external_display">Erakutsi kanpoko pantailan</string>
@@ -588,6 +607,7 @@
     <string name="you_have_already_requested_access_to_this_file">Dagoeneko eskatu duzu fitxategi honetarako sarbidea.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Beste kide batzuk dituzten talde baten edo gehiagoren jabea zara. Eman jabetza edo kendu kide horiek Penpoten, eta saiatu berriro.</string>
     <string name="you_will_lose_access_to_x">Sarbidea galduko duzu: «%1$s».</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">Zure iruzkina argitaratuko da linean zauden bezain laster.</string>
     <string name="your_email_is_now_x">Zure eposta orain %1$s da.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">Zure fitxategia esportatzean, liburutegiko baliabideak tokiko liburutegian batuko dira.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">Zure pasahitza ezin da zure epostaren berdina izan.</string>

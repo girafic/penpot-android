@@ -58,6 +58,7 @@
     <string name="already_installed_skipped">Već instalirano — preskočeno.</string>
     <string name="also_in_this_file">Također u ovoj datoteci</string>
     <string name="an_account_with_this_email_already_exists">Račun s ovom e-mail adresom već postoji.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">Iza teksta je slika: njegov kontrast nije moguće izmjeriti.</string>
     <string name="annotation">Bilješka</string>
     <string name="anyone_with_the_link_can_view_this_file">Svatko s poveznicom može pregledati ovu datoteku.</string>
     <string name="app">Aplikacija</string>
@@ -65,6 +66,7 @@
     <string name="appearance">Izgled</string>
     <string name="application">Aplikacija</string>
     <string name="assets">Stavke</string>
+    <string name="at_least_x">Najmanje %1$s</string>
     <string name="at_least_x_characters">Najmanje %1$s znakova.</string>
     <string name="at_least_x_characters_2">Najmanje %1$d znakova.</string>
     <string name="at_least_8_characters">Najmanje 8 znakova.</string>
@@ -72,6 +74,7 @@
     <string name="autosaved_x">Automatski spremljeno %1$s</string>
     <string name="autosaved_versions">Automatski spremljene verzije</string>
     <string name="available_offline">Dostupno izvanmrežno</string>
+    <string name="background">Pozadina</string>
     <string name="background_blur">Zamućenje pozadine</string>
     <string name="blur">Zamućenje</string>
     <string name="board">Ploča</string>
@@ -92,6 +95,7 @@
     <string name="change_in_system_settings">Promijeni u postavkama sustava</string>
     <string name="change_password_2">Promijeni lozinku</string>
     <string name="changed">Promijenjena</string>
+    <string name="changed_pixels_are_marked_in_pink">Promijenjeni pikseli označeni su ružičasto</string>
     <string name="changed_since_this_version">Promijenjena od ove verzije</string>
     <string name="check_your_email">Provjeri e-mail</string>
     <string name="check_your_inbox">Provjeri pristiglu poštu</string>
@@ -120,12 +124,15 @@
     <string name="connecting">Povezivanje…</string>
     <string name="contents">Sadržaj</string>
     <string name="continue_text">Nastavi</string>
+    <string name="contrast">Kontrast</string>
+    <string name="contrast_ratio">Omjer kontrasta</string>
     <string name="copied_to_clipboard">Kopirano u međuspremnik</string>
     <string name="copy_css_shorthand_to_clipboard">Kopiraj CSS skraćenicu u međuspremnik</string>
     <string name="copy_link">Kopiraj vezu</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Kopiraj ovaj token sada — iz sigurnosnih razloga Penpot ga više neće prikazati.</string>
     <string name="copy_to_clipboard">Kopiraj u međuspremnik</string>
     <string name="could_not_read_the_server_response_x">Nije moguće pročitati odgovor poslužitelja: %1$s</string>
+    <string name="couldn_t_be_sent">Nije bilo moguće poslati</string>
     <string name="couldn_t_load_the_canvas">Učitavanje platna nije uspjelo.</string>
     <string name="couldn_t_load_the_presentation">Učitavanje prezentacije nije uspjelo.</string>
     <string name="couldn_t_add_template">Dodavanje predloška nije uspjelo</string>
@@ -163,8 +170,10 @@
     <string name="deleted_since_this_version">Izbrisana od ove verzije</string>
     <string name="deselect_all">Odznači sve</string>
     <string name="details">Pojedinosti</string>
+    <string name="differences">Razlike</string>
     <string name="disc">Disc</string>
     <string name="display_name">Prikazno ime</string>
+    <string name="divider">Razdjelnik</string>
     <string name="don_t_show_interactions">Ne prikazuj interakcije</string>
     <string name="done">Gotovo</string>
     <string name="download_font_family">Preuzmi font</string>
@@ -202,6 +211,7 @@
     <string name="export_board_2">Izvezi ploču…</string>
     <string name="export_file_libraries">Izvezi datoteku i biblioteke</string>
     <string name="exporting">Izvoz…</string>
+    <string name="fails">Ne zadovoljava</string>
     <string name="file_busy">Datoteka je zauzeta</string>
     <string name="file_info">Informacije o datoteci</string>
     <string name="file_info_unavailable">Informacije o datoteci nisu dostupne</string>
@@ -232,6 +242,7 @@
     <string name="groups">Grupe</string>
     <string name="help_documentation">Pomoć i dokumentacija</string>
     <string name="hide">Sakrij</string>
+    <string name="hide_guides">Sakrij vodiče</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Prihvaćam Uvjete pružanja usluge i Pravila privatnosti.</string>
     <string name="i_already_have_a_link">Već imam poveznicu</string>
     <string name="i_clicked_the_link_log_in">Poveznica je otvorena — prijavi se</string>
@@ -250,6 +261,7 @@
     <string name="invalid_server_url">Nevažeći URL poslužitelja.</string>
     <string name="invite_members">Pozovi članove</string>
     <string name="language">Jezik</string>
+    <string name="large_text">Veliki tekst</string>
     <string name="last_modified">Zadnja izmjena</string>
     <string name="layer_blur">Zamućenje sloja</string>
     <string name="layers">Layeri</string>
@@ -312,6 +324,7 @@
     <string name="no_boards_on_this_page">Nema ploča na ovoj stranici</string>
     <string name="no_changes_since_this_version">Bez promjena od ove verzije</string>
     <string name="no_comments_match_the_filters">Nijedan komentar ne odgovara filtrima</string>
+    <string name="no_connection">Nema veze</string>
     <string name="no_connection_this_is_the_copy_saved_x">Nema veze. Ovo je kopija spremljena %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Nema veze. Ovo je datoteka kakva je zadnji put učitana.</string>
     <string name="no_deleted_items">Nema izbrisanih stavki</string>
@@ -333,6 +346,7 @@
     <string name="not_a_supported_font_file">Datoteka fonta nije podržana.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">Izvan ploče — otvori platno da ih vidiš.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">Nije u potpunosti spremljeno. Spremanje se nastavlja kad bude veze.</string>
+    <string name="not_sent_yet">Još nije poslano</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">Još nije potvrđeno — najprije klikni poveznicu u e-mailu.</string>
     <string name="notifications">Obavijesti</string>
     <string name="ok">U redu</string>
@@ -343,6 +357,7 @@
     <string name="only_shared_libraries">Samo zajedničke biblioteke</string>
     <string name="only_team_members">Samo članovi tima</string>
     <string name="only_yours">Samo tvoji</string>
+    <string name="opacity_of_the_current_version">Neprozirnost trenutačne verzije</string>
     <string name="open">Otvori</string>
     <string name="open_link">Otvori poveznicu</string>
     <string name="open_canvas">Otvori platno</string>
@@ -356,9 +371,11 @@
     <string name="organizations_that_will_be_deleted">Organizacije koje će biti izbrisane</string>
     <string name="other_boards">Ostale ploče</string>
     <string name="other_pages">Ostale stranice</string>
+    <string name="overlay">Preklapanje</string>
     <string name="owner">Vlasnik</string>
     <string name="page">Stranica</string>
     <string name="pages">Stranice</string>
+    <string name="passes">Zadovoljava</string>
     <string name="password">Lozinka</string>
     <string name="password_changed">Lozinka promijenjena</string>
     <string name="password_changed_log_in_with_your_new_password">Lozinka promijenjena — prijavi se novom lozinkom.</string>
@@ -449,6 +466,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">Odaberite oblik, ploču ili grupu da provjerite njihova svojstva i kod</string>
     <string name="select_color_space">Odaberi prostor boja</string>
     <string name="send">Pošalji</string>
+    <string name="send_now">Pošalji sada</string>
     <string name="send_recovery_email">Pošalji e-mail za oporavak</string>
     <string name="separate_multiple_addresses_with_commas">Više adresa odvoji zarezima.</string>
     <string name="set">Skup</string>
@@ -462,6 +480,7 @@
     <string name="show">Prikaži</string>
     <string name="show_all">Prikaži sve</string>
     <string name="show_board">Prikaži ploču</string>
+    <string name="show_guides">Prikaži vodiče</string>
     <string name="show_interactions">Prikaži interakcije</string>
     <string name="show_interactions_on_click">Prikaži interakcije na klik</string>
     <string name="show_on_external_display">Prikaži na vanjskom zaslonu</string>
@@ -594,6 +613,7 @@
     <string name="you_have_already_requested_access_to_this_file">Već ste zatražili pristup ovoj datoteci.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Vlasnik si jednog ili više timova s drugim članovima. Prenesi vlasništvo ili ukloni te članove u aplikaciji Penpot, a zatim pokušaj ponovo.</string>
     <string name="you_will_lose_access_to_x">Izgubit ćeš pristup „%1$s“.</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">Vaš komentar bit će objavljen čim budete na mreži.</string>
     <string name="your_email_is_now_x">Tvoj e-mail sada je %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">Tvoja datoteka bit će izvezena, a stavke biblioteke bit će spojene s lokalnom bibliotekom.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">Lozinka ne smije biti ista kao tvoj e-mail.</string>

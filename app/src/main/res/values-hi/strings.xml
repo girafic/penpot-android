@@ -53,6 +53,7 @@
     <string name="already_installed_skipped">पहले से इंस्टॉल है — छोड़ दिया गया।</string>
     <string name="also_in_this_file">इस फ़ाइल में भी</string>
     <string name="an_account_with_this_email_already_exists">इस ईमेल से एक खाता पहले से मौजूद है।</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">टेक्स्ट के पीछे एक छवि है: इसका कंट्रास्ट मापा नहीं जा सकता।</string>
     <string name="annotation">व्याख्या</string>
     <string name="anyone_with_the_link_can_view_this_file">लिंक वाला कोई भी व्यक्ति यह फ़ाइल देख सकता है।</string>
     <string name="app">ऐप</string>
@@ -60,6 +61,7 @@
     <string name="appearance">दिखावट</string>
     <string name="application">ऐप्लिकेशन</string>
     <string name="assets">एसेट्स</string>
+    <string name="at_least_x">कम से कम %1$s</string>
     <string name="at_least_x_characters">कम से कम %1$s अक्षर।</string>
     <string name="at_least_x_characters_2">कम से कम %1$d अक्षर।</string>
     <string name="at_least_8_characters">कम से कम 8 अक्षर।</string>
@@ -67,6 +69,7 @@
     <string name="autosaved_x">स्वत: सहेजा गया %1$s</string>
     <string name="autosaved_versions">स्वतः सहेजे गए संस्करण</string>
     <string name="available_offline">ऑफ़लाइन उपलब्ध</string>
+    <string name="background">पृष्ठभूमि</string>
     <string name="background_blur">बैकग्राउंड ब्लर</string>
     <string name="blur">धुंधला</string>
     <string name="board">बोर्ड</string>
@@ -87,6 +90,7 @@
     <string name="change_in_system_settings">सिस्टम सेटिंग्स में बदलें</string>
     <string name="change_password_2">पासवर्ड बदलें</string>
     <string name="changed">बदला गया</string>
+    <string name="changed_pixels_are_marked_in_pink">बदले गए पिक्सेल गुलाबी रंग में चिह्नित हैं</string>
     <string name="changed_since_this_version">इस संस्करण के बाद बदला गया</string>
     <string name="check_your_email">अपने ईमेल की जाँच करें</string>
     <string name="check_your_inbox">अपना इनबॉक्स देखें</string>
@@ -115,12 +119,15 @@
     <string name="connecting">कनेक्ट हो रहा है…</string>
     <string name="contents">सामग्री</string>
     <string name="continue_text">जारी रखें</string>
+    <string name="contrast">कंट्रास्ट</string>
+    <string name="contrast_ratio">कंट्रास्ट अनुपात</string>
     <string name="copied_to_clipboard">क्लिपबोर्ड पर कॉपी किया गया</string>
     <string name="copy_css_shorthand_to_clipboard">CSS शॉर्टहैंड को क्लिपबोर्ड पर कॉपी करें</string>
     <string name="copy_link">लिंक कॉपी</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">यह टोकन अभी कॉपी करें — सुरक्षा कारणों से Penpot इसे दोबारा नहीं दिखाएगा।</string>
     <string name="copy_to_clipboard">क्लिपबोर्ड पर कॉपी करें</string>
     <string name="could_not_read_the_server_response_x">सर्वर का जवाब पढ़ा नहीं जा सका: %1$s</string>
+    <string name="couldn_t_be_sent">भेजा नहीं जा सका</string>
     <string name="couldn_t_load_the_canvas">कैनवास लोड नहीं हो सका।</string>
     <string name="couldn_t_load_the_presentation">प्रस्तुति लोड नहीं हो सकी।</string>
     <string name="couldn_t_add_template">टेम्पलेट नहीं जोड़ा जा सका</string>
@@ -158,8 +165,10 @@
     <string name="deleted_since_this_version">इस संस्करण के बाद हटाया गया</string>
     <string name="deselect_all">सभी का चयन हटाएं</string>
     <string name="details">विवरण</string>
+    <string name="differences">अंतर</string>
     <string name="disc">Disc</string>
     <string name="display_name">प्रदर्शित नाम</string>
+    <string name="divider">विभाजक</string>
     <string name="don_t_show_interactions">इंटरैक्शन न दिखाएं</string>
     <string name="done">पूर्ण</string>
     <string name="download_font_family">फ़ॉन्ट परिवार डाउनलोड करें</string>
@@ -197,6 +206,7 @@
     <string name="export_board_2">बोर्ड निर्यात करें…</string>
     <string name="export_file_libraries">फ़ाइल + लाइब्रेरीज़ निर्यात करें</string>
     <string name="exporting">निर्यात हो रहा है…</string>
+    <string name="fails">अनुत्तीर्ण</string>
     <string name="file_busy">फ़ाइल व्यस्त है</string>
     <string name="file_info">फ़ाइल जानकारी</string>
     <string name="file_info_unavailable">फ़ाइल जानकारी उपलब्ध नहीं</string>
@@ -227,6 +237,7 @@
     <string name="groups">समूह</string>
     <string name="help_documentation">सहायता और दस्तावेज़</string>
     <string name="hide">छुपाएँ</string>
+    <string name="hide_guides">गाइड छिपाएँ</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">मुझे सेवा की शर्तें और गोपनीयता नीति स्वीकार हैं।</string>
     <string name="i_already_have_a_link">मेरे पास पहले से एक लिंक है</string>
     <string name="i_clicked_the_link_log_in">मैंने लिंक पर क्लिक कर दिया — लॉग इन करें</string>
@@ -245,6 +256,7 @@
     <string name="invalid_server_url">अमान्य सर्वर URL।</string>
     <string name="invite_members">सदस्यों को आमंत्रित करो</string>
     <string name="language">भाषा</string>
+    <string name="large_text">बड़ा टेक्स्ट</string>
     <string name="last_modified">अंतिम बदलाव</string>
     <string name="layer_blur">लेयर ब्लर</string>
     <string name="layers">परतें</string>
@@ -307,6 +319,7 @@
     <string name="no_boards_on_this_page">इस पृष्ठ पर कोई बोर्ड नहीं</string>
     <string name="no_changes_since_this_version">इस संस्करण के बाद कोई बदलाव नहीं</string>
     <string name="no_comments_match_the_filters">कोई टिप्पणी फिल्टर से मेल नहीं खाती</string>
+    <string name="no_connection">कोई कनेक्शन नहीं</string>
     <string name="no_connection_this_is_the_copy_saved_x">कोई कनेक्शन नहीं। यह %1$s सहेजी गई कॉपी है।</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">कोई कनेक्शन नहीं। यह फ़ाइल वैसी है जैसी पिछली बार लोड हुई थी।</string>
     <string name="no_deleted_items">कोई हटाया गया आइटम नहीं</string>
@@ -328,6 +341,7 @@
     <string name="not_a_supported_font_file">समर्थित फ़ॉन्ट फ़ाइल नहीं है।</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">किसी बोर्ड के अंदर नहीं — इन्हें देखने के लिए कैनवास खोलें।</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">पूरी तरह सहेजा नहीं गया। कनेक्शन मिलने पर सहेजना जारी रहेगा।</string>
+    <string name="not_sent_yet">अभी नहीं भेजा गया</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">अभी सत्यापित नहीं — पहले ईमेल में दिए गए लिंक पर क्लिक करें।</string>
     <string name="notifications">सूचनाएं</string>
     <string name="ok">ठीक है</string>
@@ -338,6 +352,7 @@
     <string name="only_shared_libraries">केवल साझा लाइब्रेरीज़</string>
     <string name="only_team_members">केवल टीम के सदस्य</string>
     <string name="only_yours">केवल आपकी</string>
+    <string name="opacity_of_the_current_version">वर्तमान संस्करण की अपारदर्शिता</string>
     <string name="open">खोलें</string>
     <string name="open_link">लिंक खोलें</string>
     <string name="open_canvas">कैनवास खोलें</string>
@@ -351,9 +366,11 @@
     <string name="organizations_that_will_be_deleted">हटाए जाने वाले संगठन</string>
     <string name="other_boards">अन्य बोर्ड</string>
     <string name="other_pages">अन्य पृष्ठ</string>
+    <string name="overlay">ओवरले</string>
     <string name="owner">स्वामी</string>
     <string name="page">पृष्ठ</string>
     <string name="pages">पृष्ठों</string>
+    <string name="passes">उत्तीर्ण</string>
     <string name="password">पासवर्ड</string>
     <string name="password_changed">पासवर्ड बदल गया</string>
     <string name="password_changed_log_in_with_your_new_password">पासवर्ड बदल गया — अपने नए पासवर्ड से लॉग इन करें।</string>
@@ -444,6 +461,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">उनके गुणधर्म और कोड का निरीक्षण करने के लिए कोई आकृति, बोर्ड या समूह चुनें</string>
     <string name="select_color_space">रंग स्थान चुनें</string>
     <string name="send">भेजना</string>
+    <string name="send_now">अभी भेजें</string>
     <string name="send_recovery_email">पुनर्प्राप्ति ईमेल भेजें</string>
     <string name="separate_multiple_addresses_with_commas">एक से अधिक पतों को अल्पविराम से अलग करें।</string>
     <string name="set">सेट</string>
@@ -457,6 +475,7 @@
     <string name="show">दिखाएँ</string>
     <string name="show_all">सभी दिखाएँ</string>
     <string name="show_board">बोर्ड दिखाएँ</string>
+    <string name="show_guides">गाइड दिखाएँ</string>
     <string name="show_interactions">इंटरैक्शन दिखाएँ</string>
     <string name="show_interactions_on_click">क्लिक पर इंटरैक्शन दिखाएं</string>
     <string name="show_on_external_display">बाहरी डिस्प्ले पर दिखाएँ</string>
@@ -588,6 +607,7 @@
     <string name="you_have_already_requested_access_to_this_file">आपने पहले ही इस फ़ाइल तक पहुँच का अनुरोध किया है।</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">आप ऐसी एक या अधिक टीमों के स्वामी हैं जिनमें अन्य सदस्य हैं। Penpot में स्वामित्व स्थानांतरित करें या उन सदस्यों को हटाएँ, फिर दोबारा प्रयास करें।</string>
     <string name="you_will_lose_access_to_x">आप “%1$s” तक पहुँच खो देंगे।</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">आपके ऑनलाइन होते ही आपकी टिप्पणी पोस्ट कर दी जाएगी।</string>
     <string name="your_email_is_now_x">आपका ईमेल अब %1$s है।</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">आपकी फ़ाइल लाइब्रेरी एसेट्स को स्थानीय लाइब्रेरी में मर्ज करके निर्यात की जाएगी।</string>
     <string name="your_password_can_t_be_the_same_as_your_email">आपका पासवर्ड आपके ईमेल जैसा नहीं हो सकता।</string>

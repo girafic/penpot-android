@@ -39,6 +39,7 @@ ICONS = [
     "flex-horizontal", "flex-vertical", "flex-grid", "variant", "component-copy", "rectangle",
     "ellipse", "path", "mask", "group", "boolean-difference", "boolean-exclude",
     "boolean-intersection", "boolean-union",
+    "grid",  # board layout grids and guides ("Show guides")
 ]
 
 # Drawn for the app in Penpot's style (16x16, 1.33 stroke, round caps), already final.

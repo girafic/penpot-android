@@ -58,6 +58,7 @@
     <string name="already_installed_skipped">Ya instalada — omitida.</string>
     <string name="also_in_this_file">También en este archivo</string>
     <string name="an_account_with_this_email_already_exists">Ya existe una cuenta con este correo.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">Hay una imagen detrás del texto: no se puede medir su contraste.</string>
     <string name="annotation">Nota</string>
     <string name="anyone_with_the_link_can_view_this_file">Cualquiera con el enlace puede ver este archivo.</string>
     <string name="app">App</string>
@@ -65,6 +66,7 @@
     <string name="appearance">Apariencia</string>
     <string name="application">Aplicación</string>
     <string name="assets">Recursos</string>
+    <string name="at_least_x">Al menos %1$s</string>
     <string name="at_least_x_characters">%1$s caracteres como mínimo.</string>
     <string name="at_least_x_characters_2">%1$d caracteres como mínimo.</string>
     <string name="at_least_8_characters">8 caracteres como mínimo.</string>
@@ -72,6 +74,7 @@
     <string name="autosaved_x">Autoguardado %1$s</string>
     <string name="autosaved_versions">Versiones guardadas automáticamente</string>
     <string name="available_offline">Disponible sin conexión</string>
+    <string name="background">Fondo</string>
     <string name="background_blur">Desenfoque de fondo</string>
     <string name="blur">Desenfoque</string>
     <string name="board">Mesa de trabajo</string>
@@ -92,6 +95,7 @@
     <string name="change_in_system_settings">Cambiar en Ajustes del sistema</string>
     <string name="change_password_2">Cambiar contraseña</string>
     <string name="changed">Modificada</string>
+    <string name="changed_pixels_are_marked_in_pink">Los píxeles cambiados se marcan en rosa</string>
     <string name="changed_since_this_version">Modificada desde esta versión</string>
     <string name="check_your_email">Comprueba tu correo</string>
     <string name="check_your_inbox">Revisa tu bandeja de entrada</string>
@@ -120,12 +124,15 @@
     <string name="connecting">Conectando…</string>
     <string name="contents">Contenido</string>
     <string name="continue_text">Continuar</string>
+    <string name="contrast">Contraste</string>
+    <string name="contrast_ratio">Relación de contraste</string>
     <string name="copied_to_clipboard">Copiado al portapapeles</string>
     <string name="copy_css_shorthand_to_clipboard">Copiar CSS shorthand al portapapeles</string>
     <string name="copy_link">Copiar enlace</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Copia este token ahora: por seguridad, Penpot no volverá a mostrarlo.</string>
     <string name="copy_to_clipboard">Copiar al portapapeles</string>
     <string name="could_not_read_the_server_response_x">No se pudo leer la respuesta del servidor: %1$s</string>
+    <string name="couldn_t_be_sent">No se pudo enviar</string>
     <string name="couldn_t_load_the_canvas">No se pudo cargar el lienzo.</string>
     <string name="couldn_t_load_the_presentation">No se pudo cargar la presentación.</string>
     <string name="couldn_t_add_template">No se pudo añadir la plantilla</string>
@@ -163,8 +170,10 @@
     <string name="deleted_since_this_version">Eliminada desde esta versión</string>
     <string name="deselect_all">Deseleccionar todo</string>
     <string name="details">Detalles</string>
+    <string name="differences">Diferencias</string>
     <string name="disc">Disco</string>
     <string name="display_name">Nombre visible</string>
+    <string name="divider">Divisor</string>
     <string name="don_t_show_interactions">No mostrar interacciones</string>
     <string name="done">Hecho</string>
     <string name="download_font_family">Descargar familia tipográfica</string>
@@ -202,6 +211,7 @@
     <string name="export_board_2">Exportar tablero…</string>
     <string name="export_file_libraries">Exportar archivo + librerías</string>
     <string name="exporting">Exportando…</string>
+    <string name="fails">No cumple</string>
     <string name="file_busy">Archivo ocupado</string>
     <string name="file_info">Información del archivo</string>
     <string name="file_info_unavailable">Información del archivo no disponible</string>
@@ -232,6 +242,7 @@
     <string name="groups">Grupos</string>
     <string name="help_documentation">Ayuda y documentación</string>
     <string name="hide">Ocultar</string>
+    <string name="hide_guides">Ocultar guías</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Acepto los términos de servicio y la política de privacidad.</string>
     <string name="i_already_have_a_link">Ya tengo un enlace</string>
     <string name="i_clicked_the_link_log_in">Hice clic en el enlace: iniciar sesión</string>
@@ -250,6 +261,7 @@
     <string name="invalid_server_url">URL de servidor no válida.</string>
     <string name="invite_members">Invitar integrantes</string>
     <string name="language">Idioma</string>
+    <string name="large_text">Texto grande</string>
     <string name="last_modified">Última modificación</string>
     <string name="layer_blur">Desenfoque de capa</string>
     <string name="layers">Capas</string>
@@ -312,6 +324,7 @@
     <string name="no_boards_on_this_page">No hay tableros en esta página</string>
     <string name="no_changes_since_this_version">Sin cambios desde esta versión</string>
     <string name="no_comments_match_the_filters">Ningún comentario coincide con los filtros</string>
+    <string name="no_connection">Sin conexión</string>
     <string name="no_connection_this_is_the_copy_saved_x">Sin conexión. Esta es la copia guardada %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Sin conexión. Este es el archivo tal como se cargó la última vez.</string>
     <string name="no_deleted_items">No hay elementos eliminados</string>
@@ -333,6 +346,7 @@
     <string name="not_a_supported_font_file">No es un archivo de fuente compatible.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">Fuera de un tablero: abre el lienzo para verlos.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">No se ha guardado por completo. Se seguirá guardando cuando haya conexión.</string>
+    <string name="not_sent_yet">Aún no enviado</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">Aún no verificado: haz clic primero en el enlace del correo.</string>
     <string name="notifications">Notificaciones</string>
     <string name="ok">OK</string>
@@ -343,6 +357,7 @@
     <string name="only_shared_libraries">Solo bibliotecas compartidas</string>
     <string name="only_team_members">Sólo integrantes del equipo</string>
     <string name="only_yours">Solo los tuyos</string>
+    <string name="opacity_of_the_current_version">Opacidad de la versión actual</string>
     <string name="open">Abrir</string>
     <string name="open_link">Abrir enlace</string>
     <string name="open_canvas">Abrir lienzo</string>
@@ -356,9 +371,11 @@
     <string name="organizations_that_will_be_deleted">Organizaciones que se eliminarán</string>
     <string name="other_boards">Otros tableros</string>
     <string name="other_pages">Otras páginas</string>
+    <string name="overlay">Superposición</string>
     <string name="owner">Propiedad</string>
     <string name="page">Página</string>
     <string name="pages">Páginas</string>
+    <string name="passes">Cumple</string>
     <string name="password">Contraseña</string>
     <string name="password_changed">Contraseña cambiada</string>
     <string name="password_changed_log_in_with_your_new_password">Contraseña cambiada: inicia sesión con la nueva.</string>
@@ -449,6 +466,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">Elige una forma, tablero o grupo para inspeccionar sus propiedades y código</string>
     <string name="select_color_space">Seleccionar espacio de color</string>
     <string name="send">Enviar</string>
+    <string name="send_now">Enviar ahora</string>
     <string name="send_recovery_email">Enviar correo de recuperación</string>
     <string name="separate_multiple_addresses_with_commas">Separa varias direcciones con comas.</string>
     <string name="set">Conjunto</string>
@@ -462,6 +480,7 @@
     <string name="show">Mostrar</string>
     <string name="show_all">Mostrar todo</string>
     <string name="show_board">Mostrar tablero</string>
+    <string name="show_guides">Mostrar guías</string>
     <string name="show_interactions">Mostrar interacciones</string>
     <string name="show_interactions_on_click">Mostrar interacciones al hacer click</string>
     <string name="show_on_external_display">Mostrar en la pantalla externa</string>
@@ -594,6 +613,7 @@
     <string name="you_have_already_requested_access_to_this_file">Ya has solicitado acceso a este archivo.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Tienes la propiedad de uno o más equipos con otras personas integrantes. Transfiere la propiedad o quita a esas personas en Penpot y vuelve a intentarlo.</string>
     <string name="you_will_lose_access_to_x">Perderás el acceso a «%1$s».</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">Tu comentario se publicará en cuanto estés en línea.</string>
     <string name="your_email_is_now_x">Tu correo ahora es %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">Tu fichero será exportado con todos los recursos externos dentro de la librería del propio fichero.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">Tu contraseña no puede ser igual que tu correo.</string>

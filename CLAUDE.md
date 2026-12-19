@@ -135,7 +135,10 @@ translations.
   version"): `get-file-snapshot` (≥ 2.16) → `FileVersion`, its boards drawn on the device
   through `RenderContext.version` (cached as `<file>@<snapshot>`, revision 0), marked by
   `VersionComparison` against `get-page` now (the live changes' fingerprints), and a board
-  opens the before/after divider (`VersionCompare`). As in the iOS app. A version is as big
+  opens the before/after comparison (`VersionCompare`): the divider, the board now over the
+  version at the slider's opacity ("Overlay"), or "Differences" (`core/model/VersionDifferences`:
+  both bitmaps drawn over white at one scale, a pixel where a channel differs by more than 40
+  marked `$pink-400`, the rest the board now faded). As in the iOS app. A version is as big
   as the file (Carbon: 217 MB): read whole into a JSON tree, a slimmed 39 MB Carbon took
   292 MB of heap. So it streams to a file (`PenpotClient.download`, `cacheDir/versions`,
   one at a time, removed by `FileVersion.close`), is mapped, walked once for each page's
@@ -199,6 +202,13 @@ Layers, Styles (the default; `core/inspect/InspectStyles`, the iOS app's port of
 token with what it resolves to, Penpot's shorthands; the same tests), Computed (the older
 Info) and Code. Token themes can be switched in the token view for looking only
 (`TokenThemeChoices`, `TokenLibrary.activating`); the Styles tab resolves tokens under them.
+Under a text's panel, the app's own contrast check (`core/inspect/InspectContrast`, Penpot has
+none): each text block's color against what lies behind the text's centre in the page data,
+WCAG 2's ratio cut to two places, AA / AAA; an image behind can't be measured.
+"Show guides" in the board detail's ⋮ menu (`AppSettings.showsGuides`, Penpot's
+`:display-guides`): the layout grids of the board and the boards inside it and the page's
+ruler guides (`core/inspect/LayoutGuides`, a port of `grid.cljc` / `frame_grid.cljs`; the
+page's `guides` read by `PenpotSVG.Page`), drawn 1 dp wide over the board.
 Below the panels, as in
 Penpot's `attributes.cljs`: the component's annotation (`InspectLibraries`, from the kept
 outlines: the file's own, a library's once opened or kept offline; outlines keep annotations
@@ -231,6 +241,15 @@ Live changes (`PenpotNotifications` websocket, `LiveFile` owned by the file's mo
 boards get their own render revision, pages swap in place, presence row, the others'
 pointers). Tested against a second session simulated by a script (a demo account's cookie,
 `subscribe-file`, `pointer-update`s).
+Comments written without a connection wait (`data/CommentOutbox`, `core/model/PendingComment`;
+Penpot's web app loses them): a new thread or a reply written offline, or failing for want
+of a connection, is kept in `filesDir/CommentOutbox.json` and sent, the oldest first, at launch,
+when the network comes back, when the app comes to the front and every 30 s while some wait
+(`CommentOutboxSender` in `RootScreen`); a refusal keeps it with its reason. Gray dashed pins on
+the board detail (send now or delete), replies under their thread, all of a file in "Comments in
+this file"; forgetting an account deletes its. Tried on the emulator with
+`adb shell svc wifi disable` / `svc data disable`. Boards in iOS search have no Android
+counterpart.
 Penpot links (`PenpotLink` in `core`, every format Penpot makes): `viewerforpenpot://open?url=`
 and "Share → Viewer" are intent filters on `MainActivity` (`singleTask`, `onNewIntent`); the
 dashboard's Open Link sheet; `AppState.open` picks the account (switching, or asks:

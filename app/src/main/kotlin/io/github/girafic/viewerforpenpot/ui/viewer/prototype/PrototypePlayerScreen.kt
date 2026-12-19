@@ -348,6 +348,7 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                 showThread(thread)
             },
             onDismiss = { showsThreadList = false },
+            fileID = model.fileID,
         )
     }
     ErrorDialog(comments.moveError?.let { context.errorMessage(it) }) { comments.moveError = null }

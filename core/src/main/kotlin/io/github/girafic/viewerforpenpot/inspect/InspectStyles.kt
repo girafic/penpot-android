@@ -30,7 +30,7 @@ private typealias K = InspectStyles.PanelKind
  */
 object InspectStyles {
     enum class PanelKind {
-        Token, Variant, Geometry, Fill, Stroke, Text, Shadow, Blur, Layout,
+        Token, Variant, Geometry, Fill, Stroke, Text, Contrast, Shadow, Blur, Layout,
         FlexElement, GridElement, LayoutElement, Visibility, Svg,
     }
 
@@ -48,6 +48,10 @@ object InspectStyles {
         val swatch: InspectBoard.Paint? = null,
         /** A text block's text, in its own box. */
         val isText: Boolean = false,
+        /** A check passed or failed ([InspectContrast]'s WCAG levels). */
+        val verdict: Boolean? = null,
+        /** A second line beneath the value, as a token's resolved value has. */
+        val note: String? = null,
     )
 
     data class Panel(
@@ -117,6 +121,14 @@ object InspectStyles {
         val image: String = "Image",
         val activeThemes: String = "Active themes",
         val activeSets: String = "Active sets",
+        val background: String = "Background",
+        val imageBehind: String = "An image lies behind the text: its contrast can't be measured.",
+        val contrastRatio: String = "Contrast ratio",
+        val largeText: String = "Large text",
+        val passes: String = "Passes",
+        val fails: String = "Fails",
+        /** "At least %s". */
+        val atLeast: String = "At least %s",
     )
 
     /** The Styles tab of the shape [id]. */
@@ -193,7 +205,7 @@ private class Writer(
             "frame" -> listOf(K.Visibility, K.Geometry, K.Fill, K.Stroke, K.Shadow, K.Blur, K.Layout, K.LayoutElement)
             "group" -> listOf(K.Visibility, K.Geometry, K.Svg, K.LayoutElement)
             "rect", "circle", "path" -> listOf(K.Visibility, K.Geometry, K.Fill, K.Stroke, K.Shadow, K.Blur, K.Svg, K.LayoutElement)
-            "text" -> listOf(K.Visibility, K.Geometry, K.Text, K.Shadow, K.Blur, K.Stroke, K.LayoutElement)
+            "text" -> listOf(K.Visibility, K.Geometry, K.Text, K.Contrast, K.Shadow, K.Blur, K.Stroke, K.LayoutElement)
             else -> emptyList()
         }
     }
@@ -210,6 +222,7 @@ private class Writer(
         InspectStyles.PanelKind.Fill -> fill(shape)
         InspectStyles.PanelKind.Stroke -> stroke(shape)
         InspectStyles.PanelKind.Text -> text(shape)
+        InspectStyles.PanelKind.Contrast -> contrast(shape)
         InspectStyles.PanelKind.Shadow -> shadow(shape)
         InspectStyles.PanelKind.Blur -> blur(shape)
         InspectStyles.PanelKind.Layout -> layout(shape)
@@ -528,6 +541,62 @@ private class Writer(
             rows
         }
         return InspectStyles.Panel(InspectStyles.PanelKind.Text, shorthand, groups)
+    }
+
+    /**
+     * The app's own: each text block's color against what lies behind the text
+     * ([InspectContrast]), with the WCAG 2 levels it reaches.
+     */
+    private fun contrast(shape: JSON): InspectStyles.Panel? {
+        val id = shape["id"] as? String ?: return null
+        if (shape["content"] == null) return null
+        val words = context.words
+        val background = InspectContrast.background(id, objects)
+        val opacity = InspectBoard.number(shape["opacity"]) ?: 1.0
+        val groups = mutableListOf<List<InspectStyles.Row>>()
+        val seen = mutableSetOf<String>()
+        for (block in textBlocks(shape)) {
+            val style = block.style
+            val fill = list(style["fills"]).firstOrNull() ?: continue
+            val (colors, alpha) = InspectContrast.foreground(fill, opacity) ?: continue
+            val size = InspectBoard.number(style["fontSize"]) ?: 14.0
+            val weight = (InspectBoard.number(style["fontWeight"]) ?: 400.0).toInt()
+            val large = InspectContrast.isLarge(size, weight)
+            if (!seen.add("${colors.map { it.hex }}|$alpha|$large")) continue
+            val rows = mutableListOf<InspectStyles.Row>()
+            colorRow("Font Color", Color.of(fill, "fill"), null, null)?.let(rows::add)
+            when (background) {
+                InspectContrast.Background.Image ->
+                    rows.add(InspectStyles.Row(words.background, words.image, note = words.imageBehind))
+                is InspectContrast.Background.Colors -> {
+                    val backgrounds = background.colors
+                    val single = backgrounds.singleOrNull()
+                    rows.add(
+                        if (single != null) InspectStyles.Row(
+                            words.background, single.hex, single.hex,
+                            swatch = InspectBoard.Paint(InspectBoard.Paint.Kind.Color(single.hex), 1.0),
+                        ) else InspectStyles.Row(words.background, backgrounds.joinToString(", ") { it.hex }),
+                    )
+                    val ratio = InspectContrast.worstRatio(colors, alpha, backgrounds)
+                    if (ratio != null) {
+                        val text = InspectContrast.format(ratio)
+                        rows.add(InspectStyles.Row(words.contrastRatio, text, text, note = if (large) words.largeText else null))
+                        val (aa, aaa) = InspectContrast.required(large)
+                        for ((level, least) in listOf("AA" to aa, "AAA" to aaa)) {
+                            val passes = InspectContrast.cut(ratio) >= least
+                            rows.add(
+                                InspectStyles.Row(
+                                    "WCAG $level", if (passes) words.passes else words.fails, verdict = passes,
+                                    note = words.atLeast.format(InspectContrast.format(least)),
+                                ),
+                            )
+                        }
+                    }
+                }
+            }
+            groups.add(rows)
+        }
+        return if (groups.isEmpty()) null else InspectStyles.Panel(K.Contrast, groups = groups)
     }
 
     private fun tokenRow(term: String, value: String, copy: String, token: InspectStyles.Token?) =

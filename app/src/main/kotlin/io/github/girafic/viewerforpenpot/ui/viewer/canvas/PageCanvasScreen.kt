@@ -195,6 +195,7 @@ fun PageCanvasScreen(
     }
     newComment?.let { (position, frameID) ->
         NewCommentSheet(model.fileID, pageID, frameID, position, model.teamID, onDismiss = { newComment = null },
+            onQueued = {},
             onCreated = {
                 comments.reload()
                 scope.launch {
@@ -218,6 +219,7 @@ fun PageCanvasScreen(
             },
             onDismiss = { showsThreadList = false },
             byPage = true,
+            fileID = model.fileID,
         )
     }
     ErrorDialog(comments.moveError?.let { context.errorMessage(it) }) { comments.moveError = null }

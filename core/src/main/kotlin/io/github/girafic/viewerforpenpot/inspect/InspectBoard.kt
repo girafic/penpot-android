@@ -175,18 +175,7 @@ class InspectBoard private constructor(val page: PenpotSVG.Page, val boardID: St
     // Geometry
 
     /** The shape's four corners on the canvas (`points`, rotation included), else its rect. */
-    fun outline(id: String): List<Pt> {
-        val shape = objects[id] ?: return emptyList()
-        val points = (shape["points"] as? List<*>)?.mapNotNull { item ->
-            val point = item as? JSON ?: return@mapNotNull null
-            val x = number(point["x"]) ?: return@mapNotNull null
-            val y = number(point["y"]) ?: return@mapNotNull null
-            Pt(x, y)
-        }.orEmpty()
-        if (points.size == 4) return points
-        val rect = selrect(shape)
-        return listOf(Pt(rect.minX, rect.minY), Pt(rect.maxX, rect.minY), Pt(rect.maxX, rect.maxY), Pt(rect.minX, rect.maxY))
-    }
+    fun outline(id: String): List<Pt> = objects[id]?.let(::outline).orEmpty()
 
     /** The box around [outline]: what Penpot's selection and its distances measure (`gsh/shapes->rect`). */
     fun bounds(id: String): Rect {
@@ -198,32 +187,7 @@ class InspectBoard private constructor(val page: PenpotSVG.Page, val boardID: St
     /** The shape's own width and height, unrotated: what its size label shows. */
     fun size(id: String): Size = objects[id]?.let { selrect(it).size } ?: Size(0.0, 0.0)
 
-    private fun contains(id: String, point: Pt): Boolean {
-        val corners = outline(id)
-        if (corners.size < 3) return false
-        val shape = objects[id]
-        if (type(id) == "circle" && shape != null) {
-            // An ellipse: test in its own, unrotated coordinates.
-            val rect = selrect(shape)
-            if (rect.width <= 0 || rect.height <= 0) return false
-            val local = unrotate(point, shape, Pt(rect.midX, rect.midY))
-            val dx = (local.x - rect.midX) / (rect.width / 2)
-            val dy = (local.y - rect.midY) / (rect.height / 2)
-            return dx * dx + dy * dy <= 1
-        }
-        // Even-odd ray casting; the four corners are convex, so this is exact.
-        var inside = false
-        var j = corners.size - 1
-        for (i in corners.indices) {
-            val a = corners[i]
-            val b = corners[j]
-            if ((a.y > point.y) != (b.y > point.y) && point.x < (b.x - a.x) * (point.y - a.y) / (b.y - a.y) + a.x) {
-                inside = !inside
-            }
-            j = i
-        }
-        return inside
-    }
+    private fun contains(id: String, point: Pt): Boolean = objects[id]?.let { contains(it, point) } ?: false
 
     // Attributes
 
@@ -372,6 +336,46 @@ class InspectBoard private constructor(val page: PenpotSVG.Page, val boardID: St
             "fontId", "fontFamily", "fontStyle", "fontWeight", "fontSize", "lineHeight", "letterSpacing", "textDecoration", "textTransform",
             "listStyleType",
         )
+
+        /** The shape's four corners on the canvas (`points`, rotation included), else its rect. */
+        fun outline(shape: JSON): List<Pt> {
+            val points = (shape["points"] as? List<*>)?.mapNotNull { item ->
+                val point = item as? JSON ?: return@mapNotNull null
+                val x = number(point["x"]) ?: return@mapNotNull null
+                val y = number(point["y"]) ?: return@mapNotNull null
+                Pt(x, y)
+            }.orEmpty()
+            if (points.size == 4) return points
+            val rect = selrect(shape)
+            return listOf(Pt(rect.minX, rect.minY), Pt(rect.maxX, rect.minY), Pt(rect.maxX, rect.maxY), Pt(rect.minX, rect.maxY))
+        }
+
+        /** Whether the shape's outline (an ellipse's own curve) holds [point]. */
+        fun contains(shape: JSON, point: Pt): Boolean {
+            val corners = outline(shape)
+            if (corners.size < 3) return false
+            if (shape["type"] == "circle") {
+                // An ellipse: test in its own, unrotated coordinates.
+                val rect = selrect(shape)
+                if (rect.width <= 0 || rect.height <= 0) return false
+                val local = unrotate(point, shape, Pt(rect.midX, rect.midY))
+                val dx = (local.x - rect.midX) / (rect.width / 2)
+                val dy = (local.y - rect.midY) / (rect.height / 2)
+                return dx * dx + dy * dy <= 1
+            }
+            // Even-odd ray casting; the four corners are convex, so this is exact.
+            var inside = false
+            var j = corners.size - 1
+            for (i in corners.indices) {
+                val a = corners[i]
+                val b = corners[j]
+                if ((a.y > point.y) != (b.y > point.y) && point.x < (b.x - a.x) * (point.y - a.y) / (b.y - a.y) + a.x) {
+                    inside = !inside
+                }
+                j = i
+            }
+            return inside
+        }
 
         fun selrect(shape: JSON): Rect {
             val sel = shape["selrect"] as? JSON

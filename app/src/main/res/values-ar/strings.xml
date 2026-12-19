@@ -73,6 +73,7 @@
     <string name="already_installed_skipped">مثبّت بالفعل — تم التخطي.</string>
     <string name="also_in_this_file">أيضًا في هذا الملف</string>
     <string name="an_account_with_this_email_already_exists">يوجد حساب بهذا البريد الإلكتروني بالفعل.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">توجد صورة خلف النص: لا يمكن قياس تباينه.</string>
     <string name="annotation">حاشية</string>
     <string name="anyone_with_the_link_can_view_this_file">يمكن لأي شخص لديه الرابط عرض هذا الملف.</string>
     <string name="app">التطبيق</string>
@@ -80,6 +81,7 @@
     <string name="appearance">المظهر</string>
     <string name="application">التطبيق</string>
     <string name="assets">أصول</string>
+    <string name="at_least_x">على الأقل %1$s</string>
     <string name="at_least_x_characters">%1$s أحرف على الأقل.</string>
     <string name="at_least_x_characters_2">%1$d أحرف على الأقل.</string>
     <string name="at_least_8_characters">8 أحرف على الأقل.</string>
@@ -87,6 +89,7 @@
     <string name="autosaved_x">حُفظ تلقائيًا %1$s</string>
     <string name="autosaved_versions">الإصدارات المحفوظة تلقائيًا</string>
     <string name="available_offline">متاح بلا اتصال</string>
+    <string name="background">الخلفية</string>
     <string name="background_blur">تمويه الخلفية</string>
     <string name="blur">تمويه</string>
     <string name="board">لوح الرسم</string>
@@ -107,6 +110,7 @@
     <string name="change_in_system_settings">غيّرها من إعدادات النظام</string>
     <string name="change_password_2">غيّر كلمة السر</string>
     <string name="changed">تغيّر</string>
+    <string name="changed_pixels_are_marked_in_pink">البكسلات المتغيرة مميزة باللون الوردي</string>
     <string name="changed_since_this_version">تغيّر منذ هذا الإصدار</string>
     <string name="check_your_email">راجع بريدك الإلكتروني</string>
     <string name="check_your_inbox">راجع بريدك الوارد</string>
@@ -135,12 +139,15 @@
     <string name="connecting">جارٍ الاتصال…</string>
     <string name="contents">المحتويات</string>
     <string name="continue_text">استمر</string>
+    <string name="contrast">التباين</string>
+    <string name="contrast_ratio">نسبة التباين</string>
     <string name="copied_to_clipboard">تم النسخ إلى الحافظة</string>
     <string name="copy_css_shorthand_to_clipboard">نسخ اختصار CSS إلى الحافظة</string>
     <string name="copy_link">نسخ الرابط</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">انسخ هذا الرمز الآن — لدواعٍ أمنية، لن يعرضه Penpot مرة أخرى.</string>
     <string name="copy_to_clipboard">نسخ إلى الحافظة</string>
     <string name="could_not_read_the_server_response_x">تعذّرت قراءة استجابة الخادم: %1$s</string>
+    <string name="couldn_t_be_sent">تعذّر الإرسال</string>
     <string name="couldn_t_load_the_canvas">تعذّر تحميل اللوحة القماشية.</string>
     <string name="couldn_t_load_the_presentation">تعذّر تحميل العرض التقديمي.</string>
     <string name="couldn_t_add_template">تعذّرت إضافة القالب</string>
@@ -178,8 +185,10 @@
     <string name="deleted_since_this_version">حُذف منذ هذا الإصدار</string>
     <string name="deselect_all">إلغاء تحديد الكل</string>
     <string name="details">التفاصيل</string>
+    <string name="differences">الاختلافات</string>
     <string name="disc">Disc</string>
     <string name="display_name">الاسم المعروض</string>
+    <string name="divider">الفاصل</string>
     <string name="don_t_show_interactions">لا تطهر التفاعلات</string>
     <string name="done">تم</string>
     <string name="download_font_family">تنزيل عائلة الخط</string>
@@ -217,6 +226,7 @@
     <string name="export_board_2">استخراج اللوحة…</string>
     <string name="export_file_libraries">استخراج الملف + المكتبات</string>
     <string name="exporting">جاري التصدير…</string>
+    <string name="fails">غير ناجح</string>
     <string name="file_busy">الملف مشغول</string>
     <string name="file_info">معلومات الملف</string>
     <string name="file_info_unavailable">معلومات الملف غير متاحة</string>
@@ -247,6 +257,7 @@
     <string name="groups">مجموعات</string>
     <string name="help_documentation">المساعدة والوثائق</string>
     <string name="hide">إخفاء</string>
+    <string name="hide_guides">إخفاء الأدلة</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">أوافق على شروط الخدمة وسياسة الخصوصية.</string>
     <string name="i_already_have_a_link">لدي رابط بالفعل</string>
     <string name="i_clicked_the_link_log_in">نقرتُ على الرابط — سجّل الدخول</string>
@@ -265,6 +276,7 @@
     <string name="invalid_server_url">عنوان URL للخادم غير صالح.</string>
     <string name="invite_members">ادعُ أعضاء</string>
     <string name="language">اللغة</string>
+    <string name="large_text">نص كبير</string>
     <string name="last_modified">آخر تعديل</string>
     <string name="layer_blur">تمويه الطبقة</string>
     <string name="layers">الطبقات</string>
@@ -327,6 +339,7 @@
     <string name="no_boards_on_this_page">لا توجد لوحات في هذه الصفحة</string>
     <string name="no_changes_since_this_version">لا تغييرات منذ هذا الإصدار</string>
     <string name="no_comments_match_the_filters">لا توجد تعليقات تطابق عوامل التصفية</string>
+    <string name="no_connection">لا يوجد اتصال</string>
     <string name="no_connection_this_is_the_copy_saved_x">لا يوجد اتصال. هذه هي النسخة المحفوظة %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">لا يوجد اتصال. هذا هو الملف كما حُمّل آخر مرة.</string>
     <string name="no_deleted_items">لا يوجد محتوى محذوف</string>
@@ -348,6 +361,7 @@
     <string name="not_a_supported_font_file">ليس ملف خط مدعومًا.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">ليست داخل لوحة — افتح اللوحة القماشية لعرضها.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">لم يُحفظ بالكامل. يستمر الحفظ عند توفر الاتصال.</string>
+    <string name="not_sent_yet">لم يُرسل بعد</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">لم يتم التحقق بعد — انقر على الرابط في البريد الإلكتروني أولًا.</string>
     <string name="notifications">الإشعارات</string>
     <string name="ok">حسنًا</string>
@@ -358,6 +372,7 @@
     <string name="only_shared_libraries">المكتبات المشتركة فقط</string>
     <string name="only_team_members">أعضاء الفريق فقط</string>
     <string name="only_yours">الخاصة بك فقط</string>
+    <string name="opacity_of_the_current_version">عتامة الإصدار الحالي</string>
     <string name="open">فتح</string>
     <string name="open_link">فتح رابط</string>
     <string name="open_canvas">افتح اللوحة القماشية</string>
@@ -371,9 +386,11 @@
     <string name="organizations_that_will_be_deleted">المؤسسات التي سيتم حذفها</string>
     <string name="other_boards">لوحات أخرى</string>
     <string name="other_pages">صفحات أخرى</string>
+    <string name="overlay">تراكب</string>
     <string name="owner">مالك</string>
     <string name="page">صفحة</string>
     <string name="pages">صفحات</string>
+    <string name="passes">ناجح</string>
     <string name="password">كلمة السر</string>
     <string name="password_changed">تم تغيير كلمة السر</string>
     <string name="password_changed_log_in_with_your_new_password">تم تغيير كلمة السر — سجّل الدخول بكلمة السر الجديدة.</string>
@@ -464,6 +481,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">حدد شكلاً أو لوحة أو مجموعة لفحص خصائصها والتعليمات البرمجية الخاصة بها</string>
     <string name="select_color_space">اختر مساحة اللون</string>
     <string name="send">أرسل</string>
+    <string name="send_now">أرسل الآن</string>
     <string name="send_recovery_email">أرسل بريد الاستعادة</string>
     <string name="separate_multiple_addresses_with_commas">افصل بين العناوين المتعددة بفواصل.</string>
     <string name="set">المجموعة</string>
@@ -477,6 +495,7 @@
     <string name="show">العرض</string>
     <string name="show_all">عرض الكل</string>
     <string name="show_board">إظهار لوح الرسم</string>
+    <string name="show_guides">إظهار الأدلة</string>
     <string name="show_interactions">أطهر التفاعلات بالنقر</string>
     <string name="show_interactions_on_click">أطهر التفاعلات بالنقر</string>
     <string name="show_on_external_display">العرض على شاشة خارجية</string>
@@ -612,6 +631,7 @@
     <string name="you_have_already_requested_access_to_this_file">لقد طلبت بالفعل الوصول إلى هذا الملف.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">أنت تملك فريقًا واحدًا أو أكثر يضم أعضاء آخرين. انقل الملكية أو أزل هؤلاء الأعضاء في Penpot، ثم حاول مرة أخرى.</string>
     <string name="you_will_lose_access_to_x">ستفقد الوصول إلى «%1$s».</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">سيُنشر تعليقك فور اتصالك بالإنترنت.</string>
     <string name="your_email_is_now_x">بريدك الإلكتروني الآن هو %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">سيُستخرَج ملفك مع دمج أصول المكتبة في المكتبة المحلية.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">لا يمكن أن تكون كلمة السر مطابقة لبريدك الإلكتروني.</string>

@@ -58,6 +58,7 @@
     <string name="already_installed_skipped">כבר מותקן — דולג.</string>
     <string name="also_in_this_file">גם בקובץ הזה</string>
     <string name="an_account_with_this_email_already_exists">כבר קיים חשבון עם כתובת הדוא״ל הזאת.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">מאחורי הטקסט יש תמונה: אי אפשר למדוד את הניגודיות שלו.</string>
     <string name="annotation">הסבר</string>
     <string name="anyone_with_the_link_can_view_this_file">כל מי שמחזיק בקישור יכול לצפות בקובץ הזה.</string>
     <string name="app">אפליקציה</string>
@@ -65,6 +66,7 @@
     <string name="appearance">מראה</string>
     <string name="application">יישום</string>
     <string name="assets">משאבים</string>
+    <string name="at_least_x">לפחות %1$s</string>
     <string name="at_least_x_characters">%1$s תווים לפחות.</string>
     <string name="at_least_x_characters_2">%1$d תווים לפחות.</string>
     <string name="at_least_8_characters">8 תווים לפחות.</string>
@@ -72,6 +74,7 @@
     <string name="autosaved_x">%1$s נשמר אוטומטית</string>
     <string name="autosaved_versions">גרסאות שנשמרו אוטומטית</string>
     <string name="available_offline">זמין במצב לא מקוון</string>
+    <string name="background">רקע</string>
     <string name="background_blur">טשטוש רקע</string>
     <string name="blur">טשטוש</string>
     <string name="board">לוח</string>
@@ -92,6 +95,7 @@
     <string name="change_in_system_settings">שינוי בהגדרות המערכת</string>
     <string name="change_password_2">החלפת סיסמה</string>
     <string name="changed">השתנה</string>
+    <string name="changed_pixels_are_marked_in_pink">פיקסלים שהשתנו מסומנים בוורוד</string>
     <string name="changed_since_this_version">השתנה מאז גרסה זו</string>
     <string name="check_your_email">נא לבדוק את תיבת הדוא״ל שלך</string>
     <string name="check_your_inbox">נא לבדוק את תיבת הדואר הנכנס</string>
@@ -120,12 +124,15 @@
     <string name="connecting">מתבצע חיבור…</string>
     <string name="contents">תוכן</string>
     <string name="continue_text">להמשיך</string>
+    <string name="contrast">ניגודיות</string>
+    <string name="contrast_ratio">יחס ניגודיות</string>
     <string name="copied_to_clipboard">הועתק ללוח</string>
     <string name="copy_css_shorthand_to_clipboard">העתקת קיצור CSS ללוח הגזירים</string>
     <string name="copy_link">העתקת קישור</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">יש להעתיק את האסימון עכשיו — מטעמי אבטחה, Penpot לא יציג אותו שוב.</string>
     <string name="copy_to_clipboard">העתקה ללוח הגזירים</string>
     <string name="could_not_read_the_server_response_x">לא ניתן לקרוא את תגובת השרת: %1$s</string>
+    <string name="couldn_t_be_sent">לא ניתן היה לשלוח</string>
     <string name="couldn_t_load_the_canvas">לא ניתן לטעון את משטח הציור.</string>
     <string name="couldn_t_load_the_presentation">לא ניתן לטעון את המצגת.</string>
     <string name="couldn_t_add_template">לא ניתן להוסיף את התבנית</string>
@@ -163,8 +170,10 @@
     <string name="deleted_since_this_version">נמחק מאז גרסה זו</string>
     <string name="deselect_all">ביטול הבחירה</string>
     <string name="details">פרטים</string>
+    <string name="differences">הבדלים</string>
     <string name="disc">Disc</string>
     <string name="display_name">שם תצוגה</string>
+    <string name="divider">מפריד</string>
     <string name="don_t_show_interactions">לא להציג אינטראקציות</string>
     <string name="done">בוצע</string>
     <string name="download_font_family">הורדת משפחת גופנים</string>
@@ -202,6 +211,7 @@
     <string name="export_board_2">ייצוא לוח…</string>
     <string name="export_file_libraries">ייצוא קובץ + ספריות</string>
     <string name="exporting">מתבצע ייצוא…</string>
+    <string name="fails">לא עובר</string>
     <string name="file_busy">הקובץ תפוס</string>
     <string name="file_info">פרטי הקובץ</string>
     <string name="file_info_unavailable">פרטי הקובץ אינם זמינים</string>
@@ -232,6 +242,7 @@
     <string name="groups">קבוצות</string>
     <string name="help_documentation">עזרה ותיעוד</string>
     <string name="hide">הסתרה</string>
+    <string name="hide_guides">הסתרת קווים מנחים</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">אני מאשר/ת את תנאי השירות ואת מדיניות הפרטיות.</string>
     <string name="i_already_have_a_link">כבר יש לי קישור</string>
     <string name="i_clicked_the_link_log_in">לחצתי על הקישור — כניסה</string>
@@ -250,6 +261,7 @@
     <string name="invalid_server_url">כתובת השרת שגויה.</string>
     <string name="invite_members">הזמנת חברים</string>
     <string name="language">שפה</string>
+    <string name="large_text">טקסט גדול</string>
     <string name="last_modified">שינוי אחרון</string>
     <string name="layer_blur">טשטוש שכבה</string>
     <string name="layers">שכבות</string>
@@ -312,6 +324,7 @@
     <string name="no_boards_on_this_page">אין לוחות בעמוד הזה</string>
     <string name="no_changes_since_this_version">אין שינויים מאז גרסה זו</string>
     <string name="no_comments_match_the_filters">אין הערות שתואמות למסננים</string>
+    <string name="no_connection">אין חיבור</string>
     <string name="no_connection_this_is_the_copy_saved_x">אין חיבור. זהו העותק שנשמר %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">אין חיבור. זהו הקובץ כפי שנטען בפעם האחרונה.</string>
     <string name="no_deleted_items">אין פריטים שנמחקו</string>
@@ -333,6 +346,7 @@
     <string name="not_a_supported_font_file">זה לא קובץ גופן נתמך.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">לא בתוך לוח — יש לפתוח את משטח הציור כדי לצפות בהם.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">לא נשמר במלואו. השמירה תימשך כשיהיה חיבור.</string>
+    <string name="not_sent_yet">טרם נשלח</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">עדיין לא אומת — יש ללחוץ קודם על הקישור בהודעת הדוא״ל.</string>
     <string name="notifications">התראות</string>
     <string name="ok">אישור</string>
@@ -343,6 +357,7 @@
     <string name="only_shared_libraries">ספריות משותפות בלבד</string>
     <string name="only_team_members">רק חברי צוות</string>
     <string name="only_yours">שלך בלבד</string>
+    <string name="opacity_of_the_current_version">אטימות הגרסה הנוכחית</string>
     <string name="open">פתיחה</string>
     <string name="open_link">פתיחת קישור</string>
     <string name="open_canvas">פתיחת משטח הציור</string>
@@ -356,9 +371,11 @@
     <string name="organizations_that_will_be_deleted">ארגונים שיימחקו</string>
     <string name="other_boards">לוחות אחרים</string>
     <string name="other_pages">עמודים אחרים</string>
+    <string name="overlay">שכבת־על</string>
     <string name="owner">בעלים</string>
     <string name="page">עמוד</string>
     <string name="pages">עמודים</string>
+    <string name="passes">עובר</string>
     <string name="password">סיסמה</string>
     <string name="password_changed">הסיסמה הוחלפה</string>
     <string name="password_changed_log_in_with_your_new_password">הסיסמה הוחלפה — יש להיכנס עם הסיסמה החדשה.</string>
@@ -449,6 +466,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">ניתן לבחור צורה, לוח או קבוצה ולראות את המאפיינים והקוד שלהם</string>
     <string name="select_color_space">בחירת מרחב צבע</string>
     <string name="send">שליחה</string>
+    <string name="send_now">שליחה עכשיו</string>
     <string name="send_recovery_email">שליחת הודעת שחזור</string>
     <string name="separate_multiple_addresses_with_commas">יש להפריד בין כתובות בפסיקים.</string>
     <string name="set">סט</string>
@@ -462,6 +480,7 @@
     <string name="show">הצגה</string>
     <string name="show_all">הצגת הכול</string>
     <string name="show_board">הצגת הלוח</string>
+    <string name="show_guides">הצגת קווים מנחים</string>
     <string name="show_interactions">הצגת פעילויות</string>
     <string name="show_interactions_on_click">הצגת פעילויות בקליק</string>
     <string name="show_on_external_display">הצגה במסך חיצוני</string>
@@ -594,6 +613,7 @@
     <string name="you_have_already_requested_access_to_this_file">כבר ביקשת גישה לקובץ הזה.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">יש לך בעלות על צוות אחד או יותר עם חברים נוספים. יש להעביר את הבעלות או להסיר את החברים האלה ב־Penpot, ואז לנסות שוב.</string>
     <string name="you_will_lose_access_to_x">הגישה שלך אל “%1$s” תאבד.</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">ההערה שלך תפורסם ברגע שתתחבר לרשת.</string>
     <string name="your_email_is_now_x">כתובת הדוא״ל שלך היא עכשיו %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">הקובץ שלך ייוצא כשנכסי הספרייה ממוזגים בספרייה המקומית.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">הסיסמה לא יכולה להיות זהה לכתובת הדוא״ל שלך.</string>

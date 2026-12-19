@@ -32,6 +32,10 @@ import io.github.girafic.viewerforpenpot.ui.auth.LoginScreen
 import io.github.girafic.viewerforpenpot.ui.components.ChoiceDialog
 import io.github.girafic.viewerforpenpot.ui.components.FullScreenDialog
 import io.github.girafic.viewerforpenpot.ui.viewer.SharedLinkScreen
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import kotlinx.coroutines.delay
 
 /** Login, or the signed-in app keyed on the active account, so a switch rebuilds it. */
 @Composable
@@ -57,6 +61,30 @@ fun RootScreen() {
         }
     }
     LinkDialogs()
+    CommentOutboxSender()
+}
+
+/**
+ * Comments written without a connection ([io.github.girafic.viewerforpenpot.data.CommentOutbox]):
+ * sent at launch, when the network comes back, when the app comes to the front, and every half
+ * minute while some wait.
+ */
+@Composable
+private fun CommentOutboxSender() {
+    val app = ViewerApp.instance
+    val accountID = app.appState.accountID
+    val client = app.appState.client
+    val online = app.network.isOnline
+    var resumed by remember { mutableIntStateOf(0) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { resumed++ }
+    LaunchedEffect(accountID, client, online, resumed) {
+        while (true) {
+            if (client != null && accountID != null && online && app.commentOutbox.hasWaiting(accountID)) {
+                app.commentOutbox.send(client, accountID)
+            }
+            delay(30_000)
+        }
+    }
 }
 
 /**

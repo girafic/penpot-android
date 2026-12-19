@@ -53,6 +53,7 @@
     <string name="already_installed_skipped">Al geïnstalleerd – overgeslagen.</string>
     <string name="also_in_this_file">Ook in dit bestand</string>
     <string name="an_account_with_this_email_already_exists">Er bestaat al een account met dit e-mailadres.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">Achter de tekst ligt een afbeelding: het contrast kan niet worden gemeten.</string>
     <string name="annotation">Aantekening</string>
     <string name="anyone_with_the_link_can_view_this_file">Iedereen met de link kan dit bestand bekijken.</string>
     <string name="app">App</string>
@@ -60,6 +61,7 @@
     <string name="appearance">Weergave</string>
     <string name="application">Applicatie</string>
     <string name="assets">Activa</string>
+    <string name="at_least_x">Minstens %1$s</string>
     <string name="at_least_x_characters">Minimaal %1$s tekens.</string>
     <string name="at_least_x_characters_2">Minimaal %1$d tekens.</string>
     <string name="at_least_8_characters">Minimaal 8 tekens.</string>
@@ -67,6 +69,7 @@
     <string name="autosaved_x">Autom. opgeslagen %1$s</string>
     <string name="autosaved_versions">Automatisch opgeslagen versies</string>
     <string name="available_offline">Offline beschikbaar</string>
+    <string name="background">Achtergrond</string>
     <string name="background_blur">Achtergrondvervaging</string>
     <string name="blur">Vervagen</string>
     <string name="board">Bord</string>
@@ -87,6 +90,7 @@
     <string name="change_in_system_settings">Wijzigen in systeeminstellingen</string>
     <string name="change_password_2">Verander wachtwoord</string>
     <string name="changed">Gewijzigd</string>
+    <string name="changed_pixels_are_marked_in_pink">Gewijzigde pixels zijn roze gemarkeerd</string>
     <string name="changed_since_this_version">Gewijzigd sinds deze versie</string>
     <string name="check_your_email">Controleer je e-mail</string>
     <string name="check_your_inbox">Controleer je inbox</string>
@@ -115,12 +119,15 @@
     <string name="connecting">Verbinden…</string>
     <string name="contents">Inhoud</string>
     <string name="continue_text">Doorgaan</string>
+    <string name="contrast">Contrast</string>
+    <string name="contrast_ratio">Contrastverhouding</string>
     <string name="copied_to_clipboard">Gekopieerd naar klembord</string>
     <string name="copy_css_shorthand_to_clipboard">CSS-code kopiëren naar klembord</string>
     <string name="copy_link">Link kopiëren</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Kopieer dit token nu – om veiligheidsredenen toont Penpot het niet nog een keer.</string>
     <string name="copy_to_clipboard">Kopiëren naar klembord</string>
     <string name="could_not_read_the_server_response_x">Kan de serverrespons niet lezen: %1$s</string>
+    <string name="couldn_t_be_sent">Kon niet worden verzonden</string>
     <string name="couldn_t_load_the_canvas">Kan het canvas niet laden.</string>
     <string name="couldn_t_load_the_presentation">Kan de presentatie niet laden.</string>
     <string name="couldn_t_add_template">Kan sjabloon niet toevoegen</string>
@@ -158,8 +165,10 @@
     <string name="deleted_since_this_version">Verwijderd sinds deze versie</string>
     <string name="deselect_all">Selectie opheffen</string>
     <string name="details">Details</string>
+    <string name="differences">Verschillen</string>
     <string name="disc">Disc</string>
     <string name="display_name">Weergavenaam</string>
+    <string name="divider">Scheidingslijn</string>
     <string name="don_t_show_interactions">Interacties niet tonen</string>
     <string name="done">Klaar</string>
     <string name="download_font_family">Lettertypefamilie downloaden</string>
@@ -197,6 +206,7 @@
     <string name="export_board_2">Bord exporteren…</string>
     <string name="export_file_libraries">Bestand + bibliotheken exporteren</string>
     <string name="exporting">Exporteren…</string>
+    <string name="fails">Voldoet niet</string>
     <string name="file_busy">Bestand bezet</string>
     <string name="file_info">Bestandsinfo</string>
     <string name="file_info_unavailable">Bestandsinfo niet beschikbaar</string>
@@ -227,6 +237,7 @@
     <string name="groups">Groepen</string>
     <string name="help_documentation">Help &amp; documentatie</string>
     <string name="hide">Verbergen</string>
+    <string name="hide_guides">Hulplijnen verbergen</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Ik ga akkoord met de gebruiksvoorwaarden en het privacybeleid.</string>
     <string name="i_already_have_a_link">Ik heb al een link</string>
     <string name="i_clicked_the_link_log_in">Ik heb op de link geklikt – inloggen</string>
@@ -245,6 +256,7 @@
     <string name="invalid_server_url">Ongeldige server-URL.</string>
     <string name="invite_members">Leden uitnodigen</string>
     <string name="language">Taal</string>
+    <string name="large_text">Grote tekst</string>
     <string name="last_modified">Laatst gewijzigd</string>
     <string name="layer_blur">Laagvervaging</string>
     <string name="layers">Lagen</string>
@@ -307,6 +319,7 @@
     <string name="no_boards_on_this_page">Geen borden op deze pagina</string>
     <string name="no_changes_since_this_version">Geen wijzigingen sinds deze versie</string>
     <string name="no_comments_match_the_filters">Geen commentaar dat aan de filters voldoet</string>
+    <string name="no_connection">Geen verbinding</string>
     <string name="no_connection_this_is_the_copy_saved_x">Geen verbinding. Dit is de kopie, opgeslagen %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Geen verbinding. Dit is het bestand zoals het het laatst is geladen.</string>
     <string name="no_deleted_items">Geen verwijderde items</string>
@@ -328,6 +341,7 @@
     <string name="not_a_supported_font_file">Geen ondersteund lettertypebestand.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">Niet binnen een bord – open het canvas om ze te bekijken.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">Niet volledig opgeslagen. Het opslaan gaat verder zodra er verbinding is.</string>
+    <string name="not_sent_yet">Nog niet verzonden</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">Nog niet geverifieerd – klik eerst op de link in de e-mail.</string>
     <string name="notifications">Meldingen</string>
     <string name="ok">Oké</string>
@@ -338,6 +352,7 @@
     <string name="only_shared_libraries">Alleen gedeelde bibliotheken</string>
     <string name="only_team_members">Alleen teamleden</string>
     <string name="only_yours">Alleen eigen</string>
+    <string name="opacity_of_the_current_version">Dekking van de huidige versie</string>
     <string name="open">Openen</string>
     <string name="open_link">Link openen</string>
     <string name="open_canvas">Canvas openen</string>
@@ -351,9 +366,11 @@
     <string name="organizations_that_will_be_deleted">Organisaties die zullen worden verwijderd</string>
     <string name="other_boards">Andere borden</string>
     <string name="other_pages">Andere pagina\'s</string>
+    <string name="overlay">Overlay</string>
     <string name="owner">Eigenaar</string>
     <string name="page">Pagina</string>
     <string name="pages">Pagina\'s</string>
+    <string name="passes">Voldoet</string>
     <string name="password">Wachtwoord</string>
     <string name="password_changed">Wachtwoord gewijzigd</string>
     <string name="password_changed_log_in_with_your_new_password">Wachtwoord gewijzigd – log in met je nieuwe wachtwoord.</string>
@@ -444,6 +461,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">Selecteer een vorm, bord of groep om hun eigenschappen en code te inspecteren</string>
     <string name="select_color_space">Kies kleurruimte</string>
     <string name="send">Versturen</string>
+    <string name="send_now">Nu verzenden</string>
     <string name="send_recovery_email">Herstel-e-mail versturen</string>
     <string name="separate_multiple_addresses_with_commas">Scheid meerdere adressen met komma\'s.</string>
     <string name="set">Set</string>
@@ -457,6 +475,7 @@
     <string name="show">Weergeven</string>
     <string name="show_all">Alles weergeven</string>
     <string name="show_board">Bord tonen</string>
+    <string name="show_guides">Hulplijnen weergeven</string>
     <string name="show_interactions">Interacties tonen</string>
     <string name="show_interactions_on_click">Interacties tonen bij aanklikken</string>
     <string name="show_on_external_display">Tonen op extern scherm</string>
@@ -588,6 +607,7 @@
     <string name="you_have_already_requested_access_to_this_file">Je hebt al toegang tot dit bestand aangevraagd.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Je bent eigenaar van een of meer teams met andere leden. Draag het eigendom over of verwijder die leden in Penpot en probeer het dan opnieuw.</string>
     <string name="you_will_lose_access_to_x">Je verliest de toegang tot “%1$s”.</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">Je commentaar wordt geplaatst zodra je online bent.</string>
     <string name="your_email_is_now_x">Je e-mailadres is nu %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">Het bestand wordt geëxporteerd met bibliotheekactiva samengevoegd met de lokale bibliotheek.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">Je wachtwoord mag niet hetzelfde zijn als je e-mailadres.</string>

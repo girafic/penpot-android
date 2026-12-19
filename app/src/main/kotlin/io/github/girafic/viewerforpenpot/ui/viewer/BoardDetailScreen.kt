@@ -1,5 +1,12 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.clipRect
+import io.github.girafic.viewerforpenpot.ui.comments.PendingPin
+import io.github.girafic.viewerforpenpot.ui.comments.PendingCommentDialog
+import io.github.girafic.viewerforpenpot.model.PendingComments
+import io.github.girafic.viewerforpenpot.model.PendingComment
+import io.github.girafic.viewerforpenpot.inspect.LayoutGuides
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.animation.core.animate
@@ -125,16 +132,26 @@ fun BoardDetailScreen(
     // and hold, kept after the finger lifts until the selection changes.
     var measureTarget by remember { mutableStateOf<String?>(null) }
     var showMeasureHint by remember { mutableStateOf(false) }
+    // A comment written without a connection, its pin tapped.
+    var pendingSelection by remember { mutableStateOf<PendingComment?>(null) }
     val settings = ViewerApp.instance.settings
     val comments = rememberFileComments(model.fileID, model.teamID, paused = selected != null || placing != null)
     val context = LocalContext.current
     val filters = ViewerApp.instance.settings.commentFilters
     val renderContext = current?.let(model::renderContext)
     // The page data the board is drawn from, read for its shapes.
-    LaunchedEffect(current?.id, renderContext, inspecting) {
+    val showsGuides = settings.showsGuides
+    LaunchedEffect(current?.id, renderContext, inspecting || showsGuides) {
         inspectBoard = null
-        if (!inspecting || current == null || renderContext == null) return@LaunchedEffect
+        if (!(inspecting || showsGuides) || current == null || renderContext == null) return@LaunchedEffect
         inspectBoard = ViewerApp.instance.boardRenderer.page(current.pageID, renderContext)?.let { InspectBoard.of(it, current.id) }
+    }
+    // The grids and guides of the board on screen, worked out once per load.
+    val guides = remember(inspectBoard) {
+        inspectBoard?.let { board ->
+            BoardGuides(board.boardID, LayoutGuides.grids(board.boardID, board.objects),
+                LayoutGuides.guideLines(board.page.guides, board.boardID, board.objects))
+        }
     }
     // Another board starts with itself selected (the board opened, with what the search found).
     var openedBoard by remember { mutableStateOf(boardID) }
@@ -179,6 +196,8 @@ fun BoardDetailScreen(
                         current?.let { inspectSelection = it.id }
                     }
                 }, checked = inspecting)
+                MenuItem(stringResource(if (showsGuides) R.string.hide_guides else R.string.show_guides), AppIcon.LayoutGuides,
+                    { dismiss(); settings.showsGuides = !showsGuides })
                 MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); listing = true })
                 MenuItem(stringResource(R.string.open_live_canvas), AppIcon.Expand, { dismiss(); onLiveCanvas(current?.pageID ?: pageID) })
             }
@@ -202,6 +221,16 @@ fun BoardDetailScreen(
                             },
                             onZoomChange = { if (index == pager.currentPage) zoomed = it },
                             inspect = inspectBoard?.takeIf { inspecting && it.boardID == board.id },
+                            guides = guides?.takeIf { showsGuides && it.boardID == board.id },
+                            pending = if (inspecting) emptyList() else PendingComments.threads(
+                                ViewerApp.instance.commentOutbox.items, appState.accountID, model.fileID, board.pageID,
+                            ).filter { item ->
+                                val thread = item.thread ?: return@filter false
+                                val rect = board.selrect
+                                thread.frameID == board.id || (thread.position.x in rect.x..rect.x + rect.width
+                                    && thread.position.y in rect.y..rect.y + rect.height)
+                            },
+                            onPending = { pendingSelection = it },
                             selection = inspectSelection,
                             onInspect = { picked ->
                                 if (picked == inspectSelection) measureTarget = null
@@ -260,7 +289,10 @@ fun BoardDetailScreen(
     }
     placing?.let { (board, position) ->
         NewCommentSheet(model.fileID, board.pageID, board.id, position, model.teamID, onDismiss = { placing = null },
-            onCreated = comments::reload)
+            onQueued = {}, onCreated = comments::reload)
+    }
+    pendingSelection?.let { item ->
+        PendingCommentDialog(item) { pendingSelection = null }
     }
     if (listing && current != null) {
         CommentThreadListSheet(
@@ -272,6 +304,7 @@ fun BoardDetailScreen(
                 selected = thread
             },
             onDismiss = { listing = false },
+            fileID = model.fileID,
         )
     }
 }
@@ -291,11 +324,14 @@ private fun BoardPage(
     onInspect: (String) -> Unit,
     target: String?,
     onMeasure: (String?) -> Unit,
+    guides: BoardGuides?,
+    pending: List<PendingComment>,
+    onPending: (PendingComment) -> Unit,
 ) {
     val context = model.renderContext(board)
     val detail = rememberBoardRender(board, context, RenderKey.Kind.Detail)
     ZoomableBoard(board, pins, addMode, onPin, onMove, onPlace, onZoomChange, inspect, selection, onInspect, target, onMeasure,
-        Modifier.padding(16.dp)) {
+        guides, pending, onPending, Modifier.padding(16.dp)) {
         if (detail != null) {
             Image(detail.asImageBitmap(), board.name, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
         } else {
@@ -328,6 +364,9 @@ private fun ZoomableBoard(
     onInspect: (String) -> Unit,
     target: String?,
     onMeasure: (String?) -> Unit,
+    guides: BoardGuides?,
+    pending: List<PendingComment>,
+    onPending: (PendingComment) -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
@@ -474,10 +513,24 @@ private fun ZoomableBoard(
                         translationY = offset.y
                     },
             ) { content() }
+            if (guides != null) {
+                LayoutGuidesOverlay(guides) { point ->
+                    toScreen(Offset(((point.x - rect.x) / rect.width).toFloat(), ((point.y - rect.y) / rect.height).toFloat()))
+                }
+            }
             if (inspect != null) {
                 InspectOverlay(inspect, selection.ifEmpty { board.id }, toScreen = { point ->
                     toScreen(Offset(((point.x - rect.x) / rect.width).toFloat(), ((point.y - rect.y) / rect.height).toFloat()))
                 }, targetID = target)
+            }
+            for (item in pending) {
+                val position = item.thread?.position ?: continue
+                key(item.id) {
+                    PendingPin(item, center = {
+                        val normalized = PinMath.normalized(position, board.selrect)
+                        toScreen(Offset(normalized.x.toFloat(), normalized.y.toFloat()))
+                    }, onTap = { onPending(item) })
+                }
             }
             for (thread in if (inspect == null) pins else emptyList()) {
                 val position = thread.position ?: continue
@@ -504,3 +557,36 @@ private fun ZoomableBoard(
 
 /** The measuring hint shows the first three times a layer is picked, until someone measured. */
 private const val MEASURE_HINT_LIMIT = 3
+
+/** A board's layout grids and guides ([LayoutGuides]), for "Show guides". */
+private class BoardGuides(val boardID: String, val drawings: List<LayoutGuides.Drawing>, val lines: List<LayoutGuides.GuideLine>)
+
+/** The grids and guides over the board, in screen space like the Inspect overlay, 1 dp wide at any zoom. */
+@Composable
+private fun LayoutGuidesOverlay(guides: BoardGuides, toScreen: (io.github.girafic.viewerforpenpot.svg.Pt) -> Offset) {
+    androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+        fun color(hex: String, opacity: Double) =
+            (runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrNull() ?: Color.Magenta).copy(alpha = opacity.toFloat())
+        for (drawing in guides.drawings) {
+            val color = color(drawing.color, drawing.opacity)
+            val topLeft = toScreen(io.github.girafic.viewerforpenpot.svg.Pt(drawing.clip.minX, drawing.clip.minY))
+            val bottomRight = toScreen(io.github.girafic.viewerforpenpot.svg.Pt(drawing.clip.maxX, drawing.clip.maxY))
+            clipRect(topLeft.x, topLeft.y, bottomRight.x, bottomRight.y) {
+                for (mark in drawing.marks) {
+                    when (mark) {
+                        is LayoutGuides.Mark.Area -> {
+                            val a = toScreen(io.github.girafic.viewerforpenpot.svg.Pt(mark.rect.minX, mark.rect.minY))
+                            val b = toScreen(io.github.girafic.viewerforpenpot.svg.Pt(mark.rect.maxX, mark.rect.maxY))
+                            drawRect(color, a, androidx.compose.ui.geometry.Size(b.x - a.x, b.y - a.y))
+                        }
+                        is LayoutGuides.Mark.Line -> drawLine(color, toScreen(mark.from), toScreen(mark.to), strokeWidth = 1.dp.toPx())
+                    }
+                }
+            }
+        }
+        for (line in guides.lines) {
+            drawLine(color(line.guide.color ?: LayoutGuides.GUIDE_COLOR, LayoutGuides.GUIDE_OPACITY),
+                toScreen(line.from), toScreen(line.to), strokeWidth = 1.dp.toPx())
+        }
+    }
+}

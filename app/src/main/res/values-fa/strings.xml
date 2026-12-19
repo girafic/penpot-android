@@ -53,6 +53,7 @@
     <string name="already_installed_skipped">از قبل نصب شده — رد شد.</string>
     <string name="also_in_this_file">همچنین در این فایل</string>
     <string name="an_account_with_this_email_already_exists">حسابی با این ایمیل از قبل وجود دارد.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">پشت متن تصویری قرار دارد: کنتراست آن قابل اندازه‌گیری نیست.</string>
     <string name="annotation">حاشیه‌نویسی</string>
     <string name="anyone_with_the_link_can_view_this_file">هر کسی که لینک را داشته باشد می‌تواند این فایل را ببیند.</string>
     <string name="app">برنامه</string>
@@ -60,6 +61,7 @@
     <string name="appearance">ظاهر</string>
     <string name="application">برنامه</string>
     <string name="assets">دارایی‌ها</string>
+    <string name="at_least_x">دست‌کم %1$s</string>
     <string name="at_least_x_characters">حداقل %1$s حرف.</string>
     <string name="at_least_x_characters_2">حداقل %1$d حرف.</string>
     <string name="at_least_8_characters">حداقل ۸ حرف.</string>
@@ -67,6 +69,7 @@
     <string name="autosaved_x">ذخیرهٔ خودکار %1$s</string>
     <string name="autosaved_versions">نسخه‌های ذخیره‌شدهٔ خودکار</string>
     <string name="available_offline">دسترس‌پذیر به‌صورت آفلاین</string>
+    <string name="background">پس‌زمینه</string>
     <string name="background_blur">تاری پس‌زمینه</string>
     <string name="blur">تاری</string>
     <string name="board">آرت‌برد</string>
@@ -87,6 +90,7 @@
     <string name="change_in_system_settings">تغییر در تنظیمات سیستم</string>
     <string name="change_password_2">تغییر رمزعبور</string>
     <string name="changed">تغییر کرده</string>
+    <string name="changed_pixels_are_marked_in_pink">پیکسل‌های تغییرکرده با رنگ صورتی مشخص شده‌اند</string>
     <string name="changed_since_this_version">از این نسخه به بعد تغییر کرده</string>
     <string name="check_your_email">ایمیل خود را بررسی کنید</string>
     <string name="check_your_inbox">صندوق ورودی خود را بررسی کنید</string>
@@ -115,12 +119,15 @@
     <string name="connecting">در حال اتصال…</string>
     <string name="contents">محتویات</string>
     <string name="continue_text">ادامه</string>
+    <string name="contrast">کنتراست</string>
+    <string name="contrast_ratio">نسبت کنتراست</string>
     <string name="copied_to_clipboard">در کلیپ‌بورد کپی شد</string>
     <string name="copy_css_shorthand_to_clipboard">کپی خلاصه‌نویسی CSS در کلیپ‌بورد</string>
     <string name="copy_link">کپی پیوند</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">این توکن را همین حالا کپی کنید — به دلایل امنیتی، Penpot دیگر آن را نشان نمی‌دهد.</string>
     <string name="copy_to_clipboard">کپی در کلیپ‌بورد</string>
     <string name="could_not_read_the_server_response_x">خواندن پاسخ سرور ممکن نبود: %1$s</string>
+    <string name="couldn_t_be_sent">ارسال نشد</string>
     <string name="couldn_t_load_the_canvas">بارگیری بوم ممکن نبود.</string>
     <string name="couldn_t_load_the_presentation">بارگیری ارائه ممکن نبود.</string>
     <string name="couldn_t_add_template">افزودن قالب ممکن نبود</string>
@@ -158,8 +165,10 @@
     <string name="deleted_since_this_version">از این نسخه به بعد حذف شده</string>
     <string name="deselect_all">لغو انتخاب همه</string>
     <string name="details">جزئیات</string>
+    <string name="differences">تفاوت‌ها</string>
     <string name="disc">Disc</string>
     <string name="display_name">نام نمایشی</string>
+    <string name="divider">جداکننده</string>
     <string name="don_t_show_interactions">تعاملات را نشان ندهید</string>
     <string name="done">انجام شد</string>
     <string name="download_font_family">دانلود خانوادهٔ فونت</string>
@@ -197,6 +206,7 @@
     <string name="export_board_2">اکسپورت آرت‌بورد…</string>
     <string name="export_file_libraries">خروجی گرفتن از فایل + کتابخانه‌ها</string>
     <string name="exporting">درحال گرفتن خروجی…</string>
+    <string name="fails">رد</string>
     <string name="file_busy">فایل مشغول است</string>
     <string name="file_info">اطلاعات فایل</string>
     <string name="file_info_unavailable">اطلاعات فایل در دسترس نیست</string>
@@ -227,6 +237,7 @@
     <string name="groups">گروه‌ها</string>
     <string name="help_documentation">راهنما و مستندات</string>
     <string name="hide">پنهان کردن</string>
+    <string name="hide_guides">پنهان کردن راهنماها</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">شرایط استفاده از خدمات و سیاست حفظ حریم‌خصوصی را می‌پذیرم.</string>
     <string name="i_already_have_a_link">از قبل لینک دارم</string>
     <string name="i_clicked_the_link_log_in">روی لینک کلیک کردم — ورود</string>
@@ -245,6 +256,7 @@
     <string name="invalid_server_url">نشانی URL سرور نامعتبر است.</string>
     <string name="invite_members">دعوت از اعضا</string>
     <string name="language">زبان</string>
+    <string name="large_text">متن بزرگ</string>
     <string name="last_modified">آخرین ویرایش</string>
     <string name="layer_blur">تاری لایه</string>
     <string name="layers">لایه‌ها</string>
@@ -307,6 +319,7 @@
     <string name="no_boards_on_this_page">هیچ آرت‌بوردی در این صفحه وجود ندارد</string>
     <string name="no_changes_since_this_version">از این نسخه به بعد تغییری نکرده</string>
     <string name="no_comments_match_the_filters">هیچ نظری با فیلترها مطابقت ندارد</string>
+    <string name="no_connection">بدون اتصال</string>
     <string name="no_connection_this_is_the_copy_saved_x">اتصال برقرار نیست. این نسخهٔ ذخیره‌شده %1$s است.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">اتصال برقرار نیست. این فایل به همان شکلی است که آخرین بار بارگیری شد.</string>
     <string name="no_deleted_items">هیچ مورد حذف‌شده‌ای وجود ندارد</string>
@@ -328,6 +341,7 @@
     <string name="not_a_supported_font_file">این فایل فونت پشتیبانی نمی‌شود.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">داخل هیچ آرت‌بوردی نیستند — برای مشاهده، بوم را باز کنید.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">به‌طور کامل ذخیره نشد. ذخیره‌سازی پس از برقراری اتصال ادامه می‌یابد.</string>
+    <string name="not_sent_yet">هنوز ارسال نشده</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">هنوز تأیید نشده — ابتدا روی لینک داخل ایمیل کلیک کنید.</string>
     <string name="notifications">اعلان‌ها</string>
     <string name="ok">تأیید</string>
@@ -338,6 +352,7 @@
     <string name="only_shared_libraries">فقط کتابخانه‌های مشترک</string>
     <string name="only_team_members">فقط اعضای تیم</string>
     <string name="only_yours">فقط موارد شما</string>
+    <string name="opacity_of_the_current_version">کدری نسخهٔ فعلی</string>
     <string name="open">باز کردن</string>
     <string name="open_link">باز کردن پیوند</string>
     <string name="open_canvas">باز کردن بوم</string>
@@ -351,9 +366,11 @@
     <string name="organizations_that_will_be_deleted">سازمان‌هایی که حذف خواهند شد</string>
     <string name="other_boards">آرت‌بوردهای دیگر</string>
     <string name="other_pages">صفحات دیگر</string>
+    <string name="overlay">روی‌هم</string>
     <string name="owner">مالک</string>
     <string name="page">صفحه</string>
     <string name="pages">صفحات</string>
+    <string name="passes">قبول</string>
     <string name="password">کلمه‌عبور</string>
     <string name="password_changed">رمزعبور تغییر کرد</string>
     <string name="password_changed_log_in_with_your_new_password">رمزعبور تغییر کرد — با رمزعبور جدید وارد شوید.</string>
@@ -444,6 +461,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">برای بررسی ویژگی‌ها و کد، یک شکل، آرت‌بورد یا گروه را انتخاب کنید</string>
     <string name="select_color_space">فضای رنگ را انتخاب کنید</string>
     <string name="send">ارسال</string>
+    <string name="send_now">همین حالا ارسال کن</string>
     <string name="send_recovery_email">ارسال ایمیل بازیابی</string>
     <string name="separate_multiple_addresses_with_commas">نشانی‌ها را با ویرگول از هم جدا کنید.</string>
     <string name="set">مجموعه</string>
@@ -457,6 +475,7 @@
     <string name="show">نمایش</string>
     <string name="show_all">نمایش همه</string>
     <string name="show_board">نمایش آرت‌بورد</string>
+    <string name="show_guides">نمایش راهنماها</string>
     <string name="show_interactions">نشان دادن تعاملات</string>
     <string name="show_interactions_on_click">نمایش تعاملات در کلیک</string>
     <string name="show_on_external_display">نمایش در نمایشگر خارجی</string>
@@ -588,6 +607,7 @@
     <string name="you_have_already_requested_access_to_this_file">قبلاً برای دسترسی به این فایل درخواست داده‌اید.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">شما مالک یک یا چند تیم با اعضای دیگر هستید. در Penpot مالکیت را منتقل کنید یا آن اعضا را حذف کنید و سپس دوباره تلاش کنید.</string>
     <string name="you_will_lose_access_to_x">دسترسی شما به «%1$s» از بین می‌رود.</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">دیدگاه شما به‌محض آنلاین شدن ارسال می‌شود.</string>
     <string name="your_email_is_now_x">ایمیل شما اکنون %1$s است.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">فایل شما با ادغام دارایی کتابخانه در کتابخانهٔ محلی صادر خواهد شد.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">رمزعبور شما نمی‌تواند با ایمیلتان یکسان باشد.</string>

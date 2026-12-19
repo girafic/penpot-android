@@ -48,6 +48,7 @@
     <string name="already_installed_skipped">已安裝，已略過。</string>
     <string name="also_in_this_file">也在此檔案中</string>
     <string name="an_account_with_this_email_already_exists">使用此電子郵件地址的帳號已存在。</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">文字後方有圖片：無法測量其對比度。</string>
     <string name="annotation">註解</string>
     <string name="anyone_with_the_link_can_view_this_file">任何擁有連結的人都可以檢視此檔案。</string>
     <string name="app">App</string>
@@ -55,6 +56,7 @@
     <string name="appearance">外觀</string>
     <string name="application">應用程式</string>
     <string name="assets">資產</string>
+    <string name="at_least_x">至少 %1$s</string>
     <string name="at_least_x_characters">至少 %1$s 個字元</string>
     <string name="at_least_x_characters_2">至少 %1$d 個字元</string>
     <string name="at_least_8_characters">至少 8 個字元</string>
@@ -62,6 +64,7 @@
     <string name="autosaved_x">自動儲存於 %1$s</string>
     <string name="autosaved_versions">自動儲存的版本</string>
     <string name="available_offline">離線可用</string>
+    <string name="background">背景</string>
     <string name="background_blur">背景模糊</string>
     <string name="blur">模糊</string>
     <string name="board">畫板</string>
@@ -82,6 +85,7 @@
     <string name="change_in_system_settings">在系統設定中變更</string>
     <string name="change_password_2">變更密碼</string>
     <string name="changed">已變更</string>
+    <string name="changed_pixels_are_marked_in_pink">已變更的像素以粉紅色標示</string>
     <string name="changed_since_this_version">此版本之後已變更</string>
     <string name="check_your_email">檢查你的信箱</string>
     <string name="check_your_inbox">請查看你的收件匣</string>
@@ -110,12 +114,15 @@
     <string name="connecting">正在連線…</string>
     <string name="contents">內容</string>
     <string name="continue_text">繼續</string>
+    <string name="contrast">對比度</string>
+    <string name="contrast_ratio">對比度比值</string>
     <string name="copied_to_clipboard">已複製到剪貼簿</string>
     <string name="copy_css_shorthand_to_clipboard">複製 CSS 簡寫至剪貼簿</string>
     <string name="copy_link">複製連結</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">請立即複製此權杖——基於安全考量，Penpot 不會再次顯示。</string>
     <string name="copy_to_clipboard">複製至剪貼簿</string>
     <string name="could_not_read_the_server_response_x">無法讀取伺服器回應：%1$s</string>
+    <string name="couldn_t_be_sent">無法傳送</string>
     <string name="couldn_t_load_the_canvas">無法載入畫布。</string>
     <string name="couldn_t_load_the_presentation">無法載入展示。</string>
     <string name="couldn_t_add_template">無法新增範本</string>
@@ -153,8 +160,10 @@
     <string name="deleted_since_this_version">此版本之後已刪除</string>
     <string name="deselect_all">取消全選</string>
     <string name="details">詳細資訊</string>
+    <string name="differences">差異</string>
     <string name="disc">Disc</string>
     <string name="display_name">顯示名稱</string>
+    <string name="divider">分隔線</string>
     <string name="don_t_show_interactions">隱藏互動</string>
     <string name="done">完成</string>
     <string name="download_font_family">下載字型家族</string>
@@ -192,6 +201,7 @@
     <string name="export_board_2">匯出畫板…</string>
     <string name="export_file_libraries">匯出檔案 + 資料庫</string>
     <string name="exporting">正在匯出…</string>
+    <string name="fails">未通過</string>
     <string name="file_busy">檔案忙碌中</string>
     <string name="file_info">檔案資訊</string>
     <string name="file_info_unavailable">無法取得檔案資訊</string>
@@ -222,6 +232,7 @@
     <string name="groups">群組</string>
     <string name="help_documentation">說明與文件</string>
     <string name="hide">隱藏</string>
+    <string name="hide_guides">隱藏參考線</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">我接受服務條款及隱私權政策。</string>
     <string name="i_already_have_a_link">我已有連結</string>
     <string name="i_clicked_the_link_log_in">我已點擊連結——登入</string>
@@ -240,6 +251,7 @@
     <string name="invalid_server_url">伺服器網址無效。</string>
     <string name="invite_members">邀請成員</string>
     <string name="language">語言</string>
+    <string name="large_text">大型文字</string>
     <string name="last_modified">上次修改時間</string>
     <string name="layer_blur">圖層模糊</string>
     <string name="layers">圖層</string>
@@ -302,6 +314,7 @@
     <string name="no_boards_on_this_page">此頁面上沒有畫板</string>
     <string name="no_changes_since_this_version">此版本之後沒有變更</string>
     <string name="no_comments_match_the_filters">沒有符合篩選條件的留言</string>
+    <string name="no_connection">沒有網路連線</string>
     <string name="no_connection_this_is_the_copy_saved_x">無連線。這是%1$s儲存的副本。</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">無連線。這是上次載入時的檔案。</string>
     <string name="no_deleted_items">沒有已刪除的項目</string>
@@ -323,6 +336,7 @@
     <string name="not_a_supported_font_file">不是支援的字型檔案。</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">不在畫板內——開啟畫布即可檢視。</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">尚未完整儲存。連線後將繼續儲存。</string>
+    <string name="not_sent_yet">尚未傳送</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">尚未驗證——請先點擊電子郵件中的連結。</string>
     <string name="notifications">通知</string>
     <string name="ok">確定</string>
@@ -333,6 +347,7 @@
     <string name="only_shared_libraries">僅限共享資料庫</string>
     <string name="only_team_members">僅限團隊成員</string>
     <string name="only_yours">僅限我的留言</string>
+    <string name="opacity_of_the_current_version">目前版本的不透明度</string>
     <string name="open">打開</string>
     <string name="open_link">打開連結</string>
     <string name="open_canvas">開啟畫布</string>
@@ -346,9 +361,11 @@
     <string name="organizations_that_will_be_deleted">即將刪除的組織</string>
     <string name="other_boards">其他畫板</string>
     <string name="other_pages">其他頁面</string>
+    <string name="overlay">疊加</string>
     <string name="owner">擁有者</string>
     <string name="page">頁面</string>
     <string name="pages">頁面</string>
+    <string name="passes">通過</string>
     <string name="password">密碼</string>
     <string name="password_changed">密碼已變更</string>
     <string name="password_changed_log_in_with_your_new_password">密碼已變更——請使用新密碼登入。</string>
@@ -439,6 +456,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">選取形狀、畫板或群組，即可檢視其屬性與程式碼</string>
     <string name="select_color_space">選擇色彩空間</string>
     <string name="send">傳送</string>
+    <string name="send_now">立即傳送</string>
     <string name="send_recovery_email">傳送復原電子郵件</string>
     <string name="separate_multiple_addresses_with_commas">多個地址請以逗號分隔。</string>
     <string name="set">集合</string>
@@ -452,6 +470,7 @@
     <string name="show">顯示</string>
     <string name="show_all">顯示全部</string>
     <string name="show_board">顯示畫板</string>
+    <string name="show_guides">顯示參考線</string>
     <string name="show_interactions">顯示互動</string>
     <string name="show_interactions_on_click">點選時顯示互動</string>
     <string name="show_on_external_display">在外接顯示器上顯示</string>
@@ -582,6 +601,7 @@
     <string name="you_have_already_requested_access_to_this_file">您已申請此檔案的存取權限。</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">你擁有一個或多個包含其他成員的團隊。請在 Penpot 中轉移所有權或移除這些成員，然後再試一次。</string>
     <string name="you_will_lose_access_to_x">你將無法再存取「%1$s」。</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">您連線後留言就會立即發布。</string>
     <string name="your_email_is_now_x">你的電子郵件地址現在是 %1$s。</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">匯出檔案時，資料庫資產將合併至檔案內的資料庫。</string>
     <string name="your_password_can_t_be_the_same_as_your_email">密碼不能與電子郵件地址相同。</string>

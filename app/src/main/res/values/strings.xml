@@ -55,6 +55,7 @@
     <string name="already_installed_skipped">Already installed — skipped.</string>
     <string name="also_in_this_file">Also in this file</string>
     <string name="an_account_with_this_email_already_exists">An account with this email already exists.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">An image lies behind the text: its contrast can\'t be measured.</string>
     <string name="annotation">Annotation</string>
     <string name="anyone_with_the_link_can_view_this_file">Anyone with the link can view this file.</string>
     <string name="app">App</string>
@@ -62,6 +63,7 @@
     <string name="appearance">Appearance</string>
     <string name="application">Application</string>
     <string name="assets">Assets</string>
+    <string name="at_least_x">At least %1$s</string>
     <string name="at_least_x_characters">At least %1$s characters.</string>
     <string name="at_least_x_characters_2">At least %1$d characters.</string>
     <string name="at_least_8_characters">At least 8 characters.</string>
@@ -69,6 +71,7 @@
     <string name="autosaved_x">Autosaved %1$s</string>
     <string name="autosaved_versions">Autosaved versions</string>
     <string name="available_offline">Available Offline</string>
+    <string name="background">Background</string>
     <string name="background_blur">Background blur</string>
     <string name="blur">Blur</string>
     <string name="board">Board</string>
@@ -89,6 +92,7 @@
     <string name="change_in_system_settings">Change in System Settings</string>
     <string name="change_password_2">Change password</string>
     <string name="changed">Changed</string>
+    <string name="changed_pixels_are_marked_in_pink">Changed pixels are marked in pink</string>
     <string name="changed_since_this_version">Changed since this version</string>
     <string name="check_your_email">Check your email</string>
     <string name="check_your_inbox">Check your inbox</string>
@@ -117,12 +121,15 @@
     <string name="connecting">Connecting…</string>
     <string name="contents">Contents</string>
     <string name="continue_text">Continue</string>
+    <string name="contrast">Contrast</string>
+    <string name="contrast_ratio">Contrast ratio</string>
     <string name="copied_to_clipboard">Copied to clipboard</string>
     <string name="copy_css_shorthand_to_clipboard">Copy CSS shorthand to clipboard</string>
     <string name="copy_link">Copy link</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Copy this token now — for security, Penpot won’t show it again.</string>
     <string name="copy_to_clipboard">Copy to clipboard</string>
     <string name="could_not_read_the_server_response_x">Could not read the server response: %1$s</string>
+    <string name="couldn_t_be_sent">Couldn\'t be sent</string>
     <string name="couldn_t_load_the_canvas">Couldn\'t load the canvas.</string>
     <string name="couldn_t_load_the_presentation">Couldn\'t load the presentation.</string>
     <string name="couldn_t_add_template">Couldn’t add template</string>
@@ -160,8 +167,10 @@
     <string name="deleted_since_this_version">Deleted since this version</string>
     <string name="deselect_all">Deselect All</string>
     <string name="details">Details</string>
+    <string name="differences">Differences</string>
     <string name="disc">Disc</string>
     <string name="display_name">Display name</string>
+    <string name="divider">Divider</string>
     <string name="don_t_show_interactions">Don\'t show interactions</string>
     <string name="done">Done</string>
     <string name="download_font_family">Download Font Family</string>
@@ -199,6 +208,7 @@
     <string name="export_board_2">Export board…</string>
     <string name="export_file_libraries">Export file + libraries</string>
     <string name="exporting">Exporting…</string>
+    <string name="fails">Fails</string>
     <string name="file_busy">File busy</string>
     <string name="file_info">File info</string>
     <string name="file_info_unavailable">File info unavailable</string>
@@ -229,6 +239,7 @@
     <string name="groups">Groups</string>
     <string name="help_documentation">Help &amp; Documentation</string>
     <string name="hide">Hide</string>
+    <string name="hide_guides">Hide guides</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">I accept the Terms of Service and Privacy Policy.</string>
     <string name="i_already_have_a_link">I already have a link</string>
     <string name="i_clicked_the_link_log_in">I clicked the link — log in</string>
@@ -247,6 +258,7 @@
     <string name="invalid_server_url">Invalid server URL.</string>
     <string name="invite_members">Invite Members</string>
     <string name="language">Language</string>
+    <string name="large_text">Large text</string>
     <string name="last_modified">Last modified</string>
     <string name="layer_blur">Layer blur</string>
     <string name="layers">Layers</string>
@@ -309,6 +321,7 @@
     <string name="no_boards_on_this_page">No boards on this page</string>
     <string name="no_changes_since_this_version">No changes since this version</string>
     <string name="no_comments_match_the_filters">No comments match the filters</string>
+    <string name="no_connection">No connection</string>
     <string name="no_connection_this_is_the_copy_saved_x">No connection. This is the copy saved %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">No connection. This is the file as it was last loaded.</string>
     <string name="no_deleted_items">No deleted items</string>
@@ -330,6 +343,7 @@
     <string name="not_a_supported_font_file">Not a supported font file.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">Not inside a board — open the canvas to view them.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">Not saved completely. Saving continues when there is a connection.</string>
+    <string name="not_sent_yet">Not sent yet</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">Not verified yet — click the link in the email first.</string>
     <string name="notifications">Notifications</string>
     <string name="ok">OK</string>
@@ -340,6 +354,7 @@
     <string name="only_shared_libraries">Only shared libraries</string>
     <string name="only_team_members">Only team members</string>
     <string name="only_yours">Only yours</string>
+    <string name="opacity_of_the_current_version">Opacity of the current version</string>
     <string name="open">Open</string>
     <string name="open_link">Open Link</string>
     <string name="open_canvas">Open canvas</string>
@@ -353,9 +368,11 @@
     <string name="organizations_that_will_be_deleted">Organizations that will be deleted</string>
     <string name="other_boards">Other boards</string>
     <string name="other_pages">Other pages</string>
+    <string name="overlay">Overlay</string>
     <string name="owner">Owner</string>
     <string name="page">Page</string>
     <string name="pages">Pages</string>
+    <string name="passes">Passes</string>
     <string name="password">Password</string>
     <string name="password_changed">Password changed</string>
     <string name="password_changed_log_in_with_your_new_password">Password changed — log in with your new password.</string>
@@ -447,6 +464,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">Select a shape, board or group to inspect their properties and code</string>
     <string name="select_color_space">Select color space</string>
     <string name="send">Send</string>
+    <string name="send_now">Send now</string>
     <string name="send_recovery_email">Send recovery email</string>
     <string name="separate_multiple_addresses_with_commas">Separate multiple addresses with commas.</string>
     <string name="set">Set</string>
@@ -460,6 +478,7 @@
     <string name="show">Show</string>
     <string name="show_all">Show All</string>
     <string name="show_board">Show board</string>
+    <string name="show_guides">Show guides</string>
     <string name="show_interactions">Show interactions</string>
     <string name="show_interactions_on_click">Show interactions on click</string>
     <string name="show_on_external_display">Show on external display</string>
@@ -591,6 +610,7 @@
     <string name="you_have_already_requested_access_to_this_file">You have already requested access to this file.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">You own one or more teams with other members. Transfer ownership or remove those members in Penpot, then try again.</string>
     <string name="you_will_lose_access_to_x">You will lose access to “%1$s”.</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">Your comment will be posted as soon as you\'re online.</string>
     <string name="your_email_is_now_x">Your email is now %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">Your file will be exported with library asset merged into the local library.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">Your password can’t be the same as your email.</string>

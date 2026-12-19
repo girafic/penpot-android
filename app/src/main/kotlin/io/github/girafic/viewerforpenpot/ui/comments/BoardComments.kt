@@ -33,7 +33,11 @@ import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.model.CommentFilterMode
 import io.github.girafic.viewerforpenpot.model.CommentMention
 import io.github.girafic.viewerforpenpot.model.CommentThread
+import io.github.girafic.viewerforpenpot.model.PendingComment
+import io.github.girafic.viewerforpenpot.model.PendingComments
 import io.github.girafic.viewerforpenpot.model.Point
+import io.github.girafic.viewerforpenpot.offline.OfflineStore
+import io.github.girafic.viewerforpenpot.ui.components.MessageDialog
 import io.github.girafic.viewerforpenpot.model.Profile
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
 import io.github.girafic.viewerforpenpot.ui.components.EmptyStateView
@@ -168,18 +172,36 @@ fun CommentThreadListSheet(
     onDismiss: () -> Unit,
     /** Grouped by page (the canvas, the player) rather than by board. */
     byPage: Boolean = false,
+    /** The file's comments waiting in the outbox, listed first. */
+    fileID: String? = null,
 ) {
     val settings = ViewerApp.instance.settings
     val shown = settings.commentFilters.apply(threads, ViewerApp.instance.appState.profile?.id)
         .sortedByDescending { it.seqn ?: 0 }
     val here = shown.filter(belongsToBoard)
     val elsewhere = shown.filterNot(belongsToBoard)
+    val pending = fileID?.let {
+        PendingComments.ofFile(ViewerApp.instance.commentOutbox.items, ViewerApp.instance.appState.accountID, it)
+    }.orEmpty()
     PenpotSheet(stringResource(R.string.comments_in_this_file), onDismiss, actions = { CommentFilterMenu() }) { padding ->
-        if (shown.isEmpty()) {
+        if (shown.isEmpty() && pending.isEmpty()) {
             EmptyStateView(stringResource(R.string.no_comments_match_the_filters), AppIcon.Comments, Modifier.padding(padding))
         } else {
             LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                if (pending.isNotEmpty()) {
+                    item(key = "pending") {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            PenpotLabel(stringResource(R.string.not_sent_yet))
+                            PenpotCard {
+                                pending.forEachIndexed { index, item ->
+                                    if (index > 0) PenpotCardDivider()
+                                    PendingCommentRow(item, Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+                                }
+                            }
+                        }
+                    }
+                }
                 val titles = if (byPage) R.string.this_page to R.string.other_pages else R.string.this_board to R.string.other_boards
                 for ((title, group) in listOf(titles.first to here, titles.second to elsewhere)) {
                     if (group.isEmpty()) continue
@@ -210,6 +232,8 @@ fun NewCommentSheet(
     position: Point,
     teamID: String?,
     onDismiss: () -> Unit,
+    /** The comment waits for a connection ([io.github.girafic.viewerforpenpot.data.CommentOutbox]); [onCreated] when null. */
+    onQueued: (() -> Unit)? = null,
     onCreated: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -218,23 +242,42 @@ fun NewCommentSheet(
     var mentions by remember { mutableStateOf<List<CommentMention.Pick>>(emptyList()) }
     var sending by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    var queued by remember { mutableStateOf(false) }
     val serialized = CommentMention.serialize(text.trim(), mentions)
+    val app = ViewerApp.instance
+    fun queue() {
+        val accountID = app.appState.accountID ?: return
+        app.commentOutbox.add(accountID, fileID, serialized, thread = PendingComment.NewThread(pageID, frameID, position))
+        queued = true
+    }
+    if (queued) {
+        MessageDialog(stringResource(R.string.no_connection),
+            stringResource(R.string.your_comment_will_be_posted_as_soon_as_you_re_online), onDismiss = {
+                queued = false
+                (onQueued ?: onCreated)()
+                onDismiss()
+            })
+    }
     PenpotSheet(
         stringResource(R.string.new_comment), onDismiss, dismissible = !sending,
         actions = {
             TextButton(
                 onClick = {
-                    sending = true
-                    error = null
-                    scope.launch {
-                        try {
-                            ViewerApp.instance.appState.client?.createCommentThread(fileID, pageID, frameID, position, serialized)
-                            onCreated()
-                            onDismiss()
-                        } catch (failure: Exception) {
-                            error = context.errorMessage(failure)
+                    if (!app.network.isOnline) {
+                        queue()
+                    } else {
+                        sending = true
+                        error = null
+                        scope.launch {
+                            try {
+                                app.appState.client?.createCommentThread(fileID, pageID, frameID, position, serialized)
+                                onCreated()
+                                onDismiss()
+                            } catch (failure: Exception) {
+                                if (OfflineStore.isConnectivityError(failure)) queue() else error = context.errorMessage(failure)
+                            }
+                            sending = false
                         }
-                        sending = false
                     }
                 },
                 enabled = text.isNotBlank() && !sending && serialized.length <= CommentMention.MAX_CONTENT_LENGTH,

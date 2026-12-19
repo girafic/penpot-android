@@ -93,5 +93,8 @@ fun rememberFileComments(fileID: String, teamID: String?, paused: Boolean): File
             delay(20_000)
         }
     }
+    // Waiting comments went out: they are threads now.
+    val sent = ViewerApp.instance.commentOutbox.sentRevision
+    LaunchedEffect(sent) { if (sent > 0) comments.reload() }
     return comments
 }

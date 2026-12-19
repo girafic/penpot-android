@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.comments
 
+import io.github.girafic.viewerforpenpot.offline.OfflineStore
+import io.github.girafic.viewerforpenpot.model.PendingComments
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -101,6 +103,9 @@ fun CommentThreadSheet(
         loading = false
     }
     LaunchedEffect(thread.id) { load() }
+    // Waiting replies went out: they are the thread's comments now.
+    val sent = ViewerApp.instance.commentOutbox.sentRevision
+    LaunchedEffect(sent) { if (sent > 0) load() }
 
     fun authorName(comment: Comment): String =
         people[comment.ownerId.orEmpty()]?.displayName
@@ -148,18 +153,30 @@ fun CommentThreadSheet(
                         AppIcon.Send, stringResource(R.string.reply),
                         enabled = reply.isNotBlank() && serialized.length <= CommentMention.MAX_CONTENT_LENGTH,
                         onClick = {
-                            sending = true
-                            scope.launch {
-                                try {
-                                    client?.createComment(thread.id, serialized)
-                                    reply = ""
-                                    replyMentions = emptyList()
-                                    load()
-                                    onChange()
-                                } catch (failure: Exception) {
-                                    error = context.errorMessage(failure)
+                            // No connection: the reply waits in the outbox and shows under the thread.
+                            fun queue() {
+                                val app = ViewerApp.instance
+                                val accountID = app.appState.accountID ?: return
+                                app.commentOutbox.add(accountID, fileID, serialized, threadID = thread.id)
+                                reply = ""
+                                replyMentions = emptyList()
+                            }
+                            if (!ViewerApp.instance.network.isOnline) {
+                                queue()
+                            } else {
+                                sending = true
+                                scope.launch {
+                                    try {
+                                        client?.createComment(thread.id, serialized)
+                                        reply = ""
+                                        replyMentions = emptyList()
+                                        load()
+                                        onChange()
+                                    } catch (failure: Exception) {
+                                        if (OfflineStore.isConnectivityError(failure)) queue() else error = context.errorMessage(failure)
+                                    }
+                                    sending = false
                                 }
-                                sending = false
                             }
                         },
                     )
@@ -180,6 +197,11 @@ fun CommentThreadSheet(
                 items(comments, key = { it.id }) { comment ->
                     CommentBubble(comment, authorName(comment), comment.ownerId != null && comment.ownerId == myID,
                         onEdit = { editing = comment }, onDelete = { deleting = comment })
+                }
+                // Replies written without a connection, waiting.
+                items(PendingComments.replies(ViewerApp.instance.commentOutbox.items, appState.accountID, thread.id),
+                    key = { "pending-" + it.id }) { item ->
+                    PendingCommentRow(item)
                 }
             }
         }

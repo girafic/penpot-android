@@ -58,6 +58,7 @@
     <string name="already_installed_skipped">Jau uzstādīts — izlaists.</string>
     <string name="also_in_this_file">Arī šajā failā</string>
     <string name="an_account_with_this_email_already_exists">Konts ar šo e-pasta adresi jau pastāv.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">Aiz teksta ir attēls: tā kontrastu nevar izmērīt.</string>
     <string name="annotation">Piezīme</string>
     <string name="anyone_with_the_link_can_view_this_file">Ikviens, kam ir saite, var skatīt šo datni.</string>
     <string name="app">Lietotne</string>
@@ -65,6 +66,7 @@
     <string name="appearance">Noformējums</string>
     <string name="application">Lietotne</string>
     <string name="assets">Līdzekļi</string>
+    <string name="at_least_x">Vismaz %1$s</string>
     <string name="at_least_x_characters">Vismaz %1$s rakstzīmes.</string>
     <string name="at_least_x_characters_2">Vismaz %1$d rakstzīmes.</string>
     <string name="at_least_8_characters">Vismaz 8 rakstzīmes.</string>
@@ -72,6 +74,7 @@
     <string name="autosaved_x">Automātiski saglabāts %1$s</string>
     <string name="autosaved_versions">Automātiski saglabātās versijas</string>
     <string name="available_offline">Pieejams bezsaistē</string>
+    <string name="background">Fons</string>
     <string name="background_blur">Fona izplūdums</string>
     <string name="blur">Izplūdums</string>
     <string name="board">Plātne</string>
@@ -92,6 +95,7 @@
     <string name="change_in_system_settings">Mainīt sistēmas iestatījumos</string>
     <string name="change_password_2">Mainīt paroli</string>
     <string name="changed">Mainīta</string>
+    <string name="changed_pixels_are_marked_in_pink">Mainītie pikseļi ir iezīmēti rozā krāsā</string>
     <string name="changed_since_this_version">Mainīta kopš šīs versijas</string>
     <string name="check_your_email">Jāpārbauda e-pasts</string>
     <string name="check_your_inbox">Jāpārbauda iesūtne</string>
@@ -120,12 +124,15 @@
     <string name="connecting">Savieno…</string>
     <string name="contents">Saturs</string>
     <string name="continue_text">Turpināt</string>
+    <string name="contrast">Kontrasts</string>
+    <string name="contrast_ratio">Kontrasta attiecība</string>
     <string name="copied_to_clipboard">Nokopēts starpliktuvē</string>
     <string name="copy_css_shorthand_to_clipboard">Kopēt CSS saīsinājumu starpliktuvē</string>
     <string name="copy_link">Kopēt saiti</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Šis marķieris jānokopē tagad — drošības nolūkos Penpot to vairs nerādīs.</string>
     <string name="copy_to_clipboard">Ievietot starpliktuvē</string>
     <string name="could_not_read_the_server_response_x">Nevarēja nolasīt servera atbildi: %1$s</string>
+    <string name="couldn_t_be_sent">Nevarēja nosūtīt</string>
     <string name="couldn_t_load_the_canvas">Nevarēja ielādēt kanvu.</string>
     <string name="couldn_t_load_the_presentation">Nevarēja ielādēt prezentāciju.</string>
     <string name="couldn_t_add_template">Nevarēja pievienot veidni</string>
@@ -163,8 +170,10 @@
     <string name="deleted_since_this_version">Dzēsta kopš šīs versijas</string>
     <string name="deselect_all">Noņemt atlasi</string>
     <string name="details">Informācija</string>
+    <string name="differences">Atšķirības</string>
     <string name="disc">Disc</string>
     <string name="display_name">Attēlojamais vārds</string>
+    <string name="divider">Atdalītājs</string>
     <string name="don_t_show_interactions">Nerādīt mijiedarbības</string>
     <string name="done">Darīts</string>
     <string name="download_font_family">Lejupielādēt fontu saimi</string>
@@ -202,6 +211,7 @@
     <string name="export_board_2">Izgūt plātni…</string>
     <string name="export_file_libraries">Izgūt datni un bibliotēkas</string>
     <string name="exporting">Notiek izgūšana…</string>
+    <string name="fails">Neatbilst</string>
     <string name="file_busy">Datne ir aizņemta</string>
     <string name="file_info">Datnes informācija</string>
     <string name="file_info_unavailable">Datnes informācija nav pieejama</string>
@@ -232,6 +242,7 @@
     <string name="groups">Kopas</string>
     <string name="help_documentation">Palīdzība un dokumentācija</string>
     <string name="hide">Paslēpt</string>
+    <string name="hide_guides">Paslēpt vadlīnijas</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Piekrītu pakalpojumu sniegšanas noteikumiem un privātuma politikai.</string>
     <string name="i_already_have_a_link">Man jau ir saite</string>
     <string name="i_clicked_the_link_log_in">Saite ir atvērta — pieteikties</string>
@@ -250,6 +261,7 @@
     <string name="invalid_server_url">Nederīgs servera URL.</string>
     <string name="invite_members">Uzaicināt dalībniekus</string>
     <string name="language">Valoda</string>
+    <string name="large_text">Liels teksts</string>
     <string name="last_modified">Pēdējoreiz mainīts</string>
     <string name="layer_blur">Slāņa izplūdums</string>
     <string name="layers">Slāņi</string>
@@ -312,6 +324,7 @@
     <string name="no_boards_on_this_page">Šajā lapā nav plātņu</string>
     <string name="no_changes_since_this_version">Kopš šīs versijas nav izmaiņu</string>
     <string name="no_comments_match_the_filters">Neviens komentārs neatbilst atlasei</string>
+    <string name="no_connection">Nav savienojuma</string>
     <string name="no_connection_this_is_the_copy_saved_x">Nav savienojuma. Šī ir kopija, kas saglabāta %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Nav savienojuma. Šis ir fails tāds, kāds tas tika ielādēts pēdējo reizi.</string>
     <string name="no_deleted_items">Nav izdzēstu vienumu</string>
@@ -333,6 +346,7 @@
     <string name="not_a_supported_font_file">Neatbalstīta fonta datne.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">Neatrodas plātnē — lai tos apskatītu, jāatver kanva.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">Nav saglabāts pilnībā. Saglabāšana turpināsies, kad būs savienojums.</string>
+    <string name="not_sent_yet">Vēl nav nosūtīts</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">Vēl nav apstiprināts — vispirms jāatver saite e-pastā.</string>
     <string name="notifications">Paziņojumi</string>
     <string name="ok">Labi</string>
@@ -343,6 +357,7 @@
     <string name="only_shared_libraries">Tikai koplietojamās bibliotēkas</string>
     <string name="only_team_members">Tikai komandas dalībnieki</string>
     <string name="only_yours">Tikai mani</string>
+    <string name="opacity_of_the_current_version">Pašreizējās versijas necaurredzamība</string>
     <string name="open">Atvērt</string>
     <string name="open_link">Atvērt saiti</string>
     <string name="open_canvas">Atvērt kanvu</string>
@@ -356,9 +371,11 @@
     <string name="organizations_that_will_be_deleted">Organizācijas, kas tiks izdzēstas</string>
     <string name="other_boards">Citas plātnes</string>
     <string name="other_pages">Citas lapas</string>
+    <string name="overlay">Pārklājums</string>
     <string name="owner">Īpašnieks</string>
     <string name="page">Lapa</string>
     <string name="pages">Lapas</string>
+    <string name="passes">Atbilst</string>
     <string name="password">Parole</string>
     <string name="password_changed">Parole nomainīta</string>
     <string name="password_changed_log_in_with_your_new_password">Parole nomainīta — jāpiesakās ar jauno paroli.</string>
@@ -449,6 +466,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">Jāatlasa apveids, plātne vai kopa, lai apskatītu to īpašības un kodu</string>
     <string name="select_color_space">Izvēlēties krāsu telpu</string>
     <string name="send">Nosūtīt</string>
+    <string name="send_now">Nosūtīt tagad</string>
     <string name="send_recovery_email">Nosūtīt atkopes e-pastu</string>
     <string name="separate_multiple_addresses_with_commas">Vairākas adreses jāatdala ar komatiem.</string>
     <string name="set">Kopa</string>
@@ -462,6 +480,7 @@
     <string name="show">Parādīt</string>
     <string name="show_all">Rādīt visu</string>
     <string name="show_board">Rādīt plātni</string>
+    <string name="show_guides">Parādīt vadlīnijas</string>
     <string name="show_interactions">Rādīt mijiedarbības</string>
     <string name="show_interactions_on_click">Rādīt mijiedarbības pēc klikšķa</string>
     <string name="show_on_external_display">Rādīt ārējā displejā</string>
@@ -594,6 +613,7 @@
     <string name="you_have_already_requested_access_to_this_file">Jau ir pieprasīta piekļuve šai datnei.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Tev pieder viena vai vairākas komandas ar citiem dalībniekiem. Penpot tīmekļvietnē jānodod īpašumtiesības vai jānoņem šie dalībnieki, un pēc tam jāmēģina vēlreiz.</string>
     <string name="you_will_lose_access_to_x">Piekļuve “%1$s” tiks zaudēta.</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">Jūsu piebilde tiks publicēta, tiklīdz būsiet tiešsaistē.</string>
     <string name="your_email_is_now_x">E-pasta adrese tagad ir %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">Datne tiks izgūta, un bibliotēkas līdzekļi tiks apvienoti vietējā bibliotēkā.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">Parole nedrīkst sakrist ar e-pasta adresi.</string>

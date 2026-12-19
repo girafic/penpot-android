@@ -58,6 +58,7 @@
     <string name="already_installed_skipped">Deja instalat — omis.</string>
     <string name="also_in_this_file">De asemenea în acest fișier</string>
     <string name="an_account_with_this_email_already_exists">Există deja un cont cu această adresă de e-mail.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">În spatele textului se află o imagine: contrastul nu poate fi măsurat.</string>
     <string name="annotation">Notă</string>
     <string name="anyone_with_the_link_can_view_this_file">Oricine are linkul poate vedea acest fișier.</string>
     <string name="app">Aplicație</string>
@@ -65,6 +66,7 @@
     <string name="appearance">Aspect</string>
     <string name="application">Aplicație</string>
     <string name="assets">Obiecte</string>
+    <string name="at_least_x">Cel puțin %1$s</string>
     <string name="at_least_x_characters">Cel puțin %1$s caractere.</string>
     <string name="at_least_x_characters_2">Cel puțin %1$d caractere.</string>
     <string name="at_least_8_characters">Cel puțin 8 caractere.</string>
@@ -72,6 +74,7 @@
     <string name="autosaved_x">Auto-salvat %1$s</string>
     <string name="autosaved_versions">Versiuni salvate automat</string>
     <string name="available_offline">Disponibil offline</string>
+    <string name="background">Fundal</string>
     <string name="background_blur">Estompare fundal</string>
     <string name="blur">Estompare</string>
     <string name="board">Planșă de lucru</string>
@@ -92,6 +95,7 @@
     <string name="change_in_system_settings">Schimbă în Configurări</string>
     <string name="change_password_2">Schimbă parola</string>
     <string name="changed">Modificată</string>
+    <string name="changed_pixels_are_marked_in_pink">Pixelii modificați sunt marcați cu roz</string>
     <string name="changed_since_this_version">Modificată de la această versiune</string>
     <string name="check_your_email">Verifică-ți e-mailul</string>
     <string name="check_your_inbox">Verifică-ți căsuța de e-mail</string>
@@ -120,12 +124,15 @@
     <string name="connecting">Se conectează…</string>
     <string name="contents">Conținut</string>
     <string name="continue_text">Continuă</string>
+    <string name="contrast">Contrast</string>
+    <string name="contrast_ratio">Raport de contrast</string>
     <string name="copied_to_clipboard">Copiat în clipboard</string>
     <string name="copy_css_shorthand_to_clipboard">Copiază prescurtarea CSS în clipboard</string>
     <string name="copy_link">Copiază link</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Copiază acum acest token — din motive de securitate, Penpot nu îl va mai afișa.</string>
     <string name="copy_to_clipboard">Copiază în clipboard</string>
     <string name="could_not_read_the_server_response_x">Răspunsul serverului nu a putut fi citit: %1$s</string>
+    <string name="couldn_t_be_sent">Nu s-a putut trimite</string>
     <string name="couldn_t_load_the_canvas">Canvasul nu a putut fi încărcat.</string>
     <string name="couldn_t_load_the_presentation">Prezentarea nu a putut fi încărcată.</string>
     <string name="couldn_t_add_template">Șablonul nu a putut fi adăugat</string>
@@ -163,8 +170,10 @@
     <string name="deleted_since_this_version">Ștearsă de la această versiune</string>
     <string name="deselect_all">Deselectează tot</string>
     <string name="details">Detalii</string>
+    <string name="differences">Diferențe</string>
     <string name="disc">Disc</string>
     <string name="display_name">Nume afișat</string>
+    <string name="divider">Separator</string>
     <string name="don_t_show_interactions">Nu afişa interacţiunile</string>
     <string name="done">Terminat</string>
     <string name="download_font_family">Descarcă familia de fonturi</string>
@@ -202,6 +211,7 @@
     <string name="export_board_2">Exportă planșa de lucru…</string>
     <string name="export_file_libraries">Exportă fișierul și bibliotecile</string>
     <string name="exporting">Se exportă…</string>
+    <string name="fails">Nu trece</string>
     <string name="file_busy">Fișier ocupat</string>
     <string name="file_info">Informații fișier</string>
     <string name="file_info_unavailable">Informațiile fișierului nu sunt disponibile</string>
@@ -232,6 +242,7 @@
     <string name="groups">Grupuri</string>
     <string name="help_documentation">Ajutor și documentație</string>
     <string name="hide">Ascunde</string>
+    <string name="hide_guides">Ascunde reperele de aliniere</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Accept Termenii serviciului și Politica de Confidențialitate.</string>
     <string name="i_already_have_a_link">Am deja un link</string>
     <string name="i_clicked_the_link_log_in">Am apăsat pe link — intră în cont</string>
@@ -250,6 +261,7 @@
     <string name="invalid_server_url">URL de server invalid.</string>
     <string name="invite_members">Invită membri</string>
     <string name="language">Limbă</string>
+    <string name="large_text">Text mare</string>
     <string name="last_modified">Ultima modificare</string>
     <string name="layer_blur">Estompare strat</string>
     <string name="layers">Layere</string>
@@ -312,6 +324,7 @@
     <string name="no_boards_on_this_page">Nicio planșă de lucru pe această pagină</string>
     <string name="no_changes_since_this_version">Nicio modificare de la această versiune</string>
     <string name="no_comments_match_the_filters">Niciun comentariu nu corespunde filtrelor</string>
+    <string name="no_connection">Nicio conexiune</string>
     <string name="no_connection_this_is_the_copy_saved_x">Nicio conexiune. Aceasta este copia salvată %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Nicio conexiune. Acesta este fișierul așa cum a fost încărcat ultima dată.</string>
     <string name="no_deleted_items">Niciun element șters</string>
@@ -333,6 +346,7 @@
     <string name="not_a_supported_font_file">Nu este un fișier de font acceptat.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">Nu se află într-o planșă de lucru — deschide canvasul pentru a le vedea.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">Nu s-a salvat complet. Salvarea continuă când există o conexiune.</string>
+    <string name="not_sent_yet">Netrimis încă</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">Încă neverificat — apasă mai întâi pe linkul din e-mail.</string>
     <string name="notifications">Notificări</string>
     <string name="ok">OK</string>
@@ -343,6 +357,7 @@
     <string name="only_shared_libraries">Doar biblioteci partajate</string>
     <string name="only_team_members">Doar membrii echipei</string>
     <string name="only_yours">Doar ale tale</string>
+    <string name="opacity_of_the_current_version">Opacitatea versiunii actuale</string>
     <string name="open">Deschide</string>
     <string name="open_link">Deschide linkul</string>
     <string name="open_canvas">Deschide canvasul</string>
@@ -356,9 +371,11 @@
     <string name="organizations_that_will_be_deleted">Organizații care vor fi șterse</string>
     <string name="other_boards">Alte planșe de lucru</string>
     <string name="other_pages">Alte pagini</string>
+    <string name="overlay">Suprapunere</string>
     <string name="owner">Proprietar</string>
     <string name="page">Pagină</string>
     <string name="pages">Pagini</string>
+    <string name="passes">Trece</string>
     <string name="password">Parola</string>
     <string name="password_changed">Parolă schimbată</string>
     <string name="password_changed_log_in_with_your_new_password">Parola a fost schimbată — intră în cont cu parola nouă.</string>
@@ -449,6 +466,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">Selectează o formă, o placă sau un grup pentru a le inspecta proprietățile și codul</string>
     <string name="select_color_space">Selectează spațiul de culoare</string>
     <string name="send">Trimitere</string>
+    <string name="send_now">Trimite acum</string>
     <string name="send_recovery_email">Trimite e-mailul de recuperare</string>
     <string name="separate_multiple_addresses_with_commas">Separă mai multe adrese prin virgulă.</string>
     <string name="set">Set</string>
@@ -462,6 +480,7 @@
     <string name="show">Afișează</string>
     <string name="show_all">Afișează tot</string>
     <string name="show_board">Afișează placa</string>
+    <string name="show_guides">Afișează reperele de aliniere</string>
     <string name="show_interactions">Afişează interacţiunile</string>
     <string name="show_interactions_on_click">Afişează interacţiunile la click</string>
     <string name="show_on_external_display">Afișează pe ecranul extern</string>
@@ -594,6 +613,7 @@
     <string name="you_have_already_requested_access_to_this_file">Ai solicitat deja acces la acest fișier.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Deții una sau mai multe echipe cu alți membri. Transferă proprietatea sau elimină acei membri în Penpot, apoi încearcă din nou.</string>
     <string name="you_will_lose_access_to_x">Vei pierde accesul la „%1$s”.</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">Comentariul tău va fi postat imediat ce ești online.</string>
     <string name="your_email_is_now_x">Adresa ta de e-mail este acum %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">Fișierul tău va fi exportat, iar resursele bibliotecii vor fi îmbinate în biblioteca locală.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">Parola nu poate fi aceeași cu adresa de e-mail.</string>

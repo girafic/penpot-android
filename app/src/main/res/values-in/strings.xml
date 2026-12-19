@@ -48,6 +48,7 @@
     <string name="already_installed_skipped">Sudah terpasang — dilewati.</string>
     <string name="also_in_this_file">Juga di file ini</string>
     <string name="an_account_with_this_email_already_exists">Akun dengan surel ini sudah ada.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">Ada gambar di belakang teks: kontrasnya tidak dapat diukur.</string>
     <string name="annotation">Anotasi</string>
     <string name="anyone_with_the_link_can_view_this_file">Siapa pun yang memiliki tautan dapat melihat berkas ini.</string>
     <string name="app">Aplikasi</string>
@@ -55,6 +56,7 @@
     <string name="appearance">Tampilan</string>
     <string name="application">Aplikasi</string>
     <string name="assets">Aset</string>
+    <string name="at_least_x">Minimal %1$s</string>
     <string name="at_least_x_characters">Setidaknya %1$s karakter.</string>
     <string name="at_least_x_characters_2">Setidaknya %1$d karakter.</string>
     <string name="at_least_8_characters">Setidaknya 8 karakter.</string>
@@ -62,6 +64,7 @@
     <string name="autosaved_x">%1$s disimpan otomatis</string>
     <string name="autosaved_versions">Versi yang disimpan otomatis</string>
     <string name="available_offline">Tersedia offline</string>
+    <string name="background">Latar belakang</string>
     <string name="background_blur">Buram latar belakang</string>
     <string name="blur">Buram</string>
     <string name="board">Papan</string>
@@ -82,6 +85,7 @@
     <string name="change_in_system_settings">Ubah di Pengaturan sistem</string>
     <string name="change_password_2">Ubah kata sandi</string>
     <string name="changed">Diubah</string>
+    <string name="changed_pixels_are_marked_in_pink">Piksel yang berubah ditandai merah muda</string>
     <string name="changed_since_this_version">Diubah sejak versi ini</string>
     <string name="check_your_email">Periksa surel Anda</string>
     <string name="check_your_inbox">Periksa kotak masuk Anda</string>
@@ -110,12 +114,15 @@
     <string name="connecting">Menghubungkan…</string>
     <string name="contents">Konten</string>
     <string name="continue_text">Lanjutkan</string>
+    <string name="contrast">Kontras</string>
+    <string name="contrast_ratio">Rasio kontras</string>
     <string name="copied_to_clipboard">Disalin ke papan klip</string>
     <string name="copy_css_shorthand_to_clipboard">Salin singkatan CSS ke papan klip</string>
     <string name="copy_link">Salin tautan</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Salin token ini sekarang — demi keamanan, Penpot tidak akan menampilkannya lagi.</string>
     <string name="copy_to_clipboard">Salin ke papan klip</string>
     <string name="could_not_read_the_server_response_x">Tidak dapat membaca respons server: %1$s</string>
+    <string name="couldn_t_be_sent">Tidak dapat dikirim</string>
     <string name="couldn_t_load_the_canvas">Tidak dapat memuat kanvas.</string>
     <string name="couldn_t_load_the_presentation">Tidak dapat memuat presentasi.</string>
     <string name="couldn_t_add_template">Tidak dapat menambahkan templat</string>
@@ -153,8 +160,10 @@
     <string name="deleted_since_this_version">Dihapus sejak versi ini</string>
     <string name="deselect_all">Batalkan semua pilihan</string>
     <string name="details">Detail</string>
+    <string name="differences">Perbedaan</string>
     <string name="disc">Disc</string>
     <string name="display_name">Nama tampilan</string>
+    <string name="divider">Pemisah</string>
     <string name="don_t_show_interactions">Jangan tampilkan interaksi</string>
     <string name="done">Selesai</string>
     <string name="download_font_family">Unduh keluarga fon</string>
@@ -192,6 +201,7 @@
     <string name="export_board_2">Ekspor papan…</string>
     <string name="export_file_libraries">Ekspor berkas + pustaka</string>
     <string name="exporting">Mengekspor…</string>
+    <string name="fails">Gagal</string>
     <string name="file_busy">Berkas sedang digunakan</string>
     <string name="file_info">Info berkas</string>
     <string name="file_info_unavailable">Info berkas tidak tersedia</string>
@@ -222,6 +232,7 @@
     <string name="groups">Kelompok</string>
     <string name="help_documentation">Bantuan &amp; dokumentasi</string>
     <string name="hide">Sembunyikan</string>
+    <string name="hide_guides">Sembunyikan panduan</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Saya menerima Kebijakan layanan dan Kebijakan privasi.</string>
     <string name="i_already_have_a_link">Saya sudah punya tautan</string>
     <string name="i_clicked_the_link_log_in">Saya sudah mengeklik tautan — masuk</string>
@@ -240,6 +251,7 @@
     <string name="invalid_server_url">URL server tidak valid.</string>
     <string name="invite_members">Undang anggota</string>
     <string name="language">Bahasa</string>
+    <string name="large_text">Teks besar</string>
     <string name="last_modified">Terakhir diubah</string>
     <string name="layer_blur">Buram lapisan</string>
     <string name="layers">Lapisan</string>
@@ -302,6 +314,7 @@
     <string name="no_boards_on_this_page">Tidak ada papan di halaman ini</string>
     <string name="no_changes_since_this_version">Tidak ada perubahan sejak versi ini</string>
     <string name="no_comments_match_the_filters">Tidak ada komentar yang cocok dengan penyaring</string>
+    <string name="no_connection">Tidak ada koneksi</string>
     <string name="no_connection_this_is_the_copy_saved_x">Tidak ada koneksi. Ini salinan yang disimpan %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Tidak ada koneksi. Ini file seperti saat terakhir dimuat.</string>
     <string name="no_deleted_items">Tidak ada item yang dihapus</string>
@@ -323,6 +336,7 @@
     <string name="not_a_supported_font_file">Bukan berkas fon yang didukung.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">Tidak berada di dalam papan — buka kanvas untuk melihatnya.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">Belum tersimpan sepenuhnya. Penyimpanan berlanjut saat ada koneksi.</string>
+    <string name="not_sent_yet">Belum terkirim</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">Belum diverifikasi — klik tautan di surel terlebih dahulu.</string>
     <string name="notifications">Notifikasi</string>
     <string name="ok">Oke</string>
@@ -333,6 +347,7 @@
     <string name="only_shared_libraries">Hanya pustaka terbagi</string>
     <string name="only_team_members">Hanya anggota tim</string>
     <string name="only_yours">Hanya milik Anda</string>
+    <string name="opacity_of_the_current_version">Opasitas versi saat ini</string>
     <string name="open">Buka</string>
     <string name="open_link">Buka Tautan</string>
     <string name="open_canvas">Buka kanvas</string>
@@ -346,9 +361,11 @@
     <string name="organizations_that_will_be_deleted">Organisasi yang akan dihapus</string>
     <string name="other_boards">Papan lainnya</string>
     <string name="other_pages">Halaman lainnya</string>
+    <string name="overlay">Tumpuk</string>
     <string name="owner">Pemilik</string>
     <string name="page">Halaman</string>
     <string name="pages">Halaman</string>
+    <string name="passes">Lulus</string>
     <string name="password">Kata sandi</string>
     <string name="password_changed">Kata sandi diubah</string>
     <string name="password_changed_log_in_with_your_new_password">Kata sandi diubah — masuk dengan kata sandi baru Anda.</string>
@@ -439,6 +456,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">Pilih bentuk, papan, atau grup untuk menginskpeksi properti dan kodenya</string>
     <string name="select_color_space">Pilih ruang warna</string>
     <string name="send">Kirim</string>
+    <string name="send_now">Kirim sekarang</string>
     <string name="send_recovery_email">Kirim surel pemulihan</string>
     <string name="separate_multiple_addresses_with_commas">Pisahkan beberapa alamat dengan koma.</string>
     <string name="set">Set</string>
@@ -452,6 +470,7 @@
     <string name="show">Tampilkan</string>
     <string name="show_all">Tampilkan semua</string>
     <string name="show_board">Tampilkan papan</string>
+    <string name="show_guides">Tampilkan panduan</string>
     <string name="show_interactions">Tampilkan interaksi</string>
     <string name="show_interactions_on_click">Tampilkan interaksi pada klik</string>
     <string name="show_on_external_display">Tampilkan di layar eksternal</string>
@@ -582,6 +601,7 @@
     <string name="you_have_already_requested_access_to_this_file">Anda sudah meminta akses ke berkas ini.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Anda memiliki satu atau beberapa tim dengan anggota lain. Transfer kepemilikan atau keluarkan anggota tersebut di Penpot, lalu coba lagi.</string>
     <string name="you_will_lose_access_to_x">Anda akan kehilangan akses ke “%1$s”.</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">Komentar Anda akan dikirim segera setelah Anda online.</string>
     <string name="your_email_is_now_x">Surel Anda sekarang %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">Berkas Anda akan diekspor dengan aset pustaka digabungkan ke dalam pustaka lokal.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">Kata sandi Anda tidak boleh sama dengan surel Anda.</string>

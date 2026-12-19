@@ -53,6 +53,7 @@
     <string name="already_installed_skipped">Ja està instal·lada — s’ha omès.</string>
     <string name="also_in_this_file">També en aquest fitxer</string>
     <string name="an_account_with_this_email_already_exists">Ja existeix un compte amb aquest correu electrònic.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">Hi ha una imatge darrere del text: no se\'n pot mesurar el contrast.</string>
     <string name="annotation">Anotació</string>
     <string name="anyone_with_the_link_can_view_this_file">Qualsevol persona amb l’enllaç pot veure aquest fitxer.</string>
     <string name="app">Aplicació</string>
@@ -60,6 +61,7 @@
     <string name="appearance">Aparença</string>
     <string name="application">Aplicació</string>
     <string name="assets">Recursos</string>
+    <string name="at_least_x">Com a mínim %1$s</string>
     <string name="at_least_x_characters">Com a mínim %1$s caràcters.</string>
     <string name="at_least_x_characters_2">Com a mínim %1$d caràcters.</string>
     <string name="at_least_8_characters">Com a mínim 8 caràcters.</string>
@@ -67,6 +69,7 @@
     <string name="autosaved_x">Autodesat %1$s</string>
     <string name="autosaved_versions">Versions d’autodesat</string>
     <string name="available_offline">Disponible fora de línia</string>
+    <string name="background">Fons</string>
     <string name="background_blur">Difuminat del fons</string>
     <string name="blur">Difuminat</string>
     <string name="board">Tauler</string>
@@ -87,6 +90,7 @@
     <string name="change_in_system_settings">Canvia-ho a Configuració</string>
     <string name="change_password_2">Canvia la contrasenya</string>
     <string name="changed">Modificat</string>
+    <string name="changed_pixels_are_marked_in_pink">Els píxels canviats es marquen en rosa</string>
     <string name="changed_since_this_version">Modificat des d’aquesta versió</string>
     <string name="check_your_email">Comproveu el correu</string>
     <string name="check_your_inbox">Reviseu la safata d’entrada</string>
@@ -115,12 +119,15 @@
     <string name="connecting">S’està connectant…</string>
     <string name="contents">Contingut</string>
     <string name="continue_text">Continua</string>
+    <string name="contrast">Contrast</string>
+    <string name="contrast_ratio">Ràtio de contrast</string>
     <string name="copied_to_clipboard">S\'ha copiat al porta-retalls</string>
     <string name="copy_css_shorthand_to_clipboard">Copieu la drecera CSS al porta-retalls</string>
     <string name="copy_link">Copia l’enllaç</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Copieu aquest token ara: per seguretat, el Penpot no el tornarà a mostrar.</string>
     <string name="copy_to_clipboard">Copieu al porta-retalls</string>
     <string name="could_not_read_the_server_response_x">No s’ha pogut llegir la resposta del servidor: %1$s</string>
+    <string name="couldn_t_be_sent">No s\'ha pogut enviar</string>
     <string name="couldn_t_load_the_canvas">No s’ha pogut carregar el llenç.</string>
     <string name="couldn_t_load_the_presentation">No s’ha pogut carregar la presentació.</string>
     <string name="couldn_t_add_template">No s’ha pogut afegir la plantilla</string>
@@ -158,8 +165,10 @@
     <string name="deleted_since_this_version">Suprimit des d’aquesta versió</string>
     <string name="deselect_all">Desselecciona-ho tot</string>
     <string name="details">Detalls</string>
+    <string name="differences">Diferències</string>
     <string name="disc">Disc</string>
     <string name="display_name">Nom visible</string>
+    <string name="divider">Divisor</string>
     <string name="don_t_show_interactions">No mostris les interaccions</string>
     <string name="done">Fet</string>
     <string name="download_font_family">Baixa la família tipogràfica</string>
@@ -197,6 +206,7 @@
     <string name="export_board_2">Exporta el tauler…</string>
     <string name="export_file_libraries">Exporta el fitxer + biblioteques</string>
     <string name="exporting">S\'està exportant…</string>
+    <string name="fails">No compleix</string>
     <string name="file_busy">Fitxer ocupat</string>
     <string name="file_info">Informació del fitxer</string>
     <string name="file_info_unavailable">La informació del fitxer no està disponible</string>
@@ -227,6 +237,7 @@
     <string name="groups">Grups</string>
     <string name="help_documentation">Ajuda i documentació</string>
     <string name="hide">Amaga</string>
+    <string name="hide_guides">Amaga les guies</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Accepto les condicions del servei i la política de privadesa.</string>
     <string name="i_already_have_a_link">Ja tinc un enllaç</string>
     <string name="i_clicked_the_link_log_in">He fet clic a l’enllaç — inicia la sessió</string>
@@ -245,6 +256,7 @@
     <string name="invalid_server_url">L’URL del servidor no és vàlid.</string>
     <string name="invite_members">Convida membres</string>
     <string name="language">Llengua</string>
+    <string name="large_text">Text gran</string>
     <string name="last_modified">Darrera modificació</string>
     <string name="layer_blur">Difuminat de la capa</string>
     <string name="layers">Capes</string>
@@ -307,6 +319,7 @@
     <string name="no_boards_on_this_page">No hi ha taulers en aquesta pàgina</string>
     <string name="no_changes_since_this_version">Cap canvi des d’aquesta versió</string>
     <string name="no_comments_match_the_filters">Cap comentari no coincideix amb els filtres</string>
+    <string name="no_connection">Sense connexió</string>
     <string name="no_connection_this_is_the_copy_saved_x">Sense connexió. Aquesta és la còpia desada %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Sense connexió. Aquest és el fitxer tal com es va carregar l’última vegada.</string>
     <string name="no_deleted_items">No hi ha elements eliminats</string>
@@ -328,6 +341,7 @@
     <string name="not_a_supported_font_file">No és un fitxer de tipografia compatible.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">No són dins de cap tauler — obriu el llenç per veure’ls.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">No s’ha desat del tot. Es continuarà desant quan hi hagi connexió.</string>
+    <string name="not_sent_yet">Encara no s\'ha enviat</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">Encara no s’ha verificat — primer feu clic a l’enllaç del correu.</string>
     <string name="notifications">Notificacions</string>
     <string name="ok">D’acord</string>
@@ -338,6 +352,7 @@
     <string name="only_shared_libraries">Només biblioteques compartides</string>
     <string name="only_team_members">Només membres de l’equip</string>
     <string name="only_yours">Només els vostres</string>
+    <string name="opacity_of_the_current_version">Opacitat de la versió actual</string>
     <string name="open">Obre</string>
     <string name="open_link">Obre l’enllaç</string>
     <string name="open_canvas">Obre el llenç</string>
@@ -351,9 +366,11 @@
     <string name="organizations_that_will_be_deleted">Organitzacions que se suprimiran</string>
     <string name="other_boards">Altres taulers</string>
     <string name="other_pages">Altres pàgines</string>
+    <string name="overlay">Superposició</string>
     <string name="owner">Propietari</string>
     <string name="page">Pàgina</string>
     <string name="pages">Pàgines</string>
+    <string name="passes">Compleix</string>
     <string name="password">Contrasenya</string>
     <string name="password_changed">S’ha canviat la contrasenya</string>
     <string name="password_changed_log_in_with_your_new_password">S’ha canviat la contrasenya — inicieu la sessió amb la contrasenya nova.</string>
@@ -444,6 +461,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">Seleccioneu una forma, un tauler o un grup per a inspeccionar-ne les propietats i el codi</string>
     <string name="select_color_space">Seleccioneu l\'espai de color</string>
     <string name="send">Envia</string>
+    <string name="send_now">Envia ara</string>
     <string name="send_recovery_email">Envia el correu de recuperació</string>
     <string name="separate_multiple_addresses_with_commas">Separeu les adreces amb comes.</string>
     <string name="set">Conjunt</string>
@@ -457,6 +475,7 @@
     <string name="show">Mostra</string>
     <string name="show_all">Mostra-ho tot</string>
     <string name="show_board">Mostra el tauler</string>
+    <string name="show_guides">Mostra les guies</string>
     <string name="show_interactions">Mostra les interaccions</string>
     <string name="show_interactions_on_click">Mostra les interaccions en fer clic</string>
     <string name="show_on_external_display">Mostra a la pantalla externa</string>
@@ -588,6 +607,7 @@
     <string name="you_have_already_requested_access_to_this_file">Ja heu sol·licitat accés a aquest fitxer.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Sou propietari d’un o més equips amb altres membres. Ascendiu un altre membre a propietari o elimineu aquests membres al Penpot i torneu-ho a provar.</string>
     <string name="you_will_lose_access_to_x">Perdreu l’accés a «%1$s».</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">El comentari es publicarà quan tornis a estar en línia.</string>
     <string name="your_email_is_now_x">Ara el vostre correu és %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">El vostre fitxer s\'exportarà amb els recursos de biblioteca fusionats a la biblioteca local.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">La contrasenya no pot ser igual que el vostre correu.</string>

@@ -1,5 +1,6 @@
 package io.github.girafic.viewerforpenpot
 
+import io.github.girafic.viewerforpenpot.ui.errorMessage
 import android.app.Application
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
@@ -44,6 +45,10 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
     lateinit var offlineFiles: io.github.girafic.viewerforpenpot.ui.offline.OfflineFiles
         private set
 
+    /** Comments written without a connection, waiting to be sent. */
+    lateinit var commentOutbox: io.github.girafic.viewerforpenpot.data.CommentOutbox
+        private set
+
     override fun onCreate() {
         super.onCreate()
         instance = this
@@ -62,6 +67,9 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
         settings = AppSettings(this)
         network = io.github.girafic.viewerforpenpot.data.NetworkStatus(this)
         offlineStore = io.github.girafic.viewerforpenpot.offline.OfflineStore(File(filesDir, "OfflineFiles"))
+        commentOutbox = io.github.girafic.viewerforpenpot.data.CommentOutbox(File(filesDir, "CommentOutbox.json")) {
+            this@ViewerApp.errorMessage(it)
+        }
         boardCache = io.github.girafic.viewerforpenpot.render.BoardImageCache(this, offlineStore) { network.isOnline }
         boardRenderer = io.github.girafic.viewerforpenpot.render.BoardRenderer(boardCache, { server -> cookies.sessionToken(server) }) { network.isOnline }
         outlines = io.github.girafic.viewerforpenpot.data.FileOutlineCache(this)
@@ -79,8 +87,12 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
         offlineFiles = io.github.girafic.viewerforpenpot.ui.offline.OfflineFiles(offlineStore, network, boardRenderer, boardCache, outlines, scope)
         // The user's own Log Out: nothing of the account stays, its offline copies included.
         appState.onForgetAccount = offlineFiles::forget
-        // Forgetting or removing an account takes its recent files off the app icon.
-        appState.onForgetKnownFiles = { RecentFileShortcuts.forget(this, it) }
+        // Forgetting or removing an account takes its recent files off the app icon, and its
+        // comments still waiting to be sent.
+        appState.onForgetKnownFiles = {
+            RecentFileShortcuts.forget(this, it)
+            commentOutbox.forget(it)
+        }
     }
 
     /** Images (avatars, thumbnails, media) go through the app's client, with its session. */

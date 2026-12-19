@@ -185,6 +185,9 @@ fun InspectPanel(
     val words = InspectStyles.Words(
         stringResource(R.string.linear_gradient), stringResource(R.string.radial_gradient), stringResource(R.string.image),
         stringResource(R.string.active_themes), stringResource(R.string.active_sets),
+        stringResource(R.string.background), stringResource(R.string.an_image_lies_behind_the_text_its_contrast_can_t_be_measured),
+        stringResource(R.string.contrast_ratio), stringResource(R.string.large_text),
+        stringResource(R.string.passes), stringResource(R.string.fails), stringResource(R.string.at_least_x),
     )
     val referenced = remember(board, selectedID) { InspectStyles.referencedFiles(board.shape(selectedID).orEmpty()) }
     val stylesContext by produceState(InspectStyles.Context(words = words), libraries, themes, referenced, words) {
@@ -469,6 +472,7 @@ private fun styleTitle(kind: InspectStyles.PanelKind): String = when (kind) {
     InspectStyles.PanelKind.Fill -> stringResource(R.string.fill)
     InspectStyles.PanelKind.Stroke -> stringResource(R.string.stroke)
     InspectStyles.PanelKind.Text -> stringResource(R.string.text)
+    InspectStyles.PanelKind.Contrast -> stringResource(R.string.contrast)
     InspectStyles.PanelKind.Blur -> stringResource(R.string.blur)
     InspectStyles.PanelKind.Shadow -> stringResource(R.string.shadow)
     InspectStyles.PanelKind.Layout -> stringResource(R.string.layout)
@@ -500,6 +504,10 @@ private fun StyleRow(row: InspectStyles.Row, copy: (String) -> Unit) {
         Text(row.term, style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText)
         Spacer(Modifier.weight(1f))
         row.swatch?.let { Swatch(it) }
+        row.verdict?.let { passes ->
+            PenpotIcon(if (passes) AppIcon.Tick else AppIcon.Close, null, size = 14.dp,
+                tint = if (passes) Penpot.colors.accent else Penpot.colors.dangerText)
+        }
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             val token = row.token
             Text(row.detail, style = workSans(TextRole.Footnote, if (token == null) FontWeight.Normal else FontWeight.Medium),
@@ -508,6 +516,9 @@ private fun StyleRow(row: InspectStyles.Row, copy: (String) -> Unit) {
                 val resolved = stringResource(R.string.resolved_value_x, token.resolved)
                 Text(token.resolved, Modifier.semantics { contentDescription = resolved },
                     style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText, textAlign = TextAlign.End)
+            }
+            row.note?.let {
+                Text(it, style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText, textAlign = TextAlign.End)
             }
         }
     }

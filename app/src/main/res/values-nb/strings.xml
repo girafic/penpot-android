@@ -53,6 +53,7 @@
     <string name="already_installed_skipped">Allerede installert – hoppet over.</string>
     <string name="also_in_this_file">Også i denne filen</string>
     <string name="an_account_with_this_email_already_exists">Det finnes allerede en konto med denne e-postadressen.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">Det ligger et bilde bak teksten: kontrasten kan ikke måles.</string>
     <string name="annotation">Merknad</string>
     <string name="anyone_with_the_link_can_view_this_file">Alle med lenken kan se denne filen.</string>
     <string name="app">App</string>
@@ -60,6 +61,7 @@
     <string name="appearance">Utseende</string>
     <string name="application">Program</string>
     <string name="assets">Ressurser</string>
+    <string name="at_least_x">Minst %1$s</string>
     <string name="at_least_x_characters">Minst %1$s tegn.</string>
     <string name="at_least_x_characters_2">Minst %1$d tegn.</string>
     <string name="at_least_8_characters">Minst 8 tegn.</string>
@@ -67,6 +69,7 @@
     <string name="autosaved_x">Automatisk lagret %1$s</string>
     <string name="autosaved_versions">Automatisk lagrede versjoner</string>
     <string name="available_offline">Tilgjengelig frakoblet</string>
+    <string name="background">Bakgrunn</string>
     <string name="background_blur">Bakgrunnsuskarphet</string>
     <string name="blur">Uskarphet</string>
     <string name="board">Tegnebrett</string>
@@ -87,6 +90,7 @@
     <string name="change_in_system_settings">Endre i systeminnstillingene</string>
     <string name="change_password_2">Endre passord</string>
     <string name="changed">Endret</string>
+    <string name="changed_pixels_are_marked_in_pink">Endrede piksler er merket med rosa</string>
     <string name="changed_since_this_version">Endret siden denne versjonen</string>
     <string name="check_your_email">Sjekk e-posten din</string>
     <string name="check_your_inbox">Sjekk innboksen din</string>
@@ -115,12 +119,15 @@
     <string name="connecting">Kobler til …</string>
     <string name="contents">Innhold</string>
     <string name="continue_text">Fortsett</string>
+    <string name="contrast">Kontrast</string>
+    <string name="contrast_ratio">Kontrastforhold</string>
     <string name="copied_to_clipboard">Kopiert til utklippstavlen</string>
     <string name="copy_css_shorthand_to_clipboard">Kopier CSS-kortform til utklippstavlen</string>
     <string name="copy_link">Kopier lenke</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Kopier dette tokenet nå – av sikkerhetshensyn viser ikke Penpot det igjen.</string>
     <string name="copy_to_clipboard">Kopier til utklippstavlen</string>
     <string name="could_not_read_the_server_response_x">Kunne ikke lese serversvaret: %1$s</string>
+    <string name="couldn_t_be_sent">Kunne ikke sendes</string>
     <string name="couldn_t_load_the_canvas">Kunne ikke laste inn lerretet.</string>
     <string name="couldn_t_load_the_presentation">Kunne ikke laste inn presentasjonen.</string>
     <string name="couldn_t_add_template">Kunne ikke legge til mal</string>
@@ -158,8 +165,10 @@
     <string name="deleted_since_this_version">Slettet siden denne versjonen</string>
     <string name="deselect_all">Fjern alle valg</string>
     <string name="details">Detaljer</string>
+    <string name="differences">Forskjeller</string>
     <string name="disc">Disc</string>
     <string name="display_name">Visningsnavn</string>
+    <string name="divider">Skillelinje</string>
     <string name="don_t_show_interactions">Ikke vis interaksjoner</string>
     <string name="done">Ferdig</string>
     <string name="download_font_family">Last ned skriftfamilie</string>
@@ -197,6 +206,7 @@
     <string name="export_board_2">Eksporter tegnebrett …</string>
     <string name="export_file_libraries">Eksporter fil og biblioteker</string>
     <string name="exporting">Eksporterer …</string>
+    <string name="fails">Ikke bestått</string>
     <string name="file_busy">Filen er opptatt</string>
     <string name="file_info">Filinfo</string>
     <string name="file_info_unavailable">Filinfo er ikke tilgjengelig</string>
@@ -227,6 +237,7 @@
     <string name="groups">Grupper</string>
     <string name="help_documentation">Hjelp og dokumentasjon</string>
     <string name="hide">Skjul</string>
+    <string name="hide_guides">Skjul hjelpelinjer</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Jeg godtar vilkårene for bruk og personvernerklæringen.</string>
     <string name="i_already_have_a_link">Jeg har allerede en lenke</string>
     <string name="i_clicked_the_link_log_in">Jeg har klikket på lenken – logg inn</string>
@@ -245,6 +256,7 @@
     <string name="invalid_server_url">Ugyldig server-URL.</string>
     <string name="invite_members">Inviter medlemmer</string>
     <string name="language">Språk</string>
+    <string name="large_text">Stor tekst</string>
     <string name="last_modified">Sist endret</string>
     <string name="layer_blur">Laguskarphet</string>
     <string name="layers">Lag</string>
@@ -307,6 +319,7 @@
     <string name="no_boards_on_this_page">Ingen tegnebrett på denne siden</string>
     <string name="no_changes_since_this_version">Ingen endringer siden denne versjonen</string>
     <string name="no_comments_match_the_filters">Ingen kommentarer samsvarer med filtrene</string>
+    <string name="no_connection">Ingen tilkobling</string>
     <string name="no_connection_this_is_the_copy_saved_x">Ingen tilkobling. Dette er kopien som ble lagret %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Ingen tilkobling. Dette er filen slik den sist ble lastet inn.</string>
     <string name="no_deleted_items">Ingen slettede elementer</string>
@@ -328,6 +341,7 @@
     <string name="not_a_supported_font_file">Ikke en støttet skriftfil.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">Ikke inne i et tegnebrett – åpne lerretet for å se dem.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">Ikke helt lagret. Lagringen fortsetter når det er tilkobling.</string>
+    <string name="not_sent_yet">Ikke sendt ennå</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">Ikke bekreftet ennå – klikk først på lenken i e-posten.</string>
     <string name="notifications">Varsler</string>
     <string name="ok">OK</string>
@@ -338,6 +352,7 @@
     <string name="only_shared_libraries">Bare delte biblioteker</string>
     <string name="only_team_members">Bare teammedlemmer</string>
     <string name="only_yours">Bare dine</string>
+    <string name="opacity_of_the_current_version">Dekkevne for nåværende versjon</string>
     <string name="open">Åpne</string>
     <string name="open_link">Åpne lenke</string>
     <string name="open_canvas">Åpne lerretet</string>
@@ -351,9 +366,11 @@
     <string name="organizations_that_will_be_deleted">Organisasjoner som blir slettet</string>
     <string name="other_boards">Andre tegnebrett</string>
     <string name="other_pages">Andre sider</string>
+    <string name="overlay">Overlegg</string>
     <string name="owner">Eier</string>
     <string name="page">Side</string>
     <string name="pages">Sider</string>
+    <string name="passes">Bestått</string>
     <string name="password">Passord</string>
     <string name="password_changed">Passordet er endret</string>
     <string name="password_changed_log_in_with_your_new_password">Passordet er endret – logg inn med det nye passordet.</string>
@@ -444,6 +461,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">Velg en form, et tegnebrett eller en gruppe for å inspisere egenskapene og koden</string>
     <string name="select_color_space">Velg fargerom</string>
     <string name="send">Send</string>
+    <string name="send_now">Send nå</string>
     <string name="send_recovery_email">Send e-post for gjenoppretting</string>
     <string name="separate_multiple_addresses_with_commas">Skill flere adresser med komma.</string>
     <string name="set">Sett</string>
@@ -457,6 +475,7 @@
     <string name="show">Vis</string>
     <string name="show_all">Vis alle</string>
     <string name="show_board">Vis tegnebrettet</string>
+    <string name="show_guides">Vis hjelpelinjer</string>
     <string name="show_interactions">Vis interaksjoner</string>
     <string name="show_interactions_on_click">Vis interaksjoner ved klikk</string>
     <string name="show_on_external_display">Vis på ekstern skjerm</string>
@@ -588,6 +607,7 @@
     <string name="you_have_already_requested_access_to_this_file">Du har allerede bedt om tilgang til denne filen.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Du eier ett eller flere team med andre medlemmer. Overfør eierskapet eller fjern disse medlemmene i Penpot, og prøv deretter igjen.</string>
     <string name="you_will_lose_access_to_x">Du mister tilgangen til «%1$s».</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">Kommentaren din publiseres så snart du er på nett.</string>
     <string name="your_email_is_now_x">E-postadressen din er nå %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">Filen din eksporteres med bibliotekressursene slått sammen med det lokale biblioteket.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">Passordet ditt kan ikke være det samme som e-postadressen din.</string>

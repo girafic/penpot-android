@@ -53,6 +53,7 @@
     <string name="already_installed_skipped">An riga an saka — an tsallake.</string>
     <string name="also_in_this_file">Har ila yau a wannan fayil</string>
     <string name="an_account_with_this_email_already_exists">Akwai asusu mai wannan imel ɗin tuni.</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">Akwai hoto a bayan rubutun: ba za a iya auna bambancin launinsa ba.</string>
     <string name="annotation">Yin sharhin rubutu</string>
     <string name="anyone_with_the_link_can_view_this_file">Duk wanda ke da hanyar zai iya ganin wannan kundi.</string>
     <string name="app">Manhaja</string>
@@ -60,6 +61,7 @@
     <string name="appearance">Kamanni</string>
     <string name="application">Manhaja</string>
     <string name="assets">kadara</string>
+    <string name="at_least_x">Aƙalla %1$s</string>
     <string name="at_least_x_characters">Aƙalla alamomi %1$s.</string>
     <string name="at_least_x_characters_2">Aƙalla alamomi %1$d.</string>
     <string name="at_least_8_characters">Aƙalla a sami alamomi 8.</string>
@@ -67,6 +69,7 @@
     <string name="autosaved_x">An ajiye kai tsaye %1$s</string>
     <string name="autosaved_versions">Sigogin da aka ajiye kai tsaye</string>
     <string name="available_offline">Akwai ba tare da intanet ba</string>
+    <string name="background">Bango</string>
     <string name="background_blur">Dushewar bango</string>
     <string name="blur">Dushewa</string>
     <string name="board">hukuma</string>
@@ -87,6 +90,7 @@
     <string name="change_in_system_settings">Canza a saitunan na\'ura</string>
     <string name="change_password_2">Sauya lambar tsaro</string>
     <string name="changed">An canza</string>
+    <string name="changed_pixels_are_marked_in_pink">Pixels da aka canza an yi musu alama da ruwan hoda</string>
     <string name="changed_since_this_version">An canza tun wannan siga</string>
     <string name="check_your_email">Duba imel ɗinka</string>
     <string name="check_your_inbox">Duba akwatin saƙonka</string>
@@ -115,12 +119,15 @@
     <string name="connecting">Ana haɗawa…</string>
     <string name="contents">Abubuwan ciki</string>
     <string name="continue_text">ci gaba</string>
+    <string name="contrast">Bambancin launi</string>
+    <string name="contrast_ratio">Matsayin bambancin launi</string>
     <string name="copied_to_clipboard">An kwafa zuwa allon rubutu</string>
     <string name="copy_css_shorthand_to_clipboard">Kwafa gajeriyar CSS zuwa allon rubutu</string>
     <string name="copy_link">Kwafar hanya</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">Kwafi wannan token yanzu — saboda tsaro, Penpot ba zai sake nuna shi ba.</string>
     <string name="copy_to_clipboard">Kwafa zuwa allon rubutu</string>
     <string name="could_not_read_the_server_response_x">Ba a iya karanta amsar sabar ba: %1$s</string>
+    <string name="couldn_t_be_sent">Ba a iya aikawa ba</string>
     <string name="couldn_t_load_the_canvas">Ba a iya loda zane ba.</string>
     <string name="couldn_t_load_the_presentation">Ba a iya loda gabatarwa ba.</string>
     <string name="couldn_t_add_template">Ba a iya ƙara samfuri ba</string>
@@ -158,8 +165,10 @@
     <string name="deleted_since_this_version">An goge tun wannan siga</string>
     <string name="deselect_all">Cire zaɓin duka</string>
     <string name="details">Cikakkun bayanai</string>
+    <string name="differences">Bambance-bambance</string>
     <string name="disc">Disc</string>
     <string name="display_name">Sunan nunawa</string>
+    <string name="divider">Mai raba</string>
     <string name="don_t_show_interactions">Karka/ki nuna hulda</string>
     <string name="done">An gama</string>
     <string name="download_font_family">Sauke ire-iren font</string>
@@ -197,6 +206,7 @@
     <string name="export_board_2">Fitar da allo…</string>
     <string name="export_file_libraries">Fitar da kundi + taskoki</string>
     <string name="exporting">Ana fitarwa</string>
+    <string name="fails">Bai wuce ba</string>
     <string name="file_busy">Kundi yana cikin aiki</string>
     <string name="file_info">Bayanin kundi</string>
     <string name="file_info_unavailable">Ba a samun bayanin kundi</string>
@@ -227,6 +237,7 @@
     <string name="groups">Rukuni</string>
     <string name="help_documentation">Taimako da takardu</string>
     <string name="hide">boye</string>
+    <string name="hide_guides">Ɓoye jagororin layi</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">Na amince da dokokin aiki da matakan kaɗaita.</string>
     <string name="i_already_have_a_link">Ina da hanya tuni</string>
     <string name="i_clicked_the_link_log_in">Na danna hanyar — shiga</string>
@@ -245,6 +256,7 @@
     <string name="invalid_server_url">URL ɗin sabar ba daidai ba ne.</string>
     <string name="invite_members">Gayyato mambobi</string>
     <string name="language">Harshe</string>
+    <string name="large_text">Babban rubutu</string>
     <string name="last_modified">An gyara na ƙarshe</string>
     <string name="layer_blur">Dushewar layi</string>
     <string name="layers">Matakai</string>
@@ -307,6 +319,7 @@
     <string name="no_boards_on_this_page">Babu alluna a wannan shafi</string>
     <string name="no_changes_since_this_version">Babu canji tun wannan siga</string>
     <string name="no_comments_match_the_filters">Babu sharhin da ya dace da abubuwan tacewa</string>
+    <string name="no_connection">Babu haɗi</string>
     <string name="no_connection_this_is_the_copy_saved_x">Babu haɗi. Wannan shi ne kwafin da aka adana %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Babu haɗi. Wannan shi ne fayil kamar yadda aka loda shi na ƙarshe.</string>
     <string name="no_deleted_items">Babu abubuwan da aka goge</string>
@@ -328,6 +341,7 @@
     <string name="not_a_supported_font_file">Ba kundin font da ake tallafawa ba ne.</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">Ba a cikin allo ba — buɗe zane don ganin su.</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">Ba a adana gaba ɗaya ba. Adanawa za ta ci gaba idan akwai haɗi.</string>
+    <string name="not_sent_yet">Ba a aika ba tukuna</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">Ba a tabbatar ba tukuna — fara danna hanyar da ke cikin imel.</string>
     <string name="notifications">Sanarwa</string>
     <string name="ok">To</string>
@@ -338,6 +352,7 @@
     <string name="only_shared_libraries">Rababben ɗakin karatu kaɗai</string>
     <string name="only_team_members">Mambobin tawaga kaɗai</string>
     <string name="only_yours">Naka kaɗai</string>
+    <string name="opacity_of_the_current_version">Duhuwar sigar yanzu</string>
     <string name="open">Buɗe</string>
     <string name="open_link">Buɗe hanyar haɗi</string>
     <string name="open_canvas">Buɗe zane</string>
@@ -351,9 +366,11 @@
     <string name="organizations_that_will_be_deleted">Ƙungiyoyin da za a goge</string>
     <string name="other_boards">Sauran alluna</string>
     <string name="other_pages">Sauran shafuka</string>
+    <string name="overlay">Ɗorawa</string>
     <string name="owner">Mai shi</string>
     <string name="page">Shafi</string>
     <string name="pages">Shafi</string>
+    <string name="passes">Ya wuce</string>
     <string name="password">Lambar tsaro</string>
     <string name="password_changed">An canza lambar tsaro</string>
     <string name="password_changed_log_in_with_your_new_password">An canza lambar tsaro — shiga da sabuwar lambar tsaronka.</string>
@@ -444,6 +461,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">zabar zubi, hukumar masu sa ido akan bangarorinsu da lambobinsu</string>
     <string name="select_color_space">Zaɓi sararin launi</string>
     <string name="send">Aika</string>
+    <string name="send_now">Aika yanzu</string>
     <string name="send_recovery_email">Aika imel na maidowa</string>
     <string name="separate_multiple_addresses_with_commas">Raba adireshi da yawa da waƙafi.</string>
     <string name="set">Saiti</string>
@@ -457,6 +475,7 @@
     <string name="show">nuna</string>
     <string name="show_all">Nuna duka</string>
     <string name="show_board">Nuna allo</string>
+    <string name="show_guides">Nuna jagororin layi</string>
     <string name="show_interactions">Nuna hulda</string>
     <string name="show_interactions_on_click">Nuna hulda da an danna</string>
     <string name="show_on_external_display">Nuna akan allon waje</string>
@@ -588,6 +607,7 @@
     <string name="you_have_already_requested_access_to_this_file">Ka riga ka nemi damar shiga wannan fayil.</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">Kana da tawaga ɗaya ko fiye masu wasu mambobi. Canza wurin mallaka ko cire waɗannan mambobi a Penpot, sannan ka sake gwadawa.</string>
     <string name="you_will_lose_access_to_x">Za ka rasa damar shiga “%1$s”.</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">Za a aika sharhinka da zarar kana da intanet.</string>
     <string name="your_email_is_now_x">Imel ɗinka yanzu shine %1$s.</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">Za a fitar da kundinka tare da haɗa kadarorin taska cikin taskar cikin gida.</string>
     <string name="your_password_can_t_be_the_same_as_your_email">Lambar tsaronka ba za ta iya zama iri ɗaya da imel ɗinka ba.</string>

@@ -1,5 +1,12 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.runtime.produceState
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Slider
+import io.github.girafic.viewerforpenpot.ui.components.PenpotSegmentedPicker
+import io.github.girafic.viewerforpenpot.model.VersionDifferences
+import io.github.girafic.viewerforpenpot.model.VersionCompareMode
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -341,6 +348,14 @@ private fun VersionCompare(
     val afterImage = after?.let { rememberBoardRender(it, currentContext, RenderKey.Kind.Detail) }
     val comparesBoth = before != null && after != null
     var split by remember { mutableFloatStateOf(0.5f) }
+    var mode by remember { mutableStateOf(VersionCompareMode.Divider) }
+    // How much of the board now shows over the version (Overlay).
+    var overlayOpacity by remember { mutableFloatStateOf(0.5f) }
+    // The changed pixels marked (Differences), drawn once asked for.
+    val differences by produceState<android.graphics.Bitmap?>(null, mode, beforeImage, afterImage) {
+        if (mode != VersionCompareMode.Differences || before == null || after == null || beforeImage == null || afterImage == null) return@produceState
+        value = withContext(Dispatchers.Default) { differenceImage(beforeImage, before, afterImage, after) }
+    }
     val caption = when (change) {
         Change.Changed -> R.string.changed_since_this_version
         Change.Unchanged -> R.string.no_changes_since_this_version
@@ -368,6 +383,7 @@ private fun VersionCompare(
                 before != null -> 1f
                 else -> 0f
             }
+            val slides = comparesBoth && mode == VersionCompareMode.Divider
             if ((before != null && beforeImage == null) || (after != null && afterImage == null)) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { PencilLoader(Modifier.width(44.dp)) }
             } else {
@@ -375,34 +391,53 @@ private fun VersionCompare(
                     Box(
                         Modifier.size(width, (unitsHeight * scale).dp)
                             .border(1.dp, colors.foreground.copy(alpha = 0.15f))
-                            .pointerInput(comparesBoth) {
-                                if (comparesBoth) detectTapGestures { split = (it.x / widthPx).coerceIn(0f, 1f) }
+                            .pointerInput(slides) {
+                                if (slides) detectTapGestures { split = (it.x / widthPx).coerceIn(0f, 1f) }
                             },
                     ) {
-                        if (before != null && beforeImage != null) {
+                        val marked = differences
+                        if (comparesBoth && mode == VersionCompareMode.Differences) {
+                            if (marked != null) {
+                                Image(marked.asImageBitmap(), name, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+                            } else {
+                                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { PencilLoader(Modifier.width(44.dp)) }
+                            }
+                        } else if (comparesBoth && mode == VersionCompareMode.Overlay && beforeImage != null && afterImage != null) {
                             Image(beforeImage.asImageBitmap(), before.name,
-                                Modifier.size((before.selrect.width.toFloat() * scale).dp, (before.selrect.height.toFloat() * scale).dp)
-                                    .drawWithContent { clipRect(right = divider * widthPx) { this@drawWithContent.drawContent() } },
+                                Modifier.size((before.selrect.width.toFloat() * scale).dp, (before.selrect.height.toFloat() * scale).dp),
                                 contentScale = ContentScale.FillBounds)
-                        }
-                        if (after != null && afterImage != null) {
                             Image(afterImage.asImageBitmap(), after.name,
                                 Modifier.size((after.selrect.width.toFloat() * scale).dp, (after.selrect.height.toFloat() * scale).dp)
-                                    .drawWithContent { clipRect(left = divider * widthPx) { this@drawWithContent.drawContent() } },
+                                    .graphicsLayer { alpha = overlayOpacity },
                                 contentScale = ContentScale.FillBounds)
+                        } else {
+                            if (before != null && beforeImage != null) {
+                                Image(beforeImage.asImageBitmap(), before.name,
+                                    Modifier.size((before.selrect.width.toFloat() * scale).dp, (before.selrect.height.toFloat() * scale).dp)
+                                        .drawWithContent { clipRect(right = divider * widthPx) { this@drawWithContent.drawContent() } },
+                                    contentScale = ContentScale.FillBounds)
+                            }
+                            if (after != null && afterImage != null) {
+                                Image(afterImage.asImageBitmap(), after.name,
+                                    Modifier.size((after.selrect.width.toFloat() * scale).dp, (after.selrect.height.toFloat() * scale).dp)
+                                        .drawWithContent { clipRect(left = divider * widthPx) { this@drawWithContent.drawContent() } },
+                                    contentScale = ContentScale.FillBounds)
+                            }
                         }
-                        if (comparesBoth) {
+                        if (slides) {
                             Box(Modifier.offset { IntOffset((divider * widthPx).roundToInt() - 1.dp.roundToPx(), 0) }
                                 .width(2.dp).fillMaxHeight().background(colors.accent))
                         }
                     }
                 }
-                if (comparesBoth) {
+                if (comparesBoth && mode != VersionCompareMode.Differences) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = inset + 8.dp, vertical = 8.dp)) {
                         Pill(stringResource(R.string.this_version))
                         Spacer(Modifier.weight(1f))
                         Pill(stringResource(R.string.current_version))
                     }
+                }
+                if (slides) {
                     val compare = stringResource(R.string.compare)
                     Box(
                         Modifier.offset { IntOffset((inset.toPx() + divider * widthPx - 24.dp.toPx()).roundToInt(), ((maxHeight / 2) - 24.dp).roundToPx()) }
@@ -434,9 +469,30 @@ private fun VersionCompare(
                 }
             }
         }
-        if (caption != null) {
-            Text(stringResource(caption), Modifier.fillMaxWidth().background(colors.surface).navigationBarsPadding().padding(12.dp),
-                style = workSans(TextRole.Subheadline), color = colors.secondaryText, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Column(Modifier.fillMaxWidth().background(colors.surface).navigationBarsPadding().padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (comparesBoth && beforeImage != null && afterImage != null) {
+                PenpotSegmentedPicker(mode, { mode = it }, listOf(
+                    VersionCompareMode.Divider to stringResource(R.string.divider),
+                    VersionCompareMode.Overlay to stringResource(R.string.overlay),
+                    VersionCompareMode.Differences to stringResource(R.string.differences),
+                ))
+                if (mode == VersionCompareMode.Overlay) {
+                    val label = stringResource(R.string.opacity_of_the_current_version)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(stringResource(R.string.this_version), style = workSans(TextRole.Caption), color = colors.secondaryText)
+                        Slider(overlayOpacity, { overlayOpacity = it }, Modifier.weight(1f).semantics { contentDescription = label },
+                            colors = SliderDefaults.colors(thumbColor = colors.accent, activeTrackColor = colors.accent,
+                                inactiveTrackColor = colors.foreground.copy(alpha = 0.15f)))
+                        Text(stringResource(R.string.current_version), style = workSans(TextRole.Caption), color = colors.secondaryText)
+                    }
+                }
+            }
+            val text = if (comparesBoth && mode == VersionCompareMode.Differences) R.string.changed_pixels_are_marked_in_pink else caption
+            if (text != null) {
+                Text(stringResource(text), Modifier.fillMaxWidth(),
+                    style = workSans(TextRole.Subheadline), color = colors.secondaryText, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            }
         }
     }
 }
@@ -445,4 +501,27 @@ private fun VersionCompare(
 private fun Pill(text: String) {
     Text(text, Modifier.background(Penpot.colors.surface.copy(alpha = 0.9f), RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 4.dp),
         style = workSans(TextRole.Caption), color = Penpot.colors.foreground)
+}
+
+/**
+ * The version and the board now drawn over white at one scale from their top-left corner, every
+ * pixel that changed marked ([VersionDifferences]).
+ */
+private fun differenceImage(old: android.graphics.Bitmap, before: Board, new: android.graphics.Bitmap, after: Board): android.graphics.Bitmap? {
+    val unitsWidth = max(before.selrect.width, after.selrect.width)
+    val unitsHeight = max(before.selrect.height, after.selrect.height)
+    if (unitsWidth <= 0 || unitsHeight <= 0) return null
+    val k = minOf(VersionDifferences.MAX_PIXELS / max(unitsWidth, unitsHeight), 3.0)
+    val width = (unitsWidth * k).roundToInt().coerceAtLeast(1)
+    val height = (unitsHeight * k).roundToInt().coerceAtLeast(1)
+    fun pixels(image: android.graphics.Bitmap, board: Board): IntArray {
+        val canvasBitmap = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888)
+        val canvas = android.graphics.Canvas(canvasBitmap)
+        canvas.drawColor(android.graphics.Color.WHITE)
+        val target = android.graphics.RectF(0f, 0f, (board.selrect.width * k).toFloat(), (board.selrect.height * k).toFloat())
+        canvas.drawBitmap(image, null, target, android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
+        return IntArray(width * height).also { canvasBitmap.getPixels(it, 0, width, 0, 0, width, height); canvasBitmap.recycle() }
+    }
+    val result = VersionDifferences.compare(pixels(old, before), pixels(new, after))
+    return android.graphics.Bitmap.createBitmap(result, width, height, android.graphics.Bitmap.Config.ARGB_8888)
 }

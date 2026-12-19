@@ -48,6 +48,7 @@
     <string name="already_installed_skipped">インストール済みのためスキップしました。</string>
     <string name="also_in_this_file">このファイルを開いている人</string>
     <string name="an_account_with_this_email_already_exists">このメールアドレスのアカウントはすでに存在します。</string>
+    <string name="an_image_lies_behind_the_text_its_contrast_can_t_be_measured">テキストの背後に画像があるため、コントラストを測定できません。</string>
     <string name="annotation">注釈</string>
     <string name="anyone_with_the_link_can_view_this_file">リンクを知っている人は誰でもこのファイルを閲覧できます。</string>
     <string name="app">アプリ</string>
@@ -55,6 +56,7 @@
     <string name="appearance">外観</string>
     <string name="application">アプリケーション</string>
     <string name="assets">アセット</string>
+    <string name="at_least_x">%1$s 以上</string>
     <string name="at_least_x_characters">%1$s文字以上</string>
     <string name="at_least_x_characters_2">%1$d文字以上</string>
     <string name="at_least_8_characters">8文字以上</string>
@@ -62,6 +64,7 @@
     <string name="autosaved_x">自動保存 %1$s</string>
     <string name="autosaved_versions">自動保存されたバージョン</string>
     <string name="available_offline">オフラインで使用可能</string>
+    <string name="background">背景</string>
     <string name="background_blur">背景のぼかし</string>
     <string name="blur">ぼかし</string>
     <string name="board">ボード</string>
@@ -82,6 +85,7 @@
     <string name="change_in_system_settings">設定アプリで変更</string>
     <string name="change_password_2">パスワードを変更</string>
     <string name="changed">変更あり</string>
+    <string name="changed_pixels_are_marked_in_pink">変更されたピクセルはピンクで示されます</string>
     <string name="changed_since_this_version">このバージョン以降に変更</string>
     <string name="check_your_email">メールを確認してください</string>
     <string name="check_your_inbox">受信トレイを確認してください</string>
@@ -110,12 +114,15 @@
     <string name="connecting">接続中…</string>
     <string name="contents">コンテンツ</string>
     <string name="continue_text">続行</string>
+    <string name="contrast">コントラスト</string>
+    <string name="contrast_ratio">コントラスト比</string>
     <string name="copied_to_clipboard">クリップボードにコピーしました</string>
     <string name="copy_css_shorthand_to_clipboard">CSSショートハンドをクリップボードにコピー</string>
     <string name="copy_link">リンクをコピー</string>
     <string name="copy_this_token_now_for_security_penpot_won_t_show_it_again">今すぐこのトークンをコピーしてください。セキュリティ上の理由から、Penpotでは再表示されません。</string>
     <string name="copy_to_clipboard">クリップボードにコピー</string>
     <string name="could_not_read_the_server_response_x">サーバーの応答を読み取れませんでした：%1$s</string>
+    <string name="couldn_t_be_sent">送信できませんでした</string>
     <string name="couldn_t_load_the_canvas">キャンバスを読み込めませんでした。</string>
     <string name="couldn_t_load_the_presentation">プレゼンテーションを読み込めませんでした。</string>
     <string name="couldn_t_add_template">テンプレートを追加できませんでした</string>
@@ -153,8 +160,10 @@
     <string name="deleted_since_this_version">このバージョン以降に削除</string>
     <string name="deselect_all">すべての選択を解除</string>
     <string name="details">詳細</string>
+    <string name="differences">差分</string>
     <string name="disc">Disc</string>
     <string name="display_name">表示名</string>
+    <string name="divider">分割</string>
     <string name="don_t_show_interactions">インタラクションを表示しない</string>
     <string name="done">完了</string>
     <string name="download_font_family">フォントファミリーをダウンロード</string>
@@ -192,6 +201,7 @@
     <string name="export_board_2">ボードをエクスポート…</string>
     <string name="export_file_libraries">ファイルとライブラリをエクスポート</string>
     <string name="exporting">エクスポート中…</string>
+    <string name="fails">不合格</string>
     <string name="file_busy">ファイルは使用中です</string>
     <string name="file_info">ファイル情報</string>
     <string name="file_info_unavailable">ファイル情報を利用できません</string>
@@ -222,6 +232,7 @@
     <string name="groups">グループ</string>
     <string name="help_documentation">ヘルプとドキュメント</string>
     <string name="hide">非表示</string>
+    <string name="hide_guides">ガイドを非表示</string>
     <string name="i_accept_the_terms_of_service_and_privacy_policy">利用規約とプライバシーポリシーに同意します。</string>
     <string name="i_already_have_a_link">すでにリンクがあります</string>
     <string name="i_clicked_the_link_log_in">リンクをクリックしました — ログイン</string>
@@ -240,6 +251,7 @@
     <string name="invalid_server_url">サーバーURLが無効です。</string>
     <string name="invite_members">メンバーを招待</string>
     <string name="language">言語</string>
+    <string name="large_text">大きいテキスト</string>
     <string name="last_modified">最終更新</string>
     <string name="layer_blur">レイヤーのぼかし</string>
     <string name="layers">レイヤー</string>
@@ -302,6 +314,7 @@
     <string name="no_boards_on_this_page">このページにボードはありません</string>
     <string name="no_changes_since_this_version">このバージョン以降の変更はありません</string>
     <string name="no_comments_match_the_filters">フィルターに一致するコメントはありません</string>
+    <string name="no_connection">接続がありません</string>
     <string name="no_connection_this_is_the_copy_saved_x">接続がありません。%1$sに保存したコピーです。</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">接続がありません。前回読み込んだときのファイルです。</string>
     <string name="no_deleted_items">削除済みの項目はありません</string>
@@ -323,6 +336,7 @@
     <string name="not_a_supported_font_file">サポートされていないフォントファイルです。</string>
     <string name="not_inside_a_board_open_the_canvas_to_view_them">ボードの外にあります。表示するにはキャンバスを開いてください。</string>
     <string name="not_saved_completely_saving_continues_when_there_is_a">保存が完了していません。接続があるときに保存を続けます。</string>
+    <string name="not_sent_yet">未送信</string>
     <string name="not_verified_yet_click_the_link_in_the_email_first">まだ確認されていません。先にメール内のリンクをクリックしてください。</string>
     <string name="notifications">通知</string>
     <string name="ok">OK</string>
@@ -333,6 +347,7 @@
     <string name="only_shared_libraries">共有ライブラリのみ</string>
     <string name="only_team_members">チームメンバーのみ</string>
     <string name="only_yours">自分のコメントのみ</string>
+    <string name="opacity_of_the_current_version">現在のバージョンの不透明度</string>
     <string name="open">開く</string>
     <string name="open_link">リンクを開く</string>
     <string name="open_canvas">キャンバスを開く</string>
@@ -346,9 +361,11 @@
     <string name="organizations_that_will_be_deleted">削除される組織</string>
     <string name="other_boards">その他のボード</string>
     <string name="other_pages">その他のページ</string>
+    <string name="overlay">重ねる</string>
     <string name="owner">オーナー</string>
     <string name="page">ページ</string>
     <string name="pages">ページ</string>
+    <string name="passes">合格</string>
     <string name="password">パスワード</string>
     <string name="password_changed">パスワードを変更しました</string>
     <string name="password_changed_log_in_with_your_new_password">パスワードを変更しました。新しいパスワードでログインしてください。</string>
@@ -439,6 +456,7 @@
     <string name="select_a_shape_board_or_group_to_inspect_their_properties">シェイプ、ボード、グループを選択すると、プロパティとコードをインスペクトできます</string>
     <string name="select_color_space">カラースペースを選択</string>
     <string name="send">送信</string>
+    <string name="send_now">今すぐ送信</string>
     <string name="send_recovery_email">再設定メールを送信</string>
     <string name="separate_multiple_addresses_with_commas">複数のアドレスはカンマで区切ってください。</string>
     <string name="set">セット</string>
@@ -452,6 +470,7 @@
     <string name="show">表示</string>
     <string name="show_all">すべて表示</string>
     <string name="show_board">ボードを表示</string>
+    <string name="show_guides">ガイドを表示</string>
     <string name="show_interactions">インタラクションを表示</string>
     <string name="show_interactions_on_click">クリック時にインタラクションを表示</string>
     <string name="show_on_external_display">外部ディスプレイに表示</string>
@@ -582,6 +601,7 @@
     <string name="you_have_already_requested_access_to_this_file">このファイルへのアクセスはすでにリクエスト済みです。</string>
     <string name="you_own_one_or_more_teams_with_other_members_transfer">他のメンバーがいるチームを1つ以上所有しています。Penpotでオーナー権限を譲渡するか、それらのメンバーを削除してから、もう一度お試しください。</string>
     <string name="you_will_lose_access_to_x">「%1$s」にアクセスできなくなります。</string>
+    <string name="your_comment_will_be_posted_as_soon_as_you_re_online">オンラインになり次第、コメントが投稿されます。</string>
     <string name="your_email_is_now_x">メールアドレスが%1$sに変更されました。</string>
     <string name="your_file_will_be_exported_with_library_asset_merged_into">ライブラリのアセットをローカルライブラリに統合してファイルをエクスポートします。</string>
     <string name="your_password_can_t_be_the_same_as_your_email">パスワードをメールアドレスと同じにすることはできません。</string>
