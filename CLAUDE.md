@@ -135,7 +135,8 @@ translations.
   version"): `get-file-snapshot` (≥ 2.16) → `FileVersion`, its boards drawn on the device
   through `RenderContext.version` (cached as `<file>@<snapshot>`, revision 0), marked by
   `VersionComparison` against `get-page` now (the live changes' fingerprints), and a board
-  opens the before/after comparison (`VersionCompare`): the divider, the board now over the
+  opens the before/after comparison (`VersionCompare`, its boards placed by
+  `core/model/VersionCompareLayout`: on a wide screen whole and centred): the divider, the board now over the
   version at the slider's opacity ("Overlay"), or "Differences" (`core/model/VersionDifferences`:
   both bitmaps drawn over white at one scale, a pixel where a channel differs by more than 40
   marked `$pink-400`, the rest the board now faded). As in the iOS app. A version is as big
@@ -232,7 +233,7 @@ counts from `loadTeamOverview`). The NavHost's root (`TeamsRoute`) is then the s
 it, and the pick is saved across rotation. Unlike iOS (whose sidebar the system's button
 hides) the sidebar steps aside by itself while a file's screens are open (`FILE_ROUTES`), as
 Penpot leaves its dashboard for a file. Lists and forms keep Penpot's widths on wide screens
-(`penpotReadableWidth`, `readableListPadding` for lazy lists: 412 sign-in, 500 settings, 712
+(`penpotReadableWidth`, `readableListPadding` for lazy lists: 412 sign-in and the message of an empty or failed page, 500 settings, tabs and bottom bars, 712
 lists, 1000 team tables), and a `PenpotSheet` opens as a window in the middle (at most 600 by
 760 dp, a tap beside it closes it) where the window is at least 600 dp wide and high.
 Below the panels, as in

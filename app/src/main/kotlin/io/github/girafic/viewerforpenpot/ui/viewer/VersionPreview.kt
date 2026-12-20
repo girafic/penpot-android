@@ -6,6 +6,7 @@ import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Slider
 import io.github.girafic.viewerforpenpot.ui.components.PenpotSegmentedPicker
 import io.github.girafic.viewerforpenpot.model.VersionDifferences
+import io.github.girafic.viewerforpenpot.model.VersionCompareLayout
 import io.github.girafic.viewerforpenpot.model.VersionCompareMode
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
@@ -266,7 +267,7 @@ fun VersionPreview(
             // Penpot's banner, on the page color: on the surface color, Exit's tonal fill would vanish.
             Box(Modifier.fillMaxWidth().height(0.5.dp).background(Penpot.colors.foreground.copy(alpha = 0.15f)))
             Column(
-                Modifier.fillMaxWidth().background(Penpot.colors.page).navigationBarsPadding().padding(16.dp),
+                Modifier.fillMaxWidth().background(Penpot.colors.page).navigationBarsPadding().padding(16.dp).penpotReadableWidth(ReadableWidth.Form),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(stringResource(R.string.previewing_version_x, title), style = workSans(TextRole.Subheadline),
@@ -372,11 +373,11 @@ private fun VersionCompare(
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val density = LocalDensity.current
-            val inset = 16.dp
-            val width = maxWidth - inset * 2
             val unitsWidth = max(before?.selrect?.width ?: 0.0, after?.selrect?.width ?: 0.0).toFloat()
             val unitsHeight = max(before?.selrect?.height ?: 0.0, after?.selrect?.height ?: 0.0).toFloat()
-            val scale = if (unitsWidth > 0) width.value / unitsWidth else 1f
+            val layout = VersionCompareLayout.of(unitsWidth, unitsHeight, maxWidth.value, maxHeight.value, WideLayout.isWide(maxWidth))
+            val scale = layout.scale
+            val width = layout.width.dp
             val widthPx = with(density) { width.toPx() }
             val divider = when {
                 comparesBoth -> split
@@ -387,11 +388,15 @@ private fun VersionCompare(
             if ((before != null && beforeImage == null) || (after != null && afterImage == null)) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { PencilLoader(Modifier.width(44.dp)) }
             } else {
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(inset)) {
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                        .padding(top = layout.top.dp, bottom = VersionCompareLayout.INSET.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
                     Box(
-                        Modifier.size(width, (unitsHeight * scale).dp)
+                        Modifier.size(width, layout.height.dp)
                             .border(1.dp, colors.foreground.copy(alpha = 0.15f))
-                            .pointerInput(slides) {
+                            .pointerInput(slides, widthPx) {
                                 if (slides) detectTapGestures { split = (it.x / widthPx).coerceIn(0f, 1f) }
                             },
                     ) {
@@ -431,7 +436,8 @@ private fun VersionCompare(
                     }
                 }
                 if (comparesBoth && mode != VersionCompareMode.Differences) {
-                    Row(Modifier.fillMaxWidth().padding(horizontal = inset + 8.dp, vertical = 8.dp)) {
+                    // Over a narrow board they reach past its edges rather than wrap.
+                    Row(Modifier.align(Alignment.TopCenter).padding(top = (layout.top - 8).dp).width(maxOf(width, 280.dp)).padding(horizontal = 8.dp)) {
                         Pill(stringResource(R.string.this_version))
                         Spacer(Modifier.weight(1f))
                         Pill(stringResource(R.string.current_version))
@@ -440,9 +446,9 @@ private fun VersionCompare(
                 if (slides) {
                     val compare = stringResource(R.string.compare)
                     Box(
-                        Modifier.offset { IntOffset((inset.toPx() + divider * widthPx - 24.dp.toPx()).roundToInt(), ((maxHeight / 2) - 24.dp).roundToPx()) }
+                        Modifier.offset { IntOffset((layout.left.dp.toPx() + divider * widthPx - 24.dp.toPx()).roundToInt(), (layout.handleY - 24).dp.roundToPx()) }
                             .size(48.dp)
-                            .pointerInput(Unit) {
+                            .pointerInput(widthPx) {
                                 detectHorizontalDragGestures { change, amount ->
                                     change.consume()
                                     split = (split + amount / widthPx).coerceIn(0f, 1f)
@@ -469,7 +475,9 @@ private fun VersionCompare(
                 }
             }
         }
-        Column(Modifier.fillMaxWidth().background(colors.surface).navigationBarsPadding().padding(12.dp),
+        // On the page color, as the preview's banner: on the surface color the tabs' own fill would vanish.
+        Box(Modifier.fillMaxWidth().height(0.5.dp).background(colors.foreground.copy(alpha = 0.15f)))
+        Column(Modifier.fillMaxWidth().background(colors.page).navigationBarsPadding().padding(12.dp).penpotReadableWidth(ReadableWidth.Form),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (comparesBoth && beforeImage != null && afterImage != null) {
                 PenpotSegmentedPicker(mode, { mode = it }, listOf(

@@ -39,9 +39,12 @@ object WideLayout {
  * screen's width anyway. Penpot's own widths where it has one (the iOS app's `ReadableWidth`).
  */
 enum class ReadableWidth(val width: Dp) {
-    /** Penpot's sign-in and sign-up forms (`.auth-content`, 412 px). */
+    /** Penpot's sign-in and sign-up forms (`.auth-content`, 412 px); also the message of an empty or failed page. */
     Auth(412.dp),
-    /** Penpot's settings forms (`$sz-500`). */
+    /**
+     * Penpot's settings forms (`$sz-500`); also tabs, sliders and a bar's buttons, which a wide
+     * screen would put a hand's width apart.
+     */
     Form(500.dp),
     /** A column of cards Penpot has no page for (the team's menu, the inbox): Penpot's `$sz-712`. */
     List(712.dp),

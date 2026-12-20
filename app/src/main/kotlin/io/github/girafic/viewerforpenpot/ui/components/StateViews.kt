@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,6 +37,7 @@ import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.ui.theme.Penpot
 import io.github.girafic.viewerforpenpot.ui.theme.TextRole
 import io.github.girafic.viewerforpenpot.ui.theme.workSans
+import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
 
 private const val VIEW_BOX_WIDTH = 677.348f
 private const val VIEW_BOX_HEIGHT = 182.154f
@@ -117,6 +119,9 @@ fun EmptyStateView(
     val colors = Penpot.colors
     Box(modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
         Column(
+            // Short texts: on a wide screen they keep the sign-in form's width instead of one
+            // line across the page.
+            Modifier.widthIn(max = ReadableWidth.Auth.width),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {

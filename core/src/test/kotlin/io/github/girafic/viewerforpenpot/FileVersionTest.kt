@@ -1,6 +1,7 @@
 package io.github.girafic.viewerforpenpot
 
 import io.github.girafic.viewerforpenpot.model.FileVersion
+import io.github.girafic.viewerforpenpot.model.VersionCompareLayout
 import io.github.girafic.viewerforpenpot.model.VersionComparison
 import io.github.girafic.viewerforpenpot.net.PenpotError
 import io.github.girafic.viewerforpenpot.net.PenpotJson
@@ -123,5 +124,48 @@ class FileVersionTest {
         val comparison = VersionComparison.of(version, "page-1", null)
         assertEquals(setOf(Change.Deleted), comparison.changes.values.toSet())
         assertTrue(comparison.added.isEmpty())
+    }
+
+    // Where the compared boards go.
+
+    private fun layout(boardsWidth: Float, boardsHeight: Float, viewWidth: Float, viewHeight: Float) =
+        VersionCompareLayout.of(boardsWidth, boardsHeight, viewWidth, viewHeight, isWide = viewWidth >= 600)
+
+    /** A phone's screen: the boards take its width, a tall one scrolls. */
+    @Test
+    fun comparedBoardsTakeAPhonesWidth() {
+        val layout = layout(402f, 874f, 393f, 600f)
+        assertEquals(16f, layout.left)
+        assertEquals(16f, layout.top)
+        assertEquals(361f, layout.width)
+        assertEquals(300f, layout.handleY)
+    }
+
+    /** A tablet in landscape: a phone's board shows whole and in the middle. */
+    @Test
+    fun aPhonesBoardShowsWholeOnAWideScreen() {
+        val layout = layout(402f, 874f, 1280f, 600f)
+        assertEquals(568f, layout.height, 0.01f)
+        assertEquals(640f, layout.left + layout.width / 2, 0.01f)
+        assertEquals(300f, layout.handleY, 0.01f)
+    }
+
+    /** A long page scrolls there, at a phone's width; a wide board sits in the middle. */
+    @Test
+    fun longAndWideBoardsOnAWideScreen() {
+        val long = layout(1080f, 6510f, 1280f, 600f)
+        assertEquals(360f, long.width)
+        assertEquals(16f, long.top)
+        val wide = layout(1920f, 600f, 1280f, 600f)
+        assertEquals(1248f, wide.width)
+        assertEquals(300f, wide.top + wide.height / 2, 0.01f)
+    }
+
+    /** A phone in landscape is too low to show a phone's board whole: it scrolls. */
+    @Test
+    fun aPhonesBoardScrollsOnAPhoneInLandscape() {
+        val layout = layout(402f, 874f, 800f, 220f)
+        assertEquals(360f, layout.width)
+        assertEquals(110f, layout.handleY)
     }
 }

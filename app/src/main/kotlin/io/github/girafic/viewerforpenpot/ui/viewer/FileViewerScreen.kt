@@ -178,7 +178,8 @@ fun FileViewerScreen(
         bottomBar = {
             if (selecting != null) {
                 Row(
-                    Modifier.fillMaxWidth().background(Penpot.colors.surface).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
+                    Modifier.fillMaxWidth().background(Penpot.colors.surface).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp)
+                        .penpotReadableWidth(ReadableWidth.Form),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(pluralStringResource(R.plurals.x_boards, selecting.size, selecting.size), Modifier.weight(1f),
