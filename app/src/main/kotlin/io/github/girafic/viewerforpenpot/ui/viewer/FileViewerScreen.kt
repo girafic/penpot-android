@@ -62,6 +62,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -74,6 +76,8 @@ import androidx.compose.ui.layout.Layout
 import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.model.Board
 import io.github.girafic.viewerforpenpot.model.FileListItem
+import io.github.girafic.viewerforpenpot.model.PenpotShortcut
+import io.github.girafic.viewerforpenpot.ui.components.KeyboardShortcuts
 import io.github.girafic.viewerforpenpot.model.CommentThread
 import io.github.girafic.viewerforpenpot.ui.comments.CommentThreadSheet
 import io.github.girafic.viewerforpenpot.model.PenpotPageSummary
@@ -130,6 +134,11 @@ fun FileViewerScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     BackHandler(selection != null) { selection = null }
+    val searchFocus = remember { FocusRequester() }
+    KeyboardShortcuts(buildMap {
+        if (selection != null) put(PenpotShortcut.Cancel) { selection = null }
+        else if (model.hasContent) put(PenpotShortcut.Search) { runCatching { searchFocus.requestFocus() } }
+    })
     fun toggle(board: Board) {
         val current = selection ?: return
         selection = if (board.id in current) current - board.id else current + board.id
@@ -212,8 +221,8 @@ fun FileViewerScreen(
             )
             else -> Column(Modifier.padding(padding)) {
                 if (selecting == null) {
-                    PenpotField(query, { query = it }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
-                        placeholder = stringResource(R.string.search),
+                    PenpotField(query, { query = it }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp).focusRequester(searchFocus),
+                        placeholder = stringResource(R.string.search_2),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search))
                 }
                 if (searching) {
@@ -274,7 +283,9 @@ fun FileViewerScreen(
                                 if (selecting != null) {
                                     BoardCard(board, model.thumbnail(board), model, Modifier.clickable { toggle(board) }, selected = board.id in selecting)
                                 } else {
-                                    ContextMenuBox(onClick = { onBoard(board, null) }, menu = { dismiss ->
+                                    ContextMenuBox(onClick = { onBoard(board, null) }, draggable = { close ->
+                                        Modifier.draggableBoard(board, haptic = false, onStart = close) { model.renderContext(board) }
+                                    }, menu = { dismiss ->
                                         MenuItem(stringResource(R.string.export_board_2), AppIcon.Download, { dismiss(); exportTargets = listOf(board) })
                                         MenuItem(stringResource(R.string.select), AppIcon.Tick, { dismiss(); selection = setOf(board.id) })
                                     }) {

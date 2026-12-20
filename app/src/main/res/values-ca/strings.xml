@@ -89,6 +89,7 @@
     <string name="change_role">Canvia el rol</string>
     <string name="change_in_system_settings">Canvia-ho a Configuració</string>
     <string name="change_password_2">Canvia la contrasenya</string>
+    <string name="change_theme">Canvia el tema</string>
     <string name="changed">Modificat</string>
     <string name="changed_pixels_are_marked_in_pink">Els píxels canviats es marquen en rosa</string>
     <string name="changed_since_this_version">Modificat des d’aquesta versió</string>
@@ -231,6 +232,8 @@
     <string name="full_screen">Pantalla completa</string>
     <string name="full_screen_within_safe_area">Pantalla completa dins l’àrea segura</string>
     <string name="get_link">Obtén l’enllaç</string>
+    <string name="go_to_drafts">Ves als esborranys</string>
+    <string name="go_to_shared_libraries">Ves a les biblioteques compartides</string>
     <string name="go_to_the_first_board">Ves al primer tauler</string>
     <string name="graphics">Gràfics</string>
     <string name="group">Grup</string>
@@ -255,6 +258,7 @@
     <string name="invalid_email_address_x">Adreça de correu no vàlida: %1$s</string>
     <string name="invalid_server_url">L’URL del servidor no és vàlid.</string>
     <string name="invite_members">Convida membres</string>
+    <string name="keyboard_shortcuts">Dreceres de teclat</string>
     <string name="language">Llengua</string>
     <string name="large_text">Text gran</string>
     <string name="last_modified">Darrera modificació</string>
@@ -313,6 +317,7 @@
     <string name="new_email">Correu electrònic nou</string>
     <string name="new_password">Contrasenya nova</string>
     <string name="next">Següent</string>
+    <string name="next_board">Següent tauler</string>
     <string name="no_access_tokens">No hi ha tokens d’accés</string>
     <string name="no_account_on_x">Cap compte a %1$s</string>
     <string name="no_assets">No hi ha recursos</string>
@@ -396,6 +401,7 @@
     <string name="preview_version">Previsualitza la versió</string>
     <string name="previewing_version_x">Previsualització de la versió: %1$s</string>
     <string name="previous">Anterior</string>
+    <string name="previous_board">Tauler anterior</string>
     <string name="privacy_policy">Política de privadesa</string>
     <string name="profile">Perfil</string>
     <string name="project">Projecte</string>
@@ -434,6 +440,7 @@
     <string name="reset_filters">Restableix els filtres</string>
     <string name="reset_to_default">Restableix els valors predeterminats</string>
     <string name="reset_your_password">Restabliu la contrasenya</string>
+    <string name="reset_zoom">Restableix el zoom</string>
     <string name="resolve">Resol</string>
     <string name="resolved">Resolt</string>
     <string name="resolved_value_x">Valor resolt: %1$s</string>
@@ -451,10 +458,11 @@
     <string name="saving">Desant…</string>
     <string name="saving_x_x">Desant… %1$d / %2$d</string>
     <string name="scale">Escala</string>
+    <string name="search">Cerca</string>
     <string name="search_files">Cerca fitxers</string>
     <string name="searching_for_x">S\'està cercant “%1$s”…</string>
     <string name="searching">S’està cercant…</string>
-    <string name="search">Cerca…</string>
+    <string name="search_2">Cerca…</string>
     <string name="select">Selecciona</string>
     <string name="select_all">Selecciona-ho tot</string>
     <string name="select_new_owner">Selecciona el propietari nou</string>
@@ -473,6 +481,7 @@
     <string name="shared_library">Biblioteca compartida</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Les biblioteques compartides d’aquest equip apareixeran aquí.</string>
     <string name="show">Mostra</string>
+    <string name="show_hide_guides">Mostra / Amaga les guies</string>
     <string name="show_all">Mostra-ho tot</string>
     <string name="show_board">Mostra el tauler</string>
     <string name="show_comments_list">Mostra la llista de comentaris</string>
@@ -550,6 +559,8 @@
     <string name="this_version">Aquesta versió</string>
     <string name="thread_actions">Accions del fil</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Per a accedir a aquest fitxer, podeu demanar-ho al propietari de l\'equip.</string>
+    <string name="toggle_fullscreen">Activa/desactiva la pantalla completa</string>
+    <string name="toggle_zoom_style">Commuta l\'estil de zoom</string>
     <string name="token_sets_themes">Sets i temes de tokens</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Els tokens donen accés complet a l’API del vostre compte. Elimineu els que ja no utilitzeu.</string>
@@ -617,6 +628,9 @@
     <string name="your_request_has_been_sent_correctly">La vostra sol·licitud s\'ha enviat correctament!</string>
     <string name="your_session_has_expired_please_log_in_again">La sessió ha caducat. Torneu a iniciar la sessió.</string>
     <string name="your_session_has_expired_please_sign_in_again">La sessió ha caducat. Torneu a iniciar la sessió.</string>
+    <string name="zoom_in">Amplia</string>
+    <string name="zoom_out">Disminueix el zoom</string>
+    <string name="zoom_to_fit_all">Amplia per encabir-ho tot</string>
     <string name="e_g_ci_pipeline">p. ex. pipeline de CI</string>
     <string name="x_3">«%1$s»</string>
     <string name="x_and_all_its_variants_will_be_removed">«%1$s» i totes les seves variants s’eliminaran.</string>

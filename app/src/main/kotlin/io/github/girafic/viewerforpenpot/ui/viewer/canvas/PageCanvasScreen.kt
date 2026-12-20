@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.viewer.canvas
 
+import io.github.girafic.viewerforpenpot.ui.theme.PenpotColors
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material3.VerticalDivider
 import io.github.girafic.viewerforpenpot.ui.comments.CommentListSidebar
@@ -57,6 +59,8 @@ import io.github.girafic.viewerforpenpot.ui.components.PencilLoader
 import io.github.girafic.viewerforpenpot.ui.components.PenpotIconButton
 import io.github.girafic.viewerforpenpot.ui.errorMessage
 import io.github.girafic.viewerforpenpot.ui.theme.Penpot
+import io.github.girafic.viewerforpenpot.model.PenpotShortcut
+import io.github.girafic.viewerforpenpot.ui.components.KeyboardShortcuts
 import io.github.girafic.viewerforpenpot.ui.theme.PenpotTheme
 import io.github.girafic.viewerforpenpot.ui.theme.parseHexColor
 import io.github.girafic.viewerforpenpot.ui.theme.TextRole
@@ -124,6 +128,19 @@ fun PageCanvasScreen(
     val isDark = canvasColor.luminance() < 0.5f
     CanvasStatusBar(isDark)
     BackHandler(placing) { placing = false }
+    val isWide = WideLayout.isWide(WideLayout.windowWidth())
+    // Penpot's workspace shortcuts, those for looking.
+    KeyboardShortcuts(mapOf(
+        PenpotShortcut.ZoomIn to { scope.launch { state.zoomBy(PenpotShortcut.ZOOM_STEP) }; Unit },
+        PenpotShortcut.ZoomOut to { scope.launch { state.zoomBy(1 / PenpotShortcut.ZOOM_STEP) }; Unit },
+        PenpotShortcut.ResetZoom to { scope.launch { state.zoomToActualSize() }; Unit },
+        PenpotShortcut.FitAll to { scope.launch { state.zoomToFit() }; Unit },
+        PenpotShortcut.Play to { onPlay(pageID) },
+        PenpotShortcut.Comments to {
+            if (isWide) app.settings.showsCommentsList = !app.settings.showsCommentsList else showsThreadList = true
+        },
+        PenpotShortcut.Cancel to { if (placing) placing = false else onBack() },
+    ))
 
     val pins = app.settings.commentFilters.apply(comments.threads.filter { it.pageId == pageID }, appState.profile?.id)
     // Penpot's "Show comments list": a sidebar beside the canvas on wide screens; the pages
@@ -186,6 +203,7 @@ fun PageCanvasScreen(
                     pageID = it
                 },
                 boards = page?.boards.orEmpty(),
+                context = model::renderContext,
                 onBoard = { board ->
                     val rect = board.selrect
                     scope.launch { state.fit(rect.x, rect.y, rect.width, rect.height) }
@@ -288,11 +306,12 @@ private const val DEFAULT_CANVAS = "#E8E9EA"
 @Composable
 private fun CanvasStatusBar(isDark: Boolean) {
     val view = LocalView.current
-    DisposableEffect(isDark) {
-        val window = (view.context as? Activity)?.window
-        val controller = window?.let { WindowCompat.getInsetsController(it, view) }
-        val previous = controller?.isAppearanceLightStatusBars
-        controller?.isAppearanceLightStatusBars = !isDark
-        onDispose { if (previous != null) controller.isAppearanceLightStatusBars = previous }
+    val controller = remember(view) { (view.context as? Activity)?.window?.let { WindowCompat.getInsetsController(it, view) } }
+    val appIsDark = Penpot.colors === PenpotColors.dark
+    val restored by rememberUpdatedState(!appIsDark)
+    // Again when the app's appearance changes, which sets the bar for itself.
+    LaunchedEffect(isDark, appIsDark) { controller?.isAppearanceLightStatusBars = !isDark }
+    DisposableEffect(controller) {
+        onDispose { controller?.isAppearanceLightStatusBars = restored }
     }
 }

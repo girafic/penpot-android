@@ -94,6 +94,7 @@
     <string name="change_role">Mainīt lomu</string>
     <string name="change_in_system_settings">Mainīt sistēmas iestatījumos</string>
     <string name="change_password_2">Mainīt paroli</string>
+    <string name="change_theme">Mainīt izskatu</string>
     <string name="changed">Mainīta</string>
     <string name="changed_pixels_are_marked_in_pink">Mainītie pikseļi ir iezīmēti rozā krāsā</string>
     <string name="changed_since_this_version">Mainīta kopš šīs versijas</string>
@@ -236,6 +237,8 @@
     <string name="full_screen">Pilnekrāns</string>
     <string name="full_screen_within_safe_area">Pilnekrāns drošajā zonā</string>
     <string name="get_link">Iegūt saiti</string>
+    <string name="go_to_drafts">Doties uz melnrakstiem</string>
+    <string name="go_to_shared_libraries">Doties uz koplietojamām bibliotēkām</string>
     <string name="go_to_the_first_board">Doties uz pirmo plātni</string>
     <string name="graphics">Grafika</string>
     <string name="group">Kopa</string>
@@ -260,6 +263,7 @@
     <string name="invalid_email_address_x">Nederīga e-pasta adrese: %1$s</string>
     <string name="invalid_server_url">Nederīgs servera URL.</string>
     <string name="invite_members">Uzaicināt dalībniekus</string>
+    <string name="keyboard_shortcuts">Īsinājumtaustiņi</string>
     <string name="language">Valoda</string>
     <string name="large_text">Liels teksts</string>
     <string name="last_modified">Pēdējoreiz mainīts</string>
@@ -318,6 +322,7 @@
     <string name="new_email">Jauna e-pasta adrese</string>
     <string name="new_password">Jaunā parole</string>
     <string name="next">Nākamais</string>
+    <string name="next_board">Nākamā plātne</string>
     <string name="no_access_tokens">Nav piekļuves marķieru</string>
     <string name="no_account_on_x">Nav konta serverī %1$s</string>
     <string name="no_assets">Nav resursu</string>
@@ -401,6 +406,7 @@
     <string name="preview_version">Priekšskatīt versiju</string>
     <string name="previewing_version_x">Versijas priekšskatījums: %1$s</string>
     <string name="previous">Iepriekšējais</string>
+    <string name="previous_board">Iepriekšējā plātne</string>
     <string name="privacy_policy">Privātuma politika</string>
     <string name="profile">Profils</string>
     <string name="project">Projekts</string>
@@ -439,6 +445,7 @@
     <string name="reset_filters">Atiestatīt atlasi</string>
     <string name="reset_to_default">Atiestatīt uz noklusējumu</string>
     <string name="reset_your_password">Atiestatīt paroli</string>
+    <string name="reset_zoom">Atiestatīt tālummaiņu</string>
     <string name="resolve">Atrisināt</string>
     <string name="resolved">Atrisināts</string>
     <string name="resolved_value_x">Atrisinātā vērtība: %1$s</string>
@@ -456,10 +463,11 @@
     <string name="saving">Saglabā…</string>
     <string name="saving_x_x">Saglabā… %1$d / %2$d</string>
     <string name="scale">Mērogs</string>
+    <string name="search">Meklēt</string>
     <string name="search_files">Meklēt datnes</string>
     <string name="searching_for_x">Meklē pēc “%1$s”…</string>
     <string name="searching">Meklē…</string>
-    <string name="search">Meklēt…</string>
+    <string name="search_2">Meklēt…</string>
     <string name="select">Atlasīt</string>
     <string name="select_all">Atlasīt visu</string>
     <string name="select_new_owner">Atlasīt jauno īpašnieku</string>
@@ -478,6 +486,7 @@
     <string name="shared_library">Koplietojama bibliotēka</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Šeit būs redzamas šīs komandas koplietojamās bibliotēkas.</string>
     <string name="show">Parādīt</string>
+    <string name="show_hide_guides">Rādīt/paslēpt vadlīnijas</string>
     <string name="show_all">Rādīt visu</string>
     <string name="show_board">Rādīt plātni</string>
     <string name="show_comments_list">Rādīt komentāru sarakstu</string>
@@ -555,6 +564,8 @@
     <string name="this_version">Šī versija</string>
     <string name="thread_actions">Pavediena darbības</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Lai piekļūtu šai datnei, jāvaicā komandas īpašniekam.</string>
+    <string name="toggle_fullscreen">Pārslēgt pilnekrāna režīmu</string>
+    <string name="toggle_zoom_style">Pārslēgt tālummaiņas stilu</string>
     <string name="token_sets_themes">Marķieru kopas un izskati</string>
     <string name="tokens">Marķieri</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Marķieri nodrošina pilnu API piekļuvi kontam. Neizmantotos marķierus ieteicams izdzēst.</string>
@@ -623,6 +634,9 @@
     <string name="your_request_has_been_sent_correctly">Pieprasījums tika veiksmīgi nosūtīts.</string>
     <string name="your_session_has_expired_please_log_in_again">Sesijas derīgums ir beidzies. Jāpiesakās vēlreiz.</string>
     <string name="your_session_has_expired_please_sign_in_again">Sesijas derīgums ir beidzies. Jāpiesakās vēlreiz.</string>
+    <string name="zoom_in">Tuvināt</string>
+    <string name="zoom_out">Tālināt</string>
+    <string name="zoom_to_fit_all">Tālummainīt, lai ietilpinātu visu</string>
     <string name="e_g_ci_pipeline">piem., CI konveijers</string>
     <string name="x_3">“%1$s”</string>
     <string name="x_and_all_its_variants_will_be_removed">“%1$s” un visi tā varianti tiks noņemti.</string>

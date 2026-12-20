@@ -154,6 +154,22 @@ class CanvasViewState(private val density: Float) {
         animate(target, Pt(x + width / 2, y + height / 2), Offset(size.width / 2f, size.height / 2f))
     }
 
+    /** The keyboard's zoom, around the middle of the screen. */
+    suspend fun zoomBy(factor: Float) = zoomTo(zoom * factor)
+
+    /** A canvas unit as large as a dp, Penpot's 100 %. */
+    suspend fun zoomToActualSize() = zoomTo(density / max(baseScale, 0.0001f))
+
+    /** The whole page in view. */
+    suspend fun zoomToFit() = zoomTo(minZoom)
+
+    private suspend fun zoomTo(target: Float) {
+        if (!isReady) return
+        hasMoved = true
+        val middle = Offset(size.width / 2f, size.height / 2f)
+        animate(target.coerceIn(minZoom, maxZoom), toCanvas(middle), middle)
+    }
+
     /** Zooms to [target] while [point] (canvas units) moves to [to] on screen. */
     private suspend fun animate(target: Float, point: Pt, to: Offset) {
         val startZoom = zoom

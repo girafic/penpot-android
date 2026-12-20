@@ -316,6 +316,23 @@ display while the player is open (and the ⋮ menu's switch is on) holds a secon
 overlays opening and closing) with the phone's bitmaps, the scroll as a fraction, the zoom
 and the laser pointer's board point; it never renders. The emulator gets a display with
 `adb shell settings put global overlay_display_devices 1280x720/240` (`null` removes it).
+Keyboard, mouse and dragging (the iOS app's, see its notes): `PenpotShortcut` in `core` holds
+the shortcuts (Ctrl for ⌘) and matches a key press, first by its keys, then by what it types
+(Shift and 0 is "Reset zoom" on a German keyboard too). `MainActivity.dispatchKeyEvent` hands
+keys to `ShortcutDispatcher` before Compose, whose focus the arrows and Space would move; the
+last screen with `KeyboardShortcuts(…)` in the composition has them, a focused text field
+keeps all but Ctrl ones, sheets and menus are windows of their own. Esc is handled by the
+screens (its fallback to Back doesn't always come). `onProvideKeyboardShortcuts` fills
+Android's own list (Meta and "/"), Settings has ours. `Modifier.mouseWheel` pans and, with
+Ctrl, zooms the views that move by their own gestures (board detail, page canvas, player);
+hovering measures in Inspect. `Modifier.draggableBoard` drags a board out (touch and hold,
+then move, also from under the card's menu; a mouse just pulls) as a PNG at 2x through
+`ExportFileProvider`, which waits for a drawing still under way. Files (DocumentsUI) takes
+nothing from other apps. To try it: `adb shell input keycombination`, `input keyevent 35 37`
+(G I, in one call: two take longer than its second), `input mouse scroll x y --axis
+VSCROLL,-3` (a scroll by 0 shows the pointer), `input draganddrop`.
+`PenpotTheme` gives text without a color the foreground (it was black on a dark page outside
+a scaffold), and `MainActivity` the system bars the app's appearance.
 Release (2026-12-02): signed with the upload key from the git-ignored `keystore.properties`
 (the key in `../signing/`), version 1.3.0 (code 1; 1.3.1 is code 2), R8 with resource shrinking, checked on the
 emulator. The APK for GitHub releases is the `github` build type (`assembleGithub`: the

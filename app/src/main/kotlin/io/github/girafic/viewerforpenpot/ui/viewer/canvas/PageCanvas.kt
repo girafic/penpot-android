@@ -68,6 +68,7 @@ import io.github.girafic.viewerforpenpot.svg.Rect
 import io.github.girafic.viewerforpenpot.ui.comments.MovableCommentPin
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
 import io.github.girafic.viewerforpenpot.ui.components.mediaURL
+import io.github.girafic.viewerforpenpot.ui.components.mouseWheel
 import io.github.girafic.viewerforpenpot.ui.theme.WorkSans
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -180,7 +181,11 @@ fun PageCanvas(
                         onTap = { point -> if (placingNow) place(point) },
                     )
                 }
-                .canvasGestures(state),
+                .canvasGestures(state)
+                .mouseWheel(state, onPan = { state.hasMoved = true; state.pan(it); true }, onZoom = { factor, at ->
+                    state.hasMoved = true
+                    state.transform(factor, Offset.Zero, at)
+                }),
         ) {
             if (!state.isReady) return@Canvas
             val screen = Rect(0.0, 0.0, size.width.toDouble(), size.height.toDouble())

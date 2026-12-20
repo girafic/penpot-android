@@ -89,6 +89,7 @@
     <string name="change_role">Broyt leiklut</string>
     <string name="change_in_system_settings">Broyt í kervisstillingunum</string>
     <string name="change_password_2">Broyt loyniorð</string>
+    <string name="change_theme">Broyt tema</string>
     <string name="changed">Broytt</string>
     <string name="changed_pixels_are_marked_in_pink">Broyttir pixlar eru merktir við ljósareyðum</string>
     <string name="changed_since_this_version">Broytt síðan hesa útgávuna</string>
@@ -231,6 +232,8 @@
     <string name="full_screen">Fullur skermur</string>
     <string name="full_screen_within_safe_area">Fullur skermur innan trygga økið</string>
     <string name="get_link">Fá leinkið</string>
+    <string name="go_to_drafts">Far til uppkøst</string>
+    <string name="go_to_shared_libraries">Far til deild søvn</string>
     <string name="go_to_the_first_board">Far til fyrsta borðið</string>
     <string name="graphics">Grafikkur</string>
     <string name="group">Bólkur</string>
@@ -255,6 +258,7 @@
     <string name="invalid_email_address_x">Ógildug teldupostadressa: %1$s</string>
     <string name="invalid_server_url">Ógildugt URL til ambætaran.</string>
     <string name="invite_members">Bjóða limum við</string>
+    <string name="keyboard_shortcuts">Snarvegir á knappaborðinum</string>
     <string name="language">Mál</string>
     <string name="large_text">Stórur tekstur</string>
     <string name="last_modified">Seinast broytt</string>
@@ -313,6 +317,7 @@
     <string name="new_email">Nýggjur teldupostur</string>
     <string name="new_password">Nýtt loyniorð</string>
     <string name="next">Næsta</string>
+    <string name="next_board">Næsta borð</string>
     <string name="no_access_tokens">Eingi atgongdartekin</string>
     <string name="no_account_on_x">Eingin konta á %1$s</string>
     <string name="no_assets">Eingi tilfeingi</string>
@@ -396,6 +401,7 @@
     <string name="preview_version">Undanvís útgávu</string>
     <string name="previewing_version_x">Undanvísing av útgávu: %1$s</string>
     <string name="previous">Undanfarna</string>
+    <string name="previous_board">Undanfarna borð</string>
     <string name="privacy_policy">Privat politikkur</string>
     <string name="profile">Vangamynd</string>
     <string name="project">Verkætlan</string>
@@ -434,6 +440,7 @@
     <string name="reset_filters">Nullstilla síur</string>
     <string name="reset_to_default">Nullstilla til sjálvgildi</string>
     <string name="reset_your_password">Endurset títt loyniorð</string>
+    <string name="reset_zoom">Nullstilla stødd</string>
     <string name="resolve">Avgreið</string>
     <string name="resolved">Avgreitt</string>
     <string name="resolved_value_x">Útgreiddur virði: %1$s</string>
@@ -451,10 +458,11 @@
     <string name="saving">Goymir…</string>
     <string name="saving_x_x">Goymir… %1$d / %2$d</string>
     <string name="scale">Skala</string>
+    <string name="search">Leita</string>
     <string name="search_files">Leita í fílum</string>
     <string name="searching_for_x">Leitar eftir \"%1$s\"…</string>
     <string name="searching">Leitar…</string>
-    <string name="search">Leita…</string>
+    <string name="search_2">Leita…</string>
     <string name="select">Vel</string>
     <string name="select_all">Vel alt</string>
     <string name="select_new_owner">Vel nýggjan eigara</string>
@@ -473,6 +481,7 @@
     <string name="shared_library">Deilt savn</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Deild søvn hjá hesum toyminum verða víst her.</string>
     <string name="show">Vís</string>
+    <string name="show_hide_guides">Vís / Fjal leiðarlinjur</string>
     <string name="show_all">Vís alt</string>
     <string name="show_board">Vís borðið</string>
     <string name="show_comments_list">Vís viðmerkingarlistan</string>
@@ -550,6 +559,8 @@
     <string name="this_version">Henda útgávan</string>
     <string name="thread_actions">Atgerðir fyri tráð</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Fyri at fáa atgongd til hesa fíluna kanst tú spyrja eigaran av liðnum.</string>
+    <string name="toggle_fullscreen">Skift fullan skerm</string>
+    <string name="toggle_zoom_style">Skift støddarhátt</string>
     <string name="token_sets_themes">Tekin-sett og tema</string>
     <string name="tokens">Tekin</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tekin geva fulla API-atgongd til tína konto. Strika tey, ið tú ikki longur brúkar.</string>
@@ -617,6 +628,9 @@
     <string name="your_request_has_been_sent_correctly">Umbønin hjá tær er send!</string>
     <string name="your_session_has_expired_please_log_in_again">Setan er útgingin. Vinarliga rita inn aftur.</string>
     <string name="your_session_has_expired_please_sign_in_again">Setan er útgingin. Vinarliga rita inn aftur.</string>
+    <string name="zoom_in">Stórka</string>
+    <string name="zoom_out">Minka</string>
+    <string name="zoom_to_fit_all">Laga stødd til alt</string>
     <string name="e_g_ci_pipeline">t.d. CI-pipeline</string>
     <string name="x_3">„%1$s“</string>
     <string name="x_and_all_its_variants_will_be_removed">„%1$s“ og allir variantar tess verða tiknir burtur.</string>

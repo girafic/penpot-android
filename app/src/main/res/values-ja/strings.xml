@@ -84,6 +84,7 @@
     <string name="change_role">ロールを変更</string>
     <string name="change_in_system_settings">設定アプリで変更</string>
     <string name="change_password_2">パスワードを変更</string>
+    <string name="change_theme">テーマを変更</string>
     <string name="changed">変更あり</string>
     <string name="changed_pixels_are_marked_in_pink">変更されたピクセルはピンクで示されます</string>
     <string name="changed_since_this_version">このバージョン以降に変更</string>
@@ -226,6 +227,8 @@
     <string name="full_screen">フルスクリーン</string>
     <string name="full_screen_within_safe_area">セーフエリア内でフルスクリーン</string>
     <string name="get_link">リンクを取得</string>
+    <string name="go_to_drafts">下書きへ移動</string>
+    <string name="go_to_shared_libraries">共有ライブラリへ移動</string>
     <string name="go_to_the_first_board">最初のボードへ移動</string>
     <string name="graphics">グラフィック</string>
     <string name="group">グループ</string>
@@ -250,6 +253,7 @@
     <string name="invalid_email_address_x">無効なメールアドレス：%1$s</string>
     <string name="invalid_server_url">サーバーURLが無効です。</string>
     <string name="invite_members">メンバーを招待</string>
+    <string name="keyboard_shortcuts">キーボードショートカット</string>
     <string name="language">言語</string>
     <string name="large_text">大きいテキスト</string>
     <string name="last_modified">最終更新</string>
@@ -308,6 +312,7 @@
     <string name="new_email">新しいメールアドレス</string>
     <string name="new_password">新しいパスワード</string>
     <string name="next">次へ</string>
+    <string name="next_board">次のボード</string>
     <string name="no_access_tokens">アクセストークンはありません</string>
     <string name="no_account_on_x">%1$s のアカウントがありません</string>
     <string name="no_assets">アセットはありません</string>
@@ -391,6 +396,7 @@
     <string name="preview_version">バージョンをプレビュー</string>
     <string name="previewing_version_x">バージョンをプレビュー中：%1$s</string>
     <string name="previous">前へ</string>
+    <string name="previous_board">前のボード</string>
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="profile">プロフィール</string>
     <string name="project">プロジェクト</string>
@@ -429,6 +435,7 @@
     <string name="reset_filters">フィルターをリセット</string>
     <string name="reset_to_default">デフォルトに戻す</string>
     <string name="reset_your_password">パスワードをリセット</string>
+    <string name="reset_zoom">ズームをリセット</string>
     <string name="resolve">解決</string>
     <string name="resolved">解決済み</string>
     <string name="resolved_value_x">解決された値: %1$s</string>
@@ -446,10 +453,11 @@
     <string name="saving">保存中…</string>
     <string name="saving_x_x">保存中… %1$d / %2$d</string>
     <string name="scale">拡大縮小</string>
+    <string name="search">検索</string>
     <string name="search_files">ファイルを検索</string>
     <string name="searching_for_x">「%1$s」を検索しています…</string>
     <string name="searching">検索中…</string>
-    <string name="search">検索…</string>
+    <string name="search_2">検索…</string>
     <string name="select">選択</string>
     <string name="select_all">すべて選択</string>
     <string name="select_new_owner">新しいオーナーを選択</string>
@@ -468,6 +476,7 @@
     <string name="shared_library">共有ライブラリ</string>
     <string name="shared_libraries_for_this_team_will_appear_here">このチームの共有ライブラリはここに表示されます。</string>
     <string name="show">表示</string>
+    <string name="show_hide_guides">ガイドの表示/非表示</string>
     <string name="show_all">すべて表示</string>
     <string name="show_board">ボードを表示</string>
     <string name="show_comments_list">コメント一覧を表示</string>
@@ -545,6 +554,8 @@
     <string name="this_version">このバージョン</string>
     <string name="thread_actions">スレッドの操作</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">このファイルにアクセスするには、チームのオーナーに依頼してください。</string>
+    <string name="toggle_fullscreen">フルスクリーンの切り替え</string>
+    <string name="toggle_zoom_style">ズーム方式の切り替え</string>
     <string name="token_sets_themes">トークンセットとテーマ</string>
     <string name="tokens">トークン</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">トークンはアカウントへの完全なAPIアクセス権を付与します。使用しなくなったトークンは削除してください。</string>
@@ -611,6 +622,9 @@
     <string name="your_request_has_been_sent_correctly">リクエストを送信しました！</string>
     <string name="your_session_has_expired_please_log_in_again">セッションの有効期限が切れました。もう一度ログインしてください。</string>
     <string name="your_session_has_expired_please_sign_in_again">セッションの有効期限が切れました。もう一度ログインしてください。</string>
+    <string name="zoom_in">ズームイン</string>
+    <string name="zoom_out">ズームアウト</string>
+    <string name="zoom_to_fit_all">全体を表示</string>
     <string name="e_g_ci_pipeline">例：CIパイプライン</string>
     <string name="x_3">「%1$s」</string>
     <string name="x_and_all_its_variants_will_be_removed">「%1$s」とそのすべてのバリアントが削除されます。</string>

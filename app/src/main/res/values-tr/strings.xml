@@ -89,6 +89,7 @@
     <string name="change_role">Rolü değiştir</string>
     <string name="change_in_system_settings">Sistem ayarlarında değiştir</string>
     <string name="change_password_2">Parola değiştir</string>
+    <string name="change_theme">Temayı değiştir</string>
     <string name="changed">Değişti</string>
     <string name="changed_pixels_are_marked_in_pink">Değişen pikseller pembe ile işaretlenir</string>
     <string name="changed_since_this_version">Bu sürümden sonra değişti</string>
@@ -231,6 +232,8 @@
     <string name="full_screen">Tam ekran</string>
     <string name="full_screen_within_safe_area">Güvenli alanda tam ekran</string>
     <string name="get_link">Bağlantıyı al</string>
+    <string name="go_to_drafts">Taslaklara git</string>
+    <string name="go_to_shared_libraries">Paylaşılan kütüphanelere git</string>
     <string name="go_to_the_first_board">İlk çalışma yüzeyine git</string>
     <string name="graphics">Grafikler</string>
     <string name="group">Grup</string>
@@ -255,6 +258,7 @@
     <string name="invalid_email_address_x">Geçersiz e-posta adresi: %1$s</string>
     <string name="invalid_server_url">Geçersiz sunucu URL\'si.</string>
     <string name="invite_members">Üyeleri davet edin</string>
+    <string name="keyboard_shortcuts">Klavye kısayolları</string>
     <string name="language">Dil</string>
     <string name="large_text">Büyük metin</string>
     <string name="last_modified">Son değişiklik</string>
@@ -313,6 +317,7 @@
     <string name="new_email">Yeni e-posta</string>
     <string name="new_password">Yeni parola</string>
     <string name="next">Sonraki</string>
+    <string name="next_board">Sonraki çalışma yüzeyi</string>
     <string name="no_access_tokens">Erişim tokeni yok</string>
     <string name="no_account_on_x">%1$s üzerinde hesap yok</string>
     <string name="no_assets">Varlık yok</string>
@@ -396,6 +401,7 @@
     <string name="preview_version">Sürümü ön izle</string>
     <string name="previewing_version_x">Ön izlenen sürüm: %1$s</string>
     <string name="previous">Önceki</string>
+    <string name="previous_board">Önceki çalışma yüzeyi</string>
     <string name="privacy_policy">Gizlilik politikası</string>
     <string name="profile">Profil</string>
     <string name="project">Proje</string>
@@ -434,6 +440,7 @@
     <string name="reset_filters">Filtreleri sıfırla</string>
     <string name="reset_to_default">Öntanımlıya sıfırla</string>
     <string name="reset_your_password">Parolanızı sıfırlayın</string>
+    <string name="reset_zoom">Yakınlaştırmayı sıfırla</string>
     <string name="resolve">Çöz</string>
     <string name="resolved">Çözüldü</string>
     <string name="resolved_value_x">Çözülen değer: %1$s</string>
@@ -451,10 +458,11 @@
     <string name="saving">Kaydediliyor…</string>
     <string name="saving_x_x">Kaydediliyor… %1$d / %2$d</string>
     <string name="scale">Ölçeklendir</string>
+    <string name="search">Ara</string>
     <string name="search_files">Dosya ara</string>
     <string name="searching_for_x">“%1$s” aranıyor…</string>
     <string name="searching">Aranıyor…</string>
-    <string name="search">Ara…</string>
+    <string name="search_2">Ara…</string>
     <string name="select">Seç</string>
     <string name="select_all">Tümünü seç</string>
     <string name="select_new_owner">Yeni sahibi seçin</string>
@@ -473,6 +481,7 @@
     <string name="shared_library">Paylaşılan kütüphane</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Bu takımın paylaşılan kütüphaneleri burada görünür.</string>
     <string name="show">Göster</string>
+    <string name="show_hide_guides">Kılavuzları göster/gizle</string>
     <string name="show_all">Tümünü göster</string>
     <string name="show_board">Çalışma yüzeyini göster</string>
     <string name="show_comments_list">Yorum listesini göster</string>
@@ -550,6 +559,8 @@
     <string name="this_version">Bu sürüm</string>
     <string name="thread_actions">Mesaj dizisi eylemleri</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Bu dosyaya erişimi takım sahibinden isteyebilirsiniz.</string>
+    <string name="toggle_fullscreen">Tam ekranı değiştir</string>
+    <string name="toggle_zoom_style">Yakınlaştırma şeklini değiştir</string>
     <string name="token_sets_themes">Token Kümeleri ve Temalar</string>
     <string name="tokens">Token\'lar</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokenler hesabınıza tam API erişimi sağlar. Artık kullanmadıklarınızı silin.</string>
@@ -617,6 +628,9 @@
     <string name="your_request_has_been_sent_correctly">Talebiniz doğru bir şekilde gönderildi!</string>
     <string name="your_session_has_expired_please_log_in_again">Oturumunuzun süresi doldu. Lütfen tekrar oturum açın.</string>
     <string name="your_session_has_expired_please_sign_in_again">Oturumunuzun süresi doldu. Lütfen tekrar oturum açın.</string>
+    <string name="zoom_in">Yakınlaştır</string>
+    <string name="zoom_out">Uzaklaştır</string>
+    <string name="zoom_to_fit_all">Tümüne uydurmak için yakınlaştır</string>
     <string name="e_g_ci_pipeline">ör. CI işlem hattı</string>
     <string name="x_3">“%1$s”</string>
     <string name="x_and_all_its_variants_will_be_removed">“%1$s” ve tüm çeşitleri kaldırılacak.</string>

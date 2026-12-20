@@ -84,6 +84,7 @@
     <string name="change_role">變更角色</string>
     <string name="change_in_system_settings">在系統設定中變更</string>
     <string name="change_password_2">變更密碼</string>
+    <string name="change_theme">切換主題</string>
     <string name="changed">已變更</string>
     <string name="changed_pixels_are_marked_in_pink">已變更的像素以粉紅色標示</string>
     <string name="changed_since_this_version">此版本之後已變更</string>
@@ -226,6 +227,8 @@
     <string name="full_screen">全螢幕</string>
     <string name="full_screen_within_safe_area">在安全區域內全螢幕</string>
     <string name="get_link">取得連結</string>
+    <string name="go_to_drafts">前往草稿</string>
+    <string name="go_to_shared_libraries">前往共享資料庫</string>
     <string name="go_to_the_first_board">前往第一個畫板</string>
     <string name="graphics">圖形</string>
     <string name="group">群組</string>
@@ -250,6 +253,7 @@
     <string name="invalid_email_address_x">無效的電子郵件地址：%1$s</string>
     <string name="invalid_server_url">伺服器網址無效。</string>
     <string name="invite_members">邀請成員</string>
+    <string name="keyboard_shortcuts">鍵盤快速鍵</string>
     <string name="language">語言</string>
     <string name="large_text">大型文字</string>
     <string name="last_modified">上次修改時間</string>
@@ -308,6 +312,7 @@
     <string name="new_email">新的電子郵件地址</string>
     <string name="new_password">新密碼</string>
     <string name="next">下一個</string>
+    <string name="next_board">下一個畫板</string>
     <string name="no_access_tokens">沒有存取權杖</string>
     <string name="no_account_on_x">%1$s 上沒有帳號</string>
     <string name="no_assets">沒有資源</string>
@@ -391,6 +396,7 @@
     <string name="preview_version">預覽版本</string>
     <string name="previewing_version_x">正在預覽版本：%1$s</string>
     <string name="previous">上一個</string>
+    <string name="previous_board">上一個畫板</string>
     <string name="privacy_policy">隱私權政策</string>
     <string name="profile">個人檔案</string>
     <string name="project">專案</string>
@@ -429,6 +435,7 @@
     <string name="reset_filters">還原篩選條件</string>
     <string name="reset_to_default">還原為預設值</string>
     <string name="reset_your_password">重設密碼</string>
+    <string name="reset_zoom">重設縮放比例</string>
     <string name="resolve">解決</string>
     <string name="resolved">已解決</string>
     <string name="resolved_value_x">解析後的值： %1$s</string>
@@ -446,10 +453,11 @@
     <string name="saving">正在儲存…</string>
     <string name="saving_x_x">正在儲存… %1$d / %2$d</string>
     <string name="scale">縮放</string>
+    <string name="search">搜尋</string>
     <string name="search_files">搜尋檔案</string>
     <string name="searching_for_x">正在搜尋「%1$s」…</string>
     <string name="searching">正在搜尋…</string>
-    <string name="search">搜尋…</string>
+    <string name="search_2">搜尋…</string>
     <string name="select">選取</string>
     <string name="select_all">全選</string>
     <string name="select_new_owner">選擇新擁有者</string>
@@ -468,6 +476,7 @@
     <string name="shared_library">共享資料庫</string>
     <string name="shared_libraries_for_this_team_will_appear_here">此團隊的共享資料庫會顯示在這裡。</string>
     <string name="show">顯示</string>
+    <string name="show_hide_guides">顯示 / 隱藏參考線</string>
     <string name="show_all">顯示全部</string>
     <string name="show_board">顯示畫板</string>
     <string name="show_comments_list">顯示留言清單</string>
@@ -545,6 +554,8 @@
     <string name="this_version">此版本</string>
     <string name="thread_actions">討論串操作</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">如需存取此檔案，請向團隊擁有者申請權限。</string>
+    <string name="toggle_fullscreen">切換全螢幕</string>
+    <string name="toggle_zoom_style">切換縮放模式</string>
     <string name="token_sets_themes">Token 集合與主題</string>
     <string name="tokens">權杖</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">權杖可完整存取你帳號的 API。請刪除不再使用的權杖。</string>
@@ -611,6 +622,9 @@
     <string name="your_request_has_been_sent_correctly">您的申請已成功送出！</string>
     <string name="your_session_has_expired_please_log_in_again">你的工作階段已過期。請重新登入。</string>
     <string name="your_session_has_expired_please_sign_in_again">你的工作階段已過期。請重新登入。</string>
+    <string name="zoom_in">放大</string>
+    <string name="zoom_out">縮小</string>
+    <string name="zoom_to_fit_all">縮放至顯示全部內容</string>
     <string name="e_g_ci_pipeline">例如：CI 管線</string>
     <string name="x_3">「%1$s」</string>
     <string name="x_and_all_its_variants_will_be_removed">「%1$s」及其所有變體將被移除。</string>

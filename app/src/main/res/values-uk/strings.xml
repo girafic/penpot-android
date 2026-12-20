@@ -99,6 +99,7 @@
     <string name="change_role">Змінити роль</string>
     <string name="change_in_system_settings">Змінити в системних налаштуваннях</string>
     <string name="change_password_2">Змінити пароль</string>
+    <string name="change_theme">Змінити тему</string>
     <string name="changed">Змінено</string>
     <string name="changed_pixels_are_marked_in_pink">Змінені пікселі позначено рожевим</string>
     <string name="changed_since_this_version">Змінено після цієї версії</string>
@@ -241,6 +242,8 @@
     <string name="full_screen">Повноекранний</string>
     <string name="full_screen_within_safe_area">Повноекранний режим у безпечній зоні</string>
     <string name="get_link">Отримати посилання</string>
+    <string name="go_to_drafts">Відвідати чернетки</string>
+    <string name="go_to_shared_libraries">Відвідати спільні бібліотеки</string>
     <string name="go_to_the_first_board">Перейти до першої дошки</string>
     <string name="graphics">Графіка</string>
     <string name="group">Група</string>
@@ -265,6 +268,7 @@
     <string name="invalid_email_address_x">Недійсна адреса електронної пошти: %1$s</string>
     <string name="invalid_server_url">Недійсна URL-адреса сервера.</string>
     <string name="invite_members">Запросити учасників</string>
+    <string name="keyboard_shortcuts">Клавіатурні скорочення</string>
     <string name="language">Мова</string>
     <string name="large_text">Великий текст</string>
     <string name="last_modified">Остання зміна</string>
@@ -323,6 +327,7 @@
     <string name="new_email">Нова електронна пошта</string>
     <string name="new_password">Новий пароль</string>
     <string name="next">Далі</string>
+    <string name="next_board">Наступний кадр</string>
     <string name="no_access_tokens">Немає токенів доступу</string>
     <string name="no_account_on_x">Немає облікового запису на %1$s</string>
     <string name="no_assets">Немає ресурсів</string>
@@ -406,6 +411,7 @@
     <string name="preview_version">Переглянути версію</string>
     <string name="previewing_version_x">Перегляд версії: %1$s</string>
     <string name="previous">Попередній</string>
+    <string name="previous_board">Попередній кадр</string>
     <string name="privacy_policy">Політика конфіденційності</string>
     <string name="profile">Профіль</string>
     <string name="project">Проєкт</string>
@@ -444,6 +450,7 @@
     <string name="reset_filters">Скинути фільтри</string>
     <string name="reset_to_default">Скинути до типового</string>
     <string name="reset_your_password">Скидання пароля</string>
+    <string name="reset_zoom">Скинути збільшення</string>
     <string name="resolve">Вирішити</string>
     <string name="resolved">Вирішено</string>
     <string name="resolved_value_x">Знайдене значення: %1$s</string>
@@ -461,10 +468,11 @@
     <string name="saving">Збереження…</string>
     <string name="saving_x_x">Збереження… %1$d / %2$d</string>
     <string name="scale">Масштаб</string>
+    <string name="search">Пошук</string>
     <string name="search_files">Пошук файлів</string>
     <string name="searching_for_x">Пошук за \"%1$s\"…</string>
     <string name="searching">Пошук…</string>
-    <string name="search">Пошук…</string>
+    <string name="search_2">Пошук…</string>
     <string name="select">Обрати</string>
     <string name="select_all">Обрати все</string>
     <string name="select_new_owner">Виберіть нового власника</string>
@@ -483,6 +491,7 @@
     <string name="shared_library">Спільна бібліотека</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Тут з\'являться спільні бібліотеки цієї команди.</string>
     <string name="show">Показати</string>
+    <string name="show_hide_guides">Показати/приховати орієнтири</string>
     <string name="show_all">Показати всі</string>
     <string name="show_board">Показати дошку</string>
     <string name="show_comments_list">Показати список коментарів</string>
@@ -560,6 +569,8 @@
     <string name="this_version">Ця версія</string>
     <string name="thread_actions">Дії з гілкою</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Щоб мати доступ до файлу, спершу запитайте власника команди.</string>
+    <string name="toggle_fullscreen">Перейти в повноекраний режим</string>
+    <string name="toggle_zoom_style">Обрати стиль збільшення</string>
     <string name="token_sets_themes">Набори й Теми Токенів</string>
     <string name="tokens">Токени</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Токени надають повний доступ до API вашого облікового запису. Видаляйте ті, якими більше не користуєтеся.</string>
@@ -629,6 +640,9 @@
     <string name="your_request_has_been_sent_correctly">Ваш запит надіслано успішно!</string>
     <string name="your_session_has_expired_please_log_in_again">Термін дії сесії минув. Увійдіть знову.</string>
     <string name="your_session_has_expired_please_sign_in_again">Термін дії сесії минув. Увійдіть знову.</string>
+    <string name="zoom_in">Збільшити</string>
+    <string name="zoom_out">Зменшити</string>
+    <string name="zoom_to_fit_all">Збільшити, щоб вмістити все</string>
     <string name="e_g_ci_pipeline">напр., CI-конвеєр</string>
     <string name="x_3">«%1$s»</string>
     <string name="x_and_all_its_variants_will_be_removed">Сімейство «%1$s» і всі його стилі буде видалено.</string>

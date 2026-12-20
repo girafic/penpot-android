@@ -55,7 +55,9 @@ import io.github.girafic.viewerforpenpot.prototype.PrototypeInteractionsMode
 import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.ui.viewer.web.PenpotViewModeScreen
 import io.github.girafic.viewerforpenpot.model.CommentThread
+import io.github.girafic.viewerforpenpot.model.PenpotShortcut
 import io.github.girafic.viewerforpenpot.model.PinMath
+import io.github.girafic.viewerforpenpot.ui.components.KeyboardShortcuts
 import io.github.girafic.viewerforpenpot.model.Point
 import io.github.girafic.viewerforpenpot.net.PenpotError
 import io.github.girafic.viewerforpenpot.prototype.PrototypeModel
@@ -122,8 +124,9 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
 
     // The page as it is now when it changed live.
     val renderContext = model.pageRenderContext(selectedPageID)
+    // Not in the effect below: read only there, a new style waited for something else to change.
+    LaunchedEffect(zoom) { stage.zoom = zoom }
     SideEffect {
-        stage.zoom = zoom
         stage.onOpenURL = { url -> runCatching { uriHandler.openUri(url) } }
         stage.onPlaceComment = { position, frameID -> newComment = position to frameID }
     }
@@ -182,6 +185,29 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
     FullScreenSystemBars(isFullScreen, fullScreenSafeArea)
     BackHandler(isFullScreen) { isFullScreen = false }
     BackHandler(!isFullScreen && stage.isCommenting) { stage.isCommenting = false }
+    // Penpot's view mode shortcuts. Esc goes the way back does: out of full screen, the
+    // comments, the player.
+    fun setZoom(style: PrototypeZoom) {
+        if (zoom == style) stage.refit() else zoom = style
+    }
+    KeyboardShortcuts(buildMap {
+        put(PenpotShortcut.ZoomIn) { stage.zoomBy(PenpotShortcut.ZOOM_STEP) }
+        put(PenpotShortcut.ZoomOut) { stage.zoomBy(1 / PenpotShortcut.ZOOM_STEP) }
+        put(PenpotShortcut.ResetZoom) { setZoom(PrototypeZoom.Actual) }
+        put(PenpotShortcut.ZoomStyle) { setZoom(if (zoom == PrototypeZoom.Fit) PrototypeZoom.Fill else PrototypeZoom.Fit) }
+        put(PenpotShortcut.FullScreen) {
+            fullScreenSafeArea = false
+            isFullScreen = !isFullScreen
+        }
+        put(PenpotShortcut.PreviousBoard) { stage.step(-1) }
+        put(PenpotShortcut.NextBoard) { stage.step(1) }
+        // Penpot's interactions section: out of the comments again.
+        put(PenpotShortcut.Play) { stage.isCommenting = false }
+        if (!model.isShareLink && !isFullScreen) put(PenpotShortcut.Comments) { stage.isCommenting = true }
+        put(PenpotShortcut.Cancel) {
+            if (isFullScreen) isFullScreen = false else if (stage.isCommenting) stage.isCommenting = false else onBack()
+        }
+    }, isActive = viewMode == null)
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().background(Penpot.colors.page)) {

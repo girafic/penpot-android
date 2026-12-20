@@ -94,6 +94,7 @@
     <string name="change_role">שינוי תפקיד</string>
     <string name="change_in_system_settings">שינוי בהגדרות המערכת</string>
     <string name="change_password_2">החלפת סיסמה</string>
+    <string name="change_theme">החלפת ערכת עיצוב</string>
     <string name="changed">השתנה</string>
     <string name="changed_pixels_are_marked_in_pink">פיקסלים שהשתנו מסומנים בוורוד</string>
     <string name="changed_since_this_version">השתנה מאז גרסה זו</string>
@@ -236,6 +237,8 @@
     <string name="full_screen">מסך מלא</string>
     <string name="full_screen_within_safe_area">מסך מלא בתוך האזור הבטוח</string>
     <string name="get_link">קבלת קישור</string>
+    <string name="go_to_drafts">מעבר לטיוטות</string>
+    <string name="go_to_shared_libraries">מעבר לספריות המשותפות</string>
     <string name="go_to_the_first_board">מעבר ללוח הראשון</string>
     <string name="graphics">גרפיקה</string>
     <string name="group">קבוצה</string>
@@ -260,6 +263,7 @@
     <string name="invalid_email_address_x">כתובת דוא״ל שגויה: %1$s</string>
     <string name="invalid_server_url">כתובת השרת שגויה.</string>
     <string name="invite_members">הזמנת חברים</string>
+    <string name="keyboard_shortcuts">קיצורי מקלדת</string>
     <string name="language">שפה</string>
     <string name="large_text">טקסט גדול</string>
     <string name="last_modified">שינוי אחרון</string>
@@ -318,6 +322,7 @@
     <string name="new_email">כתובת דוא״ל חדשה</string>
     <string name="new_password">סיסמה חדשה</string>
     <string name="next">הבאה</string>
+    <string name="next_board">הלוח הבא</string>
     <string name="no_access_tokens">אין אסימוני גישה</string>
     <string name="no_account_on_x">אין חשבון ב־%1$s</string>
     <string name="no_assets">אין נכסים</string>
@@ -401,6 +406,7 @@
     <string name="preview_version">תצוגה מקדימה של הגרסה</string>
     <string name="previewing_version_x">תצוגה מקדימה של הגרסה: %1$s</string>
     <string name="previous">הקודמת</string>
+    <string name="previous_board">לוח קודם</string>
     <string name="privacy_policy">מדיניות פרטיות</string>
     <string name="profile">פרופיל</string>
     <string name="project">מיזם</string>
@@ -439,6 +445,7 @@
     <string name="reset_filters">איפוס מסננים</string>
     <string name="reset_to_default">איפוס לברירת המחדל</string>
     <string name="reset_your_password">איפוס הסיסמה</string>
+    <string name="reset_zoom">איפוס תקריב</string>
     <string name="resolve">סימון כנפתר</string>
     <string name="resolved">נפתר</string>
     <string name="resolved_value_x">ערך פתור: %1$s</string>
@@ -456,10 +463,11 @@
     <string name="saving">שומר…</string>
     <string name="saving_x_x">שומר… %1$d / %2$d</string>
     <string name="scale">התאמת גודל</string>
+    <string name="search">חיפוש</string>
     <string name="search_files">חיפוש קבצים</string>
     <string name="searching_for_x">מתבצע חיפוש אחר „%1$s”…</string>
     <string name="searching">מתבצע חיפוש…</string>
-    <string name="search">חיפוש…</string>
+    <string name="search_2">חיפוש…</string>
     <string name="select">בחירה</string>
     <string name="select_all">בחירה בהכול</string>
     <string name="select_new_owner">בחירת בעלים חדשים</string>
@@ -478,6 +486,7 @@
     <string name="shared_library">ספרייה משותפת</string>
     <string name="shared_libraries_for_this_team_will_appear_here">ספריות משותפות של הצוות הזה יופיעו כאן.</string>
     <string name="show">הצגה</string>
+    <string name="show_hide_guides">הצגת / הסתרת קווים מנחים</string>
     <string name="show_all">הצגת הכול</string>
     <string name="show_board">הצגת הלוח</string>
     <string name="show_comments_list">הצגת רשימת הערות</string>
@@ -555,6 +564,8 @@
     <string name="this_version">גרסה זו</string>
     <string name="thread_actions">פעולות על שרשור</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">כדי לגשת לקובץ הזה, אפשר לבקש מבעלי הקבוצה.</string>
+    <string name="toggle_fullscreen">החלפת מילוי מסך</string>
+    <string name="toggle_zoom_style">החלפת סגנון תקריב</string>
     <string name="token_sets_themes">ערכות אסימונים וערכות עיצוב</string>
     <string name="tokens">טוקנים</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">אסימונים מעניקים גישת API מלאה לחשבון שלך. כדאי למחוק אסימונים שכבר אינם בשימוש.</string>
@@ -623,6 +634,9 @@
     <string name="your_request_has_been_sent_correctly">הבקשה שלך נשלחה כראוי!</string>
     <string name="your_session_has_expired_please_log_in_again">תוקף ההפעלה פג. נא להיכנס שוב.</string>
     <string name="your_session_has_expired_please_sign_in_again">תוקף ההפעלה פג. נא להיכנס שוב.</string>
+    <string name="zoom_in">התקרבות</string>
+    <string name="zoom_out">התרחקות</string>
+    <string name="zoom_to_fit_all">כיוון תקריב כדי להציג הכול</string>
     <string name="e_g_ci_pipeline">למשל: צינור CI</string>
     <string name="x_3">“%1$s”</string>
     <string name="x_and_all_its_variants_will_be_removed">הפעולה הזאת תסיר את “%1$s” ואת כל ההגוונים.</string>

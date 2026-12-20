@@ -156,7 +156,7 @@ fun FileAssetsScreen(model: FileViewerModel, onComponent: (Board) -> Unit, onBac
     PenpotScaffold(stringResource(R.string.assets), onBack = onBack) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                item { PenpotField(query, { query = it }, placeholder = stringResource(R.string.search)) }
+                item { PenpotField(query, { query = it }, placeholder = stringResource(R.string.search_2)) }
                 if (assets.tokens != null) item {
                     PenpotSegmentedPicker(tab, { tab = it }, listOf(AssetsTab.Assets to stringResource(R.string.assets), AssetsTab.Tokens to stringResource(R.string.tokens)),
                         Modifier.penpotReadableWidth(ReadableWidth.Form))

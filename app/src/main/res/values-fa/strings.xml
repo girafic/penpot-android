@@ -89,6 +89,7 @@
     <string name="change_role">تغییر نقش</string>
     <string name="change_in_system_settings">تغییر در تنظیمات سیستم</string>
     <string name="change_password_2">تغییر رمزعبور</string>
+    <string name="change_theme">تغییر پوسته</string>
     <string name="changed">تغییر کرده</string>
     <string name="changed_pixels_are_marked_in_pink">پیکسل‌های تغییرکرده با رنگ صورتی مشخص شده‌اند</string>
     <string name="changed_since_this_version">از این نسخه به بعد تغییر کرده</string>
@@ -231,6 +232,8 @@
     <string name="full_screen">تمام‌صفحه</string>
     <string name="full_screen_within_safe_area">تمام‌صفحه در ناحیه امن</string>
     <string name="get_link">دریافت لینک</string>
+    <string name="go_to_drafts">رفتن به پیش‌نویس‌ها</string>
+    <string name="go_to_shared_libraries">رفتن به کتابخانه‌های اشتراکی</string>
     <string name="go_to_the_first_board">رفتن به اولین آرت‌بورد</string>
     <string name="graphics">گرافیک‌ها</string>
     <string name="group">گروه</string>
@@ -255,6 +258,7 @@
     <string name="invalid_email_address_x">نشانی ایمیل نامعتبر: %1$s</string>
     <string name="invalid_server_url">نشانی URL سرور نامعتبر است.</string>
     <string name="invite_members">دعوت از اعضا</string>
+    <string name="keyboard_shortcuts">میانبرهای صفحه‌کلید</string>
     <string name="language">زبان</string>
     <string name="large_text">متن بزرگ</string>
     <string name="last_modified">آخرین ویرایش</string>
@@ -313,6 +317,7 @@
     <string name="new_email">ایمیل جدید</string>
     <string name="new_password">رمزعبور جدید</string>
     <string name="next">بعدی</string>
+    <string name="next_board">آرت‌برد بعدی</string>
     <string name="no_access_tokens">هیچ توکن دسترسی‌ای وجود ندارد</string>
     <string name="no_account_on_x">حسابی در %1$s وجود ندارد</string>
     <string name="no_assets">دارایی‌ای وجود ندارد</string>
@@ -396,6 +401,7 @@
     <string name="preview_version">پیش‌نمایش نسخه</string>
     <string name="previewing_version_x">پیش‌نمایش نسخه: %1$s</string>
     <string name="previous">قبلی</string>
+    <string name="previous_board">آرت‌برد قبلی</string>
     <string name="privacy_policy">سیاست حفظ حریم‌خصوصی</string>
     <string name="profile">پروفایل</string>
     <string name="project">پروژه</string>
@@ -434,6 +440,7 @@
     <string name="reset_filters">بازنشانی فیلترها</string>
     <string name="reset_to_default">بازنشانی به پیش‌فرض</string>
     <string name="reset_your_password">بازنشانی رمزعبور</string>
+    <string name="reset_zoom">بازنشانی بزرگ‌نمایی</string>
     <string name="resolve">حل کردن</string>
     <string name="resolved">حل‌شده</string>
     <string name="resolved_value_x">مقدار نهایی: %1$s</string>
@@ -451,10 +458,11 @@
     <string name="saving">در حال ذخیره…</string>
     <string name="saving_x_x">در حال ذخیره… %1$d / %2$d</string>
     <string name="scale">مقیاس‌گذاری</string>
+    <string name="search">جستجو</string>
     <string name="search_files">جست‌وجوی فایل‌ها</string>
     <string name="searching_for_x">جستجو برای “%1$s”…</string>
     <string name="searching">در حال جست‌وجو…</string>
-    <string name="search">جستجو…</string>
+    <string name="search_2">جستجو…</string>
     <string name="select">انتخاب</string>
     <string name="select_all">انتخاب همه</string>
     <string name="select_new_owner">انتخاب مالک جدید</string>
@@ -473,6 +481,7 @@
     <string name="shared_library">کتابخانهٔ اشتراکی</string>
     <string name="shared_libraries_for_this_team_will_appear_here">کتابخانه‌های مشترک این تیم اینجا نمایش داده می‌شوند.</string>
     <string name="show">نمایش</string>
+    <string name="show_hide_guides">نمایش / پنهان کردن راهنماها</string>
     <string name="show_all">نمایش همه</string>
     <string name="show_board">نمایش آرت‌بورد</string>
     <string name="show_comments_list">نمایش لیست نظرات</string>
@@ -550,6 +559,8 @@
     <string name="this_version">این نسخه</string>
     <string name="thread_actions">اقدامات موضوع</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">برای دسترسی به این فایل، می‌توانید از مالک تیم درخواست کنید.</string>
+    <string name="toggle_fullscreen">تغییر وضعیت تمام‌صفحه</string>
+    <string name="toggle_zoom_style">تغییر وضعیت سبک بزرگ‌نمایی</string>
     <string name="token_sets_themes">مجموعه‌های توکن و پوسته‌ها</string>
     <string name="tokens">توکن‌ها</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">توکن‌ها دسترسی کامل API به حساب شما می‌دهند. هر توکنی را که دیگر استفاده نمی‌کنید حذف کنید.</string>
@@ -617,6 +628,9 @@
     <string name="your_request_has_been_sent_correctly">درخواست شما با موفقیت ارسال شد!</string>
     <string name="your_session_has_expired_please_log_in_again">نشست شما منقضی شده است. لطفاً دوباره وارد شوید.</string>
     <string name="your_session_has_expired_please_sign_in_again">نشست شما منقضی شده است. لطفاً دوباره وارد شوید.</string>
+    <string name="zoom_in">بزرگ‌نمایی</string>
+    <string name="zoom_out">کوچک‌نمایی</string>
+    <string name="zoom_to_fit_all">بزرگ‌نمایی برای نمایش همه</string>
     <string name="e_g_ci_pipeline">مثلاً پایپ‌لاین CI</string>
     <string name="x_3">«%1$s»</string>
     <string name="x_and_all_its_variants_will_be_removed">«%1$s» و همهٔ گونه‌های آن حذف خواهند شد.</string>

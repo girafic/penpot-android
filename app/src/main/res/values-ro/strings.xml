@@ -94,6 +94,7 @@
     <string name="change_role">Schimbă rolul</string>
     <string name="change_in_system_settings">Schimbă în Configurări</string>
     <string name="change_password_2">Schimbă parola</string>
+    <string name="change_theme">Schimbă tema</string>
     <string name="changed">Modificată</string>
     <string name="changed_pixels_are_marked_in_pink">Pixelii modificați sunt marcați cu roz</string>
     <string name="changed_since_this_version">Modificată de la această versiune</string>
@@ -236,6 +237,8 @@
     <string name="full_screen">Ecran complet</string>
     <string name="full_screen_within_safe_area">Ecran complet în zona sigură</string>
     <string name="get_link">Obține link</string>
+    <string name="go_to_drafts">Accesează drafturile</string>
+    <string name="go_to_shared_libraries">Accesează bibliotecile distribuite</string>
     <string name="go_to_the_first_board">Mergi la prima planșă de lucru</string>
     <string name="graphics">Grafice</string>
     <string name="group">Grup</string>
@@ -260,6 +263,7 @@
     <string name="invalid_email_address_x">Adresă de e-mail invalidă: %1$s</string>
     <string name="invalid_server_url">URL de server invalid.</string>
     <string name="invite_members">Invită membri</string>
+    <string name="keyboard_shortcuts">Comenzi rapide de la tastatură</string>
     <string name="language">Limbă</string>
     <string name="large_text">Text mare</string>
     <string name="last_modified">Ultima modificare</string>
@@ -318,6 +322,7 @@
     <string name="new_email">Mail nou</string>
     <string name="new_password">Parolă nouă</string>
     <string name="next">Următor</string>
+    <string name="next_board">Planșa de lucru următoare</string>
     <string name="no_access_tokens">Niciun token de acces</string>
     <string name="no_account_on_x">Niciun cont pe %1$s</string>
     <string name="no_assets">Nicio resursă</string>
@@ -401,6 +406,7 @@
     <string name="preview_version">Previzualizează versiunea</string>
     <string name="previewing_version_x">Previzualizare versiune: %1$s</string>
     <string name="previous">Anterior</string>
+    <string name="previous_board">Planșa de lucru anterioară</string>
     <string name="privacy_policy">Politica de Confidențialitate</string>
     <string name="profile">Profil</string>
     <string name="project">Proiect</string>
@@ -439,6 +445,7 @@
     <string name="reset_filters">Resetează filtrele</string>
     <string name="reset_to_default">Resetează la valorile implicite</string>
     <string name="reset_your_password">Resetează-ți parola</string>
+    <string name="reset_zoom">Resetează zoom</string>
     <string name="resolve">Rezolvă</string>
     <string name="resolved">Rezolvat</string>
     <string name="resolved_value_x">Valoare rezultată: %1$s</string>
@@ -456,10 +463,11 @@
     <string name="saving">Se salvează…</string>
     <string name="saving_x_x">Se salvează… %1$d / %2$d</string>
     <string name="scale">Scală</string>
+    <string name="search">Caută</string>
     <string name="search_files">Caută fișiere</string>
     <string name="searching_for_x">Căutare pentru “%1$s”…</string>
     <string name="searching">Se caută…</string>
-    <string name="search">Căutare…</string>
+    <string name="search_2">Căutare…</string>
     <string name="select">Selectează</string>
     <string name="select_all">Selectează tot</string>
     <string name="select_new_owner">Selectează noul proprietar</string>
@@ -478,6 +486,7 @@
     <string name="shared_library">Bibliotecă partajată</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Bibliotecile partajate ale acestei echipe vor apărea aici.</string>
     <string name="show">Afișează</string>
+    <string name="show_hide_guides">Afișează / Ascunde reperele de aliniere</string>
     <string name="show_all">Afișează tot</string>
     <string name="show_board">Afișează placa</string>
     <string name="show_comments_list">Arată lista de comentarii</string>
@@ -555,6 +564,8 @@
     <string name="this_version">Această versiune</string>
     <string name="thread_actions">Acțiuni discuție</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Pentru a accesa acest fișier, poți întreba proprietarul echipei.</string>
+    <string name="toggle_fullscreen">Comută la ecran complet</string>
+    <string name="toggle_zoom_style">Comută stilul zoomului</string>
     <string name="token_sets_themes">Seturi și teme de tokenuri</string>
     <string name="tokens">Tokenuri</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Token-urile oferă acces complet la API pentru contul tău. Șterge-le pe cele pe care nu le mai folosești.</string>
@@ -623,6 +634,9 @@
     <string name="your_request_has_been_sent_correctly">Cererea ta a fost trimisă corect!</string>
     <string name="your_session_has_expired_please_log_in_again">Sesiunea ta a expirat. Intră din nou în cont.</string>
     <string name="your_session_has_expired_please_sign_in_again">Sesiunea ta a expirat. Autentifică-te din nou.</string>
+    <string name="zoom_in">Măriți</string>
+    <string name="zoom_out">Micșorează</string>
+    <string name="zoom_to_fit_all">Măriți pentru a încăpea tot</string>
     <string name="e_g_ci_pipeline">ex. pipeline CI</string>
     <string name="x_3">„%1$s”</string>
     <string name="x_and_all_its_variants_will_be_removed">„%1$s” și toate variantele sale vor fi eliminate.</string>

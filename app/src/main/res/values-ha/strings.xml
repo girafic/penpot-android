@@ -89,6 +89,7 @@
     <string name="change_role">Canza matsayi</string>
     <string name="change_in_system_settings">Canza a saitunan na\'ura</string>
     <string name="change_password_2">Sauya lambar tsaro</string>
+    <string name="change_theme">Canja jigo</string>
     <string name="changed">An canza</string>
     <string name="changed_pixels_are_marked_in_pink">Pixels da aka canza an yi musu alama da ruwan hoda</string>
     <string name="changed_since_this_version">An canza tun wannan siga</string>
@@ -231,6 +232,8 @@
     <string name="full_screen">Cika allon</string>
     <string name="full_screen_within_safe_area">Cika allon a cikin yanki mai aminci</string>
     <string name="get_link">Samun hanya</string>
+    <string name="go_to_drafts">ta fi rumbu</string>
+    <string name="go_to_shared_libraries">ta fi zuwa rabbabben ma\'ajiya</string>
     <string name="go_to_the_first_board">Je zuwa allo na farko</string>
     <string name="graphics">Zane-zane</string>
     <string name="group">qungiya</string>
@@ -255,6 +258,7 @@
     <string name="invalid_email_address_x">Adireshin imel mara inganci: %1$s</string>
     <string name="invalid_server_url">URL ɗin sabar ba daidai ba ne.</string>
     <string name="invite_members">Gayyato mambobi</string>
+    <string name="keyboard_shortcuts">allon harufa yanke</string>
     <string name="language">Harshe</string>
     <string name="large_text">Babban rubutu</string>
     <string name="last_modified">An gyara na ƙarshe</string>
@@ -313,6 +317,7 @@
     <string name="new_email">Sabon imel</string>
     <string name="new_password">Sabuwar lambar tsaro</string>
     <string name="next">na gaba</string>
+    <string name="next_board">Hukuma ta gaba</string>
     <string name="no_access_tokens">Babu tokens na shiga</string>
     <string name="no_account_on_x">Babu asusu a %1$s</string>
     <string name="no_assets">Babu kadarori</string>
@@ -396,6 +401,7 @@
     <string name="preview_version">Samfotin siga</string>
     <string name="previewing_version_x">Ana samfotin siga: %1$s</string>
     <string name="previous">can baya</string>
+    <string name="previous_board">Hukuma ta baya</string>
     <string name="privacy_policy">Matakan kaɗaita</string>
     <string name="profile">Bayanan martaba</string>
     <string name="project">Aiki</string>
@@ -434,6 +440,7 @@
     <string name="reset_filters">Sake saita tacewa</string>
     <string name="reset_to_default">Mayar da na asali</string>
     <string name="reset_your_password">Sake saita lambar tsaronka</string>
+    <string name="reset_zoom">zake zukowa</string>
     <string name="resolve">Warware</string>
     <string name="resolved">An warware</string>
     <string name="resolved_value_x">Ƙimar da aka warware: %1$s</string>
@@ -451,10 +458,11 @@
     <string name="saving">Ana adanawa…</string>
     <string name="saving_x_x">Ana adanawa… %1$d / %2$d</string>
     <string name="scale">Ma\'auni</string>
+    <string name="search">gajeran sako</string>
     <string name="search_files">Nemi kundaye</string>
     <string name="searching_for_x">Ana neman “%1$s”…</string>
     <string name="searching">Ana nema…</string>
-    <string name="search">Nema…</string>
+    <string name="search_2">Nema…</string>
     <string name="select">Zaɓa</string>
     <string name="select_all">Zaɓi duka</string>
     <string name="select_new_owner">Zaɓi sabon mai shi</string>
@@ -473,6 +481,7 @@
     <string name="shared_library">Rababben ɗakin karatu</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Rababben ɗakin karatu na wannan tawaga za su bayyana a nan.</string>
     <string name="show">nuna</string>
+    <string name="show_hide_guides">Nuna / Ɓoye jagororin layi</string>
     <string name="show_all">Nuna duka</string>
     <string name="show_board">Nuna allo</string>
     <string name="show_comments_list">jerin ire-iren yabo</string>
@@ -550,6 +559,8 @@
     <string name="this_version">Wannan siga</string>
     <string name="thread_actions">Zaɓuɓɓukan rubutu</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Don samun damar shiga wannan fayil, za ka iya tambayar mai ƙungiyar.</string>
+    <string name="toggle_fullscreen">Danna fuskar ta cika duka</string>
+    <string name="toggle_zoom_style">Danna salon zukowa</string>
     <string name="token_sets_themes">Saitin alamomi da jigogi</string>
     <string name="tokens">Alamomi</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokens suna ba da cikakkiyar damar API ga asusunka. Goge duk wanda ba ka amfani da shi yanzu.</string>
@@ -617,6 +628,9 @@
     <string name="your_request_has_been_sent_correctly">An aika buƙatarka cikin nasara!</string>
     <string name="your_session_has_expired_please_log_in_again">Zamanka ya ƙare. Da fatan za a sake shiga.</string>
     <string name="your_session_has_expired_please_sign_in_again">Zamanka ya ƙare. Da fatan za a sake shiga.</string>
+    <string name="zoom_in">zuko ciki</string>
+    <string name="zoom_out">fito da shi waje</string>
+    <string name="zoom_to_fit_all">fitar da abubuwan da zai dace da ko wane abu</string>
     <string name="e_g_ci_pipeline">misali CI pipeline</string>
     <string name="x_3">“%1$s”</string>
     <string name="x_and_all_its_variants_will_be_removed">Za a cire “%1$s” da duk nau\'ikansa.</string>

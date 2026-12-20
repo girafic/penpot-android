@@ -89,6 +89,7 @@
     <string name="change_role">भूमिका बदलें</string>
     <string name="change_in_system_settings">सिस्टम सेटिंग्स में बदलें</string>
     <string name="change_password_2">पासवर्ड बदलें</string>
+    <string name="change_theme">थीम बदलें</string>
     <string name="changed">बदला गया</string>
     <string name="changed_pixels_are_marked_in_pink">बदले गए पिक्सेल गुलाबी रंग में चिह्नित हैं</string>
     <string name="changed_since_this_version">इस संस्करण के बाद बदला गया</string>
@@ -231,6 +232,8 @@
     <string name="full_screen">पूर्ण स्क्रीन</string>
     <string name="full_screen_within_safe_area">सुरक्षित क्षेत्र में पूर्ण स्क्रीन</string>
     <string name="get_link">लिंक प्राप्त करें</string>
+    <string name="go_to_drafts">ड्राफ्ट पर जाएँ</string>
+    <string name="go_to_shared_libraries">साझा लाइब्रेरीज़ पर जाएँ</string>
     <string name="go_to_the_first_board">पहले बोर्ड पर जाएं</string>
     <string name="graphics">ग्राफ़िक्स</string>
     <string name="group">समूह</string>
@@ -255,6 +258,7 @@
     <string name="invalid_email_address_x">अमान्य ईमेल पता: %1$s</string>
     <string name="invalid_server_url">अमान्य सर्वर URL।</string>
     <string name="invite_members">सदस्यों को आमंत्रित करो</string>
+    <string name="keyboard_shortcuts">कीबोर्ड शॉर्टकट्स</string>
     <string name="language">भाषा</string>
     <string name="large_text">बड़ा टेक्स्ट</string>
     <string name="last_modified">अंतिम बदलाव</string>
@@ -313,6 +317,7 @@
     <string name="new_email">नया ईमेल</string>
     <string name="new_password">नया पासवर्ड</string>
     <string name="next">अगला</string>
+    <string name="next_board">अगला बोर्ड</string>
     <string name="no_access_tokens">कोई एक्सेस टोकन नहीं</string>
     <string name="no_account_on_x">%1$s पर कोई खाता नहीं</string>
     <string name="no_assets">कोई एसेट नहीं</string>
@@ -396,6 +401,7 @@
     <string name="preview_version">संस्करण का पूर्वावलोकन</string>
     <string name="previewing_version_x">संस्करण का पूर्वावलोकन: %1$s</string>
     <string name="previous">पिछला</string>
+    <string name="previous_board">पिछला बोर्ड</string>
     <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="profile">प्रोफ़ाइल</string>
     <string name="project">परियोजना</string>
@@ -434,6 +440,7 @@
     <string name="reset_filters">फिल्टर रीसेट करें</string>
     <string name="reset_to_default">डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="reset_your_password">अपना पासवर्ड रीसेट करें</string>
+    <string name="reset_zoom">ज़ूम रीसेट करें</string>
     <string name="resolve">सुलझाएँ</string>
     <string name="resolved">सुलझाया गया</string>
     <string name="resolved_value_x">हल किया गया मान: %1$s</string>
@@ -451,10 +458,11 @@
     <string name="saving">सहेजा जा रहा है…</string>
     <string name="saving_x_x">सहेजा जा रहा है… %1$d / %2$d</string>
     <string name="scale">स्केल</string>
+    <string name="search">खोज</string>
     <string name="search_files">फ़ाइलें खोजें</string>
     <string name="searching_for_x">“%1$s” की खोज की जा रही है…</string>
     <string name="searching">खोज रहे हैं…</string>
-    <string name="search">खोजना…</string>
+    <string name="search_2">खोजना…</string>
     <string name="select">चुनें</string>
     <string name="select_all">सभी चुनें</string>
     <string name="select_new_owner">नया स्वामी चुनें</string>
@@ -473,6 +481,7 @@
     <string name="shared_library">साझा लाइब्रेरी</string>
     <string name="shared_libraries_for_this_team_will_appear_here">इस टीम की साझा लाइब्रेरीज़ यहाँ दिखाई देंगी।</string>
     <string name="show">दिखाएँ</string>
+    <string name="show_hide_guides">गाइड दिखाएँ/छिपाएँ</string>
     <string name="show_all">सभी दिखाएँ</string>
     <string name="show_board">बोर्ड दिखाएँ</string>
     <string name="show_comments_list">टिप्पणियाँ सूची दिखाएँ</string>
@@ -550,6 +559,8 @@
     <string name="this_version">यह संस्करण</string>
     <string name="thread_actions">थ्रेड क्रियाएँ</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">इस फ़ाइल तक पहुँचने के लिए, आप टीम के स्वामी से पूछ सकते हैं।</string>
+    <string name="toggle_fullscreen">संपूर्ण स्क्रीन टॉगल करें</string>
+    <string name="toggle_zoom_style">ज़ूम शैली टॉगल करें</string>
     <string name="token_sets_themes">Token सेट और थीम</string>
     <string name="tokens">टोकन</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">टोकन आपके खाते को पूरा API एक्सेस देते हैं। जिनका आप अब उपयोग नहीं करते, उन्हें हटा दें।</string>
@@ -617,6 +628,9 @@
     <string name="your_request_has_been_sent_correctly">आपका अनुरोध सफलतापूर्वक भेज दिया गया है!</string>
     <string name="your_session_has_expired_please_log_in_again">आपके सत्र की अवधि समाप्त हो गई है। कृपया फिर से लॉग इन करें।</string>
     <string name="your_session_has_expired_please_sign_in_again">आपके सत्र की अवधि समाप्त हो गई है। कृपया फिर से साइन इन करें।</string>
+    <string name="zoom_in">ज़ूम इन करें</string>
+    <string name="zoom_out">ज़ूम आउट</string>
+    <string name="zoom_to_fit_all">सभी को फिट करने के लिए ज़ूम करें</string>
     <string name="e_g_ci_pipeline">उदा. CI पाइपलाइन</string>
     <string name="x_3">“%1$s”</string>
     <string name="x_and_all_its_variants_will_be_removed">“%1$s” और उसके सभी रूपांतर हटा दिए जाएँगे।</string>

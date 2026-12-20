@@ -9,7 +9,17 @@ import androidx.compose.runtime.setValue
 import androidx.core.os.LocaleListCompat
 
 /** How the app looks: following the system, or always light or dark. */
-enum class Appearance(val raw: String) { System("system"), Light("light"), Dark("dark") }
+enum class Appearance(val raw: String) {
+    System("system"), Light("light"), Dark("dark");
+
+    /** The next one for Penpot's "Change theme" shortcut (`toggle-theme`). */
+    val next: Appearance
+        get() = when (this) {
+            Dark -> Light
+            Light -> System
+            System -> Dark
+        }
+}
 
 /** How file listings show: cards in a grid, or rows. */
 enum class FilesLayout(val raw: String) { Grid("grid"), List("list") }

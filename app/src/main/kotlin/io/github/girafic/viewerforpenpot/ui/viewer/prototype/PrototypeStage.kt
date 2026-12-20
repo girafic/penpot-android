@@ -211,6 +211,14 @@ class ViewportState(val board: Board, val baseBitmap: Bitmap, val fixedBitmap: B
         scroll = clamp(Offset(inset.x + point.x.toFloat() * scale - focus.x, inset.y + point.y.toFloat() * scale - focus.y))
     }
 
+    /** The keyboard's zoom, around the middle of the screen. */
+    suspend fun animateZoomBy(factor: Float) {
+        val start = scale
+        val target = (start * factor).coerceIn(minScale, maxScale)
+        val focus = Offset(size.width / 2f, size.height / 2f)
+        Animatable(0f).animateTo(1f, tween(150)) { zoomBy((start + (target - start) * value) / scale, focus) }
+    }
+
     /** Zooms to [target] (a zoom style chosen in the menu), animated. */
     suspend fun animateScale(target: Float, mode: PrototypeZoom, density: Float) {
         val start = scale
@@ -341,6 +349,16 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
             layers.filter { it !== current }.forEach { it.apply(value, density) }
             mirror?.zoom = value
         }
+
+    /** The keyboard's zoom of the board on screen. */
+    fun zoomBy(factor: Float) {
+        current?.let { scope.launch { it.animateZoomBy(factor) } }
+    }
+
+    /** Back to the zoom style, where it is the chosen one already but the board was zoomed since. */
+    fun refit() {
+        current?.let { scope.launch { it.animateScale(it.targetScale(zoom, density), zoom, density) } }
+    }
 
     /** Penpot's comments mode: a tap places a comment instead of running the prototype; delays wait. */
     var isCommenting by mutableStateOf(false)

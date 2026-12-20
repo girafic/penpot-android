@@ -89,6 +89,7 @@
     <string name="change_role">Endre rolle</string>
     <string name="change_in_system_settings">Endre i systeminnstillingene</string>
     <string name="change_password_2">Endre passord</string>
+    <string name="change_theme">Bytt tema</string>
     <string name="changed">Endret</string>
     <string name="changed_pixels_are_marked_in_pink">Endrede piksler er merket med rosa</string>
     <string name="changed_since_this_version">Endret siden denne versjonen</string>
@@ -231,6 +232,8 @@
     <string name="full_screen">Fullskjerm</string>
     <string name="full_screen_within_safe_area">Fullskjerm innenfor trygt område</string>
     <string name="get_link">Hent lenke</string>
+    <string name="go_to_drafts">Gå til kladder</string>
+    <string name="go_to_shared_libraries">Gå til delte bibliotek</string>
     <string name="go_to_the_first_board">Gå til det første tegnebrettet</string>
     <string name="graphics">Grafikk</string>
     <string name="group">Gruppe</string>
@@ -255,6 +258,7 @@
     <string name="invalid_email_address_x">Ugyldig e-postadresse: %1$s</string>
     <string name="invalid_server_url">Ugyldig server-URL.</string>
     <string name="invite_members">Inviter medlemmer</string>
+    <string name="keyboard_shortcuts">Tastatursnarveier</string>
     <string name="language">Språk</string>
     <string name="large_text">Stor tekst</string>
     <string name="last_modified">Sist endret</string>
@@ -313,6 +317,7 @@
     <string name="new_email">Ny e-postadresse</string>
     <string name="new_password">Nytt passord</string>
     <string name="next">Neste</string>
+    <string name="next_board">Neste tegnebrett</string>
     <string name="no_access_tokens">Ingen tilgangstokener</string>
     <string name="no_account_on_x">Ingen konto på %1$s</string>
     <string name="no_assets">Ingen ressurser</string>
@@ -396,6 +401,7 @@
     <string name="preview_version">Forhåndsvis versjon</string>
     <string name="previewing_version_x">Forhåndsviser versjon: %1$s</string>
     <string name="previous">Forrige</string>
+    <string name="previous_board">Forrige tegnebrett</string>
     <string name="privacy_policy">Personvernerklæring</string>
     <string name="profile">Profil</string>
     <string name="project">Prosjekt</string>
@@ -434,6 +440,7 @@
     <string name="reset_filters">Tilbakestill filtre</string>
     <string name="reset_to_default">Tilbakestill til standard</string>
     <string name="reset_your_password">Tilbakestill passordet</string>
+    <string name="reset_zoom">Tilbakestill zoom</string>
     <string name="resolve">Løs</string>
     <string name="resolved">Løst</string>
     <string name="resolved_value_x">Utledet verdi: %1$s</string>
@@ -451,10 +458,11 @@
     <string name="saving">Lagrer …</string>
     <string name="saving_x_x">Lagrer … %1$d / %2$d</string>
     <string name="scale">Skala</string>
+    <string name="search">Søk</string>
     <string name="search_files">Søk i filer</string>
     <string name="searching_for_x">Søker etter «%1$s» …</string>
     <string name="searching">Søker …</string>
-    <string name="search">Søk …</string>
+    <string name="search_2">Søk …</string>
     <string name="select">Velg</string>
     <string name="select_all">Velg alle</string>
     <string name="select_new_owner">Velg ny eier</string>
@@ -473,6 +481,7 @@
     <string name="shared_library">Delt bibliotek</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Delte biblioteker for dette teamet vises her.</string>
     <string name="show">Vis</string>
+    <string name="show_hide_guides">Vis / skjul hjelpelinjer</string>
     <string name="show_all">Vis alle</string>
     <string name="show_board">Vis tegnebrettet</string>
     <string name="show_comments_list">Vis kommentarliste</string>
@@ -550,6 +559,8 @@
     <string name="this_version">Denne versjonen</string>
     <string name="thread_actions">Trådhandlinger</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">For å få tilgang til denne filen kan du spørre eieren av teamet.</string>
+    <string name="toggle_fullscreen">Slå fullskjerm av/på</string>
+    <string name="toggle_zoom_style">Bytt zoomstil</string>
     <string name="token_sets_themes">Tokensett og temaer</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokener gir full API-tilgang til kontoen din. Slett dem du ikke lenger bruker.</string>
@@ -617,6 +628,9 @@
     <string name="your_request_has_been_sent_correctly">Forespørselen din er sendt!</string>
     <string name="your_session_has_expired_please_log_in_again">Økten din er utløpt. Logg inn på nytt.</string>
     <string name="your_session_has_expired_please_sign_in_again">Økten din er utløpt. Logg inn på nytt.</string>
+    <string name="zoom_in">Zoom inn</string>
+    <string name="zoom_out">Zoom ut</string>
+    <string name="zoom_to_fit_all">Zoom for å vise alt</string>
     <string name="e_g_ci_pipeline">f.eks. CI-pipeline</string>
     <string name="x_3">«%1$s»</string>
     <string name="x_and_all_its_variants_will_be_removed">«%1$s» og alle variantene blir fjernet.</string>

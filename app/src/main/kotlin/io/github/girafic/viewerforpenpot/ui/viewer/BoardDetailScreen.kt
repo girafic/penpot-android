@@ -1,5 +1,13 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.PointerType
+import io.github.girafic.viewerforpenpot.model.PenpotShortcut
+import io.github.girafic.viewerforpenpot.ui.components.KeyboardShortcuts
+import io.github.girafic.viewerforpenpot.ui.components.mouseWheel
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.clipRect
 import io.github.girafic.viewerforpenpot.ui.comments.PendingPin
@@ -156,6 +164,10 @@ fun BoardDetailScreen(
     // and hold, kept after the finger lifts until the selection changes.
     var measureTarget by remember { mutableStateOf<String?>(null) }
     var showMeasureHint by remember { mutableStateOf(false) }
+    // A mouse's pointer is over the board: it measures by hovering, and needs no hint.
+    var hasPointer by remember { mutableStateOf(false) }
+    // The keyboard's zoom, for the board on screen: a factor, 0 for the fitted board.
+    val zoomRequests = remember { MutableSharedFlow<Float>(extraBufferCapacity = 8) }
     // A comment written without a connection, its pin tapped.
     var pendingSelection by remember { mutableStateOf<PendingComment?>(null) }
     // The layer sidebar's collapsed shapes.
@@ -194,12 +206,49 @@ fun BoardDetailScreen(
         measureTarget = null
         showMeasureHint = false
         if (!inspecting || addMode || inspectSelection.isEmpty() || inspectSelection == current?.id) return@LaunchedEffect
-        if (settings.measureHints >= MEASURE_HINT_LIMIT) return@LaunchedEffect
+        if (settings.measureHints >= MEASURE_HINT_LIMIT || hasPointer) return@LaunchedEffect
         settings.measureHints += 1
         showMeasureHint = true
         delay(4000)
         showMeasureHint = false
     }
+
+    val toggleInspecting = {
+        inspecting = !inspecting
+        if (inspecting) {
+            addMode = false
+            current?.let { inspectSelection = it.id }
+        }
+    }
+    // Penpot's "Show comments list", or the list as a sheet where a sidebar has no room.
+    val toggleComments = {
+        if (wideWindow) {
+            settings.showsCommentsList = !settings.showsCommentsList
+            if (settings.showsCommentsList) inspecting = false
+        } else {
+            listing = true
+        }
+    }
+    fun step(by: Int) {
+        val target = pager.currentPage + by
+        if (target !in boards.indices) return
+        addMode = false
+        scope.launch { pager.scrollToPage(target) }
+    }
+    // Penpot's view mode shortcuts. Esc leaves what is on.
+    KeyboardShortcuts(buildMap {
+        put(PenpotShortcut.ZoomIn) { zoomRequests.tryEmit(PenpotShortcut.ZOOM_STEP) }
+        put(PenpotShortcut.ZoomOut) { zoomRequests.tryEmit(1 / PenpotShortcut.ZOOM_STEP) }
+        put(PenpotShortcut.ResetZoom) { zoomRequests.tryEmit(0f) }
+        put(PenpotShortcut.PreviousBoard) { step(-1) }
+        put(PenpotShortcut.NextBoard) { step(1) }
+        if (current != null) put(PenpotShortcut.Play) { onPlay(current) }
+        put(PenpotShortcut.Inspect, toggleInspecting)
+        put(PenpotShortcut.Comments, toggleComments)
+        put(PenpotShortcut.Guides) { settings.showsGuides = !settings.showsGuides }
+        if (addMode) put(PenpotShortcut.Cancel) { addMode = false }
+        else if (inspecting) put(PenpotShortcut.Cancel) { inspecting = false }
+    })
 
     PenpotScaffold(
         title = current?.name.orEmpty(),
@@ -218,11 +267,7 @@ fun BoardDetailScreen(
             IconMenuButton(AppIcon.More, stringResource(R.string.comments)) { dismiss ->
                 MenuItem(stringResource(R.string.inspect), AppIcon.Code, {
                     dismiss()
-                    inspecting = !inspecting
-                    if (inspecting) {
-                        addMode = false
-                        current?.let { inspectSelection = it.id }
-                    }
+                    toggleInspecting()
                 }, checked = inspecting)
                 MenuItem(stringResource(if (showsGuides) R.string.hide_guides else R.string.show_guides), AppIcon.LayoutGuides,
                     { dismiss(); settings.showsGuides = !showsGuides })
@@ -230,8 +275,7 @@ fun BoardDetailScreen(
                     // Penpot's view mode: a sidebar beside the board.
                     MenuItem(stringResource(R.string.show_comments_list), AppIcon.Comments, {
                         dismiss()
-                        settings.showsCommentsList = !settings.showsCommentsList
-                        if (settings.showsCommentsList) inspecting = false
+                        toggleComments()
                     }, checked = settings.showsCommentsList)
                 } else {
                     MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); listing = true })
@@ -288,6 +332,12 @@ fun BoardDetailScreen(
                                 inspectSelection = picked
                             },
                             target = measureTarget,
+                            onHover = { isOver, picked ->
+                                hasPointer = isOver
+                                if (isOver) showMeasureHint = false
+                                measureTarget = picked
+                            },
+                            zoomRequests = zoomRequests.takeIf { index == pager.currentPage },
                             onMeasure = { picked ->
                                 measureTarget = picked
                                 if (picked != null) {
@@ -429,7 +479,8 @@ private fun BoardColumn(boards: List<Board>, currentID: String?, model: FileView
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         itemsIndexed(boards, key = { _, board -> board.id }) { index, board ->
             val isCurrent = board.id == currentID
-            Column(Modifier.fillMaxWidth().clickable { onPick(index) }.semantics { selected = isCurrent },
+            Column(Modifier.fillMaxWidth().draggableBoard(board) { model.renderContext(board) }
+                .clickable { onPick(index) }.semantics { selected = isCurrent },
                 verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 BoardImage(
                     board, model.thumbnail(board), model.renderContext(board),
@@ -459,6 +510,8 @@ private fun BoardPage(
     onInspect: (String) -> Unit,
     target: String?,
     onMeasure: (String?) -> Unit,
+    onHover: (Boolean, String?) -> Unit,
+    zoomRequests: SharedFlow<Float>?,
     guides: BoardGuides?,
     pending: List<PendingComment>,
     onPending: (PendingComment) -> Unit,
@@ -466,7 +519,7 @@ private fun BoardPage(
     val context = model.renderContext(board)
     val detail = rememberBoardRender(board, context, RenderKey.Kind.Detail)
     ZoomableBoard(board, pins, addMode, onPin, onMove, onPlace, onZoomChange, inspect, selection, onInspect, target, onMeasure,
-        guides, pending, onPending, Modifier.padding(16.dp)) {
+        onHover, zoomRequests, guides, pending, onPending, Modifier.padding(16.dp)) {
         if (detail != null) {
             Image(detail.asImageBitmap(), board.name, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
         } else {
@@ -499,6 +552,8 @@ private fun ZoomableBoard(
     onInspect: (String) -> Unit,
     target: String?,
     onMeasure: (String?) -> Unit,
+    onHover: (Boolean, String?) -> Unit,
+    zoomRequests: SharedFlow<Float>?,
     guides: BoardGuides?,
     pending: List<PendingComment>,
     onPending: (PendingComment) -> Unit,
@@ -527,6 +582,19 @@ private fun ZoomableBoard(
         }
         // A sidebar came or went, the device was turned.
         LaunchedEffect(width, height) { offset = clamp(offset, scale) }
+        LaunchedEffect(zoomRequests, width, height, rect) {
+            zoomRequests?.collect { factor ->
+                val start = scale
+                val startOffset = offset
+                val target = (start * factor).coerceIn(1f, MAX_ZOOM)
+                val targetOffset = clamp(offset * (target / start), target)
+                animate(0f, 1f, animationSpec = tween(150)) { progress, _ ->
+                    scale = start + (target - start) * progress
+                    offset = startOffset + (targetOffset - startOffset) * progress
+                }
+                onZoomChange(scale > 1.01f)
+            }
+        }
         // A point on screen as a point of the board (0…1), and back.
         fun toBoard(point: Offset): Offset {
             val unscaled = (point - offset - center) / scale + center
@@ -535,6 +603,13 @@ private fun ZoomableBoard(
         fun toScreen(normalized: Offset): Offset {
             val point = Offset(origin.x + normalized.x * fittedWidth, origin.y + normalized.y * fittedHeight)
             return center + (point - center) * scale + offset
+        }
+
+        // The shape to measure against at a point on screen; none on the selection or the board.
+        fun pick(at: Offset): String? {
+            val point = toBoard(at)
+            val picked = inspect?.shapeAt(Pt(rect.x + point.x * rect.width, rect.y + point.y * rect.height))
+            return picked?.takeUnless { it == selection.ifEmpty { board.id } || it == board.id }
         }
 
         Box(
@@ -590,7 +665,7 @@ private fun ZoomableBoard(
                                 panning = true
                             }
                             if (event.changes.size > 1 || scale > 1.01f) {
-                                val newScale = (scale * zoom).coerceIn(1f, 8f)
+                                val newScale = (scale * zoom).coerceIn(1f, MAX_ZOOM)
                                 offset = clamp(offset * (newScale / scale) + pan, newScale)
                                 scale = newScale
                                 onZoomChange(scale > 1.01f)
@@ -608,12 +683,6 @@ private fun ZoomableBoard(
                 // pan and the tap above, which leave it alone once it measures.
                 .pointerInput(inspect, selection, width, height) {
                     if (inspect == null) return@pointerInput
-                    val selected = selection.ifEmpty { board.id }
-                    fun pick(at: Offset): String? {
-                        val point = toBoard(at)
-                        val picked = inspect.shapeAt(Pt(rect.x + point.x * rect.width, rect.y + point.y * rect.height))
-                        return picked?.takeUnless { it == selected || it == board.id }
-                    }
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
                         val held = awaitLongPressOrCancellation(down.id) ?: return@awaitEachGesture
@@ -634,7 +703,32 @@ private fun ZoomableBoard(
                         // The tap above must not take the lift for a tap.
                         currentEvent.changes.forEach { if (it.changedToUp()) it.consume() }
                     }
-                },
+                }
+                // A pointer does what it does in Penpot: it measures from the selection to the
+                // shape it is over, and to the board again once it is gone.
+                .pointerInput(inspect, selection, width, height) {
+                    if (inspect == null) return@pointerInput
+                    awaitPointerEventScope {
+                        while (true) {
+                            val event = awaitPointerEvent()
+                            val change = event.changes.firstOrNull()?.takeIf { it.type == PointerType.Mouse || it.type == PointerType.Stylus } ?: continue
+                            when (event.type) {
+                                PointerEventType.Enter, PointerEventType.Move -> if (!change.pressed) onHover(true, pick(change.position))
+                                PointerEventType.Exit -> onHover(false, null)
+                            }
+                        }
+                    }
+                }
+                .mouseWheel(width, height, rect, onPan = { distance ->
+                    if (scale > 1.01f) offset = clamp(offset + distance, scale)
+                    scale > 1.01f
+                }, onZoom = { factor, at ->
+                    val newScale = (scale * factor).coerceIn(1f, MAX_ZOOM)
+                    // What is under the pointer stays there.
+                    offset = clamp((at - center) + (offset - (at - center)) * (newScale / scale), newScale)
+                    scale = newScale
+                    onZoomChange(scale > 1.01f)
+                }),
         ) {
             Box(
                 Modifier
@@ -693,6 +787,9 @@ private fun ZoomableBoard(
         }
     }
 }
+
+/** How far a board zooms in, from fitted. */
+private const val MAX_ZOOM = 8f
 
 /** The measuring hint shows the first three times a layer is picked, until someone measured. */
 private const val MEASURE_HINT_LIMIT = 3

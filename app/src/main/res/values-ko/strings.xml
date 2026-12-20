@@ -84,6 +84,7 @@
     <string name="change_role">역할 변경</string>
     <string name="change_in_system_settings">시스템 설정에서 변경</string>
     <string name="change_password_2">비밀번호 변경</string>
+    <string name="change_theme">테마 변경</string>
     <string name="changed">변경됨</string>
     <string name="changed_pixels_are_marked_in_pink">변경된 픽셀은 분홍색으로 표시됩니다</string>
     <string name="changed_since_this_version">이 버전 이후 변경됨</string>
@@ -226,6 +227,8 @@
     <string name="full_screen">전체 화면</string>
     <string name="full_screen_within_safe_area">안전 영역 안에서 전체 화면</string>
     <string name="get_link">링크 가져오기</string>
+    <string name="go_to_drafts">초안으로 가기</string>
+    <string name="go_to_shared_libraries">공유 라이브러리로 이동</string>
     <string name="go_to_the_first_board">첫 번째 보드로 이동</string>
     <string name="graphics">그래픽</string>
     <string name="group">그룹</string>
@@ -250,6 +253,7 @@
     <string name="invalid_email_address_x">잘못된 이메일 주소: %1$s</string>
     <string name="invalid_server_url">잘못된 서버 URL입니다.</string>
     <string name="invite_members">구성원 초대</string>
+    <string name="keyboard_shortcuts">키보드 단축키</string>
     <string name="language">언어</string>
     <string name="large_text">큰 텍스트</string>
     <string name="last_modified">마지막 수정</string>
@@ -308,6 +312,7 @@
     <string name="new_email">새 이메일</string>
     <string name="new_password">새 비밀번호</string>
     <string name="next">다음</string>
+    <string name="next_board">다음 보드</string>
     <string name="no_access_tokens">액세스 토큰 없음</string>
     <string name="no_account_on_x">%1$s에 계정 없음</string>
     <string name="no_assets">에셋 없음</string>
@@ -391,6 +396,7 @@
     <string name="preview_version">버전 미리보기</string>
     <string name="previewing_version_x">버전 미리보기: %1$s</string>
     <string name="previous">이전</string>
+    <string name="previous_board">이전 보드</string>
     <string name="privacy_policy">개인정보 처리방침</string>
     <string name="profile">프로필</string>
     <string name="project">프로젝트</string>
@@ -429,6 +435,7 @@
     <string name="reset_filters">필터 초기화</string>
     <string name="reset_to_default">기본값으로 초기화</string>
     <string name="reset_your_password">비밀번호 재설정</string>
+    <string name="reset_zoom">확대/축소 초기화</string>
     <string name="resolve">해결</string>
     <string name="resolved">해결됨</string>
     <string name="resolved_value_x">계산된 값: %1$s</string>
@@ -446,10 +453,11 @@
     <string name="saving">저장 중…</string>
     <string name="saving_x_x">저장 중… %1$d / %2$d</string>
     <string name="scale">스케일</string>
+    <string name="search">검색</string>
     <string name="search_files">파일 검색</string>
     <string name="searching_for_x">\"%1$s\" 검색 중…</string>
     <string name="searching">검색 중…</string>
-    <string name="search">검색…</string>
+    <string name="search_2">검색…</string>
     <string name="select">선택</string>
     <string name="select_all">전체 선택</string>
     <string name="select_new_owner">새 소유자 선택</string>
@@ -468,6 +476,7 @@
     <string name="shared_library">공유 라이브러리</string>
     <string name="shared_libraries_for_this_team_will_appear_here">이 팀의 공유 라이브러리가 여기에 표시됩니다.</string>
     <string name="show">표시</string>
+    <string name="show_hide_guides">가이드 표시 / 숨기기</string>
     <string name="show_all">모두 보기</string>
     <string name="show_board">보드 표시</string>
     <string name="show_comments_list">댓글 목록 보기</string>
@@ -545,6 +554,8 @@
     <string name="this_version">이 버전</string>
     <string name="thread_actions">스레드 동작</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">이 파일에 접근하려면 팀 소유자에게 문의하세요.</string>
+    <string name="toggle_fullscreen">전체 화면 켜기/끄기</string>
+    <string name="toggle_zoom_style">확대/축소 스타일 전환</string>
     <string name="token_sets_themes">token 세트 및 테마</string>
     <string name="tokens">토큰</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">토큰은 계정에 대한 전체 API 액세스 권한을 부여합니다. 더 이상 사용하지 않는 토큰은 삭제하세요.</string>
@@ -611,6 +622,9 @@
     <string name="your_request_has_been_sent_correctly">요청이 성공적으로 전송되었습니다!</string>
     <string name="your_session_has_expired_please_log_in_again">세션이 만료되었습니다. 다시 로그인하세요.</string>
     <string name="your_session_has_expired_please_sign_in_again">세션이 만료되었습니다. 다시 로그인하세요.</string>
+    <string name="zoom_in">확대</string>
+    <string name="zoom_out">축소</string>
+    <string name="zoom_to_fit_all">전체 맞춤</string>
     <string name="e_g_ci_pipeline">예: CI 파이프라인</string>
     <string name="x_3">“%1$s”</string>
     <string name="x_and_all_its_variants_will_be_removed">“%1$s” 및 모든 베리언트가 제거됩니다.</string>

@@ -89,6 +89,7 @@
     <string name="change_role">Αλλαγή ρόλου</string>
     <string name="change_in_system_settings">Αλλαγή στις Ρυθμίσεις</string>
     <string name="change_password_2">Αλλαγή κωδικού</string>
+    <string name="change_theme">Αλλαγή θέματος</string>
     <string name="changed">Άλλαξε</string>
     <string name="changed_pixels_are_marked_in_pink">Τα pixel που άλλαξαν επισημαίνονται με ροζ</string>
     <string name="changed_since_this_version">Άλλαξε μετά από αυτή την έκδοση</string>
@@ -231,6 +232,8 @@
     <string name="full_screen">Πλήρης οθόνη</string>
     <string name="full_screen_within_safe_area">Πλήρης οθόνη εντός της ασφαλούς περιοχής</string>
     <string name="get_link">Λήψη συνδέσμου</string>
+    <string name="go_to_drafts">Μετάβαση στα πρόχειρα</string>
+    <string name="go_to_shared_libraries">Μετάβαση στις κοινόχρηστες βιβλιοθήκες</string>
     <string name="go_to_the_first_board">Μετάβαση στο πρώτο τραπέζι εργασίας</string>
     <string name="graphics">Γραφικά</string>
     <string name="group">Ομάδα</string>
@@ -255,6 +258,7 @@
     <string name="invalid_email_address_x">Μη έγκυρη διεύθυνση email: %1$s</string>
     <string name="invalid_server_url">Μη έγκυρο URL διακομιστή.</string>
     <string name="invite_members">Πρόσκληση μελών</string>
+    <string name="keyboard_shortcuts">Συντομεύσεις πληκτρολογίου</string>
     <string name="language">Γλώσσα</string>
     <string name="large_text">Μεγάλο κείμενο</string>
     <string name="last_modified">Τελευταία τροποποίηση</string>
@@ -313,6 +317,7 @@
     <string name="new_email">Νέο email</string>
     <string name="new_password">Νέος κωδικός πρόσβασης</string>
     <string name="next">Επόμενο</string>
+    <string name="next_board">Επόμενο τραπέζι εργασίας</string>
     <string name="no_access_tokens">Δεν υπάρχουν token πρόσβασης</string>
     <string name="no_account_on_x">Κανένας λογαριασμός στο %1$s</string>
     <string name="no_assets">Δεν υπάρχουν στοιχεία</string>
@@ -396,6 +401,7 @@
     <string name="preview_version">Προεπισκόπηση έκδοσης</string>
     <string name="previewing_version_x">Προεπισκόπηση έκδοσης: %1$s</string>
     <string name="previous">Προηγούμενο</string>
+    <string name="previous_board">Προηγούμενο τραπέζι εργασίας</string>
     <string name="privacy_policy">Πολιτική απορρήτου</string>
     <string name="profile">Προφίλ</string>
     <string name="project">Έργο</string>
@@ -434,6 +440,7 @@
     <string name="reset_filters">Επαναφορά φίλτρων</string>
     <string name="reset_to_default">Επαναφορά προεπιλογών</string>
     <string name="reset_your_password">Επαναφορά κωδικού πρόσβασης</string>
+    <string name="reset_zoom">Επαναφορά ζουμ</string>
     <string name="resolve">Επίλυση</string>
     <string name="resolved">Επιλυμένο</string>
     <string name="resolved_value_x">Τελική τιμή: %1$s</string>
@@ -451,10 +458,11 @@
     <string name="saving">Αποθήκευση…</string>
     <string name="saving_x_x">Αποθήκευση… %1$d / %2$d</string>
     <string name="scale">Κλίμακα</string>
+    <string name="search">Αναζήτηση</string>
     <string name="search_files">Αναζήτηση αρχείων</string>
     <string name="searching_for_x">Αναζήτηση για “%1$s”…</string>
     <string name="searching">Αναζήτηση…</string>
-    <string name="search">Αναζήτηση…</string>
+    <string name="search_2">Αναζήτηση…</string>
     <string name="select">Επιλογή</string>
     <string name="select_all">Επιλογή όλων</string>
     <string name="select_new_owner">Επιλογή νέου ιδιοκτήτη</string>
@@ -473,6 +481,7 @@
     <string name="shared_library">Κοινόχρηστη βιβλιοθήκη</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Οι κοινόχρηστες βιβλιοθήκες αυτής της ομάδας θα εμφανίζονται εδώ.</string>
     <string name="show">προβολή</string>
+    <string name="show_hide_guides">Εμφάνιση / Απόκρυψη οδηγών</string>
     <string name="show_all">Εμφάνιση όλων</string>
     <string name="show_board">Εμφάνιση τραπεζιού εργασίας</string>
     <string name="show_comments_list">Εμφάνιση λίστας σχολίων</string>
@@ -550,6 +559,8 @@
     <string name="this_version">Αυτή η έκδοση</string>
     <string name="thread_actions">Ενέργειες νήματος</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Για να αποκτήσετε πρόσβαση σε αυτό το αρχείο, μπορείτε να ρωτήσετε τον κάτοχο της ομάδας.</string>
+    <string name="toggle_fullscreen">Εναλλαγή πλήρους οθόνης</string>
+    <string name="toggle_zoom_style">Εναλλαγή τρόπου ζουμ</string>
     <string name="token_sets_themes">Σύνολα και θέματα tokens</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Τα token παρέχουν πλήρη πρόσβαση API στον λογαριασμό σας. Διαγράψτε όσα δεν χρησιμοποιείτε πλέον.</string>
@@ -617,6 +628,9 @@
     <string name="your_request_has_been_sent_correctly">Το αίτημά σας στάλθηκε με επιτυχία!</string>
     <string name="your_session_has_expired_please_log_in_again">Η συνεδρία σας έληξε. Συνδεθείτε ξανά.</string>
     <string name="your_session_has_expired_please_sign_in_again">Η συνεδρία σας έληξε. Συνδεθείτε ξανά.</string>
+    <string name="zoom_in">Μεγέθυνση</string>
+    <string name="zoom_out">Σμίκρυνση</string>
+    <string name="zoom_to_fit_all">Ζουμ για προσαρμογή όλων</string>
     <string name="e_g_ci_pipeline">π.χ. CI pipeline</string>
     <string name="x_3">«%1$s»</string>
     <string name="x_and_all_its_variants_will_be_removed">Η οικογένεια «%1$s» και όλες οι παραλλαγές της θα αφαιρεθούν.</string>

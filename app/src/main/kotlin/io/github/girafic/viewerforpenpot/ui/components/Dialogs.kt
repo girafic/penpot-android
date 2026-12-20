@@ -162,12 +162,14 @@ fun ContextMenuBox(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     menu: (@Composable ColumnScope.(dismiss: () -> Unit) -> Unit)? = null,
+    /** What moving on after the hold drags, given what closes the menu. */
+    draggable: @Composable (close: () -> Unit) -> Modifier = { Modifier },
     content: @Composable () -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
     Box(
-        modifier.combinedClickable(
+        modifier.then(draggable { open = false }).combinedClickable(
             onClick = onClick,
             onLongClick = menu?.let {
                 {

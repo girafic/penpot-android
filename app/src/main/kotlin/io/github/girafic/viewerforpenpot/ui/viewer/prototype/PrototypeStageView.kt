@@ -86,6 +86,7 @@ import io.github.girafic.viewerforpenpot.model.Point
 import io.github.girafic.viewerforpenpot.model.PrototypeFlow
 import io.github.girafic.viewerforpenpot.svg.Rect
 import io.github.girafic.viewerforpenpot.ui.comments.MovableCommentPin
+import io.github.girafic.viewerforpenpot.ui.components.mouseWheel
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
 import io.github.girafic.viewerforpenpot.ui.components.MenuItem
 import io.github.girafic.viewerforpenpot.ui.components.PenpotIcon
@@ -137,7 +138,7 @@ fun PrototypeStageView(
         GestureEnvironment(haptics, scope, swipeVelocity, { fullScreen }, { exitFullScreen() })
     }
     Box(modifier.fillMaxSize().clipToBounds().onSizeChanged(stage::resize)) {
-        Box(Modifier.fillMaxSize().then(if (interactive) Modifier.stageGestures(stage, environment) else Modifier)) {
+        Box(Modifier.fillMaxSize().then(if (interactive) Modifier.stageGestures(stage, environment).stageWheel(stage) else Modifier)) {
             for (viewport in stage.layers) {
                 key(viewport) { Viewport(viewport, marked = stage.interactionsMode == PrototypeInteractionsMode.Show) }
             }
@@ -366,6 +367,12 @@ private fun Modifier.stageGestures(stage: PrototypeStage, environment: GestureEn
         }
     }
 }
+
+/** A mouse's wheel scrolls the board on screen; with Ctrl it zooms. */
+private fun Modifier.stageWheel(stage: PrototypeStage): Modifier = mouseWheel(stage, onPan = { distance ->
+    stage.current?.scrollBy(-distance)
+    true
+}, onZoom = { factor, at -> stage.current?.zoomBy(factor, at) })
 
 /** The board's threads as pins; touch and hold moves one, the drop point picks its board. */
 @Composable

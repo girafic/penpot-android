@@ -99,6 +99,7 @@
     <string name="change_role">Změnit roli</string>
     <string name="change_in_system_settings">Změnit v nastavení systému</string>
     <string name="change_password_2">Změnit heslo</string>
+    <string name="change_theme">Změnit motiv</string>
     <string name="changed">Změněna</string>
     <string name="changed_pixels_are_marked_in_pink">Změněné pixely jsou označeny růžově</string>
     <string name="changed_since_this_version">Změněna od této verze</string>
@@ -241,6 +242,8 @@
     <string name="full_screen">Celá obrazovka</string>
     <string name="full_screen_within_safe_area">Celá obrazovka v bezpečné oblasti</string>
     <string name="get_link">Získat odkaz</string>
+    <string name="go_to_drafts">Přejít na koncepty</string>
+    <string name="go_to_shared_libraries">Přejít na sdílené knihovny</string>
     <string name="go_to_the_first_board">Přejít na první tabuli</string>
     <string name="graphics">Grafika</string>
     <string name="group">Skupina</string>
@@ -265,6 +268,7 @@
     <string name="invalid_email_address_x">Neplatná e-mailová adresa: %1$s</string>
     <string name="invalid_server_url">Neplatná URL serveru.</string>
     <string name="invite_members">Pozvat členy</string>
+    <string name="keyboard_shortcuts">Klávesové zkratky</string>
     <string name="language">Jazyk</string>
     <string name="large_text">Velký text</string>
     <string name="last_modified">Naposledy změněno</string>
@@ -323,6 +327,7 @@
     <string name="new_email">Nový e-mail</string>
     <string name="new_password">Nové heslo</string>
     <string name="next">Další</string>
+    <string name="next_board">Další tabule</string>
     <string name="no_access_tokens">Žádné přístupové tokeny</string>
     <string name="no_account_on_x">Žádný účet na %1$s</string>
     <string name="no_assets">Žádné zdroje</string>
@@ -406,6 +411,7 @@
     <string name="preview_version">Náhled verze</string>
     <string name="previewing_version_x">Náhled verze: %1$s</string>
     <string name="previous">Předchozí</string>
+    <string name="previous_board">Předchozí tabule</string>
     <string name="privacy_policy">Zásady ochrany osobních údajů</string>
     <string name="profile">Profil</string>
     <string name="project">Projekt</string>
@@ -444,6 +450,7 @@
     <string name="reset_filters">Resetovat filtry</string>
     <string name="reset_to_default">Obnovit výchozí</string>
     <string name="reset_your_password">Obnovení hesla</string>
+    <string name="reset_zoom">Obnovit přiblížení</string>
     <string name="resolve">Vyřešit</string>
     <string name="resolved">Vyřešeno</string>
     <string name="resolved_value_x">Vyhodnocená hodnota: %1$s</string>
@@ -461,10 +468,11 @@
     <string name="saving">Ukládání…</string>
     <string name="saving_x_x">Ukládání… %1$d / %2$d</string>
     <string name="scale">Měřítko</string>
+    <string name="search">Hledat</string>
     <string name="search_files">Hledat soubory</string>
     <string name="searching_for_x">Hledá se „%1$s“…</string>
     <string name="searching">Hledání…</string>
-    <string name="search">Vyhledat…</string>
+    <string name="search_2">Vyhledat…</string>
     <string name="select">Vybrat</string>
     <string name="select_all">Vybrat vše</string>
     <string name="select_new_owner">Vyberte nového majitele</string>
@@ -483,6 +491,7 @@
     <string name="shared_library">Sdílená knihovna</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Zde se zobrazí sdílené knihovny tohoto týmu.</string>
     <string name="show">Zobrazit</string>
+    <string name="show_hide_guides">Zobrazit / Skrýt vodící linky</string>
     <string name="show_all">Zobrazit vše</string>
     <string name="show_board">Zobrazit tabuli</string>
     <string name="show_comments_list">Zobrazit seznam komentářů</string>
@@ -560,6 +569,8 @@
     <string name="this_version">Tato verze</string>
     <string name="thread_actions">Akce vlákna</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Chcete-li získat přístup k tomuto souboru, můžete požádat vlastníka týmu.</string>
+    <string name="toggle_fullscreen">Přepnout zobrazení na celou obrazovku</string>
+    <string name="toggle_zoom_style">Přepnout styl přiblížení</string>
     <string name="token_sets_themes">Sady a motivy tokenů</string>
     <string name="tokens">Tokeny</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokeny poskytují plný přístup k API vašeho účtu. Smažte ty, které už nepoužíváte.</string>
@@ -629,6 +640,9 @@
     <string name="your_request_has_been_sent_correctly">Vaše žádost byla správně odeslána!</string>
     <string name="your_session_has_expired_please_log_in_again">Vaše relace vypršela. Přihlaste se prosím znovu.</string>
     <string name="your_session_has_expired_please_sign_in_again">Vaše relace vypršela. Přihlaste se prosím znovu.</string>
+    <string name="zoom_in">Přiblížit</string>
+    <string name="zoom_out">Oddálit</string>
+    <string name="zoom_to_fit_all">Přiblížit, aby se vešlo vše</string>
     <string name="e_g_ci_pipeline">např. CI pipeline</string>
     <string name="x_3">„%1$s“</string>
     <string name="x_and_all_its_variants_will_be_removed">Rodina písem „%1$s“ a všechny její varianty budou odstraněny.</string>

@@ -89,6 +89,7 @@
     <string name="change_role">Rol wijzigen</string>
     <string name="change_in_system_settings">Wijzigen in systeeminstellingen</string>
     <string name="change_password_2">Verander wachtwoord</string>
+    <string name="change_theme">Thema veranderen</string>
     <string name="changed">Gewijzigd</string>
     <string name="changed_pixels_are_marked_in_pink">Gewijzigde pixels zijn roze gemarkeerd</string>
     <string name="changed_since_this_version">Gewijzigd sinds deze versie</string>
@@ -231,6 +232,8 @@
     <string name="full_screen">Volledig scherm</string>
     <string name="full_screen_within_safe_area">Volledig scherm binnen veilig gebied</string>
     <string name="get_link">Link ophalen</string>
+    <string name="go_to_drafts">Ga naar concepten</string>
+    <string name="go_to_shared_libraries">Ga naar gedeelde bibliotheek</string>
     <string name="go_to_the_first_board">Ga naar het eerste bord</string>
     <string name="graphics">Afbeeldingen</string>
     <string name="group">Groep</string>
@@ -255,6 +258,7 @@
     <string name="invalid_email_address_x">Ongeldig e-mailadres: %1$s</string>
     <string name="invalid_server_url">Ongeldige server-URL.</string>
     <string name="invite_members">Leden uitnodigen</string>
+    <string name="keyboard_shortcuts">Sneltoetsen</string>
     <string name="language">Taal</string>
     <string name="large_text">Grote tekst</string>
     <string name="last_modified">Laatst gewijzigd</string>
@@ -313,6 +317,7 @@
     <string name="new_email">Nieuw e-mailadres</string>
     <string name="new_password">Nieuw wachtwoord</string>
     <string name="next">Volgende</string>
+    <string name="next_board">Volgend bord</string>
     <string name="no_access_tokens">Geen toegangstokens</string>
     <string name="no_account_on_x">Geen account op %1$s</string>
     <string name="no_assets">Geen assets</string>
@@ -396,6 +401,7 @@
     <string name="preview_version">Voorvertoning van versie</string>
     <string name="previewing_version_x">Voorvertoning van versie: %1$s</string>
     <string name="previous">Vorige</string>
+    <string name="previous_board">Vorig bord</string>
     <string name="privacy_policy">Privacybeleid</string>
     <string name="profile">Profiel</string>
     <string name="project">Project</string>
@@ -434,6 +440,7 @@
     <string name="reset_filters">Filters herstellen</string>
     <string name="reset_to_default">Terugzetten naar standaard</string>
     <string name="reset_your_password">Wachtwoord opnieuw instellen</string>
+    <string name="reset_zoom">Zoom herstellen</string>
     <string name="resolve">Verwerken</string>
     <string name="resolved">Verwerkt</string>
     <string name="resolved_value_x">Opgeloste waarde: %1$s</string>
@@ -451,10 +458,11 @@
     <string name="saving">Opslaan…</string>
     <string name="saving_x_x">Opslaan… %1$d / %2$d</string>
     <string name="scale">Schaal</string>
+    <string name="search">Zoeken</string>
     <string name="search_files">Bestanden zoeken</string>
     <string name="searching_for_x">Zoeken naar \"%1$s\"…</string>
     <string name="searching">Zoeken…</string>
-    <string name="search">Zoeken…</string>
+    <string name="search_2">Zoeken…</string>
     <string name="select">Selecteren</string>
     <string name="select_all">Alles selecteren</string>
     <string name="select_new_owner">Nieuwe eigenaar selecteren</string>
@@ -473,6 +481,7 @@
     <string name="shared_library">Gedeelde bibliotheek</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Gedeelde bibliotheken van dit team verschijnen hier.</string>
     <string name="show">Weergeven</string>
+    <string name="show_hide_guides">Hulplijnen tonen/verbergen</string>
     <string name="show_all">Alles weergeven</string>
     <string name="show_board">Bord tonen</string>
     <string name="show_comments_list">Commentaarlijst tonen</string>
@@ -550,6 +559,8 @@
     <string name="this_version">Deze versie</string>
     <string name="thread_actions">Threadacties</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Je kunt de eigenaar van het team om toegang tot dit bestand vragen.</string>
+    <string name="toggle_fullscreen">Volledig scherm in/uitschakelen</string>
+    <string name="toggle_zoom_style">Zoomstijl wisselen</string>
     <string name="token_sets_themes">Tokens &amp; thema\'s</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokens geven volledige API-toegang tot je account. Verwijder tokens die je niet meer gebruikt.</string>
@@ -617,6 +628,9 @@
     <string name="your_request_has_been_sent_correctly">Jouw verzoek is correct verzonden!</string>
     <string name="your_session_has_expired_please_log_in_again">Je sessie is verlopen. Log opnieuw in.</string>
     <string name="your_session_has_expired_please_sign_in_again">Je sessie is verlopen. Log opnieuw in.</string>
+    <string name="zoom_in">Inzoomen</string>
+    <string name="zoom_out">Uitzoomen</string>
+    <string name="zoom_to_fit_all">Passend zoomen</string>
     <string name="e_g_ci_pipeline">bijv. CI-pipeline</string>
     <string name="x_3">“%1$s”</string>
     <string name="x_and_all_its_variants_will_be_removed">“%1$s” en alle bijbehorende varianten worden verwijderd.</string>

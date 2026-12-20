@@ -2,6 +2,7 @@ package io.github.girafic.viewerforpenpot.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
@@ -102,7 +103,8 @@ fun PenpotTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -
             error = colors.dangerText,
         )
     }
-    CompositionLocalProvider(LocalPenpotColors provides colors) {
+    // Text without a color of its own: black by default, also on a dark page outside a scaffold.
+    CompositionLocalProvider(LocalPenpotColors provides colors, LocalContentColor provides colors.foreground) {
         MaterialTheme(colorScheme = scheme, typography = typography, shapes = shapes, content = content)
     }
 }

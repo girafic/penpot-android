@@ -94,6 +94,7 @@
     <string name="change_role">Promijeni ulogu</string>
     <string name="change_in_system_settings">Promijeni u postavkama sustava</string>
     <string name="change_password_2">Promijeni lozinku</string>
+    <string name="change_theme">Promjena teme</string>
     <string name="changed">Promijenjena</string>
     <string name="changed_pixels_are_marked_in_pink">Promijenjeni pikseli označeni su ružičasto</string>
     <string name="changed_since_this_version">Promijenjena od ove verzije</string>
@@ -236,6 +237,8 @@
     <string name="full_screen">Cijeli ekran</string>
     <string name="full_screen_within_safe_area">Cijeli ekran unutar sigurnog područja</string>
     <string name="get_link">Izradi poveznicu</string>
+    <string name="go_to_drafts">Idi na nacrte</string>
+    <string name="go_to_shared_libraries">Idi na zajedničke biblioteke</string>
     <string name="go_to_the_first_board">Idi na prvu ploču</string>
     <string name="graphics">Grafike</string>
     <string name="group">Grupa</string>
@@ -260,6 +263,7 @@
     <string name="invalid_email_address_x">Nevažeća e-mail adresa: %1$s</string>
     <string name="invalid_server_url">Nevažeći URL poslužitelja.</string>
     <string name="invite_members">Pozovi članove</string>
+    <string name="keyboard_shortcuts">Prečaci na tipkovnici</string>
     <string name="language">Jezik</string>
     <string name="large_text">Veliki tekst</string>
     <string name="last_modified">Zadnja izmjena</string>
@@ -318,6 +322,7 @@
     <string name="new_email">Novi e-mail</string>
     <string name="new_password">Nova lozinka</string>
     <string name="next">Sljedeći</string>
+    <string name="next_board">Sljedeća ploča</string>
     <string name="no_access_tokens">Nema pristupnih tokena</string>
     <string name="no_account_on_x">Nema računa na %1$s</string>
     <string name="no_assets">Nema resursa</string>
@@ -401,6 +406,7 @@
     <string name="preview_version">Pregled verzije</string>
     <string name="previewing_version_x">Pregled verzije: %1$s</string>
     <string name="previous">Prethodno</string>
+    <string name="previous_board">Prethodna ploča</string>
     <string name="privacy_policy">Pravila privatnosti</string>
     <string name="profile">Profil</string>
     <string name="project">Projekt</string>
@@ -439,6 +445,7 @@
     <string name="reset_filters">Resetiraj filtre</string>
     <string name="reset_to_default">Vrati na zadano</string>
     <string name="reset_your_password">Resetiraj lozinku</string>
+    <string name="reset_zoom">Resetiraj zoom</string>
     <string name="resolve">Riješi</string>
     <string name="resolved">Riješeno</string>
     <string name="resolved_value_x">Razriješena vrijednost: %1$s</string>
@@ -456,10 +463,11 @@
     <string name="saving">Spremanje…</string>
     <string name="saving_x_x">Spremanje… %1$d / %2$d</string>
     <string name="scale">Skala</string>
+    <string name="search">Traži</string>
     <string name="search_files">Pretraži datoteke</string>
     <string name="searching_for_x">Pretraga \"%1$s\"…</string>
     <string name="searching">Pretraživanje…</string>
-    <string name="search">Pretraži…</string>
+    <string name="search_2">Pretraži…</string>
     <string name="select">Označi</string>
     <string name="select_all">Označi sve</string>
     <string name="select_new_owner">Odaberi novog vlasnika</string>
@@ -478,6 +486,7 @@
     <string name="shared_library">Zajednička biblioteka</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Ovdje će se pojaviti zajedničke biblioteke ovog tima.</string>
     <string name="show">Prikaži</string>
+    <string name="show_hide_guides">Prikaži / Sakrij vodiče</string>
     <string name="show_all">Prikaži sve</string>
     <string name="show_board">Prikaži ploču</string>
     <string name="show_comments_list">Prikaži listu komentara</string>
@@ -555,6 +564,8 @@
     <string name="this_version">Ova verzija</string>
     <string name="thread_actions">Radnje threada</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Za pristup ovoj datoteci možete pitati vlasnika tima.</string>
+    <string name="toggle_fullscreen">Promijeni cijeli zaslon</string>
+    <string name="toggle_zoom_style">Promijeni stil zooma</string>
     <string name="token_sets_themes">Skupovi i teme tokena</string>
     <string name="tokens">Tokeni</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokeni daju potpun API pristup tvom računu. Izbriši one koje više ne koristiš.</string>
@@ -623,6 +634,9 @@
     <string name="your_request_has_been_sent_correctly">Vaš zahtjev je ispravno poslan!</string>
     <string name="your_session_has_expired_please_log_in_again">Sesija je istekla. Prijavi se ponovo.</string>
     <string name="your_session_has_expired_please_sign_in_again">Sesija je istekla. Prijavi se ponovo.</string>
+    <string name="zoom_in">Zoom in</string>
+    <string name="zoom_out">Zoom out</string>
+    <string name="zoom_to_fit_all">Zumiraj da stane sve</string>
     <string name="e_g_ci_pipeline">npr. CI pipeline</string>
     <string name="x_3">„%1$s“</string>
     <string name="x_and_all_its_variants_will_be_removed">Font „%1$s“ i sve njegove varijante bit će uklonjeni.</string>

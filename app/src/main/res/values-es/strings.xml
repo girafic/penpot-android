@@ -94,6 +94,7 @@
     <string name="change_role">Cambiar rol</string>
     <string name="change_in_system_settings">Cambiar en Ajustes del sistema</string>
     <string name="change_password_2">Cambiar contraseña</string>
+    <string name="change_theme">Cambiar tema</string>
     <string name="changed">Modificada</string>
     <string name="changed_pixels_are_marked_in_pink">Los píxeles cambiados se marcan en rosa</string>
     <string name="changed_since_this_version">Modificada desde esta versión</string>
@@ -236,6 +237,8 @@
     <string name="full_screen">Pantalla completa</string>
     <string name="full_screen_within_safe_area">Pantalla completa en el área segura</string>
     <string name="get_link">Obtener enlace</string>
+    <string name="go_to_drafts">Ir a borradores</string>
+    <string name="go_to_shared_libraries">Ir a bibliotecas compartidas</string>
     <string name="go_to_the_first_board">Ir al primer tablero</string>
     <string name="graphics">Gráficos</string>
     <string name="group">Grupo</string>
@@ -260,6 +263,7 @@
     <string name="invalid_email_address_x">Dirección de correo no válida: %1$s</string>
     <string name="invalid_server_url">URL de servidor no válida.</string>
     <string name="invite_members">Invitar integrantes</string>
+    <string name="keyboard_shortcuts">Atajos de teclado</string>
     <string name="language">Idioma</string>
     <string name="large_text">Texto grande</string>
     <string name="last_modified">Última modificación</string>
@@ -318,6 +322,7 @@
     <string name="new_email">Nuevo correo</string>
     <string name="new_password">Nueva contraseña</string>
     <string name="next">Siguiente</string>
+    <string name="next_board">Mesa de trabajo siguiente</string>
     <string name="no_access_tokens">Sin tokens de acceso</string>
     <string name="no_account_on_x">Ninguna cuenta en %1$s</string>
     <string name="no_assets">No hay recursos</string>
@@ -401,6 +406,7 @@
     <string name="preview_version">Previsualizar versión</string>
     <string name="previewing_version_x">Previsualizando versión: %1$s</string>
     <string name="previous">Anterior</string>
+    <string name="previous_board">Mesa de trabajo anterior</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="profile">Perfil</string>
     <string name="project">Proyecto</string>
@@ -439,6 +445,7 @@
     <string name="reset_filters">Restablecer filtros</string>
     <string name="reset_to_default">Restablecer valor por defecto</string>
     <string name="reset_your_password">Restablece tu contraseña</string>
+    <string name="reset_zoom">Reiniciar zoom</string>
     <string name="resolve">Resolver</string>
     <string name="resolved">Resuelto</string>
     <string name="resolved_value_x">Valor resuelto: %1$s</string>
@@ -456,10 +463,11 @@
     <string name="saving">Guardando…</string>
     <string name="saving_x_x">Guardando… %1$d / %2$d</string>
     <string name="scale">Escalado</string>
+    <string name="search">Buscar</string>
     <string name="search_files">Buscar archivos</string>
     <string name="searching_for_x">Buscando “%1$s”…</string>
     <string name="searching">Buscando…</string>
-    <string name="search">Buscar…</string>
+    <string name="search_2">Buscar…</string>
     <string name="select">Seleccionar</string>
     <string name="select_all">Seleccionar todo</string>
     <string name="select_new_owner">Seleccionar nuevo propietario</string>
@@ -478,6 +486,7 @@
     <string name="shared_library">Biblioteca compartida</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Las bibliotecas compartidas de este equipo aparecerán aquí.</string>
     <string name="show">Mostrar</string>
+    <string name="show_hide_guides">Mostrar/ocultar guías</string>
     <string name="show_all">Mostrar todo</string>
     <string name="show_board">Mostrar tablero</string>
     <string name="show_comments_list">Mostrar lista de comentarios</string>
@@ -555,6 +564,8 @@
     <string name="this_version">Esta versión</string>
     <string name="thread_actions">Acciones del hilo</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Para acceder a este archivo, puedes pedir permiso al propietario del equipo.</string>
+    <string name="toggle_fullscreen">Activar/desactivar pantalla completa</string>
+    <string name="toggle_zoom_style">Alternar estilo de zoom</string>
     <string name="token_sets_themes">Sets y temas de tokens</string>
     <string name="tokens">Tokens</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Los tokens otorgan acceso total a la API de tu cuenta. Elimina los que ya no uses.</string>
@@ -623,6 +634,9 @@
     <string name="your_request_has_been_sent_correctly">¡Tu solicitud se ha enviado correctamente!</string>
     <string name="your_session_has_expired_please_log_in_again">Tu sesión ha expirado. Inicia sesión de nuevo.</string>
     <string name="your_session_has_expired_please_sign_in_again">Tu sesión ha expirado. Inicia sesión de nuevo.</string>
+    <string name="zoom_in">Aumentar zoom</string>
+    <string name="zoom_out">Reducir zoom</string>
+    <string name="zoom_to_fit_all">Zoom abarcar todo</string>
     <string name="e_g_ci_pipeline">p. ej., pipeline de CI</string>
     <string name="x_3">«%1$s»</string>
     <string name="x_and_all_its_variants_will_be_removed">«%1$s» y todas sus variantes se eliminarán.</string>

@@ -29,6 +29,8 @@ import io.github.girafic.viewerforpenpot.ui.components.PenpotLabel
 import io.github.girafic.viewerforpenpot.ui.theme.Penpot
 import io.github.girafic.viewerforpenpot.ui.theme.TextRole
 import io.github.girafic.viewerforpenpot.ui.theme.workSans
+import io.github.girafic.viewerforpenpot.render.RenderContext
+import io.github.girafic.viewerforpenpot.ui.viewer.draggableBoard
 
 /**
  * The page canvas' left sidebar on wide screens, as Penpot's workspace has it (the iOS app's
@@ -41,6 +43,8 @@ fun PageSidebar(
     pageID: String,
     onPage: (String) -> Unit,
     boards: List<Board>,
+    /** Draws a board dragged into another app. */
+    context: (Board) -> RenderContext?,
     onBoard: (Board) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -57,7 +61,8 @@ fun PageSidebar(
                     Modifier.padding(start = 16.dp, end = 16.dp, top = if (pages.size > 1) 18.dp else 6.dp, bottom = 6.dp))
             }
             items(boards, key = { "board-${it.id}" }) { board ->
-                SidebarRow(board.name, if (board.titleIcon == Board.TitleIcon.component) AppIcon.Component else AppIcon.Board, false) {
+                SidebarRow(board.name, if (board.titleIcon == Board.TitleIcon.component) AppIcon.Component else AppIcon.Board, false,
+                    Modifier.draggableBoard(board) { context(board) }) {
                     onBoard(board)
                 }
             }
@@ -66,10 +71,10 @@ fun PageSidebar(
 }
 
 @Composable
-private fun SidebarRow(name: String, icon: AppIcon, selected: Boolean, onClick: () -> Unit) {
+private fun SidebarRow(name: String, icon: AppIcon, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val color = if (selected) Penpot.colors.accent else Penpot.colors.secondaryText
     Row(
-        Modifier.fillMaxWidth().height(36.dp)
+        modifier.fillMaxWidth().height(36.dp)
             .background(if (selected) Penpot.colors.surfacePressed else Penpot.colors.page)
             .clickable(onClick = onClick).semantics { this.selected = selected }
             .padding(horizontal = 12.dp),

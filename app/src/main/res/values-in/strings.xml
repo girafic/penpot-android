@@ -84,6 +84,7 @@
     <string name="change_role">Ubah peran</string>
     <string name="change_in_system_settings">Ubah di Pengaturan sistem</string>
     <string name="change_password_2">Ubah kata sandi</string>
+    <string name="change_theme">Ubah tema</string>
     <string name="changed">Diubah</string>
     <string name="changed_pixels_are_marked_in_pink">Piksel yang berubah ditandai merah muda</string>
     <string name="changed_since_this_version">Diubah sejak versi ini</string>
@@ -226,6 +227,8 @@
     <string name="full_screen">Layar penuh</string>
     <string name="full_screen_within_safe_area">Layar penuh dalam area aman</string>
     <string name="get_link">Dapatkan tautan</string>
+    <string name="go_to_drafts">Pergi ke draf</string>
+    <string name="go_to_shared_libraries">Pergi ke pustaka terbagi</string>
     <string name="go_to_the_first_board">Buka papan pertama</string>
     <string name="graphics">Grafik</string>
     <string name="group">Grup</string>
@@ -250,6 +253,7 @@
     <string name="invalid_email_address_x">Alamat surel tidak valid: %1$s</string>
     <string name="invalid_server_url">URL server tidak valid.</string>
     <string name="invite_members">Undang anggota</string>
+    <string name="keyboard_shortcuts">Pintasan papan ketik</string>
     <string name="language">Bahasa</string>
     <string name="large_text">Teks besar</string>
     <string name="last_modified">Terakhir diubah</string>
@@ -308,6 +312,7 @@
     <string name="new_email">Surel baru</string>
     <string name="new_password">Kata sandi baru</string>
     <string name="next">Berikutnya</string>
+    <string name="next_board">Papan berikutnya</string>
     <string name="no_access_tokens">Tidak ada token akses</string>
     <string name="no_account_on_x">Tidak ada akun di %1$s</string>
     <string name="no_assets">Tidak ada aset</string>
@@ -391,6 +396,7 @@
     <string name="preview_version">Pratinjau versi</string>
     <string name="previewing_version_x">Pratinjau versi: %1$s</string>
     <string name="previous">Sebelumnya</string>
+    <string name="previous_board">Papan sebelumnya</string>
     <string name="privacy_policy">Kebijakan privasi</string>
     <string name="profile">Profil</string>
     <string name="project">Proyek</string>
@@ -429,6 +435,7 @@
     <string name="reset_filters">Atur ulang penyaring</string>
     <string name="reset_to_default">Atur ulang ke bawaan</string>
     <string name="reset_your_password">Atur ulang kata sandi Anda</string>
+    <string name="reset_zoom">Atur ulang zum</string>
     <string name="resolve">Selesaikan</string>
     <string name="resolved">Diselesaikan</string>
     <string name="resolved_value_x">Nilai terselesaikan: %1$s</string>
@@ -446,10 +453,11 @@
     <string name="saving">Menyimpan…</string>
     <string name="saving_x_x">Menyimpan… %1$d / %2$d</string>
     <string name="scale">Skala</string>
+    <string name="search">Cari</string>
     <string name="search_files">Cari berkas</string>
     <string name="searching_for_x">Mencari “%1$s”…</string>
     <string name="searching">Mencari…</string>
-    <string name="search">Cari…</string>
+    <string name="search_2">Cari…</string>
     <string name="select">Pilih</string>
     <string name="select_all">Pilih semua</string>
     <string name="select_new_owner">Pilih pemilik baru</string>
@@ -468,6 +476,7 @@
     <string name="shared_library">Pustaka terbagi</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Pustaka terbagi untuk tim ini akan muncul di sini.</string>
     <string name="show">Tampilkan</string>
+    <string name="show_hide_guides">Tampilkan / Sembunyikan panduan</string>
     <string name="show_all">Tampilkan semua</string>
     <string name="show_board">Tampilkan papan</string>
     <string name="show_comments_list">Tampilkan daftar komentar</string>
@@ -545,6 +554,8 @@
     <string name="this_version">Versi ini</string>
     <string name="thread_actions">Tindakan utasan</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Untuk mengakses berkas ini, Anda dapat menanyakan kepada pemilik tim.</string>
+    <string name="toggle_fullscreen">Alih layar penuh</string>
+    <string name="toggle_zoom_style">Alih gaya zum</string>
     <string name="token_sets_themes">Set dan tema token</string>
     <string name="tokens">Token</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Token memberikan akses API penuh ke akun Anda. Hapus token yang tidak lagi Anda gunakan.</string>
@@ -611,6 +622,9 @@
     <string name="your_request_has_been_sent_correctly">Permintaan Anda telah dikirim dengan benar!</string>
     <string name="your_session_has_expired_please_log_in_again">Sesi Anda telah kedaluwarsa. Silakan masuk kembali.</string>
     <string name="your_session_has_expired_please_sign_in_again">Sesi Anda telah kedaluwarsa. Silakan masuk kembali.</string>
+    <string name="zoom_in">Perbesar</string>
+    <string name="zoom_out">Perkecil</string>
+    <string name="zoom_to_fit_all">Zum untuk muat semua</string>
     <string name="e_g_ci_pipeline">mis. pipeline CI</string>
     <string name="x_3">“%1$s”</string>
     <string name="x_and_all_its_variants_will_be_removed">“%1$s” dan semua variannya akan dihapus.</string>

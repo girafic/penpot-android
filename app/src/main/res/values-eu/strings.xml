@@ -89,6 +89,7 @@
     <string name="change_role">Aldatu rola</string>
     <string name="change_in_system_settings">Aldatu sistemaren ezarpenetan</string>
     <string name="change_password_2">Aldatu pasahitza</string>
+    <string name="change_theme">Aldatu gaia</string>
     <string name="changed">Aldatua</string>
     <string name="changed_pixels_are_marked_in_pink">Aldatutako pixelak arrosaz markatuta daude</string>
     <string name="changed_since_this_version">Bertsio honetatik aldatua</string>
@@ -231,6 +232,8 @@
     <string name="full_screen">Pantaila osoa</string>
     <string name="full_screen_within_safe_area">Pantaila osoa eremu seguruaren barruan</string>
     <string name="get_link">Lortu esteka</string>
+    <string name="go_to_drafts">Joan zirriborroetara</string>
+    <string name="go_to_shared_libraries">Joan partekatutako liburutegietara</string>
     <string name="go_to_the_first_board">Joan lehen arbelera</string>
     <string name="graphics">Grafikoak</string>
     <string name="group">Taldea</string>
@@ -255,6 +258,7 @@
     <string name="invalid_email_address_x">Eposta helbide baliogabea: %1$s</string>
     <string name="invalid_server_url">Zerbitzariaren URL baliogabea.</string>
     <string name="invite_members">Gonbidatu kideak</string>
+    <string name="keyboard_shortcuts">Lasterteklak</string>
     <string name="language">Hizkuntza</string>
     <string name="large_text">Testu handia</string>
     <string name="last_modified">Azken aldaketa</string>
@@ -313,6 +317,7 @@
     <string name="new_email">Posta elektroniko berria</string>
     <string name="new_password">Pasahitz berria</string>
     <string name="next">Hurrengoa</string>
+    <string name="next_board">Hurrengo mahaigaina</string>
     <string name="no_access_tokens">Ez dago sarbide-tokenik</string>
     <string name="no_account_on_x">Ez dago konturik %1$s zerbitzarian</string>
     <string name="no_assets">Ez dago baliabiderik</string>
@@ -396,6 +401,7 @@
     <string name="preview_version">Aurreikusi bertsioa</string>
     <string name="previewing_version_x">Bertsioaren aurrebista: %1$s</string>
     <string name="previous">Aurrekoa</string>
+    <string name="previous_board">Aurreko mahaigaina</string>
     <string name="privacy_policy">Pribatutasun politika</string>
     <string name="profile">Profila</string>
     <string name="project">Proiektua</string>
@@ -434,6 +440,7 @@
     <string name="reset_filters">Berrezarri iragazkiak</string>
     <string name="reset_to_default">Berrezarri lehenetsitakoa</string>
     <string name="reset_your_password">Berrezarri zure pasahitza</string>
+    <string name="reset_zoom">Berrezarri zooma</string>
     <string name="resolve">Ebatzi</string>
     <string name="resolved">Ebatzita</string>
     <string name="resolved_value_x">Ebatzitako balioa: %1$s</string>
@@ -451,10 +458,11 @@
     <string name="saving">Gordetzen…</string>
     <string name="saving_x_x">Gordetzen… %1$d / %2$d</string>
     <string name="scale">Eskala</string>
+    <string name="search">Bilatu</string>
     <string name="search_files">Bilatu fitxategiak</string>
     <string name="searching_for_x">\"%1$s\" bilatzen…</string>
     <string name="searching">Bilatzen…</string>
-    <string name="search">Bilatu…</string>
+    <string name="search_2">Bilatu…</string>
     <string name="select">Aukeratu</string>
     <string name="select_all">Aukeratu guztia</string>
     <string name="select_new_owner">Hautatu jabe berria</string>
@@ -473,6 +481,7 @@
     <string name="shared_library">Partekatutako liburutegia</string>
     <string name="shared_libraries_for_this_team_will_appear_here">Talde honen partekatutako liburutegiak hemen agertuko dira.</string>
     <string name="show">Erakutsi</string>
+    <string name="show_hide_guides">Erakutsi / Ezkutatu gidak</string>
     <string name="show_all">Erakutsi guztiak</string>
     <string name="show_board">Erakutsi arbela</string>
     <string name="show_comments_list">Erakutsi iruzkinen zerrenda</string>
@@ -550,6 +559,8 @@
     <string name="this_version">Bertsio hau</string>
     <string name="thread_actions">Hariaren ekintzak</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">Fitxategi honetara sartzeko, taldearen jabeari eska diezaiokezu.</string>
+    <string name="toggle_fullscreen">Aktibatu/desaktibatu pantaila osoa</string>
+    <string name="toggle_zoom_style">Erakutsi/Ezkutatu zoomaren estiloa</string>
     <string name="token_sets_themes">Token multzoak eta gaiak</string>
     <string name="tokens">Tokenak</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">Tokenek zure konturako API sarbide osoa ematen dute. Ezabatu erabiltzen ez dituzunak.</string>
@@ -617,6 +628,9 @@
     <string name="your_request_has_been_sent_correctly">Zure eskaera behar bezala bidali da!</string>
     <string name="your_session_has_expired_please_log_in_again">Zure saioa iraungi egin da. Hasi saioa berriro.</string>
     <string name="your_session_has_expired_please_sign_in_again">Zure saioa iraungi egin da. Hasi saioa berriro.</string>
+    <string name="zoom_in">Zooma handitu</string>
+    <string name="zoom_out">Jaitsi zooma</string>
+    <string name="zoom_to_fit_all">Zoom dena ikusteko</string>
     <string name="e_g_ci_pipeline">adib., CI pipelinea</string>
     <string name="x_3">«%1$s»</string>
     <string name="x_and_all_its_variants_will_be_removed">«%1$s» eta bere aldaera guztiak kenduko dira.</string>

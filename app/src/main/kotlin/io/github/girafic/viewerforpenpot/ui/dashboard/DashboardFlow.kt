@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.girafic.viewerforpenpot.ui.comments.CommentsInboxScreen
+import io.github.girafic.viewerforpenpot.ui.settings.KeyboardShortcutsScreen
 import io.github.girafic.viewerforpenpot.ui.settings.AboutScreen
 import io.github.girafic.viewerforpenpot.ui.settings.AccessTokensScreen
 import io.github.girafic.viewerforpenpot.ui.settings.AppearanceScreen
@@ -60,6 +61,8 @@ import androidx.compose.runtime.getValue
 import io.github.girafic.viewerforpenpot.AppState
 import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.model.PenpotLink
+import io.github.girafic.viewerforpenpot.model.PenpotShortcut
+import io.github.girafic.viewerforpenpot.ui.components.KeyboardShortcuts
 import io.github.girafic.viewerforpenpot.model.StoredAccount
 
 // The signed-in screens' routes.
@@ -155,6 +158,17 @@ fun DashboardFlow() {
     val inFile = current != null && FILE_ROUTES.any { current.hasRoute(it) }
     val teamsModel = stack.firstOrNull { it.destination.hasRoute<TeamsRoute>() }?.let { ViewModelProvider(it)[TeamsModel::class.java] }
     val showsSidebar = wide && !inFile && teamsModel != null && teamsModel.teams.isNotEmpty()
+    // Penpot's dashboard shortcuts, where its sidebar is.
+    val pick = { section: DashboardSection ->
+        dashboard.select(section, null)
+        nav.popBackStack(TeamsRoute, inclusive = false)
+        Unit
+    }
+    KeyboardShortcuts(mapOf(
+        PenpotShortcut.Search to { pick(DashboardSection.Search) },
+        PenpotShortcut.Drafts to { pick(DashboardSection.Drafts) },
+        PenpotShortcut.Libraries to { pick(DashboardSection.Libraries) },
+    ), isActive = showsSidebar)
     Row(Modifier.fillMaxSize()) {
         if (showsSidebar && teamsModel != null) {
             WideDashboardSidebar(dashboard, teamsModel, nav, Modifier.width(DASHBOARD_SIDEBAR_WIDTH).fillMaxHeight())
@@ -245,6 +259,7 @@ fun DashboardFlow() {
                 SettingsPage.Notifications -> NotificationsScreen(back)
                 SettingsPage.AccessTokens -> AccessTokensScreen(back)
                 SettingsPage.Appearance -> AppearanceScreen(back)
+                SettingsPage.Shortcuts -> KeyboardShortcutsScreen(back)
                 SettingsPage.About -> AboutScreen(back)
                 SettingsPage.ChangeEmail -> ChangeEmailScreen(back)
                 SettingsPage.DeleteAccount -> DeleteAccountScreen(back)

@@ -1,5 +1,8 @@
 package io.github.girafic.viewerforpenpot.ui.settings
 
+import android.content.res.Configuration
+import io.github.girafic.viewerforpenpot.model.PenpotShortcut
+import io.github.girafic.viewerforpenpot.ui.components.title
 import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
 import io.github.girafic.viewerforpenpot.ui.viewer.penpotReadableWidth
 import android.content.Intent
@@ -58,7 +61,7 @@ import io.github.girafic.viewerforpenpot.ui.theme.workSans
 import kotlinx.coroutines.launch
 
 /** Where the settings go. */
-enum class SettingsPage { Profile, Password, Notifications, AccessTokens, Appearance, About, ChangeEmail, DeleteAccount }
+enum class SettingsPage { Profile, Password, Notifications, AccessTokens, Appearance, Shortcuts, About, ChangeEmail, DeleteAccount }
 
 /** A scrolling settings page with Penpot's spacing. */
 @Composable
@@ -146,6 +149,10 @@ fun SettingsScreen(onOpen: (SettingsPage) -> Unit, onBack: (() -> Unit)?) {
                 PenpotCard {
                     IconRow(AppIcon.Appearance, stringResource(R.string.appearance)) { onOpen(SettingsPage.Appearance) }
                     PenpotCardDivider()
+                    if (offersShortcuts()) {
+                        IconRow(AppIcon.Keyboard, stringResource(R.string.keyboard_shortcuts)) { onOpen(SettingsPage.Shortcuts) }
+                        PenpotCardDivider()
+                    }
                     IconRow(AppIcon.Info, stringResource(R.string.about)) { onOpen(SettingsPage.About) }
                 }
             }
@@ -170,6 +177,32 @@ fun SettingsScreen(onOpen: (SettingsPage) -> Unit, onBack: (() -> Unit)?) {
             listOfNotNull(account.email, account.serverLabel).joinToString("\n"),
             stringResource(R.string.log_out), onConfirm = { appState.removeAccount(account.id) }, onDismiss = { removing = null },
         )
+    }
+}
+
+/** On a tablet, and on a phone with a keyboard connected. */
+@Composable
+private fun offersShortcuts(): Boolean {
+    val configuration = LocalConfiguration.current
+    return configuration.smallestScreenWidthDp >= 600 || configuration.keyboard == Configuration.KEYBOARD_QWERTY
+}
+
+/** What Penpot lists under the same name. */
+@Composable
+fun KeyboardShortcutsScreen(onBack: () -> Unit) {
+    PenpotScaffold(title = stringResource(R.string.keyboard_shortcuts), onBack = onBack) { padding ->
+        SettingsPageColumn(padding) {
+            for ((title, shortcuts) in listOf(R.string.dashboard to PenpotShortcut.dashboard, R.string.boards to PenpotShortcut.boards)) {
+                SettingsSection(stringResource(title)) {
+                    PenpotCard {
+                        shortcuts.forEachIndexed { index, shortcut ->
+                            if (index > 0) PenpotCardDivider()
+                            PenpotCardRow(trailing = { Text(shortcut.keys[0].label) }) { Text(stringResource(shortcut.title)) }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

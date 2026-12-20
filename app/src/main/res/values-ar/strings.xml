@@ -109,6 +109,7 @@
     <string name="change_role">غيّر الدور</string>
     <string name="change_in_system_settings">غيّرها من إعدادات النظام</string>
     <string name="change_password_2">غيّر كلمة السر</string>
+    <string name="change_theme">تغيير السمة</string>
     <string name="changed">تغيّر</string>
     <string name="changed_pixels_are_marked_in_pink">البكسلات المتغيرة مميزة باللون الوردي</string>
     <string name="changed_since_this_version">تغيّر منذ هذا الإصدار</string>
@@ -251,6 +252,8 @@
     <string name="full_screen">ملء الشاشة</string>
     <string name="full_screen_within_safe_area">ملء الشاشة داخل المنطقة الآمنة</string>
     <string name="get_link">احصل على الرابط</string>
+    <string name="go_to_drafts">انتقل إلى المسودات</string>
+    <string name="go_to_shared_libraries">انتقل إلى المكتبات المشتركة</string>
     <string name="go_to_the_first_board">الانتقال إلى اللوحة الأولى</string>
     <string name="graphics">الرسومات</string>
     <string name="group">مجموعة</string>
@@ -275,6 +278,7 @@
     <string name="invalid_email_address_x">عنوان بريد إلكتروني غير صالح: %1$s</string>
     <string name="invalid_server_url">عنوان URL للخادم غير صالح.</string>
     <string name="invite_members">ادعُ أعضاء</string>
+    <string name="keyboard_shortcuts">اختصارات لوحة المفاتيح</string>
     <string name="language">اللغة</string>
     <string name="large_text">نص كبير</string>
     <string name="last_modified">آخر تعديل</string>
@@ -333,6 +337,7 @@
     <string name="new_email">بريد إلكتروني جديد</string>
     <string name="new_password">كلمة سر جديدة</string>
     <string name="next">التالي</string>
+    <string name="next_board">لوح الرسم التالي</string>
     <string name="no_access_tokens">لا توجد رموز وصول</string>
     <string name="no_account_on_x">لا يوجد حساب على %1$s</string>
     <string name="no_assets">لا توجد أصول</string>
@@ -416,6 +421,7 @@
     <string name="preview_version">معاينة الإصدار</string>
     <string name="previewing_version_x">معاينة الإصدار: %1$s</string>
     <string name="previous">السابق</string>
+    <string name="previous_board">لوح الرسم السابق</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="profile">الملف الشخصي</string>
     <string name="project">المشروع</string>
@@ -454,6 +460,7 @@
     <string name="reset_filters">صفّر عوامل التصفية</string>
     <string name="reset_to_default">استعادة الإعدادات الافتراضية</string>
     <string name="reset_your_password">أعد تعيين كلمة السر</string>
+    <string name="reset_zoom">إعادة ضبط التكبير</string>
     <string name="resolve">حلّ</string>
     <string name="resolved">تم الحل</string>
     <string name="resolved_value_x">القيمة المحلولة: %1$s</string>
@@ -471,10 +478,11 @@
     <string name="saving">جارٍ الحفظ…</string>
     <string name="saving_x_x">جارٍ الحفظ… %1$d / %2$d</string>
     <string name="scale">مقياس</string>
+    <string name="search">بحث</string>
     <string name="search_files">ابحث في الملفات</string>
     <string name="searching_for_x">البحث عن \"%1$s\"…</string>
     <string name="searching">جارٍ البحث…</string>
-    <string name="search">ابحث…</string>
+    <string name="search_2">ابحث…</string>
     <string name="select">تحديد</string>
     <string name="select_all">تحديد الكل</string>
     <string name="select_new_owner">اختر المالك الجديد</string>
@@ -493,6 +501,7 @@
     <string name="shared_library">مكتبة مشتركة</string>
     <string name="shared_libraries_for_this_team_will_appear_here">ستظهر هنا المكتبات المشتركة لهذا الفريق.</string>
     <string name="show">العرض</string>
+    <string name="show_hide_guides">إظهار / إخفاء الأدلة</string>
     <string name="show_all">عرض الكل</string>
     <string name="show_board">إظهار لوح الرسم</string>
     <string name="show_comments_list">قائمة التعليقات</string>
@@ -570,6 +579,8 @@
     <string name="this_version">هذا الإصدار</string>
     <string name="thread_actions">إجراءات الموضوع</string>
     <string name="to_access_this_file_you_can_ask_the_team_owner">للوصول إلى هذا الملف، يمكنك أن تطلب ذلك من مالك الفريق.</string>
+    <string name="toggle_fullscreen">تبديل ملء الشاشة</string>
+    <string name="toggle_zoom_style">تبديل أسلوب التكبير</string>
     <string name="token_sets_themes">مجموعات الرموز المميزة والسمات</string>
     <string name="tokens">الرموز المميزة</string>
     <string name="tokens_grant_full_api_access_to_your_account_delete_any_you">تمنح الرموز وصولًا كاملًا إلى حسابك عبر API. احذف أي رمز لم تعد تستخدمه.</string>
@@ -641,6 +652,9 @@
     <string name="your_request_has_been_sent_correctly">تم إرسال طلبك بنجاح!</string>
     <string name="your_session_has_expired_please_log_in_again">انتهت صلاحية جلستك. يُرجى تسجيل الدخول مرة أخرى.</string>
     <string name="your_session_has_expired_please_sign_in_again">انتهت صلاحية جلستك. يُرجى تسجيل الدخول مرة أخرى.</string>
+    <string name="zoom_in">تكبير</string>
+    <string name="zoom_out">تصغير</string>
+    <string name="zoom_to_fit_all">تكبير لتناسب الجميع</string>
     <string name="e_g_ci_pipeline">مثلًا: خط CI</string>
     <string name="x_3">«%1$s»</string>
     <string name="x_and_all_its_variants_will_be_removed">ستتم إزالة «%1$s» وجميع متغيرات الخط.</string>
