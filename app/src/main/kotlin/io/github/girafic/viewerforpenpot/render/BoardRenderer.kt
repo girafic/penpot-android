@@ -6,6 +6,16 @@ import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorSpace
+import android.graphics.HardwareRenderer
+import android.graphics.PixelFormat
+import android.graphics.RenderNode
+import android.hardware.HardwareBuffer
+import android.media.ImageReader
+import android.os.Build
+import android.view.Choreographer
+import android.view.View
+import androidx.annotation.RequiresApi
 import android.util.Log
 import android.view.ViewGroup
 import android.webkit.CookieManager
@@ -224,10 +234,23 @@ class BoardRenderer(
         scale = min(scale, 8192 / max(width, height))
         val pixelWidth = max(1, ceil(width * scale).toInt())
         val pixelHeight = max(1, ceil(height * scale).toInt())
-        missing += loadFully(webView, drawing.html, context, scale, pixelWidth, pixelHeight, name)
-        if (!awaitSize(webView, pixelWidth, pixelHeight)) missing += "its size"
-        val bitmap = capture(webView, pixelWidth, pixelHeight)
-        Log.i(TAG, "$name in ${System.currentTimeMillis() - started} ms (${drawing.html.length / 1000} KB, ${pixelWidth}×$pixelHeight)")
+        // By the GPU a window-sized piece at a time where it can, else in software at once.
+        val view = gpuViewport(pixelWidth, pixelHeight)
+        val (viewWidth, viewHeight) = view ?: (pixelWidth to pixelHeight)
+        missing += loadFully(webView, drawing.html, context, scale, viewWidth, viewHeight, name)
+        if (!awaitSize(webView, viewWidth, viewHeight)) missing += "its size"
+        var bitmap = if (view != null) captureByGPU(webView, pixelWidth, pixelHeight, viewWidth, viewHeight) else null
+        val byGPU = bitmap != null
+        if (bitmap == null) {
+            if (view != null) {
+                Log.w(TAG, "$name: the GPU gave no picture, drawn in software")
+                resize(webView, pixelWidth, pixelHeight)
+                if (!awaitSize(webView, pixelWidth, pixelHeight)) missing += "its size"
+            }
+            bitmap = capture(webView, pixelWidth, pixelHeight)
+        }
+        Log.i(TAG, "$name in ${System.currentTimeMillis() - started} ms (${drawing.html.length / 1000} KB, ${pixelWidth}×$pixelHeight" +
+            "${if (byGPU) ", GPU" else ""})")
         if (missing.isNotEmpty()) Log.w(TAG, "$name drawn without ${missing.joinToString()}: not cached")
         return Render(bitmap, missing.isEmpty())
     }
@@ -306,6 +329,110 @@ class BoardRenderer(
             while (!sized()) delay(16)
             true
         } ?: false
+    }
+
+    private fun resize(webView: WebView, width: Int, height: Int) {
+        webView.layoutParams = FrameLayout.LayoutParams(width, height)
+        webView.requestLayout()
+    }
+
+    /**
+     * The size the web view takes for drawing a [width]×[height] px board by the GPU
+     * ([captureByGPU]), or null where the software draw has to do (Android 9, no window).
+     * The window's size at most: the web view rasters only what is on or near the window.
+     * Whole CSS pixels, so the pieces meet without a seam.
+     */
+    private fun gpuViewport(width: Int, height: Int): Pair<Int, Int>? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
+        // A window in the background draws nothing, and the pieces would never come.
+        val host = host?.takeIf { it.isAttachedToWindow && it.windowVisibility == View.VISIBLE && it.width > 0 && it.height > 0 }
+            ?: return null
+        val step = cssPixelStep(host.resources.displayMetrics.density)
+        fun side(length: Int, room: Int): Int {
+            if (room < step) return length
+            val whole = ceil(length / step.toDouble()).toInt() * step
+            return if (whole <= room) whole else room / step * step
+        }
+        return side(width, host.width) to side(height, host.height)
+    }
+
+    /**
+     * The board drawn by the GPU: the web view's own frames, a window-sized piece at a time,
+     * the document scrolled to each. The software draw ([capture]) rasters the whole document
+     * again on the main thread: a board whose shadows have a spread (`feMorphology`, its cost
+     * grows with the radius) took 9 s there and froze the app; by the GPU 0.6 s. Null where the
+     * GPU gives no picture.
+     */
+    private suspend fun captureByGPU(webView: WebView, width: Int, height: Int, viewWidth: Int, viewHeight: Int): Bitmap? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
+        val density = webView.resources.displayMetrics.density
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        var y = 0
+        while (y < height) {
+            var x = 0
+            while (x < width) {
+                val wanted = max(0, min(x, width - viewWidth)) to max(0, min(y, height - viewHeight))
+                // Where it scrolled to: the last piece of a side ends at the document's end.
+                val at = evaluate(webView, "scrollTo(${wanted.first / density},${wanted.second / density});" +
+                    "[Math.round(scrollX*devicePixelRatio),Math.round(scrollY*devicePixelRatio)]")
+                    ?.trim('[', ']')?.split(',')?.mapNotNull { it.trim().toIntOrNull() }?.takeIf { it.size == 2 } ?: return null
+                // Ready to be drawn, then drawn in the window: only then is the frame scrolled.
+                // The app going to the background stops the frames: then the software draw.
+                withTimeoutOrNull(FRAME_TIMEOUT) {
+                    awaitVisualState(webView)
+                    webView.invalidate()
+                    awaitFrame()
+                    awaitFrame()
+                } ?: return null
+                val piece = pieceByGPU(webView, viewWidth, viewHeight) ?: return null
+                canvas.drawBitmap(piece, at[0].toFloat(), at[1].toFloat(), null)
+                piece.recycle()
+                x += viewWidth
+            }
+            y += viewHeight
+        }
+        return bitmap
+    }
+
+    /** What the web view shows, drawn through a renderer of its own into a buffer. */
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private fun pieceByGPU(webView: WebView, width: Int, height: Int): Bitmap? = runCatching {
+        val node = RenderNode("board").apply { setPosition(0, 0, width, height) }
+        val recording = node.beginRecording(width, height)
+        // The parent applies a view's scroll when it draws it; here that is this.
+        recording.translate(-webView.scrollX.toFloat(), -webView.scrollY.toFloat())
+        webView.draw(recording)
+        node.endRecording()
+        val reader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 1,
+            HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE or HardwareBuffer.USAGE_GPU_COLOR_OUTPUT)
+        val renderer = HardwareRenderer()
+        try {
+            renderer.isOpaque = false
+            renderer.setSurface(reader.surface)
+            renderer.setContentRoot(node)
+            renderer.createRenderRequest().setWaitForPresent(true).syncAndDraw()
+            reader.acquireNextImage()?.use { image ->
+                val buffer = image.hardwareBuffer ?: return@use null
+                buffer.use { Bitmap.wrapHardwareBuffer(it, ColorSpace.get(ColorSpace.Named.SRGB))?.copy(Bitmap.Config.ARGB_8888, false) }
+            }
+        } finally {
+            renderer.destroy()
+            reader.close()
+            node.discardDisplayList()
+        }
+    }.onFailure { Log.w(TAG, "no picture from the GPU", it) }.getOrNull()
+
+    private suspend fun awaitVisualState(webView: WebView) = suspendCancellableCoroutine { continuation ->
+        webView.postVisualStateCallback(0, object : WebView.VisualStateCallback() {
+            override fun onComplete(requestId: Long) {
+                if (continuation.isActive) continuation.resume(Unit)
+            }
+        })
+    }
+
+    private suspend fun awaitFrame() = suspendCancellableCoroutine { continuation ->
+        Choreographer.getInstance().postFrameCallback { if (continuation.isActive) continuation.resume(Unit) }
     }
 
     /** The web view's pixels once what it shows has been laid out and painted. */
@@ -397,6 +524,13 @@ class BoardRenderer(
 
     private companion object {
         const val TAG = "BoardRenderer"
+
+        /** How long a piece may take to be ready and drawn before the software draw takes over. */
+        const val FRAME_TIMEOUT = 3_000L
+
+        /** The fewest device pixels that are a whole number of CSS pixels (2.625 → 21). */
+        fun cssPixelStep(density: Float): Int =
+            (1..160).firstOrNull { abs(it * density - Math.round(it * density)) < 1e-3 }?.let { Math.round(it * density) } ?: 1
 
         /**
          * In every document's head. A page wider than its web view is scaled up along with it

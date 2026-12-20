@@ -116,6 +116,23 @@ translations.
   blank below, for good. Fonts and images from other hosts don't hold the cache: where they
   can't be reached, they mostly never can. Reproduced on `Release_Test` with a proxy
   between `adb reverse` and the devenv that cuts large answers.
+- **Boards are captured by the GPU** (Android 10 and later, `BoardRenderer.captureByGPU`). The
+  software draw (`webView.draw(Canvas(bitmap))`) rasters the whole document again on the main
+  thread, and `feMorphology` (a shadow's spread) costs there in proportion to its radius in
+  pixels: Plants-app's "Onboarding" (two shadows with spread 20 at 3.8×) took 8.6 s and froze
+  the app into an ANR; without the spread it took 0.5 s. The web view, laid out in the window,
+  rasters on the GPU anyway, but only what is on or near the window: so it takes the window's
+  size (in whole CSS pixels), the document scrolls through it piece by piece, and each piece is
+  the web view drawn into a `RenderNode` with its own `HardwareRenderer` into an `ImageReader`
+  (0.6 s for that board). Traps: the parent applies a view's scroll when it draws it, so the
+  capture translates by `scrollX/Y` itself; a scroll shows in the web view's frame only after
+  the window drew it (visual state, then two frames); a piece goes where the page actually
+  scrolled to (the last one ends at the document's end); the renderer must not be opaque, or
+  boards without a fill turn black. Where the GPU gives nothing (Android 9, the window in the
+  background, a timeout) the software draw takes over. Tried and dropped: drawing in strips
+  (the blur and spread are computed again for every strip, 20 s in all), a spread as an
+  `feBlend lighten` chain (Chromium can't serialize the GPU ops) and as blur plus threshold
+  (fast, but a translucent shape's shadow comes out opaque and large radii fall short).
 - **Zoomed pages differ between WebViews.** Boards and layout probes are loaded with a CSS
   `zoom` on `html` (design units to the phone's pixels). `getBoundingClientRect` answers in
   the page's own units in older WebViews (145) and in zoomed ones in newer (seen with 159,
