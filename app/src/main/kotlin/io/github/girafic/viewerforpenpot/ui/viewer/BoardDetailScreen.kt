@@ -519,10 +519,14 @@ private fun ZoomableBoard(
         val fittedHeight = rect.height.toFloat() * fit
         val origin = Offset((width - fittedWidth) / 2, (height - fittedHeight) / 2)
         val center = Offset(width / 2, height / 2)
-        fun clamp(value: Offset, scale: Float) = Offset(
-            value.x.coerceIn(-width * (scale - 1) / 2, width * (scale - 1) / 2),
-            value.y.coerceIn(-height * (scale - 1) / 2, height * (scale - 1) / 2),
-        )
+        // Until the board's edge meets the screen's; a side that fits stays centred.
+        fun clamp(value: Offset, scale: Float): Offset {
+            val x = maxOf(0f, (fittedWidth * scale - width) / 2)
+            val y = maxOf(0f, (fittedHeight * scale - height) / 2)
+            return Offset(value.x.coerceIn(-x, x), value.y.coerceIn(-y, y))
+        }
+        // A sidebar came or went, the device was turned.
+        LaunchedEffect(width, height) { offset = clamp(offset, scale) }
         // A point on screen as a point of the board (0…1), and back.
         fun toBoard(point: Offset): Offset {
             val unscaled = (point - offset - center) / scale + center
@@ -565,7 +569,7 @@ private fun ZoomableBoard(
                         },
                     )
                 }
-                .pointerInput(Unit) {
+                .pointerInput(width, height, rect) {
                     awaitEachGesture {
                         awaitFirstDown(requireUnconsumed = false)
                         // One finger pans a zoomed board only past the touch slop: a finger held
