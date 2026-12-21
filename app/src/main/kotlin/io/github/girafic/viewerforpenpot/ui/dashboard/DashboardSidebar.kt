@@ -52,10 +52,10 @@ enum class DashboardSection {
     Search, Recent, Projects, Drafts, Members, Fonts, Libraries, Templates, Deleted,
     /** A pinned project's files. */
     Project,
-    Comments, Offline, Settings;
+    Comments, Offline, Favorites, Settings;
 
     /** Sections of the team picked in the sidebar; the others are the account's. */
-    val isTeamSection: Boolean get() = this != Comments && this != Offline && this != Settings
+    val isTeamSection: Boolean get() = this != Comments && this != Offline && this != Favorites && this != Settings
 }
 
 /**
@@ -103,6 +103,8 @@ fun DashboardSidebar(
             }
             row(stringResource(R.string.comments), AppIcon.Comments, unreadCount.takeIf { it > 0 }, DashboardSection.Comments, null)
             row(stringResource(R.string.offline), AppIcon.Offline, offlineCount.takeIf { it > 0 }, DashboardSection.Offline, null)
+            val favorites = ViewerApp.instance.favorites.list(appState.accountID).size
+            row(stringResource(R.string.favorites), AppIcon.Star, favorites.takeIf { it > 0 }, DashboardSection.Favorites, null)
             HorizontalDivider(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), color = Penpot.colors.foreground.copy(alpha = 0.1f))
             TeamPicker(teams, team, actions, onSelectTeam)
             Spacer(Modifier.height(8.dp))

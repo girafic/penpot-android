@@ -48,6 +48,7 @@ EXTRA_ICONS = [
     "layout-template", "library-off", "filter-active",
     "download-circle", "cloud-off",  # "Available Offline" and no connection
     "keyboard",  # Settings: the keyboard shortcuts
+    "star",  # Favorites
     "info-i",  # Penpot's own `info` is an exclamation mark, which reads as a warning
 ]
 

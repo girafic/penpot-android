@@ -47,6 +47,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">הוסיפו חשבון בשרת הזה כדי לפתוח את הקישור כאן, או פתחו אותו בדפדפן.</string>
     <string name="add_as_shared_library">הוספת ספרייה משותפת</string>
     <string name="add_export">הוספת ייצוא</string>
+    <string name="add_to_favorites">הוספה למועדפים</string>
     <string name="add_to_project">הוספה למיזם</string>
     <string name="added_since_this_version">נוסף מאז גרסה זו</string>
     <string name="admin">ניהול</string>
@@ -213,6 +214,8 @@
     <string name="export_file_libraries">ייצוא קובץ + ספריות</string>
     <string name="exporting">מתבצע ייצוא…</string>
     <string name="fails">לא עובר</string>
+    <string name="favorite">מועדף</string>
+    <string name="favorites">מועדפים</string>
     <string name="file_busy">הקובץ תפוס</string>
     <string name="file_info">פרטי הקובץ</string>
     <string name="file_info_unavailable">פרטי הקובץ אינם זמינים</string>
@@ -334,6 +337,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">אין חיבור. זהו הקובץ כפי שנטען בפעם האחרונה.</string>
     <string name="no_deleted_items">אין פריטים שנמחקו</string>
     <string name="no_destinations_available">אין יעדים זמינים</string>
+    <string name="no_favorites">אין מועדפים</string>
     <string name="no_files">אין קבצים</string>
     <string name="no_fonts">אין גופנים</string>
     <string name="no_matches_found_for_x">לא נמצאו תוצאות לחיפוש אחר „%1$s”</string>
@@ -425,6 +429,7 @@
     <string name="remove_member">הסרת חבר</string>
     <string name="remove_offline_copy">הסרת העותק הלא מקוון</string>
     <string name="remove_export">הסרת ייצוא</string>
+    <string name="remove_from_favorites">הסרה מהמועדפים</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">מסיר מהמכשיר הזה תמונות ממוזערות ותמונות פרופיל שהורדו. הן יורדו שוב בעת הצורך.</string>
     <string name="rename">שינוי שם</string>
     <string name="rename_file">שינוי שם לקובץ</string>
@@ -575,6 +580,7 @@
         <item quantity="other">יותר מדי ניסיונות כושלים. החשבון שלך ננעל למשך %1$d דקות. נא לנסות שוב מאוחר יותר.</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">יש לגעת בקובץ ולהחזיק, ולבחור „הפיכה לזמין במצב לא מקוון”. אז הוא ייפתח ללא חיבור, כולל אבות־טיפוס וחקירה.</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">יש לגעת בקובץ או בלוח ולהחזיק, ולבחור „הוספה למועדפים”.</string>
     <string name="touch_and_hold_a_pin_to_move_it">יש לגעת בנעץ ולהחזיק כדי להזיז אותו</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">יש לגעת בשכבה אחרת ולהחזיק כדי למדוד את המרחק אליה</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">יש לגעת באב־הטיפוס ולהחזיק כדי להצביע עליו במסך החיצוני.</string>

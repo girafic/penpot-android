@@ -99,6 +99,9 @@ object CommentsRoute
 object OfflineRoute
 
 @Serializable
+object FavoritesRoute
+
+@Serializable
 object SettingsRoute
 
 @Serializable
@@ -136,6 +139,15 @@ data class FontsRoute(val teamId: String, val isDefault: Boolean)
 
 fun NavController.openFile(file: FileListItem) =
     navigate(FileRoute(file.id, file.name, file.projectId, file.teamId))
+
+/** A favorite: its file, or a board in it through a link to the board. */
+fun NavController.openFavorite(favorite: io.github.girafic.viewerforpenpot.model.Favorite) {
+    val board = favorite.board
+    val server = ViewerApp.instance.appState.client?.server
+    if (board == null || server == null) return openFile(favorite.file)
+    val file = favorite.file
+    navigate(FileRoute(file.id, file.name, file.projectId, file.teamId, io.github.girafic.viewerforpenpot.model.Favorite.boardLink(server, file, board)))
+}
 
 fun NavController.openProject(project: Project, teamID: String?) =
     navigate(ProjectFilesRoute(project.id, project.teamId ?: teamID, project.name, project.isDefaultProject))
@@ -187,6 +199,7 @@ fun DashboardFlow() {
                     onSettings = { nav.navigate(SettingsRoute) },
                     onComments = { nav.navigate(CommentsRoute) },
                     onOffline = { nav.navigate(OfflineRoute) },
+                    onFavorites = { nav.navigate(FavoritesRoute) },
                     onOpenFile = nav::openFile,
                     model = model,
                 )
@@ -195,6 +208,7 @@ fun DashboardFlow() {
         composable<OfflineRoute> {
             io.github.girafic.viewerforpenpot.ui.offline.OfflineFilesScreen(onOpen = nav::openFile, onBack = back)
         }
+        composable<FavoritesRoute> { FavoritesScreen(onOpen = nav::openFavorite, onBack = back) }
         composable<TeamRoute> { entry ->
             val route = entry.toRoute<TeamRoute>()
             val teamName = teamName(route.name, route.isDefault)
@@ -465,6 +479,7 @@ private fun WideDashboardSection(dashboard: WideDashboard, model: TeamsModel, na
         when (dashboard.section) {
             DashboardSection.Comments -> CommentsInboxScreen(onBack = null)
             DashboardSection.Offline -> io.github.girafic.viewerforpenpot.ui.offline.OfflineFilesScreen(onOpen = nav::openFile, onBack = null)
+            DashboardSection.Favorites -> FavoritesScreen(onOpen = nav::openFavorite, onBack = null)
             DashboardSection.Settings -> SettingsScreen(onOpen = { nav.navigate(SettingsPageRoute(it.name)) }, onBack = null)
             DashboardSection.Search -> TeamSearchScreen(team.id, onOpen = nav::openFile, onBack = null)
             DashboardSection.Recent -> RecentFilesScreen(team.id, onOpen = nav::openFile, onBack = null)

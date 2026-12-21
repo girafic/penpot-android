@@ -47,6 +47,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Pievienojiet kontu šajā serverī, lai atvērtu saiti šeit, vai atveriet to pārlūkā.</string>
     <string name="add_as_shared_library">Pievienot kā koplietojamu bibliotēku</string>
     <string name="add_export">Pievienot izguvi</string>
+    <string name="add_to_favorites">Pievienot izlasei</string>
     <string name="add_to_project">Pievienot projektam</string>
     <string name="added_since_this_version">Pievienota kopš šīs versijas</string>
     <string name="admin">Pārvaldnieks</string>
@@ -213,6 +214,8 @@
     <string name="export_file_libraries">Izgūt datni un bibliotēkas</string>
     <string name="exporting">Notiek izgūšana…</string>
     <string name="fails">Neatbilst</string>
+    <string name="favorite">Izlasē</string>
+    <string name="favorites">Izlase</string>
     <string name="file_busy">Datne ir aizņemta</string>
     <string name="file_info">Datnes informācija</string>
     <string name="file_info_unavailable">Datnes informācija nav pieejama</string>
@@ -334,6 +337,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Nav savienojuma. Šis ir fails tāds, kāds tas tika ielādēts pēdējo reizi.</string>
     <string name="no_deleted_items">Nav izdzēstu vienumu</string>
     <string name="no_destinations_available">Nav pieejamu galamērķu</string>
+    <string name="no_favorites">Izlase ir tukša</string>
     <string name="no_files">Nav datņu</string>
     <string name="no_fonts">Nav fontu</string>
     <string name="no_matches_found_for_x">“%1$s” nav atrasta neviena atbilstība</string>
@@ -425,6 +429,7 @@
     <string name="remove_member">Noņemt dalībnieku</string>
     <string name="remove_offline_copy">Noņemt bezsaistes kopiju</string>
     <string name="remove_export">Noņemt izguvi</string>
+    <string name="remove_from_favorites">Noņemt no izlases</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Noņem no šīs ierīces lejupielādētos sīktēlus un profila attēlus. Vajadzības gadījumā tie tiks lejupielādēti atkal.</string>
     <string name="rename">Pārdēvēt</string>
     <string name="rename_file">Pārdēvēt datni</string>
@@ -575,6 +580,7 @@
         <item quantity="other">Pārāk daudz neveiksmīgu mēģinājumu. Konts ir bloķēts uz %1$d minūtēm. Vēlāk jāmēģina vēlreiz.</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Pieskarieties failam un turiet, tad izvēlieties “Padarīt pieejamu bezsaistē”. Tad tas atvērsies bez savienojuma, ieskaitot prototipus un apskati.</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">Pieskarieties failam vai plātnei un turiet, tad izvēlieties “Pievienot izlasei”.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Lai pārvietotu atzīmi, pieskarties tai un turēt</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Lai izmērītu attālumu līdz citam slānim, pieskarties tam un turēt</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Pieskarieties prototipam un turiet, lai rādītu uz to ārējā displejā.</string>

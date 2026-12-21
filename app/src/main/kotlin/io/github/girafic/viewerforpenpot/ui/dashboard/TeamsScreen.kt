@@ -143,6 +143,7 @@ fun TeamsScreen(
     onComments: () -> Unit,
     onOffline: () -> Unit,
     onOpenFile: (FileListItem) -> Unit,
+    onFavorites: () -> Unit = {},
     model: TeamsModel = viewModel(),
 ) {
     val appState = ViewerApp.instance.appState
@@ -211,6 +212,12 @@ fun TeamsScreen(
                         ) {
                             PenpotIcon(AppIcon.Offline, null, tint = Penpot.colors.iconGray)
                             Text(stringResource(R.string.offline))
+                        }
+                        PenpotCardDivider()
+                        val favorites = ViewerApp.instance.favorites.list(appState.accountID).size
+                        PenpotCardRow(onClick = onFavorites, trailing = if (favorites > 0) ({ Text("$favorites") }) else null) {
+                            PenpotIcon(AppIcon.Star, null, tint = Penpot.colors.iconGray)
+                            Text(stringResource(R.string.favorites))
                         }
                     }
                     PenpotCard {

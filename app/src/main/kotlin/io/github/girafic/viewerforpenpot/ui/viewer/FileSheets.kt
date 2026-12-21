@@ -148,7 +148,12 @@ fun FileInfoSheet(
     }
     PenpotSheet(
         stringResource(R.string.file_info), onDismiss,
-        bottomBar = { if (file != null) io.github.girafic.viewerforpenpot.ui.offline.OfflineToggleBar(file) },
+        bottomBar = {
+            if (file != null) androidx.compose.foundation.layout.Column {
+                io.github.girafic.viewerforpenpot.ui.dashboard.FavoriteToggleBar(file)
+                io.github.girafic.viewerforpenpot.ui.offline.OfflineToggleBar(file)
+            }
+        },
     ) { padding ->
         when (val current = phase) {
             SheetPhase.Loading -> LoadingView(Modifier.padding(padding))

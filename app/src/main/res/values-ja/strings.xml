@@ -37,6 +37,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">このサーバーのアカウントを追加するとここでリンクを開けます。ブラウザで開くこともできます。</string>
     <string name="add_as_shared_library">共有ライブラリとして追加</string>
     <string name="add_export">エクスポートを追加</string>
+    <string name="add_to_favorites">お気に入りに追加</string>
     <string name="add_to_project">プロジェクトに追加</string>
     <string name="added_since_this_version">このバージョン以降に追加</string>
     <string name="admin">管理者</string>
@@ -203,6 +204,8 @@
     <string name="export_file_libraries">ファイルとライブラリをエクスポート</string>
     <string name="exporting">エクスポート中…</string>
     <string name="fails">不合格</string>
+    <string name="favorite">お気に入り</string>
+    <string name="favorites">お気に入り</string>
     <string name="file_busy">ファイルは使用中です</string>
     <string name="file_info">ファイル情報</string>
     <string name="file_info_unavailable">ファイル情報を利用できません</string>
@@ -324,6 +327,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">接続がありません。前回読み込んだときのファイルです。</string>
     <string name="no_deleted_items">削除済みの項目はありません</string>
     <string name="no_destinations_available">移動先がありません</string>
+    <string name="no_favorites">お気に入りはありません</string>
     <string name="no_files">ファイルはありません</string>
     <string name="no_fonts">フォントはありません</string>
     <string name="no_matches_found_for_x">「%1$s」に一致する結果が見つかりませんでした</string>
@@ -415,6 +419,7 @@
     <string name="remove_member">メンバーを削除</string>
     <string name="remove_offline_copy">オフラインコピーを削除</string>
     <string name="remove_export">エクスポートを削除</string>
+    <string name="remove_from_favorites">お気に入りから削除</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">ダウンロードしたサムネイルとアバターをこのデバイスから削除します。必要に応じて再ダウンロードされます。</string>
     <string name="rename">名前を変更</string>
     <string name="rename_file">ファイル名を変更</string>
@@ -563,6 +568,7 @@
         <item quantity="other">ログインの失敗が多すぎます。アカウントは%1$d分間ロックされました。しばらくしてからもう一度お試しください。</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">ファイルを長押しして「オフラインで使用可能にする」を選ぶと、接続がなくても開けるようになります。プロトタイプとインスペクトも使えます。</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">ファイルまたはボードを長押しして「お気に入りに追加」を選んでください。</string>
     <string name="touch_and_hold_a_pin_to_move_it">ピンを長押しすると移動できます</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">別のレイヤーを長押しすると、そこまでの距離を測定できます</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">プロトタイプを長押しすると、外部ディスプレイ上で指し示せます。</string>

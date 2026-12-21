@@ -47,6 +47,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Ajoutez un compte sur ce serveur pour ouvrir le lien ici, ou ouvrez-le dans le navigateur.</string>
     <string name="add_as_shared_library">Ajouter comme bibliothèque partagée</string>
     <string name="add_export">Ajouter une exportation</string>
+    <string name="add_to_favorites">Ajouter aux favoris</string>
     <string name="add_to_project">Ajouter au projet</string>
     <string name="added_since_this_version">Ajouté depuis cette version</string>
     <string name="admin">Administration</string>
@@ -213,6 +214,8 @@
     <string name="export_file_libraries">Exporter le fichier + les bibliothèques</string>
     <string name="exporting">Exportation…</string>
     <string name="fails">Non conforme</string>
+    <string name="favorite">Favori</string>
+    <string name="favorites">Favoris</string>
     <string name="file_busy">Fichier occupé</string>
     <string name="file_info">Infos du fichier</string>
     <string name="file_info_unavailable">Infos du fichier indisponibles</string>
@@ -334,6 +337,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Pas de connexion. Ceci est le fichier tel qu’il a été chargé la dernière fois.</string>
     <string name="no_deleted_items">Aucun élément supprimé</string>
     <string name="no_destinations_available">Aucune destination disponible</string>
+    <string name="no_favorites">Aucun favori</string>
     <string name="no_files">Aucun fichier</string>
     <string name="no_fonts">Aucune police</string>
     <string name="no_matches_found_for_x">Aucune correspondance pour « %1$s »</string>
@@ -425,6 +429,7 @@
     <string name="remove_member">Supprimer le membre</string>
     <string name="remove_offline_copy">Supprimer la copie hors ligne</string>
     <string name="remove_export">Supprimer l\'exportation</string>
+    <string name="remove_from_favorites">Retirer des favoris</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Supprime de cet appareil les miniatures et avatars téléchargés. Ils sont retéléchargés au besoin.</string>
     <string name="rename">Renommer</string>
     <string name="rename_file">Renommer le fichier</string>
@@ -575,6 +580,7 @@
         <item quantity="other">Trop de tentatives infructueuses. Votre compte a été bloqué pendant %1$d minutes. Veuillez réessayer plus tard.</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Maintenez le doigt sur un fichier et choisissez « Rendre disponible hors ligne ». Il s’ouvrira alors sans connexion, prototypes et inspection compris.</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">Maintenez le doigt sur un fichier ou un plan de travail et choisissez « Ajouter aux favoris ».</string>
     <string name="touch_and_hold_a_pin_to_move_it">Maintenez une épingle pour la déplacer</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Maintenez un autre calque pour mesurer la distance jusqu’à lui</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Maintenez le doigt sur le prototype pour pointer sur l’écran externe.</string>

@@ -37,6 +37,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">在此伺服器上新增帳號即可在這裡打開連結，也可以在瀏覽器中打開。</string>
     <string name="add_as_shared_library">新增為共享資料庫</string>
     <string name="add_export">新增匯出</string>
+    <string name="add_to_favorites">加入收藏</string>
     <string name="add_to_project">新增至專案</string>
     <string name="added_since_this_version">此版本之後新增</string>
     <string name="admin">管理員</string>
@@ -203,6 +204,8 @@
     <string name="export_file_libraries">匯出檔案 + 資料庫</string>
     <string name="exporting">正在匯出…</string>
     <string name="fails">未通過</string>
+    <string name="favorite">收藏</string>
+    <string name="favorites">收藏</string>
     <string name="file_busy">檔案忙碌中</string>
     <string name="file_info">檔案資訊</string>
     <string name="file_info_unavailable">無法取得檔案資訊</string>
@@ -324,6 +327,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">無連線。這是上次載入時的檔案。</string>
     <string name="no_deleted_items">沒有已刪除的項目</string>
     <string name="no_destinations_available">沒有可用的目的地</string>
+    <string name="no_favorites">沒有收藏</string>
     <string name="no_files">沒有檔案</string>
     <string name="no_fonts">沒有字型</string>
     <string name="no_matches_found_for_x">找不到符合「%1$s」的項目</string>
@@ -415,6 +419,7 @@
     <string name="remove_member">移除成員</string>
     <string name="remove_offline_copy">移除離線副本</string>
     <string name="remove_export">移除匯出</string>
+    <string name="remove_from_favorites">從收藏中移除</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">從此裝置移除已下載的縮圖和大頭貼。需要時會重新下載。</string>
     <string name="rename">重新命名</string>
     <string name="rename_file">重新命名檔案</string>
@@ -563,6 +568,7 @@
         <item quantity="other">嘗試失敗次數過多。你的帳號已被鎖定 %1$d 分鐘。請稍後再試。</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">按住檔案並選擇「設為離線可用」，之後無需連線即可開啟，包括原型和檢視。</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">按住檔案或畫板並選擇「加入收藏」。</string>
     <string name="touch_and_hold_a_pin_to_move_it">按住標記即可移動</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">按住另一個圖層即可測量到它的距離</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">按住原型即可在外接顯示器上指示位置。</string>

@@ -42,6 +42,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Voeg een account op deze server toe om de link hier te openen, of open hem in de browser.</string>
     <string name="add_as_shared_library">Toevoegen als gedeelde bibliotheek</string>
     <string name="add_export">Export toevoegen</string>
+    <string name="add_to_favorites">Aan favorieten toevoegen</string>
     <string name="add_to_project">Aan project toevoegen</string>
     <string name="added_since_this_version">Toegevoegd sinds deze versie</string>
     <string name="admin">Admin</string>
@@ -208,6 +209,8 @@
     <string name="export_file_libraries">Bestand + bibliotheken exporteren</string>
     <string name="exporting">Exporteren…</string>
     <string name="fails">Voldoet niet</string>
+    <string name="favorite">Favoriet</string>
+    <string name="favorites">Favorieten</string>
     <string name="file_busy">Bestand bezet</string>
     <string name="file_info">Bestandsinfo</string>
     <string name="file_info_unavailable">Bestandsinfo niet beschikbaar</string>
@@ -329,6 +332,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Geen verbinding. Dit is het bestand zoals het het laatst is geladen.</string>
     <string name="no_deleted_items">Geen verwijderde items</string>
     <string name="no_destinations_available">Geen bestemmingen beschikbaar</string>
+    <string name="no_favorites">Geen favorieten</string>
     <string name="no_files">Geen bestanden</string>
     <string name="no_fonts">Geen lettertypen</string>
     <string name="no_matches_found_for_x">Geen overeenkomsten gevonden voor \"%1$s\"</string>
@@ -420,6 +424,7 @@
     <string name="remove_member">Lid verwijderen</string>
     <string name="remove_offline_copy">Offline kopie verwijderen</string>
     <string name="remove_export">Export verwijderen</string>
+    <string name="remove_from_favorites">Uit favorieten verwijderen</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Verwijdert gedownloade miniaturen en avatars van dit apparaat. Ze worden opnieuw gedownload wanneer dat nodig is.</string>
     <string name="rename">Hernoemen</string>
     <string name="rename_file">Bestand hernoemen</string>
@@ -569,6 +574,7 @@
         <item quantity="other">Te veel mislukte pogingen. Je account is %1$d minuten geblokkeerd. Probeer het later opnieuw.</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Houd een bestand ingedrukt en kies ‘Offline beschikbaar maken’. Dan opent het zonder verbinding, inclusief prototypes en inspectie.</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">Houd een bestand of bord ingedrukt en kies ‘Aan favorieten toevoegen’.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Houd een pin ingedrukt om hem te verplaatsen</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Houd een andere laag ingedrukt om de afstand ertoe te meten</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Houd het prototype ingedrukt om op het externe scherm aan te wijzen.</string>

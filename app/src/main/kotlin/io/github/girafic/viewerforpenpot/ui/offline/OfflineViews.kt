@@ -1,5 +1,6 @@
 package io.github.girafic.viewerforpenpot.ui.offline
 
+import io.github.girafic.viewerforpenpot.ui.dashboard.FavoriteMenuItem
 import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
 import io.github.girafic.viewerforpenpot.ui.viewer.penpotReadableWidth
 import android.graphics.BitmapFactory
@@ -163,7 +164,10 @@ fun OfflineFileCards(files: List<OfflineStore.Manifest>, onOpen: (FileListItem) 
     PenpotCard {
         files.forEachIndexed { index, manifest ->
             if (index > 0) PenpotCardDivider()
-            ContextMenuBox(onClick = { onOpen(manifest.file) }, menu = { dismiss -> OfflineMenuItem(manifest.file, dismiss) }) {
+            ContextMenuBox(onClick = { onOpen(manifest.file) }, menu = { dismiss ->
+                OfflineMenuItem(manifest.file, dismiss)
+                FavoriteMenuItem(manifest.file, dismiss)
+            }) {
                 PenpotCardRow {
                     KeptFileThumbnail(manifest, Modifier.size(56.dp, 42.dp))
                     Column(Modifier.padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {

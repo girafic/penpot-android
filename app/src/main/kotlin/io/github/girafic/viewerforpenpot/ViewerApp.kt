@@ -40,6 +40,9 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
         private set
 
     /** Files kept offline, in the app's files (not its caches, which Android may empty). */
+    /** Files and boards kept at hand, on the device for each account. */
+    lateinit var favorites: io.github.girafic.viewerforpenpot.ui.dashboard.Favorites
+
     lateinit var offlineStore: io.github.girafic.viewerforpenpot.offline.OfflineStore
         private set
     lateinit var offlineFiles: io.github.girafic.viewerforpenpot.ui.offline.OfflineFiles
@@ -67,6 +70,8 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
         settings = AppSettings(this)
         network = io.github.girafic.viewerforpenpot.data.NetworkStatus(this)
         offlineStore = io.github.girafic.viewerforpenpot.offline.OfflineStore(File(filesDir, "OfflineFiles"))
+        favorites = io.github.girafic.viewerforpenpot.ui.dashboard.Favorites(
+            io.github.girafic.viewerforpenpot.model.FavoritesStore(File(filesDir, "Favorites")))
         commentOutbox = io.github.girafic.viewerforpenpot.data.CommentOutbox(File(filesDir, "CommentOutbox.json")) {
             this@ViewerApp.errorMessage(it)
         }
@@ -92,6 +97,7 @@ class ViewerApp : Application(), SingletonImageLoader.Factory {
         appState.onForgetKnownFiles = {
             RecentFileShortcuts.forget(this, it)
             commentOutbox.forget(it)
+            favorites.forget(it)
         }
     }
 

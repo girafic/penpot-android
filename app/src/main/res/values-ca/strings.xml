@@ -42,6 +42,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Afegeix un compte en aquest servidor per obrir l’enllaç aquí, o obre’l al navegador.</string>
     <string name="add_as_shared_library">Afegeix com a biblioteca compartida</string>
     <string name="add_export">Afegeix una exportació</string>
+    <string name="add_to_favorites">Afegeix als preferits</string>
     <string name="add_to_project">Afegeix al projecte</string>
     <string name="added_since_this_version">Afegit des d’aquesta versió</string>
     <string name="admin">Administració</string>
@@ -208,6 +209,8 @@
     <string name="export_file_libraries">Exporta el fitxer + biblioteques</string>
     <string name="exporting">S\'està exportant…</string>
     <string name="fails">No compleix</string>
+    <string name="favorite">Preferit</string>
+    <string name="favorites">Preferits</string>
     <string name="file_busy">Fitxer ocupat</string>
     <string name="file_info">Informació del fitxer</string>
     <string name="file_info_unavailable">La informació del fitxer no està disponible</string>
@@ -329,6 +332,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Sense connexió. Aquest és el fitxer tal com es va carregar l’última vegada.</string>
     <string name="no_deleted_items">No hi ha elements eliminats</string>
     <string name="no_destinations_available">No hi ha destinacions disponibles</string>
+    <string name="no_favorites">No hi ha preferits</string>
     <string name="no_files">No hi ha fitxers</string>
     <string name="no_fonts">No hi ha tipografies</string>
     <string name="no_matches_found_for_x">No s\'ha trobat cap coincidència amb “%1$s”</string>
@@ -420,6 +424,7 @@
     <string name="remove_member">Elimina membre</string>
     <string name="remove_offline_copy">Elimina la còpia fora de línia</string>
     <string name="remove_export">Elimina l\'exportació</string>
+    <string name="remove_from_favorites">Treu dels preferits</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Elimina d’aquest dispositiu les miniatures i els avatars baixats. Es tornen a baixar quan cal.</string>
     <string name="rename">Canvia el nom</string>
     <string name="rename_file">Canvia el nom del fitxer</string>
@@ -569,6 +574,7 @@
         <item quantity="other">Massa intents fallits. El vostre compte s’ha bloquejat durant %1$d minuts. Torneu-ho a provar més tard.</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Mantén premut un fitxer i tria «Desa per fer-lo servir fora de línia». Així s’obrirà sense connexió, prototips i inspecció inclosos.</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">Mantén premut un fitxer o un tauler i tria «Afegeix als preferits».</string>
     <string name="touch_and_hold_a_pin_to_move_it">Manteniu premut un marcador per moure’l</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Manteniu premuda una altra capa per mesurar-ne la distància</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Mantén premut el prototip per assenyalar-lo a la pantalla externa.</string>

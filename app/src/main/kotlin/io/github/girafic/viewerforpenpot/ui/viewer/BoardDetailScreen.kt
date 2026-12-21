@@ -1,5 +1,6 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import io.github.girafic.viewerforpenpot.ui.dashboard.FavoriteMenuItem
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerType
@@ -281,6 +282,9 @@ fun BoardDetailScreen(
                     MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); listing = true })
                 }
                 MenuItem(stringResource(R.string.open_live_canvas), AppIcon.Expand, { dismiss(); onLiveCanvas(current?.pageID ?: pageID) })
+                if (current != null && !model.isShareLink && component == null) {
+                    FavoriteMenuItem(model.fileItem, dismiss, current)
+                }
             }
         },
     ) { padding ->

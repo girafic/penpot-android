@@ -12,6 +12,7 @@ add_account	string	Add Account
 add_an_account_on_this_server_to_open_the_link_here_or_open	string	Add an account on this server to open the link here, or open it in the browser.
 add_as_shared_library	string	Add as Shared Library
 add_export	string	Add export
+add_to_favorites	string	Add to Favorites
 add_to_project	string	Add to project
 added_since_this_version	string	Added since this version
 admin	string	Admin
@@ -179,6 +180,8 @@ export_boards	string	Export boards
 export_file_libraries	string	Export file + libraries
 exporting	string	Exporting…
 fails	string	Fails
+favorite	string	Favorite
+favorites	string	Favorites
 file_busy	string	File busy
 file_info	string	File info
 file_info_unavailable	string	File info unavailable
@@ -304,6 +307,7 @@ no_connection_this_is_the_copy_saved_x	string	No connection. This is the copy sa
 no_connection_this_is_the_file_as_it_was_last_loaded	string	No connection. This is the file as it was last loaded.
 no_deleted_items	string	No deleted items
 no_destinations_available	string	No destinations available
+no_favorites	string	No favorites
 no_files	string	No files
 no_fonts	string	No fonts
 no_matches_found_for_x	string	No matches found for “%@”
@@ -394,6 +398,7 @@ rectangles	string	Rectangles
 register_on_the_website	string	Register on the website
 remove	string	Remove
 remove_export	string	Remove export
+remove_from_favorites	string	Remove from Favorites
 remove_member	string	Remove Member
 remove_offline_copy	string	Remove Offline Copy
 removes_downloaded_thumbnails_and_avatars_from_this_device	string	Removes downloaded thumbnails and avatars from this device. They re-download when needed.
@@ -542,6 +547,7 @@ tokens	string	Tokens
 tokens_grant_full_api_access_to_your_account_delete_any_you	string	Tokens grant full API access to your account. Delete any you no longer use.
 too_many_failed_attempts_your_account_has_been_locked_for_x	plurals	Too many failed attempts. Your account has been locked for %lld minutes. Please try again later.
 touch_and_hold_a_file_and_choose_make_available_offline_it	string	Touch and hold a file and choose Make Available Offline. It then opens without a connection, prototypes and Inspect included.
+touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites	string	Touch and hold a file or a board and choose Add to Favorites.
 touch_and_hold_a_pin_to_move_it	string	Touch and hold a pin to move it
 touch_and_hold_another_layer_to_measure_the_distance_to_it	string	Touch and hold another layer to measure the distance to it
 touch_and_hold_the_prototype_to_point_at_it_on_the_external	string	Touch and hold the prototype to point at it on the external display.

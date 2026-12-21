@@ -103,6 +103,14 @@ class BoardImageCache(
         null
     }
 
+    /** The newest preview drawn of a board, of any revision: what a list of favorites shows. */
+    fun newestPreview(server: String, fileID: String, boardID: String): File? {
+        val prefix = "${fileID}_${boardID}_"
+        val suffix = "_v${RenderKey.RENDER_VERSION}_${RenderKey.Kind.Preview.offlineName}.png"
+        return directory(server).listFiles { file -> file.name.startsWith(prefix) && file.name.endsWith(suffix) }
+            ?.maxByOrNull { it.name.removePrefix(prefix).removeSuffix(suffix).toIntOrNull() ?: -1 }
+    }
+
     /** Where the render of [key] is cached on disk, if it is. */
     fun file(key: RenderKey): File = File(directory(key.server), key.fileName)
 

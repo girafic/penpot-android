@@ -42,6 +42,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Bağlantıyı burada açmak için bu sunucuya bir hesap ekleyin veya tarayıcıda açın.</string>
     <string name="add_as_shared_library">Paylaşılan Kütüphane olarak ekle</string>
     <string name="add_export">Dışa aktarım ekle</string>
+    <string name="add_to_favorites">Favorilere ekle</string>
     <string name="add_to_project">Projeye ekle</string>
     <string name="added_since_this_version">Bu sürümden sonra eklendi</string>
     <string name="admin">Yönetici</string>
@@ -208,6 +209,8 @@
     <string name="export_file_libraries">Dosyayı ve kütüphaneleri dışa aktar</string>
     <string name="exporting">Dışa aktarılıyor…</string>
     <string name="fails">Geçmez</string>
+    <string name="favorite">Favori</string>
+    <string name="favorites">Favoriler</string>
     <string name="file_busy">Dosya meşgul</string>
     <string name="file_info">Dosya bilgisi</string>
     <string name="file_info_unavailable">Dosya bilgisi kullanılamıyor</string>
@@ -329,6 +332,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Bağlantı yok. Bu, dosyanın son yüklendiği hâli.</string>
     <string name="no_deleted_items">Silinen öğe yok</string>
     <string name="no_destinations_available">Kullanılabilir hedef yok</string>
+    <string name="no_favorites">Favori yok</string>
     <string name="no_files">Dosya yok</string>
     <string name="no_fonts">Yazı tipi yok</string>
     <string name="no_matches_found_for_x">\"%1$s\" için sonuç bulunamadı</string>
@@ -420,6 +424,7 @@
     <string name="remove_member">Üyeyi kaldır</string>
     <string name="remove_offline_copy">Çevrimdışı kopyayı kaldır</string>
     <string name="remove_export">Dışa aktarımı kaldır</string>
+    <string name="remove_from_favorites">Favorilerden kaldır</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">İndirilen küçük resimleri ve avatarları bu cihazdan kaldırır. Gerektiğinde yeniden indirilirler.</string>
     <string name="rename">Yeniden adlandır</string>
     <string name="rename_file">Dosyayı yeniden adlandır</string>
@@ -569,6 +574,7 @@
         <item quantity="other">Çok fazla başarısız deneme. Hesabınız %1$d dakikalığına kilitlendi. Lütfen daha sonra tekrar deneyin.</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Bir dosyaya dokunup basılı tutun ve “Çevrimdışı kullanılabilir yap”ı seçin. Böylece bağlantı olmadan açılır, prototipler ve inceleme dahil.</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">Bir dosyaya veya çalışma yüzeyine dokunup basılı tutun ve “Favorilere ekle”yi seçin.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Taşımak için bir yorum işaretine dokunup basılı tutun</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Uzaklığı ölçmek için başka bir katmana dokunup basılı tutun</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Harici ekranda göstermek için prototipe dokunup basılı tutun.</string>

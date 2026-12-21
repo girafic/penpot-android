@@ -42,6 +42,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Gehitu kontu bat zerbitzari honetan esteka hemen irekitzeko, edo ireki nabigatzailean.</string>
     <string name="add_as_shared_library">Gehitu partekatutako liburutegi bezala</string>
     <string name="add_export">Gehitu esportazioa</string>
+    <string name="add_to_favorites">Gehitu gogokoetara</string>
     <string name="add_to_project">Gehitu proiektura</string>
     <string name="added_since_this_version">Bertsio honetatik gehitua</string>
     <string name="admin">Kudeaketa</string>
@@ -208,6 +209,8 @@
     <string name="export_file_libraries">Esportatu fitxategia + liburutegiak</string>
     <string name="exporting">Esportazen…</string>
     <string name="fails">Ez du betetzen</string>
+    <string name="favorite">Gogokoa</string>
+    <string name="favorites">Gogokoak</string>
     <string name="file_busy">Fitxategia lanpetuta</string>
     <string name="file_info">Fitxategiaren informazioa</string>
     <string name="file_info_unavailable">Fitxategiaren informazioa ez dago erabilgarri</string>
@@ -329,6 +332,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Konexiorik ez. Hau azken aldiz kargatu zen bezalako fitxategia da.</string>
     <string name="no_deleted_items">Ez dago ezabatutako elementurik</string>
     <string name="no_destinations_available">Ez dago helmugarik eskuragarri</string>
+    <string name="no_favorites">Ez dago gogokorik</string>
     <string name="no_files">Ez dago fitxategirik</string>
     <string name="no_fonts">Ez dago letra-tiporik</string>
     <string name="no_matches_found_for_x">Ez da \"%1$s\" aurkitu</string>
@@ -420,6 +424,7 @@
     <string name="remove_member">Kendu kidea</string>
     <string name="remove_offline_copy">Kendu lineaz kanpoko kopia</string>
     <string name="remove_export">Kendu esportazioa</string>
+    <string name="remove_from_favorites">Kendu gogokoetatik</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Deskargatutako miniaturak eta abatarrak gailu honetatik kentzen ditu. Behar direnean berriro deskargatzen dira.</string>
     <string name="rename">Berrizendatu</string>
     <string name="rename_file">Berrizendatu fitxategia</string>
@@ -569,6 +574,7 @@
         <item quantity="other">Huts egindako saiakera gehiegi. Zure kontua %1$d minutuz blokeatu da. Saiatu berriro geroago.</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Eutsi sakatuta fitxategi bat eta aukeratu «Gorde lineaz kanpo erabiltzeko». Orduan konexiorik gabe irekiko da, prototipoak eta ikuskapena barne.</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">Eutsi sakatuta fitxategi bat edo mahaigain bat eta aukeratu «Gehitu gogokoetara».</string>
     <string name="touch_and_hold_a_pin_to_move_it">Eutsi sakatuta pin bat mugitzeko</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Eutsi sakatuta beste geruza bat harainoko distantzia neurtzeko</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Eutsi sakatuta prototipoa kanpoko pantailan seinalatzeko.</string>

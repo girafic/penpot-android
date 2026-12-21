@@ -45,6 +45,7 @@ enum class AppIcon(@DrawableRes val res: Int) {
     // A board's layout grids and the page's guides ("Show guides").
     LayoutGuides(R.drawable.ic_grid),
     Keyboard(R.drawable.ic_keyboard),
+    Star(R.drawable.ic_star),
     Offline(R.drawable.ic_download_circle), NoConnection(R.drawable.ic_cloud_off),
     // Penpot's shape icons, for the Inspect mode's layers (`util/shape_icon.cljs`).
     FlexHorizontal(R.drawable.ic_flex_horizontal), FlexVertical(R.drawable.ic_flex_vertical),

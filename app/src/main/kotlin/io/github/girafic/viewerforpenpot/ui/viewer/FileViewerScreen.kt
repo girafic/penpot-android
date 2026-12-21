@@ -82,6 +82,7 @@ import io.github.girafic.viewerforpenpot.model.CommentThread
 import io.github.girafic.viewerforpenpot.ui.comments.CommentThreadSheet
 import io.github.girafic.viewerforpenpot.model.PenpotPageSummary
 import io.github.girafic.viewerforpenpot.ui.components.AppIcon
+import io.github.girafic.viewerforpenpot.ui.dashboard.FavoriteMenuItem
 import io.github.girafic.viewerforpenpot.ui.components.PenpotIconButton
 import io.github.girafic.viewerforpenpot.ui.components.EmptyStateView
 import io.github.girafic.viewerforpenpot.ui.components.ErrorStateView
@@ -111,6 +112,12 @@ fun FileViewerScreen(
 ) {
     // Where the link the file was opened with leads, once its pages are in.
     var linkedThread by remember { mutableStateOf<CommentThread?>(null) }
+    // A favorite of this file or its boards takes their names as they are now.
+    LaunchedEffect(model.name, model.pages) {
+        if (!model.isShareLink && model.pages.isNotEmpty()) {
+            ViewerApp.instance.favorites.refresh(ViewerApp.instance.appState.accountID, model.fileID, model.name, model.pages.flatMap { it.boards })
+        }
+    }
     LaunchedEffect(model.loading, model.pages) {
         when (val target = model.followLink()) {
             is FileViewerModel.LinkTarget.Thread -> linkedThread = target.thread
@@ -288,6 +295,7 @@ fun FileViewerScreen(
                                     }, menu = { dismiss ->
                                         MenuItem(stringResource(R.string.export_board_2), AppIcon.Download, { dismiss(); exportTargets = listOf(board) })
                                         MenuItem(stringResource(R.string.select), AppIcon.Tick, { dismiss(); selection = setOf(board.id) })
+                                        if (!model.isShareLink) FavoriteMenuItem(model.fileItem, dismiss, board)
                                     }) {
                                         BoardCard(board, model.thumbnail(board), model)
                                     }
@@ -312,7 +320,7 @@ fun FileViewerScreen(
     if (showsInfo) {
         // The file as "Available Offline" keeps it: its name, project and team from the outline
         // where a link opened it without them. A share link's file is no account's to keep.
-        val kept = if (model.isShareLink) null else FileListItem(model.fileID, model.name, model.projectID, model.teamID)
+        val kept = if (model.isShareLink) null else model.fileItem
         FileInfoSheet(model.fileID, model.name, kept) { showsInfo = false }
     }
     // A restore bumps the revision and drops the thumbnails: the file loads again.

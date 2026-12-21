@@ -1,5 +1,6 @@
 package io.github.girafic.viewerforpenpot.ui.viewer
 
+import io.github.girafic.viewerforpenpot.model.FileListItem
 import io.github.girafic.viewerforpenpot.net.requestAccess
 import io.github.girafic.viewerforpenpot.RecentFileShortcuts
 import io.github.girafic.viewerforpenpot.net.fileExists
@@ -169,6 +170,9 @@ class FileViewerModel(
 
     /** Penpot's thumbnail of [board], unless the board changed live (then it is stale). */
     fun thumbnail(board: Board): String? = if (live.revision(board.id) != null) null else thumbnails[board.id]
+
+    /** The file as a dashboard lists it: for keeping it offline and among the favorites. */
+    val fileItem: FileListItem get() = FileListItem(fileID, name, projectID, teamID)
 
     fun reload() {
         viewModelScope.launch { load() }

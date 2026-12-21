@@ -37,6 +37,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Tambahkan akun di server ini untuk membuka tautan di sini, atau buka di browser.</string>
     <string name="add_as_shared_library">Tambahkan sebagai Pustaka Bersama</string>
     <string name="add_export">Tambahkan ekspor</string>
+    <string name="add_to_favorites">Tambahkan ke Favorit</string>
     <string name="add_to_project">Tambahkan ke proyek</string>
     <string name="added_since_this_version">Ditambahkan sejak versi ini</string>
     <string name="admin">Admin</string>
@@ -203,6 +204,8 @@
     <string name="export_file_libraries">Ekspor berkas + pustaka</string>
     <string name="exporting">Mengekspor…</string>
     <string name="fails">Gagal</string>
+    <string name="favorite">Favorit</string>
+    <string name="favorites">Favorit</string>
     <string name="file_busy">Berkas sedang digunakan</string>
     <string name="file_info">Info berkas</string>
     <string name="file_info_unavailable">Info berkas tidak tersedia</string>
@@ -324,6 +327,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Tidak ada koneksi. Ini file seperti saat terakhir dimuat.</string>
     <string name="no_deleted_items">Tidak ada item yang dihapus</string>
     <string name="no_destinations_available">Tidak ada tujuan yang tersedia</string>
+    <string name="no_favorites">Tidak ada favorit</string>
     <string name="no_files">Tidak ada berkas</string>
     <string name="no_fonts">Tidak ada fon</string>
     <string name="no_matches_found_for_x">Tidak ada hasil yang ditemukan untuk “%1$s”</string>
@@ -415,6 +419,7 @@
     <string name="remove_member">Keluarkan anggota</string>
     <string name="remove_offline_copy">Hapus salinan offline</string>
     <string name="remove_export">Hapus ekspor</string>
+    <string name="remove_from_favorites">Hapus dari Favorit</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Menghapus gambar mini dan avatar yang diunduh dari perangkat ini. Semuanya akan diunduh ulang saat diperlukan.</string>
     <string name="rename">Ubah nama</string>
     <string name="rename_file">Ubah nama berkas</string>
@@ -563,6 +568,7 @@
         <item quantity="other">Terlalu banyak percobaan yang gagal. Akun Anda dikunci selama %1$d menit. Silakan coba lagi nanti.</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Sentuh dan tahan sebuah file, lalu pilih “Buat tersedia offline”. Setelah itu file terbuka tanpa koneksi, termasuk prototipe dan inspeksi.</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">Sentuh dan tahan sebuah file atau papan, lalu pilih “Tambahkan ke Favorit”.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Sentuh dan tahan penanda untuk memindahkannya</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Sentuh dan tahan lapisan lain untuk mengukur jaraknya</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Sentuh dan tahan prototipe untuk menunjuk di layar eksternal.</string>

@@ -44,6 +44,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Add an account on this server to open the link here, or open it in the browser.</string>
     <string name="add_as_shared_library">Add as Shared Library</string>
     <string name="add_export">Add export</string>
+    <string name="add_to_favorites">Add to Favorites</string>
     <string name="add_to_project">Add to project</string>
     <string name="added_since_this_version">Added since this version</string>
     <string name="admin">Admin</string>
@@ -210,6 +211,8 @@
     <string name="export_file_libraries">Export file + libraries</string>
     <string name="exporting">Exporting…</string>
     <string name="fails">Fails</string>
+    <string name="favorite">Favorite</string>
+    <string name="favorites">Favorites</string>
     <string name="file_busy">File busy</string>
     <string name="file_info">File info</string>
     <string name="file_info_unavailable">File info unavailable</string>
@@ -331,6 +334,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">No connection. This is the file as it was last loaded.</string>
     <string name="no_deleted_items">No deleted items</string>
     <string name="no_destinations_available">No destinations available</string>
+    <string name="no_favorites">No favorites</string>
     <string name="no_files">No files</string>
     <string name="no_fonts">No fonts</string>
     <string name="no_matches_found_for_x">No matches found for “%1$s”</string>
@@ -423,6 +427,7 @@
     <string name="remove_member">Remove Member</string>
     <string name="remove_offline_copy">Remove Offline Copy</string>
     <string name="remove_export">Remove export</string>
+    <string name="remove_from_favorites">Remove from Favorites</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Removes downloaded thumbnails and avatars from this device. They re-download when needed.</string>
     <string name="rename">Rename</string>
     <string name="rename_file">Rename File</string>
@@ -572,6 +577,7 @@
         <item quantity="other">Too many failed attempts. Your account has been locked for %1$d minutes. Please try again later.</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Touch and hold a file and choose Make Available Offline. It then opens without a connection, prototypes and Inspect included.</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">Touch and hold a file or a board and choose Add to Favorites.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Touch and hold a pin to move it</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Touch and hold another layer to measure the distance to it</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Touch and hold the prototype to point at it on the external display.</string>

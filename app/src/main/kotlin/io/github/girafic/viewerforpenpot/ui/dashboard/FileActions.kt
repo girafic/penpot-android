@@ -171,6 +171,7 @@ fun ColumnScope.FileMenu(file: FileListItem, state: FileActionsState, actions: S
         MenuItem(stringResource(R.string.add_as_shared_library), AppIcon.Library, pick { state.publish(file) })
     }
     OfflineMenuItem(file, dismiss)
+    FavoriteMenuItem(file, dismiss)
     if (FileAction.Download in actions) {
         MenuItem(stringResource(R.string.download_penpot_file_penpot), AppIcon.Download, pick { state.download(file) })
     }

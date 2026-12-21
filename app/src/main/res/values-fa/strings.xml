@@ -42,6 +42,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">برای باز کردن پیوند در اینجا، حسابی در این سرور اضافه کنید، یا آن را در مرورگر باز کنید.</string>
     <string name="add_as_shared_library">افزودن به‌عنوان کتابخانه مشترک</string>
     <string name="add_export">افزودن خروجی</string>
+    <string name="add_to_favorites">افزودن به علاقه‌مندی‌ها</string>
     <string name="add_to_project">افزودن به پروژه</string>
     <string name="added_since_this_version">از این نسخه به بعد افزوده شده</string>
     <string name="admin">مدیر</string>
@@ -208,6 +209,8 @@
     <string name="export_file_libraries">خروجی گرفتن از فایل + کتابخانه‌ها</string>
     <string name="exporting">درحال گرفتن خروجی…</string>
     <string name="fails">رد</string>
+    <string name="favorite">علاقه‌مندی</string>
+    <string name="favorites">علاقه‌مندی‌ها</string>
     <string name="file_busy">فایل مشغول است</string>
     <string name="file_info">اطلاعات فایل</string>
     <string name="file_info_unavailable">اطلاعات فایل در دسترس نیست</string>
@@ -329,6 +332,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">اتصال برقرار نیست. این فایل به همان شکلی است که آخرین بار بارگیری شد.</string>
     <string name="no_deleted_items">هیچ مورد حذف‌شده‌ای وجود ندارد</string>
     <string name="no_destinations_available">هیچ مقصدی در دسترس نیست</string>
+    <string name="no_favorites">هیچ علاقه‌مندی وجود ندارد</string>
     <string name="no_files">هیچ فایلی وجود ندارد</string>
     <string name="no_fonts">هیچ فونتی وجود ندارد</string>
     <string name="no_matches_found_for_x">هیچ منطبقی برای «%1$s» یافت نشد</string>
@@ -420,6 +424,7 @@
     <string name="remove_member">حذف عضو</string>
     <string name="remove_offline_copy">حذف نسخهٔ آفلاین</string>
     <string name="remove_export">حذف خروجی</string>
+    <string name="remove_from_favorites">حذف از علاقه‌مندی‌ها</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">تصاویر بندانگشتی و آواتارهای دانلودشده را از این دستگاه حذف می‌کند. در صورت نیاز دوباره دانلود می‌شوند.</string>
     <string name="rename">تغییرنام</string>
     <string name="rename_file">تغییر نام فایل</string>
@@ -569,6 +574,7 @@
         <item quantity="other">تعداد تلاش‌های ناموفق بیش از حد مجاز است. حساب شما به مدت %1$d دقیقه قفل شده است. لطفاً بعداً دوباره تلاش کنید.</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">فایلی را لمس کرده و نگه دارید و «دسترس‌پذیر کردن به‌صورت آفلاین» را انتخاب کنید. سپس بدون اتصال باز می‌شود، همراه با پروتوتایپ‌ها و بازرسی.</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">فایل یا آرت‌بردی را لمس کرده و نگه دارید و «افزودن به علاقه‌مندی‌ها» را انتخاب کنید.</string>
     <string name="touch_and_hold_a_pin_to_move_it">برای جابه‌جایی سنجاق، آن را لمس کرده و نگه دارید</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">برای اندازه‌گیری فاصله تا لایه‌ای دیگر، آن را لمس کرده و نگه دارید</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">برای اشاره روی نمایشگر خارجی، نمونه اولیه را لمس کرده و نگه دارید.</string>

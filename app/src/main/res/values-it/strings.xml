@@ -47,6 +47,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Aggiungi un account su questo server per aprire il link qui, oppure aprilo nel browser.</string>
     <string name="add_as_shared_library">Aggiungi come libreria condivisa</string>
     <string name="add_export">Aggiungi esportazione</string>
+    <string name="add_to_favorites">Aggiungi ai preferiti</string>
     <string name="add_to_project">Aggiungi al progetto</string>
     <string name="added_since_this_version">Aggiunta da questa versione</string>
     <string name="admin">Amministratore</string>
@@ -213,6 +214,8 @@
     <string name="export_file_libraries">Esporta file + librerie</string>
     <string name="exporting">In esportazione…</string>
     <string name="fails">Non superato</string>
+    <string name="favorite">Preferito</string>
+    <string name="favorites">Preferiti</string>
     <string name="file_busy">File occupato</string>
     <string name="file_info">Info file</string>
     <string name="file_info_unavailable">Info file non disponibili</string>
@@ -334,6 +337,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Nessuna connessione. Questo è il file com’era all’ultimo caricamento.</string>
     <string name="no_deleted_items">Nessun elemento eliminato</string>
     <string name="no_destinations_available">Nessuna destinazione disponibile</string>
+    <string name="no_favorites">Nessun preferito</string>
     <string name="no_files">Nessun file</string>
     <string name="no_fonts">Nessun font</string>
     <string name="no_matches_found_for_x">Nessuna corrispondenza trovata per \"%1$s\"</string>
@@ -425,6 +429,7 @@
     <string name="remove_member">Rimuovi membro</string>
     <string name="remove_offline_copy">Rimuovi copia offline</string>
     <string name="remove_export">Rimuovi esportazione</string>
+    <string name="remove_from_favorites">Rimuovi dai preferiti</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Rimuove le miniature e gli avatar scaricati da questo dispositivo. Verranno scaricati di nuovo quando necessario.</string>
     <string name="rename">Rinomina</string>
     <string name="rename_file">Rinomina file</string>
@@ -575,6 +580,7 @@
         <item quantity="other">Troppi tentativi non riusciti. Il tuo account è stato bloccato per %1$d minuti. Riprova più tardi.</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Tieni premuto un file e scegli «Rendi disponibile offline». Così si aprirà senza connessione, prototipi e ispezione inclusi.</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">Tieni premuto un file o una tavola da disegno e scegli «Aggiungi ai preferiti».</string>
     <string name="touch_and_hold_a_pin_to_move_it">Tieni premuto un segnaposto per spostarlo</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Tieni premuto un altro livello per misurare la distanza</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Tieni premuto il prototipo per indicare sullo schermo esterno.</string>

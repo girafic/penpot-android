@@ -333,6 +333,14 @@ display while the player is open (and the ⋮ menu's switch is on) holds a secon
 overlays opening and closing) with the phone's bitmaps, the scroll as a fraction, the zoom
 and the laser pointer's board point; it never renders. The emulator gets a display with
 `adb shell settings put global overlay_display_devices 1280x720/240` (`null` removes it).
+Favorites (the iOS app's): files and boards kept at hand, per account, in the app's files
+(`Favorites/<account id>.json`, `FavoritesStore` in `core`, tested there; `Favorites` in
+`ui/dashboard` makes them observable). Added from a file's menu (`FileMenu`), a board's menu
+in the grid and the board detail's ⋮, and File info's switch; listed under Dashboard →
+Favorites and in the wide dashboard's sidebar, a board with its newest cached preview
+(`BoardImageCache.newestPreview`), opening in its file through a link to it
+(`Favorite.boardLink`, `NavController.openFavorite`). An opened file updates its favorites'
+names and boards; forgetting or removing an account deletes them (`onForgetKnownFiles`).
 Keyboard, mouse and dragging (the iOS app's, see its notes): `PenpotShortcut` in `core` holds
 the shortcuts (Ctrl for ⌘) and matches a key press, first by its keys, then by what it types
 (Shift and 0 is "Reset zoom" on a German keyboard too). `MainActivity.dispatchKeyEvent` hands

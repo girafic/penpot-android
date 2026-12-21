@@ -47,6 +47,7 @@
     <string name="add_an_account_on_this_server_to_open_the_link_here_or_open">Додајте налог на овом серверу да бисте везу отворили овде или је отворите у прегледачу.</string>
     <string name="add_as_shared_library">Додај као дељену библиотеку</string>
     <string name="add_export">Додај извоз</string>
+    <string name="add_to_favorites">Додај у омиљено</string>
     <string name="add_to_project">Додај у пројекат</string>
     <string name="added_since_this_version">Додата након ове верзије</string>
     <string name="admin">Админ</string>
@@ -213,6 +214,8 @@
     <string name="export_file_libraries">Извезите датотеку и библиотеке</string>
     <string name="exporting">Извоз…</string>
     <string name="fails">Не задовољава</string>
+    <string name="favorite">Омиљено</string>
+    <string name="favorites">Омиљено</string>
     <string name="file_busy">Датотека је заузета</string>
     <string name="file_info">Информације о датотеци</string>
     <string name="file_info_unavailable">Информације о датотеци нису доступне</string>
@@ -334,6 +337,7 @@
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Нема везе. Ово је датотека онаква каква је последњи пут учитана.</string>
     <string name="no_deleted_items">Нема избрисаних ставки</string>
     <string name="no_destinations_available">Нема доступних одредишта</string>
+    <string name="no_favorites">Нема омиљених</string>
     <string name="no_files">Нема датотека</string>
     <string name="no_fonts">Нема фонтова</string>
     <string name="no_matches_found_for_x">Нема подударања за \"%1$s\"</string>
@@ -425,6 +429,7 @@
     <string name="remove_member">Уклони члана</string>
     <string name="remove_offline_copy">Уклони копију ван мреже</string>
     <string name="remove_export">Уклони извоз</string>
+    <string name="remove_from_favorites">Уклони из омиљеног</string>
     <string name="removes_downloaded_thumbnails_and_avatars_from_this_device">Уклања преузете сличице и аватаре са овог уређаја. Поново ће се преузети по потреби.</string>
     <string name="rename">Преименуј</string>
     <string name="rename_file">Преименуј датотеку</string>
@@ -575,6 +580,7 @@
         <item quantity="other">Превише неуспелих покушаја. Ваш налог је закључан на %1$d минута. Покушајте поново касније.</item>
     </plurals>
     <string name="touch_and_hold_a_file_and_choose_make_available_offline_it">Додирните и задржите датотеку и изаберите „Учини доступним ван мреже”. Тада се отвара без везе, укључујући прототипове и преглед.</string>
+    <string name="touch_and_hold_a_file_or_a_board_and_choose_add_to_favorites">Додирните и задржите датотеку или таблу и изаберите „Додај у омиљено”.</string>
     <string name="touch_and_hold_a_pin_to_move_it">Додирните и задржите ознаку да бисте је померили</string>
     <string name="touch_and_hold_another_layer_to_measure_the_distance_to_it">Додирните и задржите други слој да бисте измерили растојање до њега</string>
     <string name="touch_and_hold_the_prototype_to_point_at_it_on_the_external">Додирните и задржите прототип да бисте показивали на спољном екрану.</string>
