@@ -35,6 +35,7 @@
     <string name="n_90_days">90 дана</string>
     <string name="a_zip_archive_with_a_file_for_each_board">ZIP архива са датотеком за сваку таблу.</string>
     <string name="a_new_photo_may_take_a_moment_to_appear_elsewhere_in_the_app">Нова фотографија се можда неће одмах појавити у другим деловима апликације.</string>
+    <string name="a_version_was_restored">Враћена је верзија</string>
     <string name="about">О апликацији</string>
     <string name="access_tokens">Токени за приступ</string>
     <string name="account">Налог</string>
@@ -99,6 +100,7 @@
     <string name="changed">Измењена</string>
     <string name="changed_pixels_are_marked_in_pink">Измењени пиксели су означени ружичасто</string>
     <string name="changed_since_this_version">Измењена након ове верзије</string>
+    <string name="changes">Измене</string>
     <string name="check_your_email">Проверите е-пошту</string>
     <string name="check_your_inbox">Проверите пријемно сандуче</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Изаберите како апликација изгледа на овом уређају. Опција „Према систему“ прати подешавање изгледа на вашем уређају.</string>
@@ -269,6 +271,7 @@
     <string name="keyboard_shortcuts">Пречице на тастатури</string>
     <string name="language">Језик</string>
     <string name="large_text">Велики текст</string>
+    <string name="last_board">Последња табла</string>
     <string name="last_modified">Последња измена</string>
     <string name="layer_blur">Замућење слоја</string>
     <string name="layers">Слојеви</string>
@@ -332,6 +335,7 @@
     <string name="no_boards_on_this_page">Нема табли на овој страници</string>
     <string name="no_changes_since_this_version">Без измена након ове верзије</string>
     <string name="no_comments_match_the_filters">Ниједан коментар не одговара филтерима</string>
+    <string name="no_comments_on_this_board">Нема коментара на овој табли</string>
     <string name="no_connection">Нема везе</string>
     <string name="no_connection_this_is_the_copy_saved_x">Нема везе. Ово је копија сачувана %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Нема везе. Ово је датотека онаква каква је последњи пут учитана.</string>
@@ -359,6 +363,7 @@
     <string name="not_verified_yet_click_the_link_in_the_email_first">Још није потврђено — прво отворите везу из поруке.</string>
     <string name="notifications">Обавештења</string>
     <string name="ok">У реду</string>
+    <string name="off">Искључено</string>
     <string name="offline">Ван мреже</string>
     <string name="one_pdf_with_a_page_for_each_board">Један PDF са страницом за сваку таблу.</string>
     <string name="only_here_the_file_keeps_its_own_themes">Само овде: датотека задржава своје теме.</string>
@@ -384,6 +389,7 @@
     <string name="owner">Власник</string>
     <string name="page">Страница</string>
     <string name="pages">Странице</string>
+    <string name="pages_added_renamed_or_deleted">Странице додате, преименоване или избрисане</string>
     <string name="passes">Задовољава</string>
     <string name="password">Лозинка</string>
     <string name="password_changed">Лозинка је промењена</string>
@@ -403,14 +409,19 @@
     <string name="pin_as_version">Прикачи као верзију</string>
     <string name="pinned_projects">Закачени пројекти</string>
     <string name="pinned_projects_will_appear_here">Закачени пројекти ће се појавити овде</string>
+    <string name="play_automatically">Пусти аутоматски</string>
     <string name="play_prototype">Покрени прототип</string>
     <string name="post">Објави</string>
     <string name="preparing_download">Припрема преузимања…</string>
+    <string name="preparing_to_print">Припрема штампе…</string>
+    <string name="presenter_view">Приказ за излагача</string>
     <string name="preview_unavailable">Преглед није доступан</string>
     <string name="preview_version">Преглед верзије</string>
     <string name="previewing_version_x">Преглед верзије: %1$s</string>
     <string name="previous">Претходно</string>
     <string name="previous_board">Претходна табла</string>
+    <string name="print">Штампај</string>
+    <string name="print_2">Штампај…</string>
     <string name="privacy_policy">Политика приватности</string>
     <string name="profile">Профил</string>
     <string name="project">Пројекат</string>
@@ -448,6 +459,7 @@
     <string name="resend_available_in">Поновно слање могуће за</string>
     <string name="resend_email">Поново пошаљи поруку</string>
     <string name="reset_filters">Поништи филтере</string>
+    <string name="reset_timer">Ресетуј мерач времена</string>
     <string name="reset_to_default">Врати на подразумевано</string>
     <string name="reset_your_password">Ресетујте лозинку</string>
     <string name="reset_zoom">Врати увећање на почетне вредности</string>
@@ -464,6 +476,7 @@
     <string name="save_version">Сачувај верзију</string>
     <string name="saved">Сачувано</string>
     <string name="saved_x_x">Сачувано %1$s · %2$s</string>
+    <string name="saved_by_others_since_you_opened_the_file">Други су сачували откад сте отворили датотеку.</string>
     <string name="saves_the_current_state_of_the_file_as_a_named_version">Чува тренутно стање датотеке као именовану верзију.</string>
     <string name="saving">Чување…</string>
     <string name="saving_x_x">Чување… %1$d / %2$d</string>
@@ -526,6 +539,7 @@
     <string name="texts">Текстови</string>
     <string name="that_doesn_t_look_like_a_penpot_link_copy_the_entire_link">Ово не изгледа као Penpot веза — копирајте целу везу из поруке.</string>
     <string name="that_link_isn_t_valid_make_sure_you_copied_the_entire_link">Ова веза није важећа — проверите да ли сте копирали целу везу из поруке.</string>
+    <string name="the_boards_couldn_t_be_drawn_for_printing">Табле није било могуће исцртати за штампу.</string>
     <string name="the_file_was_modified_while_restoring_try_again">Датотека је измењена током враћања. Покушајте поново.</string>
     <string name="the_file_s_current_content_will_be_replaced_by_this_version">Тренутни садржај датотеке биће замењен овом верзијом. Penpot прво аутоматски чува резервну копију тренутног стања, па је можете вратити са ове листе.</string>
     <string name="the_invitation_to_x_will_be_deleted">Позивница за „%1$s“ биће избрисана.</string>

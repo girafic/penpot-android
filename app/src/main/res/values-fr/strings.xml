@@ -35,6 +35,7 @@
     <string name="n_90_days">90 jours</string>
     <string name="a_zip_archive_with_a_file_for_each_board">Une archive ZIP avec un fichier par plan de travail.</string>
     <string name="a_new_photo_may_take_a_moment_to_appear_elsewhere_in_the_app">Une nouvelle photo peut mettre un instant à apparaître ailleurs dans l’application.</string>
+    <string name="a_version_was_restored">Une version a été restaurée</string>
     <string name="about">À propos</string>
     <string name="access_tokens">Tokens d’accès</string>
     <string name="account">Compte</string>
@@ -99,6 +100,7 @@
     <string name="changed">Modifié</string>
     <string name="changed_pixels_are_marked_in_pink">Les pixels modifiés sont marqués en rose</string>
     <string name="changed_since_this_version">Modifié depuis cette version</string>
+    <string name="changes">Modifications</string>
     <string name="check_your_email">Vérifiez votre e-mail</string>
     <string name="check_your_inbox">Consultez votre boîte de réception</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Choisissez l’apparence de l’application sur cet appareil. « Système » suit le réglage d’apparence de votre iPhone.</string>
@@ -269,6 +271,7 @@
     <string name="keyboard_shortcuts">Raccourcis clavier</string>
     <string name="language">Langue</string>
     <string name="large_text">Texte de grande taille</string>
+    <string name="last_board">Dernier plan de travail</string>
     <string name="last_modified">Dernière modification</string>
     <string name="layer_blur">Flou du calque</string>
     <string name="layers">Calques</string>
@@ -332,6 +335,7 @@
     <string name="no_boards_on_this_page">Aucun plan de travail sur cette page</string>
     <string name="no_changes_since_this_version">Aucune modification depuis cette version</string>
     <string name="no_comments_match_the_filters">Aucun commentaire ne correspond aux filtres</string>
+    <string name="no_comments_on_this_board">Aucun commentaire sur ce plan de travail</string>
     <string name="no_connection">Pas de connexion</string>
     <string name="no_connection_this_is_the_copy_saved_x">Pas de connexion. Ceci est la copie enregistrée %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Pas de connexion. Ceci est le fichier tel qu’il a été chargé la dernière fois.</string>
@@ -359,6 +363,7 @@
     <string name="not_verified_yet_click_the_link_in_the_email_first">Pas encore vérifié — cliquez d’abord sur le lien dans l’e-mail.</string>
     <string name="notifications">Notifications</string>
     <string name="ok">OK</string>
+    <string name="off">Désactivé</string>
     <string name="offline">Hors ligne</string>
     <string name="one_pdf_with_a_page_for_each_board">Un PDF avec une page par plan de travail.</string>
     <string name="only_here_the_file_keeps_its_own_themes">Ici seulement : le fichier conserve ses propres thèmes.</string>
@@ -384,6 +389,7 @@
     <string name="owner">Propriétaire</string>
     <string name="page">Page</string>
     <string name="pages">Pages</string>
+    <string name="pages_added_renamed_or_deleted">Pages ajoutées, renommées ou supprimées</string>
     <string name="passes">Conforme</string>
     <string name="password">Mot de passe</string>
     <string name="password_changed">Mot de passe modifié</string>
@@ -403,14 +409,19 @@
     <string name="pin_as_version">Épingler comme version</string>
     <string name="pinned_projects">Projets épinglés</string>
     <string name="pinned_projects_will_appear_here">Les projets épinglés apparaîtront ici</string>
+    <string name="play_automatically">Lecture automatique</string>
     <string name="play_prototype">Lire le prototype</string>
     <string name="post">Envoyer</string>
     <string name="preparing_download">Préparation du téléchargement…</string>
+    <string name="preparing_to_print">Préparation de l’impression…</string>
+    <string name="presenter_view">Mode présentateur</string>
     <string name="preview_unavailable">Aperçu indisponible</string>
     <string name="preview_version">Prévisualiser la version</string>
     <string name="previewing_version_x">Aperçu de la version : %1$s</string>
     <string name="previous">Précédent</string>
     <string name="previous_board">Plan de travail précédent</string>
+    <string name="print">Imprimer</string>
+    <string name="print_2">Imprimer…</string>
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="profile">Profil</string>
     <string name="project">Projet</string>
@@ -448,6 +459,7 @@
     <string name="resend_available_in">Renvoi possible dans</string>
     <string name="resend_email">Renvoyer l’e-mail</string>
     <string name="reset_filters">Réinitialiser les filtres</string>
+    <string name="reset_timer">Réinitialiser le minuteur</string>
     <string name="reset_to_default">Réinitialiser par défaut</string>
     <string name="reset_your_password">Réinitialisez votre mot de passe</string>
     <string name="reset_zoom">Réinitialiser le zoom</string>
@@ -464,6 +476,7 @@
     <string name="save_version">Enregistrer la version</string>
     <string name="saved">Enregistré</string>
     <string name="saved_x_x">Enregistré %1$s · %2$s</string>
+    <string name="saved_by_others_since_you_opened_the_file">Enregistré par d’autres depuis que vous avez ouvert le fichier.</string>
     <string name="saves_the_current_state_of_the_file_as_a_named_version">Enregistre l’état actuel du fichier comme version nommée.</string>
     <string name="saving">Enregistrement…</string>
     <string name="saving_x_x">Enregistrement… %1$d / %2$d</string>
@@ -526,6 +539,7 @@
     <string name="texts">Textes</string>
     <string name="that_doesn_t_look_like_a_penpot_link_copy_the_entire_link">Cela ne ressemble pas à un lien Penpot — copiez le lien complet depuis l’e-mail.</string>
     <string name="that_link_isn_t_valid_make_sure_you_copied_the_entire_link">Ce lien n’est pas valide — vérifiez que vous avez copié le lien complet depuis l’e-mail.</string>
+    <string name="the_boards_couldn_t_be_drawn_for_printing">Impossible de dessiner les plans de travail pour l’impression.</string>
     <string name="the_file_was_modified_while_restoring_try_again">Le fichier a été modifié pendant la restauration. Réessayez.</string>
     <string name="the_file_s_current_content_will_be_replaced_by_this_version">Le contenu actuel du fichier sera remplacé par cette version. Penpot enregistre d’abord une sauvegarde automatique de l’état actuel, que vous pourrez restaurer depuis cette liste.</string>
     <string name="the_invitation_to_x_will_be_deleted">L’invitation envoyée à « %1$s » sera supprimée.</string>

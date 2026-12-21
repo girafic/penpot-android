@@ -30,6 +30,7 @@
     <string name="n_90_days">90 दिन</string>
     <string name="a_zip_archive_with_a_file_for_each_board">हर बोर्ड के लिए एक फ़ाइल वाला एक ZIP संग्रह।</string>
     <string name="a_new_photo_may_take_a_moment_to_appear_elsewhere_in_the_app">नई फ़ोटो को ऐप में अन्य जगहों पर दिखने में थोड़ा समय लग सकता है।</string>
+    <string name="a_version_was_restored">एक संस्करण पुनर्स्थापित किया गया</string>
     <string name="about">परिचय</string>
     <string name="access_tokens">एक्सेस टोकन</string>
     <string name="account">खाता</string>
@@ -94,6 +95,7 @@
     <string name="changed">बदला गया</string>
     <string name="changed_pixels_are_marked_in_pink">बदले गए पिक्सेल गुलाबी रंग में चिह्नित हैं</string>
     <string name="changed_since_this_version">इस संस्करण के बाद बदला गया</string>
+    <string name="changes">बदलाव</string>
     <string name="check_your_email">अपने ईमेल की जाँच करें</string>
     <string name="check_your_inbox">अपना इनबॉक्स देखें</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">चुनें कि इस डिवाइस पर ऐप कैसा दिखे। “सिस्टम” आपके iPhone की दिखावट सेटिंग का पालन करता है।</string>
@@ -264,6 +266,7 @@
     <string name="keyboard_shortcuts">कीबोर्ड शॉर्टकट्स</string>
     <string name="language">भाषा</string>
     <string name="large_text">बड़ा टेक्स्ट</string>
+    <string name="last_board">अंतिम बोर्ड</string>
     <string name="last_modified">अंतिम बदलाव</string>
     <string name="layer_blur">लेयर ब्लर</string>
     <string name="layers">परतें</string>
@@ -327,6 +330,7 @@
     <string name="no_boards_on_this_page">इस पृष्ठ पर कोई बोर्ड नहीं</string>
     <string name="no_changes_since_this_version">इस संस्करण के बाद कोई बदलाव नहीं</string>
     <string name="no_comments_match_the_filters">कोई टिप्पणी फिल्टर से मेल नहीं खाती</string>
+    <string name="no_comments_on_this_board">इस बोर्ड पर कोई टिप्पणी नहीं</string>
     <string name="no_connection">कोई कनेक्शन नहीं</string>
     <string name="no_connection_this_is_the_copy_saved_x">कोई कनेक्शन नहीं। यह %1$s सहेजी गई कॉपी है।</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">कोई कनेक्शन नहीं। यह फ़ाइल वैसी है जैसी पिछली बार लोड हुई थी।</string>
@@ -354,6 +358,7 @@
     <string name="not_verified_yet_click_the_link_in_the_email_first">अभी सत्यापित नहीं — पहले ईमेल में दिए गए लिंक पर क्लिक करें।</string>
     <string name="notifications">सूचनाएं</string>
     <string name="ok">ठीक है</string>
+    <string name="off">बंद</string>
     <string name="offline">ऑफ़लाइन</string>
     <string name="one_pdf_with_a_page_for_each_board">हर बोर्ड के लिए एक पेज वाला एक PDF।</string>
     <string name="only_here_the_file_keeps_its_own_themes">केवल यहाँ: फ़ाइल अपनी थीम रखती है।</string>
@@ -379,6 +384,7 @@
     <string name="owner">स्वामी</string>
     <string name="page">पृष्ठ</string>
     <string name="pages">पृष्ठों</string>
+    <string name="pages_added_renamed_or_deleted">पृष्ठ जोड़े, नाम बदले या हटाए गए</string>
     <string name="passes">उत्तीर्ण</string>
     <string name="password">पासवर्ड</string>
     <string name="password_changed">पासवर्ड बदल गया</string>
@@ -398,14 +404,19 @@
     <string name="pin_as_version">संस्करण के रूप में पिन करें</string>
     <string name="pinned_projects">पिन किए गए प्रोजेक्ट</string>
     <string name="pinned_projects_will_appear_here">पिन किए गए प्रोजेक्ट यहां दिखाई देंगे</string>
+    <string name="play_automatically">अपने आप चलाएँ</string>
     <string name="play_prototype">प्रोटोटाइप चलाएँ</string>
     <string name="post">पोस्ट करें</string>
     <string name="preparing_download">डाउनलोड तैयार हो रहा है…</string>
+    <string name="preparing_to_print">प्रिंट की तैयारी हो रही है…</string>
+    <string name="presenter_view">प्रस्तुतकर्ता दृश्य</string>
     <string name="preview_unavailable">पूर्वावलोकन उपलब्ध नहीं</string>
     <string name="preview_version">संस्करण का पूर्वावलोकन</string>
     <string name="previewing_version_x">संस्करण का पूर्वावलोकन: %1$s</string>
     <string name="previous">पिछला</string>
     <string name="previous_board">पिछला बोर्ड</string>
+    <string name="print">प्रिंट करें</string>
+    <string name="print_2">प्रिंट करें…</string>
     <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="profile">प्रोफ़ाइल</string>
     <string name="project">परियोजना</string>
@@ -443,6 +454,7 @@
     <string name="resend_available_in">पुनः भेजने के लिए शेष समय</string>
     <string name="resend_email">ईमेल पुन: भेजें</string>
     <string name="reset_filters">फिल्टर रीसेट करें</string>
+    <string name="reset_timer">टाइमर रीसेट करें</string>
     <string name="reset_to_default">डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="reset_your_password">अपना पासवर्ड रीसेट करें</string>
     <string name="reset_zoom">ज़ूम रीसेट करें</string>
@@ -459,6 +471,7 @@
     <string name="save_version">संस्करण सहेजें</string>
     <string name="saved">सहेजा गया</string>
     <string name="saved_x_x">%1$s सहेजा गया · %2$s</string>
+    <string name="saved_by_others_since_you_opened_the_file">फ़ाइल खोलने के बाद से दूसरों ने सहेजा।</string>
     <string name="saves_the_current_state_of_the_file_as_a_named_version">फ़ाइल की वर्तमान स्थिति को नामित संस्करण के रूप में सहेजता है।</string>
     <string name="saving">सहेजा जा रहा है…</string>
     <string name="saving_x_x">सहेजा जा रहा है… %1$d / %2$d</string>
@@ -521,6 +534,7 @@
     <string name="texts">टेक्स्ट</string>
     <string name="that_doesn_t_look_like_a_penpot_link_copy_the_entire_link">यह Penpot लिंक जैसा नहीं लगता — ईमेल से पूरा लिंक कॉपी करें।</string>
     <string name="that_link_isn_t_valid_make_sure_you_copied_the_entire_link">यह लिंक मान्य नहीं है — सुनिश्चित करें कि आपने ईमेल से पूरा लिंक कॉपी किया है।</string>
+    <string name="the_boards_couldn_t_be_drawn_for_printing">प्रिंट के लिए बोर्ड नहीं बनाए जा सके।</string>
     <string name="the_file_was_modified_while_restoring_try_again">पुनर्स्थापना के दौरान फ़ाइल बदल गई। फिर से प्रयास करें।</string>
     <string name="the_file_s_current_content_will_be_replaced_by_this_version">फ़ाइल की वर्तमान सामग्री इस संस्करण से बदल दी जाएगी। Penpot पहले वर्तमान स्थिति का स्वचालित बैकअप सहेजता है, ताकि आप उसे इस सूची से पुनर्स्थापित कर सकें।</string>
     <string name="the_invitation_to_x_will_be_deleted">“%1$s” को भेजा गया आमंत्रण हटा दिया जाएगा।</string>

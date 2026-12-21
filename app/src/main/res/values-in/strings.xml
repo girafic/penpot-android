@@ -25,6 +25,7 @@
     <string name="n_90_days">90 hari</string>
     <string name="a_zip_archive_with_a_file_for_each_board">Arsip ZIP dengan satu file untuk setiap papan.</string>
     <string name="a_new_photo_may_take_a_moment_to_appear_elsewhere_in_the_app">Foto baru mungkin perlu beberapa saat untuk muncul di bagian lain aplikasi.</string>
+    <string name="a_version_was_restored">Sebuah versi dipulihkan</string>
     <string name="about">Tentang</string>
     <string name="access_tokens">Token akses</string>
     <string name="account">Akun</string>
@@ -89,6 +90,7 @@
     <string name="changed">Diubah</string>
     <string name="changed_pixels_are_marked_in_pink">Piksel yang berubah ditandai merah muda</string>
     <string name="changed_since_this_version">Diubah sejak versi ini</string>
+    <string name="changes">Perubahan</string>
     <string name="check_your_email">Periksa surel Anda</string>
     <string name="check_your_inbox">Periksa kotak masuk Anda</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Pilih tampilan aplikasi di perangkat ini. “Sistem” mengikuti pengaturan tampilan iPhone Anda.</string>
@@ -259,6 +261,7 @@
     <string name="keyboard_shortcuts">Pintasan papan ketik</string>
     <string name="language">Bahasa</string>
     <string name="large_text">Teks besar</string>
+    <string name="last_board">Papan terakhir</string>
     <string name="last_modified">Terakhir diubah</string>
     <string name="layer_blur">Buram lapisan</string>
     <string name="layers">Lapisan</string>
@@ -322,6 +325,7 @@
     <string name="no_boards_on_this_page">Tidak ada papan di halaman ini</string>
     <string name="no_changes_since_this_version">Tidak ada perubahan sejak versi ini</string>
     <string name="no_comments_match_the_filters">Tidak ada komentar yang cocok dengan penyaring</string>
+    <string name="no_comments_on_this_board">Tidak ada komentar di papan ini</string>
     <string name="no_connection">Tidak ada koneksi</string>
     <string name="no_connection_this_is_the_copy_saved_x">Tidak ada koneksi. Ini salinan yang disimpan %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Tidak ada koneksi. Ini file seperti saat terakhir dimuat.</string>
@@ -349,6 +353,7 @@
     <string name="not_verified_yet_click_the_link_in_the_email_first">Belum diverifikasi — klik tautan di surel terlebih dahulu.</string>
     <string name="notifications">Notifikasi</string>
     <string name="ok">Oke</string>
+    <string name="off">Mati</string>
     <string name="offline">Offline</string>
     <string name="one_pdf_with_a_page_for_each_board">Satu PDF dengan satu halaman untuk setiap papan.</string>
     <string name="only_here_the_file_keeps_its_own_themes">Hanya di sini: file tetap memakai temanya sendiri.</string>
@@ -374,6 +379,7 @@
     <string name="owner">Pemilik</string>
     <string name="page">Halaman</string>
     <string name="pages">Halaman</string>
+    <string name="pages_added_renamed_or_deleted">Halaman ditambahkan, diganti nama, atau dihapus</string>
     <string name="passes">Lulus</string>
     <string name="password">Kata sandi</string>
     <string name="password_changed">Kata sandi diubah</string>
@@ -393,14 +399,19 @@
     <string name="pin_as_version">Sematkan sebagai versi</string>
     <string name="pinned_projects">Proyek yang disemat</string>
     <string name="pinned_projects_will_appear_here">Proyek yang disemat akan muncul di sini</string>
+    <string name="play_automatically">Putar otomatis</string>
     <string name="play_prototype">Putar prototipe</string>
     <string name="post">Kirim</string>
     <string name="preparing_download">Menyiapkan unduhan…</string>
+    <string name="preparing_to_print">Menyiapkan pencetakan…</string>
+    <string name="presenter_view">Tampilan penyaji</string>
     <string name="preview_unavailable">Pratinjau tidak tersedia</string>
     <string name="preview_version">Pratinjau versi</string>
     <string name="previewing_version_x">Pratinjau versi: %1$s</string>
     <string name="previous">Sebelumnya</string>
     <string name="previous_board">Papan sebelumnya</string>
+    <string name="print">Cetak</string>
+    <string name="print_2">Cetak…</string>
     <string name="privacy_policy">Kebijakan privasi</string>
     <string name="profile">Profil</string>
     <string name="project">Proyek</string>
@@ -438,6 +449,7 @@
     <string name="resend_available_in">Kirim ulang tersedia dalam</string>
     <string name="resend_email">Kirim ulang surel</string>
     <string name="reset_filters">Atur ulang penyaring</string>
+    <string name="reset_timer">Atur ulang pengatur waktu</string>
     <string name="reset_to_default">Atur ulang ke bawaan</string>
     <string name="reset_your_password">Atur ulang kata sandi Anda</string>
     <string name="reset_zoom">Atur ulang zum</string>
@@ -454,6 +466,7 @@
     <string name="save_version">Simpan versi</string>
     <string name="saved">Disimpan</string>
     <string name="saved_x_x">Disimpan %1$s · %2$s</string>
+    <string name="saved_by_others_since_you_opened_the_file">Disimpan oleh orang lain sejak Anda membuka berkas.</string>
     <string name="saves_the_current_state_of_the_file_as_a_named_version">Menyimpan kondisi berkas saat ini sebagai versi bernama.</string>
     <string name="saving">Menyimpan…</string>
     <string name="saving_x_x">Menyimpan… %1$d / %2$d</string>
@@ -516,6 +529,7 @@
     <string name="texts">Teks</string>
     <string name="that_doesn_t_look_like_a_penpot_link_copy_the_entire_link">Itu tidak terlihat seperti tautan Penpot — salin seluruh tautan dari surel.</string>
     <string name="that_link_isn_t_valid_make_sure_you_copied_the_entire_link">Tautan itu tidak valid — pastikan Anda menyalin seluruh tautan dari surel.</string>
+    <string name="the_boards_couldn_t_be_drawn_for_printing">Papan tidak dapat digambar untuk dicetak.</string>
     <string name="the_file_was_modified_while_restoring_try_again">Berkas diubah saat pemulihan. Coba lagi.</string>
     <string name="the_file_s_current_content_will_be_replaced_by_this_version">Konten berkas saat ini akan diganti dengan versi ini. Penpot terlebih dahulu menyimpan cadangan otomatis dari kondisi saat ini, sehingga Anda dapat memulihkannya dari daftar ini.</string>
     <string name="the_invitation_to_x_will_be_deleted">Undangan untuk “%1$s” akan dihapus.</string>

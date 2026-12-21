@@ -8,7 +8,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.github.girafic.viewerforpenpot.model.FileStream
 import io.github.girafic.viewerforpenpot.ViewerApp
+import io.github.girafic.viewerforpenpot.model.Board
 import io.github.girafic.viewerforpenpot.model.FileSearchIndex
+import io.github.girafic.viewerforpenpot.model.LiveChange
+import io.github.girafic.viewerforpenpot.model.LiveChanges
 import io.github.girafic.viewerforpenpot.model.PenpotPageSummary
 import io.github.girafic.viewerforpenpot.model.Profile
 import io.github.girafic.viewerforpenpot.net.LivePage
@@ -77,6 +80,13 @@ class LiveFile(
     var isDeleted by mutableStateOf(false)
         private set
 
+    /**
+     * What others saved while the file is open, newest first ([LiveChanges]): one person's
+     * changes to one page within five minutes are one entry. Only while the file is open.
+     */
+    var changes by mutableStateOf<List<LiveChange>>(emptyList())
+        private set
+
     /** What the search finds on the pages fetched again. */
     var searchEntries by mutableStateOf<Map<String, List<FileSearchIndex.Entry>>>(emptyMap())
         private set
@@ -95,6 +105,9 @@ class LiveFile(
         var revision: Int? = null
         var pagesChanged = false
         var since: Long? = null
+        /** Who changed each page; who changed the pages themselves. */
+        val pageProfiles = HashMap<String, MutableSet<String>>()
+        val pageListProfiles = HashSet<String>()
     }
 
     private var pending = Pending()
@@ -187,6 +200,7 @@ class LiveFile(
                 prunePointers()
             }
             PenpotNotifications.Event.Restored -> {
+                record(LiveChange.Kind.Restored, emptySet(), null, null, emptyList())
                 boardRevisions.clear()
                 pageRevisions.clear()
                 fingerprints.clear()
@@ -195,6 +209,13 @@ class LiveFile(
             }
             PenpotNotifications.Event.Deleted -> isDeleted = true
             is PenpotNotifications.Event.FileChange -> {
+                event.profileID?.let { profile ->
+                    for (page in event.pageIDs) pending.pageProfiles.getOrPut(page, ::HashSet) += profile
+                    if (event.pagesChanged) pending.pageListProfiles += profile
+                    if (profile !in profiles) scope.launch {
+                        runCatching { client.commentProfiles(fileID) }.onSuccess { profiles = profiles + it }
+                    }
+                }
                 pending.pages += event.pageIDs
                 pending.objects += event.objectIDs
                 pending.revision = max(pending.revision ?: 0, event.revn ?: 0)
@@ -214,19 +235,35 @@ class LiveFile(
             delay(wait)
             val batch = pending
             pending = Pending()
-            if (batch.pagesChanged) reloadCount += 1
-            for (pageID in batch.pages) refresh(pageID, batch.objects, batch.revision, client)
+            if (batch.pagesChanged) {
+                reloadCount += 1
+                record(LiveChange.Kind.Pages, batch.pageListProfiles, null, null, emptyList())
+            }
+            for (pageID in batch.pages) {
+                val (name, changed) = refresh(pageID, batch.objects, batch.revision, client) ?: continue
+                // A page added, renamed or moved is in the entry for the pages already.
+                if (changed.isEmpty() && batch.pagesChanged) continue
+                record(LiveChange.Kind.Boards, batch.pageProfiles[pageID].orEmpty(), pageID, name, changed)
+            }
         }
     }
 
-    private suspend fun refresh(pageID: String, objects: Set<String>, revision: Int?, client: PenpotClient) {
+    private fun record(kind: LiveChange.Kind, profiles: Set<String>, pageID: String?, pageName: String?, boards: List<Board>) {
+        changes = LiveChanges.record(changes, kind, profiles, pageID, pageName, boards, System.currentTimeMillis())
+    }
+
+    /**
+     * Fetches the page again: its name and the boards that changed, in the page's order (null
+     * when the page couldn't be read: deleted, or the connection is gone).
+     */
+    private suspend fun refresh(pageID: String, objects: Set<String>, revision: Int?, client: PenpotClient): Pair<String, List<Board>>? {
         val data = try {
             client.pageJSON(fileID, pageID)
         } catch (failure: CancellationException) {
             throw failure
         } catch (failure: Exception) {
             Log.i(TAG, "page $pageID could not be fetched: $failure")
-            return
+            return null
         }
         val earlier = fingerprints[pageID] ?: cachedFingerprints(pageID, client)
         val (state, entries) = withContext(Dispatchers.Default) {
@@ -247,6 +284,7 @@ class LiveFile(
         fingerprints[pageID] = state.fingerprints
         searchEntries = searchEntries + (pageID to entries)
         onPage(state.summary)
+        return state.summary.name to state.summary.boards.filter { it.id in changed }
     }
 
     /** The page the renderer still holds at the outline's revision: the page as it was before the first change on it. */

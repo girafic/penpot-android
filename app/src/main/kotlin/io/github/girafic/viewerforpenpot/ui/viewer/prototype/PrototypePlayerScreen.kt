@@ -2,6 +2,9 @@ package io.github.girafic.viewerforpenpot.ui.viewer.prototype
 
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material3.VerticalDivider
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import io.github.girafic.viewerforpenpot.ui.comments.CommentListSidebar
 import io.github.girafic.viewerforpenpot.ui.viewer.WideLayout
 import androidx.compose.runtime.getValue
@@ -115,6 +118,14 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
     var showsBoards by rememberSaveable { mutableStateOf(false) }
     /** Penpot's own view mode over the player, at the board on screen. */
     var viewMode by remember { mutableStateOf<Pair<String?, Int>?>(null) }
+    /**
+     * "Play automatically", the app's own (Penpot has none): the next board every so many
+     * seconds, after the last the first again, for a stand or a screen nobody touches; 0 is
+     * off. Not in comments mode, nor while a sheet covers the player.
+     */
+    var autoAdvance by rememberSaveable { mutableIntStateOf(0) }
+    /** When the presenter's panel came ([PresenterPanel]'s timer). */
+    var presentationStart by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
     var selectedThread by remember { mutableStateOf<CommentThread?>(null) }
     var newComment by remember { mutableStateOf<Pair<Point, String>?>(null) }
@@ -182,6 +193,24 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
 
     // The prototype alone on an external display, following this stage.
     val hasExternalDisplay = ExternalDisplayMirror(stage, settings.prototypeOnExternalDisplay)
+    // The presenter's panel: the prototype is on an external display, the phone drives it.
+    // Full screen and comments mode show what they always do.
+    val showsPresenter = hasExternalDisplay && settings.prototypeOnExternalDisplay && settings.prototypePresenterView &&
+        !isFullScreen && !stage.isCommenting && prototype != null
+    LaunchedEffect(showsPresenter) { if (showsPresenter) presentationStart = System.currentTimeMillis() }
+    // "Play automatically": counted from when the board is on screen and drawn.
+    val covered = selectedThread != null || newComment != null || showsThreadList || viewMode != null
+    LaunchedEffect(autoAdvance, stage.current?.board?.id, stage.isLoading, stage.isCommenting, covered) {
+        if (autoAdvance <= 0 || stage.current == null || stage.isLoading || stage.isCommenting || covered) return@LaunchedEffect
+        kotlinx.coroutines.delay(autoAdvance * 1_000L)
+        stage.advance()
+    }
+    // A slideshow or a presentation keeps the screen on.
+    val hostView = LocalView.current
+    DisposableEffect(autoAdvance > 0 || showsPresenter) {
+        hostView.keepScreenOn = autoAdvance > 0 || showsPresenter
+        onDispose { hostView.keepScreenOn = false }
+    }
     FullScreenSystemBars(isFullScreen, fullScreenSafeArea)
     BackHandler(isFullScreen) { isFullScreen = false }
     BackHandler(!isFullScreen && stage.isCommenting) { stage.isCommenting = false }
@@ -208,6 +237,23 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
             if (isFullScreen) isFullScreen = false else if (stage.isCommenting) stage.isCommenting = false else onBack()
         }
     }, isActive = viewMode == null)
+
+    /** The presenter's panel beside the stage, or under it on a phone. */
+    @Composable
+    fun Presenter(isSidebar: Boolean, modifier: Modifier = Modifier) {
+        val current = prototype
+        val board = stage.current?.board
+        PresenterPanel(
+            boards = current?.let { it.viewerBoards.mapNotNull(it::board) }.orEmpty(),
+            currentID = board?.id,
+            // The board's threads as notes; a share link has no comments.
+            threads = if (model.isShareLink) null else if (board == null || current == null) emptyList() else
+                pins.filter { PinMath.isOn(it, board, current.rootBoardIDs) }.sortedBy { it.seqn ?: 0 },
+            context = renderContext, thumbnails = model.thumbnails, isSidebar = isSidebar,
+            start = presentationStart, onResetTimer = { presentationStart = System.currentTimeMillis() },
+            onNext = { stage.step(1) }, onSelectThread = { selectedThread = it }, modifier = modifier,
+        )
+    }
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().background(Penpot.colors.page)) {
@@ -262,7 +308,22 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                                     dismiss()
                                     settings.prototypeOnExternalDisplay = !settings.prototypeOnExternalDisplay
                                 }, checked = settings.prototypeOnExternalDisplay)
+                                if (settings.prototypeOnExternalDisplay) {
+                                    MenuItem(stringResource(R.string.presenter_view), null, {
+                                        dismiss()
+                                        settings.prototypePresenterView = !settings.prototypePresenterView
+                                    }, checked = settings.prototypePresenterView)
+                                }
                             }
+                            MenuDivider()
+                            Text(stringResource(R.string.play_automatically), Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText)
+                            val locale = context.resources.configuration.locales[0]
+                            for (seconds in AUTO_ADVANCE_CHOICES) {
+                                MenuItem(if (seconds == 0) stringResource(R.string.off) else autoAdvanceLabel(seconds, locale), null,
+                                    { dismiss(); autoAdvance = seconds }, checked = autoAdvance == seconds)
+                            }
+                            MenuDivider()
                             MenuItem(stringResource(R.string.open_in_penpot_s_view_mode), AppIcon.ExternalLink, {
                                 dismiss()
                                 val board = stage.current?.board?.id
@@ -364,6 +425,10 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                     ) { PencilLoader(Modifier.width(36.dp)) }
                 }
             }
+            if (showsPresenter && !commentSidebar && WideLayout.isWide(windowWidth)) {
+                VerticalDivider(color = Penpot.colors.foreground.copy(alpha = 0.12f))
+                Presenter(true, Modifier.width(WideLayout.sidebarWidth(windowWidth)).fillMaxHeight())
+            }
             if (commentSidebar) {
                 VerticalDivider(color = Penpot.colors.foreground.copy(alpha = 0.12f))
                 CommentListSidebar(
@@ -375,6 +440,10 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
                     fileID = model.fileID,
                 )
             }
+            }
+            if (showsPresenter && !WideLayout.isWide(windowWidth)) {
+                HorizontalDivider(color = Penpot.colors.foreground.copy(alpha = 0.12f))
+                Presenter(false)
             }
             val boards = prototype?.let { current -> current.viewerBoards.mapNotNull(current::board) }.orEmpty()
             AnimatedVisibility(showsBoards && boards.isNotEmpty() && !isFullScreen, enter = slideInVertically { it }, exit = slideOutVertically { it }) {
@@ -409,6 +478,16 @@ fun PrototypePlayerScreen(model: FileViewerModel, initialPageID: String, initial
         )
     }
     ErrorDialog(comments.moveError?.let { context.errorMessage(it) }) { comments.moveError = null }
+}
+
+/** The slideshow's intervals in seconds; 0 is off. */
+private val AUTO_ADVANCE_CHOICES = listOf(0, 5, 10, 30, 60)
+
+/** "5 sec", "1 min", in the app's language. */
+private fun autoAdvanceLabel(seconds: Int, locale: java.util.Locale): String {
+    val format = android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.SHORT)
+    return if (seconds % 60 == 0) format.format(android.icu.util.Measure(seconds / 60, android.icu.util.MeasureUnit.MINUTE))
+    else format.format(android.icu.util.Measure(seconds, android.icu.util.MeasureUnit.SECOND))
 }
 
 /**

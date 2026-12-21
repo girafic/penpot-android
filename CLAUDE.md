@@ -341,6 +341,25 @@ Favorites and in the wide dashboard's sidebar, a board with its newest cached pr
 (`BoardImageCache.newestPreview`), opening in its file through a link to it
 (`Favorite.boardLink`, `NavController.openFavorite`). An opened file updates its favorites'
 names and boards; forgetting or removing an account deletes them (`onForgetKnownFiles`).
+Printing, the change log, the presenter view and "Play automatically" (the iOS app's, see its
+notes):
+- **Printing** (`BoardPrinting.kt`): a board's menu in the grid, the board detail's ⋮, the
+  selection's "Print" and Ctrl+P hand the detail renders (pictures; Android has no PDF writer
+  for a web page's vectors) to `PrintManager`. Android puts a finished PDF's page in the
+  paper's top left corner, so `BoardPrintAdapter` makes the pages at the paper size the dialog
+  asks for (`PrintedPdfDocument`), each board fitted into the printable area and centred.
+- **The change log**: `file-change` carries its `profile-id` (`Event.FileChange.profileID`);
+  `LiveChanges.record` in `core` (tested) merges one person's changes to one page within five
+  minutes; `LiveFile.changes`, `FileChangesRow` / `FileChangesSheet` in `FileChanges.kt`. To
+  try it, change a file with `update-file` from a script while the app has it open.
+- **The presenter view** (`PresenterPanel.kt`, `AppSettings.prototypePresenterView`) and
+  **"Play automatically"** (`PrototypeStage.advance`, `PrototypeTransition.slideshow`; the
+  screen stays on, `keepScreenOn`). The emulator gets a second display with
+  `adb shell settings put global overlay_display_devices 1280x720/213` (a real
+  `FLAG_PRESENTATION` display the mirror uses); `settings delete global
+  overlay_display_devices` removes it.
+- The wide dashboard's sidebar has the profile at its foot (`SidebarProfile`), as Penpot's.
+
 Keyboard, mouse and dragging (the iOS app's, see its notes): `PenpotShortcut` in `core` holds
 the shortcuts (Ctrl for ⌘) and matches a key press, first by its keys, then by what it types
 (Shift and 0 is "Reset zoom" on a German keyboard too). `MainActivity.dispatchKeyEvent` hands

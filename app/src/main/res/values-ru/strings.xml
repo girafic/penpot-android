@@ -40,6 +40,7 @@
     <string name="n_90_days">90 дней</string>
     <string name="a_zip_archive_with_a_file_for_each_board">ZIP-архив, по файлу на каждую доску.</string>
     <string name="a_new_photo_may_take_a_moment_to_appear_elsewhere_in_the_app">Новое фото может появиться в других частях приложения не сразу.</string>
+    <string name="a_version_was_restored">Восстановлена версия</string>
     <string name="about">О приложении</string>
     <string name="access_tokens">Токены доступа</string>
     <string name="account">Аккаунт</string>
@@ -104,6 +105,7 @@
     <string name="changed">Изменена</string>
     <string name="changed_pixels_are_marked_in_pink">Изменённые пиксели отмечены розовым</string>
     <string name="changed_since_this_version">Изменена после этой версии</string>
+    <string name="changes">Изменения</string>
     <string name="check_your_email">Проверьте почту</string>
     <string name="check_your_inbox">Проверьте входящие</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Выберите, как приложение выглядит на этом устройстве. Вариант «Как в системе» следует настройке оформления iPhone.</string>
@@ -274,6 +276,7 @@
     <string name="keyboard_shortcuts">Сочетания клавиш</string>
     <string name="language">Язык</string>
     <string name="large_text">Крупный текст</string>
+    <string name="last_board">Последняя доска</string>
     <string name="last_modified">Последнее изменение</string>
     <string name="layer_blur">Размытие слоя</string>
     <string name="layers">Слои</string>
@@ -337,6 +340,7 @@
     <string name="no_boards_on_this_page">На этой странице нет досок</string>
     <string name="no_changes_since_this_version">Без изменений после этой версии</string>
     <string name="no_comments_match_the_filters">Нет комментариев, соответствующих фильтрам</string>
+    <string name="no_comments_on_this_board">На этой доске нет комментариев</string>
     <string name="no_connection">Нет подключения</string>
     <string name="no_connection_this_is_the_copy_saved_x">Нет подключения. Это копия, сохранённая %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Нет подключения. Это файл в том виде, в каком он был загружен в последний раз.</string>
@@ -364,6 +368,7 @@
     <string name="not_verified_yet_click_the_link_in_the_email_first">Ещё не подтверждено — сначала перейдите по ссылке из письма.</string>
     <string name="notifications">Уведомления</string>
     <string name="ok">ОК</string>
+    <string name="off">Выкл.</string>
     <string name="offline">Офлайн</string>
     <string name="one_pdf_with_a_page_for_each_board">Один PDF, по странице на каждую доску.</string>
     <string name="only_here_the_file_keeps_its_own_themes">Только здесь: файл сохраняет свои темы.</string>
@@ -389,6 +394,7 @@
     <string name="owner">Владелец</string>
     <string name="page">Страница</string>
     <string name="pages">Страницы</string>
+    <string name="pages_added_renamed_or_deleted">Страницы добавлены, переименованы или удалены</string>
     <string name="passes">Соответствует</string>
     <string name="password">Пароль</string>
     <string name="password_changed">Пароль изменён</string>
@@ -408,14 +414,19 @@
     <string name="pin_as_version">Закрепить как версию</string>
     <string name="pinned_projects">Закреплённые проекты</string>
     <string name="pinned_projects_will_appear_here">Закреплённые проекты будут здесь</string>
+    <string name="play_automatically">Воспроизводить автоматически</string>
     <string name="play_prototype">Запустить прототип</string>
     <string name="post">Опубликовать</string>
     <string name="preparing_download">Подготовка к скачиванию…</string>
+    <string name="preparing_to_print">Подготовка к печати…</string>
+    <string name="presenter_view">Режим докладчика</string>
     <string name="preview_unavailable">Просмотр недоступен</string>
     <string name="preview_version">Посмотреть версию</string>
     <string name="previewing_version_x">Просмотр версии: %1$s</string>
     <string name="previous">Предыдущий</string>
     <string name="previous_board">Предыдущая доска</string>
+    <string name="print">Печать</string>
+    <string name="print_2">Печать…</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="profile">Профиль</string>
     <string name="project">Проект</string>
@@ -453,6 +464,7 @@
     <string name="resend_available_in">Повторная отправка через</string>
     <string name="resend_email">Отправить письмо повторно</string>
     <string name="reset_filters">Сбросить фильтры</string>
+    <string name="reset_timer">Сбросить таймер</string>
     <string name="reset_to_default">Вернуть по умолчанию</string>
     <string name="reset_your_password">Сброс пароля</string>
     <string name="reset_zoom">Сбросить масштаб</string>
@@ -469,6 +481,7 @@
     <string name="save_version">Сохранить версию</string>
     <string name="saved">Сохранено</string>
     <string name="saved_x_x">Сохранено %1$s · %2$s</string>
+    <string name="saved_by_others_since_you_opened_the_file">Сохранено другими с тех пор, как вы открыли файл.</string>
     <string name="saves_the_current_state_of_the_file_as_a_named_version">Сохраняет текущее состояние файла как именованную версию.</string>
     <string name="saving">Сохранение…</string>
     <string name="saving_x_x">Сохранение… %1$d / %2$d</string>
@@ -531,6 +544,7 @@
     <string name="texts">Тексты</string>
     <string name="that_doesn_t_look_like_a_penpot_link_copy_the_entire_link">Это не похоже на ссылку Penpot — скопируйте ссылку из письма целиком.</string>
     <string name="that_link_isn_t_valid_make_sure_you_copied_the_entire_link">Ссылка недействительна — скопируйте ссылку из письма целиком.</string>
+    <string name="the_boards_couldn_t_be_drawn_for_printing">Не удалось отрисовать доски для печати.</string>
     <string name="the_file_was_modified_while_restoring_try_again">Файл был изменён во время восстановления. Попробуйте ещё раз.</string>
     <string name="the_file_s_current_content_will_be_replaced_by_this_version">Текущее содержимое файла будет заменено этой версией. Penpot сначала автоматически сохранит резервную копию текущего состояния — её можно будет восстановить из этого списка.</string>
     <string name="the_invitation_to_x_will_be_deleted">Приглашение для «%1$s» будет удалено.</string>

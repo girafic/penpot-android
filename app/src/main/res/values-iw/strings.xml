@@ -35,6 +35,7 @@
     <string name="n_90_days">90 יום</string>
     <string name="a_zip_archive_with_a_file_for_each_board">ארכיון ZIP עם קובץ לכל לוח.</string>
     <string name="a_new_photo_may_take_a_moment_to_appear_elsewhere_in_the_app">ייתכן שיעבור רגע עד שהתמונה החדשה תופיע בשאר האפליקציה.</string>
+    <string name="a_version_was_restored">גרסה שוחזרה</string>
     <string name="about">אודות</string>
     <string name="access_tokens">אסימוני גישה</string>
     <string name="account">חשבון</string>
@@ -99,6 +100,7 @@
     <string name="changed">השתנה</string>
     <string name="changed_pixels_are_marked_in_pink">פיקסלים שהשתנו מסומנים בוורוד</string>
     <string name="changed_since_this_version">השתנה מאז גרסה זו</string>
+    <string name="changes">שינויים</string>
     <string name="check_your_email">נא לבדוק את תיבת הדוא״ל שלך</string>
     <string name="check_your_inbox">נא לבדוק את תיבת הדואר הנכנס</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">אפשר לבחור איך האפליקציה תיראה במכשיר הזה. “מערכת” פועל לפי הגדרת המראה של ה־iPhone שלך.</string>
@@ -269,6 +271,7 @@
     <string name="keyboard_shortcuts">קיצורי מקלדת</string>
     <string name="language">שפה</string>
     <string name="large_text">טקסט גדול</string>
+    <string name="last_board">הלוח האחרון</string>
     <string name="last_modified">שינוי אחרון</string>
     <string name="layer_blur">טשטוש שכבה</string>
     <string name="layers">שכבות</string>
@@ -332,6 +335,7 @@
     <string name="no_boards_on_this_page">אין לוחות בעמוד הזה</string>
     <string name="no_changes_since_this_version">אין שינויים מאז גרסה זו</string>
     <string name="no_comments_match_the_filters">אין הערות שתואמות למסננים</string>
+    <string name="no_comments_on_this_board">אין הערות בלוח הזה</string>
     <string name="no_connection">אין חיבור</string>
     <string name="no_connection_this_is_the_copy_saved_x">אין חיבור. זהו העותק שנשמר %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">אין חיבור. זהו הקובץ כפי שנטען בפעם האחרונה.</string>
@@ -359,6 +363,7 @@
     <string name="not_verified_yet_click_the_link_in_the_email_first">עדיין לא אומת — יש ללחוץ קודם על הקישור בהודעת הדוא״ל.</string>
     <string name="notifications">התראות</string>
     <string name="ok">אישור</string>
+    <string name="off">כבוי</string>
     <string name="offline">לא מקוון</string>
     <string name="one_pdf_with_a_page_for_each_board">PDF אחד עם עמוד לכל לוח.</string>
     <string name="only_here_the_file_keeps_its_own_themes">רק כאן: הקובץ שומר על ערכות העיצוב שלו.</string>
@@ -384,6 +389,7 @@
     <string name="owner">בעלים</string>
     <string name="page">עמוד</string>
     <string name="pages">עמודים</string>
+    <string name="pages_added_renamed_or_deleted">עמודים נוספו, שונו שמם או נמחקו</string>
     <string name="passes">עובר</string>
     <string name="password">סיסמה</string>
     <string name="password_changed">הסיסמה הוחלפה</string>
@@ -403,14 +409,19 @@
     <string name="pin_as_version">נעיצה כגרסה</string>
     <string name="pinned_projects">מיזמים נעוצים</string>
     <string name="pinned_projects_will_appear_here">מיזמים נעוצים יופיעו כאן</string>
+    <string name="play_automatically">הפעלה אוטומטית</string>
     <string name="play_prototype">הפעלת אבטיפוס</string>
     <string name="post">פרסום</string>
     <string name="preparing_download">הכנת ההורדה…</string>
+    <string name="preparing_to_print">מכין להדפסה…</string>
+    <string name="presenter_view">תצוגת מציג</string>
     <string name="preview_unavailable">התצוגה המקדימה אינה זמינה</string>
     <string name="preview_version">תצוגה מקדימה של הגרסה</string>
     <string name="previewing_version_x">תצוגה מקדימה של הגרסה: %1$s</string>
     <string name="previous">הקודמת</string>
     <string name="previous_board">לוח קודם</string>
+    <string name="print">הדפסה</string>
+    <string name="print_2">הדפסה…</string>
     <string name="privacy_policy">מדיניות פרטיות</string>
     <string name="profile">פרופיל</string>
     <string name="project">מיזם</string>
@@ -448,6 +459,7 @@
     <string name="resend_available_in">אפשר לשלוח שוב בעוד</string>
     <string name="resend_email">שליחת הודעת הדוא״ל מחדש</string>
     <string name="reset_filters">איפוס מסננים</string>
+    <string name="reset_timer">איפוס הטיימר</string>
     <string name="reset_to_default">איפוס לברירת המחדל</string>
     <string name="reset_your_password">איפוס הסיסמה</string>
     <string name="reset_zoom">איפוס תקריב</string>
@@ -464,6 +476,7 @@
     <string name="save_version">שמירת גרסה</string>
     <string name="saved">נשמר</string>
     <string name="saved_x_x">נשמר %1$s · %2$s</string>
+    <string name="saved_by_others_since_you_opened_the_file">נשמר על ידי אחרים מאז שפתחת את הקובץ.</string>
     <string name="saves_the_current_state_of_the_file_as_a_named_version">שומר את המצב הנוכחי של הקובץ כגרסה בעלת שם.</string>
     <string name="saving">שומר…</string>
     <string name="saving_x_x">שומר… %1$d / %2$d</string>
@@ -526,6 +539,7 @@
     <string name="texts">טקסטים</string>
     <string name="that_doesn_t_look_like_a_penpot_link_copy_the_entire_link">זה לא נראה כמו קישור של Penpot — יש להעתיק את הקישור המלא מהודעת הדוא״ל.</string>
     <string name="that_link_isn_t_valid_make_sure_you_copied_the_entire_link">הקישור הזה שגוי — יש לוודא שהעתקת את הקישור המלא מהודעת הדוא״ל.</string>
+    <string name="the_boards_couldn_t_be_drawn_for_printing">לא ניתן היה לצייר את הלוחות להדפסה.</string>
     <string name="the_file_was_modified_while_restoring_try_again">הקובץ השתנה במהלך השחזור. נא לנסות שוב.</string>
     <string name="the_file_s_current_content_will_be_replaced_by_this_version">התוכן הנוכחי של הקובץ יוחלף בגרסה הזאת. Penpot שומר קודם גיבוי אוטומטי של המצב הנוכחי, כך שאפשר לשחזר אותו מהרשימה הזאת.</string>
     <string name="the_invitation_to_x_will_be_deleted">ההזמנה אל “%1$s” תימחק.</string>

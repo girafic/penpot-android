@@ -129,5 +129,6 @@ val PenpotShortcut.title: Int
         PenpotShortcut.Inspect -> R.string.inspect
         PenpotShortcut.Comments -> R.string.comments
         PenpotShortcut.Guides -> R.string.show_hide_guides
+        PenpotShortcut.Print -> R.string.print
         PenpotShortcut.Cancel -> R.string.cancel
     }

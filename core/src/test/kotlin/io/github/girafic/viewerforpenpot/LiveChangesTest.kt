@@ -85,6 +85,40 @@ class LiveChangesTest {
         assertEquals(setOf("43a47cf1-669c-80f7-8004-18ac29b8f1f4"), change.pageIDs)
         assertEquals(setOf("43a47cf1-669c-80f7-8004-18ac2dc275aa"), change.objectIDs)
         assertFalse(change.pagesChanged)
+        assertEquals("6ef122f5-06d2-8182-8009-02a93e9cab41", change.profileID)
+    }
+
+    private fun changedBoard(id: String, name: String) =
+        io.github.girafic.viewerforpenpot.model.Board(id, "p1", name, io.github.girafic.viewerforpenpot.model.Selrect(0.0, 0.0, 390.0, 844.0))
+
+    /**
+     * One person's changes to one page within five minutes are one entry, which moves up;
+     * another person, another page or a later change is a new one.
+     */
+    @Test
+    fun changesMergeByPersonPageAndTime() {
+        val record = io.github.girafic.viewerforpenpot.model.LiveChanges::record
+        val boards = io.github.girafic.viewerforpenpot.model.LiveChange.Kind.Boards
+        val restored = io.github.girafic.viewerforpenpot.model.LiveChange.Kind.Restored
+        val window = io.github.girafic.viewerforpenpot.model.LiveChanges.WINDOW
+        val start = 1_000_000_000L
+        var changes = record(emptyList(), boards, setOf("u1"), "p1", "Screens", listOf(changedBoard("a", "Home")), start)
+        changes = record(changes, boards, setOf("u2"), "p1", "Screens", listOf(changedBoard("b", "Cart")), start + 10_000)
+        changes = record(changes, boards, setOf("u1"), "p1", "Screens",
+            listOf(changedBoard("b", "Cart"), changedBoard("a", "Home 2")), start + 60_000)
+        assertEquals(2, changes.size)
+        assertEquals(listOf("u1"), changes[0].profileIDs)
+        assertEquals(listOf("Home 2", "Cart"), changes[0].boards.map { it.name })
+        assertEquals(start + 60_000, changes[0].at)
+        assertEquals(listOf("u2"), changes[1].profileIDs)
+
+        changes = record(changes, boards, setOf("u1"), "p1", "Screens", listOf(changedBoard("c", "Detail")), start + 60_000 + window)
+        changes = record(changes, boards, setOf("u1"), "p2", "Other", emptyList(), start + 61_000 + window)
+        changes = record(changes, restored, emptySet(), null, null, emptyList(), start + 62_000 + window)
+        changes = record(changes, restored, emptySet(), null, null, emptyList(), start + 63_000 + window)
+        assertEquals(listOf(restored, restored, boards, boards, boards, boards), changes.map { it.kind })
+        assertEquals("Other", changes[2].pageName)
+        assertEquals(listOf("Detail"), changes[3].boards.map { it.name })
     }
 
     /** A change names shapes; their root boards are the changed ones. A shape that is gone names no board. */

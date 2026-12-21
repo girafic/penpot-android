@@ -236,6 +236,13 @@ fun BoardDetailScreen(
         addMode = false
         scope.launch { pager.scrollToPage(target) }
     }
+    /** The board on its way to the print dialog ([BoardPrinting]). */
+    var printJob by remember { mutableStateOf<BoardPrintJob?>(null) }
+    fun printCurrent() {
+        val board = current ?: return
+        val context = model.renderContext(board) ?: return
+        printJob = BoardPrintJob(board.name, listOf(board to context))
+    }
     // Penpot's view mode shortcuts. Esc leaves what is on.
     KeyboardShortcuts(buildMap {
         put(PenpotShortcut.ZoomIn) { zoomRequests.tryEmit(PenpotShortcut.ZOOM_STEP) }
@@ -247,6 +254,7 @@ fun BoardDetailScreen(
         put(PenpotShortcut.Inspect, toggleInspecting)
         put(PenpotShortcut.Comments, toggleComments)
         put(PenpotShortcut.Guides) { settings.showsGuides = !settings.showsGuides }
+        put(PenpotShortcut.Print) { printCurrent() }
         if (addMode) put(PenpotShortcut.Cancel) { addMode = false }
         else if (inspecting) put(PenpotShortcut.Cancel) { inspecting = false }
     })
@@ -282,6 +290,7 @@ fun BoardDetailScreen(
                     MenuItem(stringResource(R.string.comments_in_this_file), AppIcon.Comments, { dismiss(); listing = true })
                 }
                 MenuItem(stringResource(R.string.open_live_canvas), AppIcon.Expand, { dismiss(); onLiveCanvas(current?.pageID ?: pageID) })
+                MenuItem(stringResource(R.string.print_2), AppIcon.Printer, { dismiss(); printCurrent() })
                 if (current != null && !model.isShareLink && component == null) {
                     FavoriteMenuItem(model.fileItem, dismiss, current)
                 }
@@ -434,6 +443,7 @@ fun BoardDetailScreen(
     }
 
     ErrorDialog(comments.moveError?.let { context.errorMessage(it) }) { comments.moveError = null }
+    BoardPrinting(printJob) { printJob = null }
     selected?.let { thread ->
         CommentThreadSheet(model.fileID, thread, onDismiss = { selected = null }, profiles = comments.profiles,
             teamID = model.teamID, onChange = comments::reload)

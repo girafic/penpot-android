@@ -40,6 +40,7 @@
     <string name="n_90_days">90 dní</string>
     <string name="a_zip_archive_with_a_file_for_each_board">Archiv ZIP se souborem pro každou tabuli.</string>
     <string name="a_new_photo_may_take_a_moment_to_appear_elsewhere_in_the_app">Nová fotka se může v dalších částech aplikace zobrazit až po chvíli.</string>
+    <string name="a_version_was_restored">Byla obnovena verze</string>
     <string name="about">O aplikaci</string>
     <string name="access_tokens">Přístupové tokeny</string>
     <string name="account">Účet</string>
@@ -104,6 +105,7 @@
     <string name="changed">Změněna</string>
     <string name="changed_pixels_are_marked_in_pink">Změněné pixely jsou označeny růžově</string>
     <string name="changed_since_this_version">Změněna od této verze</string>
+    <string name="changes">Změny</string>
     <string name="check_your_email">Zkontrolujte e-mail</string>
     <string name="check_your_inbox">Zkontrolujte doručenou poštu</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Vyberte, jak bude aplikace vypadat na tomto zařízení. „Systém“ se řídí nastavením vzhledu vašeho iPhonu.</string>
@@ -274,6 +276,7 @@
     <string name="keyboard_shortcuts">Klávesové zkratky</string>
     <string name="language">Jazyk</string>
     <string name="large_text">Velký text</string>
+    <string name="last_board">Poslední tabule</string>
     <string name="last_modified">Naposledy změněno</string>
     <string name="layer_blur">Rozostření vrstvy</string>
     <string name="layers">Vrstvy</string>
@@ -337,6 +340,7 @@
     <string name="no_boards_on_this_page">Na této stránce nejsou žádné tabule</string>
     <string name="no_changes_since_this_version">Od této verze beze změn</string>
     <string name="no_comments_match_the_filters">Filtrům neodpovídají žádné komentáře</string>
+    <string name="no_comments_on_this_board">Na této tabuli nejsou žádné komentáře</string>
     <string name="no_connection">Bez připojení</string>
     <string name="no_connection_this_is_the_copy_saved_x">Žádné připojení. Toto je kopie uložená %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Žádné připojení. Toto je soubor tak, jak byl naposledy načten.</string>
@@ -364,6 +368,7 @@
     <string name="not_verified_yet_click_the_link_in_the_email_first">Zatím neověřeno — nejdřív klikněte na odkaz v e-mailu.</string>
     <string name="notifications">Oznámení</string>
     <string name="ok">OK</string>
+    <string name="off">Vypnuto</string>
     <string name="offline">Offline</string>
     <string name="one_pdf_with_a_page_for_each_board">Jedno PDF se stránkou pro každou tabuli.</string>
     <string name="only_here_the_file_keeps_its_own_themes">Jen zde: soubor si ponechává své motivy.</string>
@@ -389,6 +394,7 @@
     <string name="owner">Majitel</string>
     <string name="page">Stránka</string>
     <string name="pages">Stránky</string>
+    <string name="pages_added_renamed_or_deleted">Stránky přidány, přejmenovány nebo smazány</string>
     <string name="passes">Splňuje</string>
     <string name="password">Heslo</string>
     <string name="password_changed">Heslo změněno</string>
@@ -408,14 +414,19 @@
     <string name="pin_as_version">Připnout jako verzi</string>
     <string name="pinned_projects">Připnuté projekty</string>
     <string name="pinned_projects_will_appear_here">Připnuté projekty se zobrazí zde</string>
+    <string name="play_automatically">Přehrávat automaticky</string>
     <string name="play_prototype">Přehrát prototyp</string>
     <string name="post">Odeslat</string>
     <string name="preparing_download">Příprava stahování…</string>
+    <string name="preparing_to_print">Příprava tisku…</string>
+    <string name="presenter_view">Zobrazení přednášejícího</string>
     <string name="preview_unavailable">Náhled není k dispozici</string>
     <string name="preview_version">Náhled verze</string>
     <string name="previewing_version_x">Náhled verze: %1$s</string>
     <string name="previous">Předchozí</string>
     <string name="previous_board">Předchozí tabule</string>
+    <string name="print">Tisk</string>
+    <string name="print_2">Tisk…</string>
     <string name="privacy_policy">Zásady ochrany osobních údajů</string>
     <string name="profile">Profil</string>
     <string name="project">Projekt</string>
@@ -453,6 +464,7 @@
     <string name="resend_available_in">Znovu odeslat lze za</string>
     <string name="resend_email">Znovu odeslat e-mail</string>
     <string name="reset_filters">Resetovat filtry</string>
+    <string name="reset_timer">Vynulovat časovač</string>
     <string name="reset_to_default">Obnovit výchozí</string>
     <string name="reset_your_password">Obnovení hesla</string>
     <string name="reset_zoom">Obnovit přiblížení</string>
@@ -469,6 +481,7 @@
     <string name="save_version">Uložit verzi</string>
     <string name="saved">Uloženo</string>
     <string name="saved_x_x">Uloženo %1$s · %2$s</string>
+    <string name="saved_by_others_since_you_opened_the_file">Uloženo ostatními od chvíle, kdy jste soubor otevřeli.</string>
     <string name="saves_the_current_state_of_the_file_as_a_named_version">Uloží aktuální stav souboru jako pojmenovanou verzi.</string>
     <string name="saving">Ukládání…</string>
     <string name="saving_x_x">Ukládání… %1$d / %2$d</string>
@@ -531,6 +544,7 @@
     <string name="texts">Texty</string>
     <string name="that_doesn_t_look_like_a_penpot_link_copy_the_entire_link">Tohle nevypadá jako odkaz Penpot — zkopírujte celý odkaz z e-mailu.</string>
     <string name="that_link_isn_t_valid_make_sure_you_copied_the_entire_link">Odkaz není platný — ujistěte se, že jste zkopírovali celý odkaz z e-mailu.</string>
+    <string name="the_boards_couldn_t_be_drawn_for_printing">Tabule se nepodařilo vykreslit pro tisk.</string>
     <string name="the_file_was_modified_while_restoring_try_again">Soubor se během obnovení změnil. Zkuste to znovu.</string>
     <string name="the_file_s_current_content_will_be_replaced_by_this_version">Aktuální obsah souboru bude nahrazen touto verzí. Penpot nejprve automaticky zálohuje aktuální stav, takže ho můžete obnovit z tohoto seznamu.</string>
     <string name="the_invitation_to_x_will_be_deleted">Pozvánka pro „%1$s“ bude smazána.</string>

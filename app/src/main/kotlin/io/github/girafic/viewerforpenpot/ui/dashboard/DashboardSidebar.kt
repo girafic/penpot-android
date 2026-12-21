@@ -83,14 +83,9 @@ fun DashboardSidebar(
     val appState = ViewerApp.instance.appState
     val baseURL = appState.client?.baseURL?.toString()?.trimEnd('/')
     Column(modifier.background(Penpot.colors.page).statusBarsPadding().navigationBarsPadding()) {
-        // The dashboard's bar: the account (its settings), the title, a link to open.
+        // The dashboard's bar: the title, a link to open. The account is at the foot, as in Penpot.
         Row(Modifier.fillMaxWidth().height(56.dp).padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            PenpotAvatar(
-                appState.profile?.photoId, baseURL, size = 36.dp,
-                initials = appState.profile?.displayName ?: appState.lastEmail,
-                modifier = Modifier.clickable { onSelect(DashboardSection.Settings, null) },
-            )
-            Text(stringResource(R.string.dashboard), Modifier.weight(1f).padding(start = 12.dp),
+            Text(stringResource(R.string.dashboard), Modifier.weight(1f).padding(start = 8.dp),
                 style = workSans(TextRole.Headline), maxLines = 1, overflow = TextOverflow.Ellipsis)
             PenpotIconButton(AppIcon.ExternalLink, stringResource(R.string.open_link), onOpenLink)
         }
@@ -134,6 +129,41 @@ fun DashboardSidebar(
                     overview.pinned.forEach { project ->
                         row(project.name, AppIcon.Pin, project.fileCount, DashboardSection.Project, project.id)
                     }
+                }
+            }
+        }
+        SidebarProfile(selected = section == DashboardSection.Settings) { onSelect(DashboardSection.Settings, null) }
+    }
+}
+
+/**
+ * Penpot's profile at the foot of its dashboard sidebar (`profile-section*`; the iOS app's
+ * `sidebarProfile`): the avatar and the name, the account's server (or email) below where there
+ * are several. A tap opens Settings.
+ */
+@Composable
+private fun SidebarProfile(selected: Boolean, onClick: () -> Unit) {
+    val appState = ViewerApp.instance.appState
+    val baseURL = appState.client?.baseURL?.toString()?.trimEnd('/')
+    val name = appState.profile?.displayName ?: appState.lastEmail ?: stringResource(R.string.account)
+    val active = appState.accounts.firstOrNull { it.id == appState.accountID }
+    Column {
+        HorizontalDivider(color = Penpot.colors.foreground.copy(alpha = 0.1f))
+        Row(
+            Modifier.padding(8.dp).fillMaxWidth().clip(RoundedCornerShape(8.dp))
+                .background(if (selected) Penpot.colors.surfacePressed else Penpot.colors.page)
+                .clickable(onClick = onClick).semantics { this.selected = selected }
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            PenpotAvatar(appState.profile?.photoId, baseURL, size = 32.dp, initials = name)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                Text(name, style = workSans(TextRole.Subheadline, if (selected) FontWeight.SemiBold else FontWeight.Medium),
+                    color = if (selected) Penpot.colors.accent else Penpot.colors.foreground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (appState.accounts.size > 1 && active != null) {
+                    Text(active.distinction(appState.accounts), style = workSans(TextRole.Caption), color = Penpot.colors.secondaryText,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }

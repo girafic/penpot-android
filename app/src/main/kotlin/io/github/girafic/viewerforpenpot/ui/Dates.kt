@@ -16,7 +16,12 @@ import kotlin.math.abs
  */
 fun relativeDate(iso: String?, locale: Locale): String {
     val date = PenpotDate.parse(iso) ?: return ""
-    val relative = PenpotDate.relative(date)
+    return relativeDate(date, java.time.Instant.now(), locale)
+}
+
+/** The same for a moment the app took itself. */
+fun relativeDate(date: java.time.Instant, now: java.time.Instant, locale: Locale): String {
+    val relative = PenpotDate.relative(date, now)
     val formatter = RelativeDateTimeFormatter.getInstance(ULocale.forLocale(locale))
     val unit = when (relative.unit) {
         PenpotDate.Unit.SECOND -> RelativeUnit.SECONDS

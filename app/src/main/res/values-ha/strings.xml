@@ -30,6 +30,7 @@
     <string name="n_90_days">Kwanaki 90</string>
     <string name="a_zip_archive_with_a_file_for_each_board">Ma\'ajiyar ZIP mai fayil ɗaya ga kowane allo.</string>
     <string name="a_new_photo_may_take_a_moment_to_appear_elsewhere_in_the_app">Sabon hoto na iya ɗaukar ɗan lokaci kafin ya bayyana a wasu wurare a cikin manhajar.</string>
+    <string name="a_version_was_restored">An maido da wani siga</string>
     <string name="about">Game da</string>
     <string name="access_tokens">Tokens na shiga</string>
     <string name="account">Asusu</string>
@@ -94,6 +95,7 @@
     <string name="changed">An canza</string>
     <string name="changed_pixels_are_marked_in_pink">Pixels da aka canza an yi musu alama da ruwan hoda</string>
     <string name="changed_since_this_version">An canza tun wannan siga</string>
+    <string name="changes">Canje-canje</string>
     <string name="check_your_email">Duba imel ɗinka</string>
     <string name="check_your_inbox">Duba akwatin saƙonka</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Zaɓi yadda manhajar za ta bayyana a wannan na\'urar. “Tsarin na\'ura” yana bin saitin kamannin iPhone ɗinka.</string>
@@ -264,6 +266,7 @@
     <string name="keyboard_shortcuts">allon harufa yanke</string>
     <string name="language">Harshe</string>
     <string name="large_text">Babban rubutu</string>
+    <string name="last_board">Hukuma ta ƙarshe</string>
     <string name="last_modified">An gyara na ƙarshe</string>
     <string name="layer_blur">Dushewar layi</string>
     <string name="layers">Matakai</string>
@@ -327,6 +330,7 @@
     <string name="no_boards_on_this_page">Babu alluna a wannan shafi</string>
     <string name="no_changes_since_this_version">Babu canji tun wannan siga</string>
     <string name="no_comments_match_the_filters">Babu sharhin da ya dace da abubuwan tacewa</string>
+    <string name="no_comments_on_this_board">Babu sharhohi a kan wannan hukuma</string>
     <string name="no_connection">Babu haɗi</string>
     <string name="no_connection_this_is_the_copy_saved_x">Babu haɗi. Wannan shi ne kwafin da aka adana %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Babu haɗi. Wannan shi ne fayil kamar yadda aka loda shi na ƙarshe.</string>
@@ -354,6 +358,7 @@
     <string name="not_verified_yet_click_the_link_in_the_email_first">Ba a tabbatar ba tukuna — fara danna hanyar da ke cikin imel.</string>
     <string name="notifications">Sanarwa</string>
     <string name="ok">To</string>
+    <string name="off">A kashe</string>
     <string name="offline">Ba tare da intanet ba</string>
     <string name="one_pdf_with_a_page_for_each_board">PDF ɗaya mai shafi ɗaya ga kowane allo.</string>
     <string name="only_here_the_file_keeps_its_own_themes">A nan kawai: fayil ɗin yana riƙe jigoginsa.</string>
@@ -379,6 +384,7 @@
     <string name="owner">Mai shi</string>
     <string name="page">Shafi</string>
     <string name="pages">Shafi</string>
+    <string name="pages_added_renamed_or_deleted">An ƙara, an sake suna ko an goge shafuka</string>
     <string name="passes">Ya wuce</string>
     <string name="password">Lambar tsaro</string>
     <string name="password_changed">An canza lambar tsaro</string>
@@ -398,14 +404,19 @@
     <string name="pin_as_version">Liƙa a matsayin siga</string>
     <string name="pinned_projects">Ayyukan da aka liƙa</string>
     <string name="pinned_projects_will_appear_here">Ayyukan da aka liƙa za su bayyana a nan</string>
+    <string name="play_automatically">Kunna kai tsaye</string>
     <string name="play_prototype">Kunna samfur</string>
     <string name="post">Aika</string>
     <string name="preparing_download">Ana shirya saukewa…</string>
+    <string name="preparing_to_print">Ana shirya bugawa…</string>
+    <string name="presenter_view">Kallon mai gabatarwa</string>
     <string name="preview_unavailable">Ba a samun samfoti</string>
     <string name="preview_version">Samfotin siga</string>
     <string name="previewing_version_x">Ana samfotin siga: %1$s</string>
     <string name="previous">can baya</string>
     <string name="previous_board">Hukuma ta baya</string>
+    <string name="print">Buga</string>
+    <string name="print_2">Buga…</string>
     <string name="privacy_policy">Matakan kaɗaita</string>
     <string name="profile">Bayanan martaba</string>
     <string name="project">Aiki</string>
@@ -443,6 +454,7 @@
     <string name="resend_available_in">Za a iya sake aikawa cikin</string>
     <string name="resend_email">Sake aika imel</string>
     <string name="reset_filters">Sake saita tacewa</string>
+    <string name="reset_timer">Sake saita lokaci</string>
     <string name="reset_to_default">Mayar da na asali</string>
     <string name="reset_your_password">Sake saita lambar tsaronka</string>
     <string name="reset_zoom">zake zukowa</string>
@@ -459,6 +471,7 @@
     <string name="save_version">Ajiye siga</string>
     <string name="saved">An adana</string>
     <string name="saved_x_x">An adana %1$s · %2$s</string>
+    <string name="saved_by_others_since_you_opened_the_file">Wasu sun ajiye tun lokacin da ka buɗe fayil ɗin.</string>
     <string name="saves_the_current_state_of_the_file_as_a_named_version">Yana ajiye yanayin kundin na yanzu a matsayin siga mai suna.</string>
     <string name="saving">Ana adanawa…</string>
     <string name="saving_x_x">Ana adanawa… %1$d / %2$d</string>
@@ -521,6 +534,7 @@
     <string name="texts">Rubutu</string>
     <string name="that_doesn_t_look_like_a_penpot_link_copy_the_entire_link">Wannan bai yi kama da hanyar Penpot ba — kwafi duka hanyar daga imel.</string>
     <string name="that_link_isn_t_valid_make_sure_you_copied_the_entire_link">Wannan hanyar ba ta da inganci — tabbatar ka kwafi duka hanyar daga imel.</string>
+    <string name="the_boards_couldn_t_be_drawn_for_printing">Ba a iya zana hukumomin don bugawa ba.</string>
     <string name="the_file_was_modified_while_restoring_try_again">An gyara kundin yayin maidowa. Sake gwadawa.</string>
     <string name="the_file_s_current_content_will_be_replaced_by_this_version">Za a maye gurbin abin da ke cikin kundin yanzu da wannan siga. Penpot zai fara ajiye kwafin ajiya na yanayin yanzu kai tsaye, don ka iya maido da shi daga wannan jerin.</string>
     <string name="the_invitation_to_x_will_be_deleted">Za a goge gayyatar zuwa “%1$s”.</string>

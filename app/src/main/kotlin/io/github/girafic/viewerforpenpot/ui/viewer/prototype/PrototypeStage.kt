@@ -452,6 +452,19 @@ class PrototypeStage(private val scope: CoroutineScope, private val density: Flo
         show(target, transition, preserveScroll = false, remember = true)
     }
 
+    /**
+     * The player's "Play automatically": the next board of the viewer's list, after the last
+     * one the first again, cross-faded. Not remembered for going back: a stand runs for hours.
+     */
+    fun advance() {
+        val model = model ?: return
+        val first = model.viewerBoards.firstOrNull() ?: return
+        val index = model.viewerBoards.indexOf(current?.board?.id)
+        val next = if (index >= 0) model.viewerBoards.getOrNull(index + 1) ?: first else first
+        if (next == current?.board?.id) return
+        show(next, PrototypeTransition.slideshow, preserveScroll = false, remember = false)
+    }
+
     /** A sideways swipe: the boards push each other along. */
     fun swipe(towardsLeft: Boolean) {
         if (busy) return

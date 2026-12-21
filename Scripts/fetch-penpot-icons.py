@@ -49,6 +49,7 @@ EXTRA_ICONS = [
     "download-circle", "cloud-off",  # "Available Offline" and no connection
     "keyboard",  # Settings: the keyboard shortcuts
     "star",  # Favorites
+    "printer",  # Print
     "info-i",  # Penpot's own `info` is an exclamation mark, which reads as a warning
 ]
 

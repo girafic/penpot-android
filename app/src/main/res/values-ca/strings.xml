@@ -30,6 +30,7 @@
     <string name="n_90_days">90 dies</string>
     <string name="a_zip_archive_with_a_file_for_each_board">Un arxiu ZIP amb un fitxer per a cada tauler.</string>
     <string name="a_new_photo_may_take_a_moment_to_appear_elsewhere_in_the_app">Una foto nova pot trigar una estona a aparèixer a la resta de l’aplicació.</string>
+    <string name="a_version_was_restored">S’ha restaurat una versió</string>
     <string name="about">Quant a</string>
     <string name="access_tokens">Tokens d’accés</string>
     <string name="account">Compte</string>
@@ -94,6 +95,7 @@
     <string name="changed">Modificat</string>
     <string name="changed_pixels_are_marked_in_pink">Els píxels canviats es marquen en rosa</string>
     <string name="changed_since_this_version">Modificat des d’aquesta versió</string>
+    <string name="changes">Canvis</string>
     <string name="check_your_email">Comproveu el correu</string>
     <string name="check_your_inbox">Reviseu la safata d’entrada</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Trieu l’aspecte de l’aplicació en aquest dispositiu. «Sistema» segueix l’ajust d’aparença de l’iPhone.</string>
@@ -264,6 +266,7 @@
     <string name="keyboard_shortcuts">Dreceres de teclat</string>
     <string name="language">Llengua</string>
     <string name="large_text">Text gran</string>
+    <string name="last_board">Últim tauler</string>
     <string name="last_modified">Darrera modificació</string>
     <string name="layer_blur">Difuminat de la capa</string>
     <string name="layers">Capes</string>
@@ -327,6 +330,7 @@
     <string name="no_boards_on_this_page">No hi ha taulers en aquesta pàgina</string>
     <string name="no_changes_since_this_version">Cap canvi des d’aquesta versió</string>
     <string name="no_comments_match_the_filters">Cap comentari no coincideix amb els filtres</string>
+    <string name="no_comments_on_this_board">No hi ha comentaris en aquest tauler</string>
     <string name="no_connection">Sense connexió</string>
     <string name="no_connection_this_is_the_copy_saved_x">Sense connexió. Aquesta és la còpia desada %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Sense connexió. Aquest és el fitxer tal com es va carregar l’última vegada.</string>
@@ -354,6 +358,7 @@
     <string name="not_verified_yet_click_the_link_in_the_email_first">Encara no s’ha verificat — primer feu clic a l’enllaç del correu.</string>
     <string name="notifications">Notificacions</string>
     <string name="ok">D’acord</string>
+    <string name="off">Desactivat</string>
     <string name="offline">Fora de línia</string>
     <string name="one_pdf_with_a_page_for_each_board">Un PDF amb una pàgina per a cada tauler.</string>
     <string name="only_here_the_file_keeps_its_own_themes">Només aquí: el fitxer conserva els seus temes.</string>
@@ -379,6 +384,7 @@
     <string name="owner">Propietari</string>
     <string name="page">Pàgina</string>
     <string name="pages">Pàgines</string>
+    <string name="pages_added_renamed_or_deleted">Pàgines afegides, canviades de nom o suprimides</string>
     <string name="passes">Compleix</string>
     <string name="password">Contrasenya</string>
     <string name="password_changed">S’ha canviat la contrasenya</string>
@@ -398,14 +404,19 @@
     <string name="pin_as_version">Fixa com a versió</string>
     <string name="pinned_projects">Projectes fixats</string>
     <string name="pinned_projects_will_appear_here">Els projectes fixats apareixeran aquí</string>
+    <string name="play_automatically">Reprodueix automàticament</string>
     <string name="play_prototype">Reprodueix el prototip</string>
     <string name="post">Publica</string>
     <string name="preparing_download">S’està preparant la baixada…</string>
+    <string name="preparing_to_print">S’està preparant la impressió…</string>
+    <string name="presenter_view">Vista del presentador</string>
     <string name="preview_unavailable">La previsualització no està disponible</string>
     <string name="preview_version">Previsualitza la versió</string>
     <string name="previewing_version_x">Previsualització de la versió: %1$s</string>
     <string name="previous">Anterior</string>
     <string name="previous_board">Tauler anterior</string>
+    <string name="print">Imprimeix</string>
+    <string name="print_2">Imprimeix…</string>
     <string name="privacy_policy">Política de privadesa</string>
     <string name="profile">Perfil</string>
     <string name="project">Projecte</string>
@@ -443,6 +454,7 @@
     <string name="resend_available_in">Reenviament disponible d’aquí a</string>
     <string name="resend_email">Reenvia el correu</string>
     <string name="reset_filters">Restableix els filtres</string>
+    <string name="reset_timer">Restableix el cronòmetre</string>
     <string name="reset_to_default">Restableix els valors predeterminats</string>
     <string name="reset_your_password">Restabliu la contrasenya</string>
     <string name="reset_zoom">Restableix el zoom</string>
@@ -459,6 +471,7 @@
     <string name="save_version">Desa la versió</string>
     <string name="saved">Desat</string>
     <string name="saved_x_x">Desat %1$s · %2$s</string>
+    <string name="saved_by_others_since_you_opened_the_file">Desat per altres persones des que heu obert el fitxer.</string>
     <string name="saves_the_current_state_of_the_file_as_a_named_version">Desa l’estat actual del fitxer com una versió amb nom.</string>
     <string name="saving">Desant…</string>
     <string name="saving_x_x">Desant… %1$d / %2$d</string>
@@ -521,6 +534,7 @@
     <string name="texts">Textos</string>
     <string name="that_doesn_t_look_like_a_penpot_link_copy_the_entire_link">No sembla un enllaç del Penpot — copieu l’enllaç complet del correu.</string>
     <string name="that_link_isn_t_valid_make_sure_you_copied_the_entire_link">L’enllaç no és vàlid — assegureu-vos d’haver copiat l’enllaç complet del correu.</string>
+    <string name="the_boards_couldn_t_be_drawn_for_printing">No s’han pogut dibuixar els taulers per imprimir-los.</string>
     <string name="the_file_was_modified_while_restoring_try_again">El fitxer s’ha modificat durant la restauració. Torneu-ho a provar.</string>
     <string name="the_file_s_current_content_will_be_replaced_by_this_version">El contingut actual del fitxer se substituirà per aquesta versió. Abans, el Penpot desa una còpia de seguretat automàtica de l’estat actual, que podreu restaurar des d’aquesta llista.</string>
     <string name="the_invitation_to_x_will_be_deleted">S’eliminarà la invitació a «%1$s».</string>

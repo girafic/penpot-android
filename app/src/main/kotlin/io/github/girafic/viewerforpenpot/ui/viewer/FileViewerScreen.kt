@@ -28,6 +28,8 @@ import io.github.girafic.viewerforpenpot.net.PenpotExport
 import io.github.girafic.viewerforpenpot.net.exportBoards
 import io.github.girafic.viewerforpenpot.render.RenderContext
 import io.github.girafic.viewerforpenpot.ui.components.ButtonSize
+import io.github.girafic.viewerforpenpot.ui.components.ButtonRole
+import androidx.compose.foundation.layout.Spacer
 import io.github.girafic.viewerforpenpot.ui.components.ContextMenuBox
 import io.github.girafic.viewerforpenpot.ui.components.ErrorDialog
 import io.github.girafic.viewerforpenpot.ui.components.MenuItem
@@ -138,12 +140,25 @@ fun FileViewerScreen(
     var exportTargets by remember { mutableStateOf<List<Board>?>(null) }
     var exporting by remember { mutableStateOf(false) }
     var exportError by remember { mutableStateOf<String?>(null) }
+    /** What others saved while the file is open ([FileChangesSheet]). */
+    var showsChanges by remember { mutableStateOf(false) }
+    /** Boards on their way to the print dialog ([BoardPrinting]). */
+    var printJob by remember { mutableStateOf<BoardPrintJob?>(null) }
+    /** The boards, as they are now, to the print dialog: one under its own name, several under the file's. */
+    fun print(boards: List<Board>) {
+        val items = boards.mapNotNull { board -> model.renderContext(board)?.let { board to it } }
+        if (items.isNotEmpty()) printJob = BoardPrintJob(if (boards.size == 1) boards[0].name else model.name, items)
+    }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     BackHandler(selection != null) { selection = null }
     val searchFocus = remember { FocusRequester() }
     KeyboardShortcuts(buildMap {
-        if (selection != null) put(PenpotShortcut.Cancel) { selection = null }
+        selection?.let { selected ->
+            put(PenpotShortcut.Cancel) { selection = null }
+            if (selected.isNotEmpty()) put(PenpotShortcut.Print) { print(model.pages.flatMap { it.boards }.filter { it.id in selected }) }
+        }
+        if (selection != null) Unit
         else if (model.hasContent) put(PenpotShortcut.Search) { runCatching { searchFocus.requestFocus() } }
     })
     fun toggle(board: Board) {
@@ -200,6 +215,10 @@ fun FileViewerScreen(
                 ) {
                     Text(pluralStringResource(R.plurals.x_boards, selecting.size, selecting.size), Modifier.weight(1f),
                         style = workSans(TextRole.Subheadline, FontWeight.Medium))
+                    PenpotButton(stringResource(R.string.print), {
+                        print(model.pages.flatMap { it.boards }.filter { it.id in selecting })
+                    }, role = ButtonRole.Secondary, size = ButtonSize.Compact, enabled = selecting.isNotEmpty())
+                    Spacer(Modifier.width(8.dp))
                     PenpotButton(stringResource(R.string.export), {
                         exportTargets = model.pages.flatMap { it.boards }.filter { it.id in selecting }
                     }, size = ButtonSize.Compact, enabled = selecting.isNotEmpty())
@@ -262,6 +281,9 @@ fun FileViewerScreen(
                         if (model.live.peers.isNotEmpty() && selecting == null) {
                         item(key = "peers", span = { GridItemSpan(maxLineSpan) }) { PeersRow(model.live) }
                     }
+                        if (model.live.changes.isNotEmpty() && selecting == null) {
+                        item(key = "changes", span = { GridItemSpan(maxLineSpan) }) { FileChangesRow(model.live) { showsChanges = true } }
+                    }
                     model.assets?.takeIf { !it.isEmpty && selecting == null }?.let { assets ->
                             item(key = "assets", span = { GridItemSpan(maxLineSpan) }) { AssetsRow(assets, onAssets) }
                         }
@@ -294,6 +316,7 @@ fun FileViewerScreen(
                                         Modifier.draggableBoard(board, haptic = false, onStart = close) { model.renderContext(board) }
                                     }, menu = { dismiss ->
                                         MenuItem(stringResource(R.string.export_board_2), AppIcon.Download, { dismiss(); exportTargets = listOf(board) })
+                                        MenuItem(stringResource(R.string.print_2), AppIcon.Printer, { dismiss(); print(listOf(board)) })
                                         MenuItem(stringResource(R.string.select), AppIcon.Tick, { dismiss(); selection = setOf(board.id) })
                                         if (!model.isShareLink) FavoriteMenuItem(model.fileItem, dismiss, board)
                                     }) {
@@ -330,6 +353,13 @@ fun FileViewerScreen(
         ExportBoardSheet(boards, onExport = { format, scale -> export(boards, format, scale) }, onDismiss = { exportTargets = null })
     }
     if (exporting) ExportingOverlay()
+    if (showsChanges) {
+        FileChangesSheet(model.live, onOpen = { board ->
+            showsChanges = false
+            onBoard(model.pages.flatMap { it.boards }.firstOrNull { it.id == board.id } ?: board, null)
+        }, onDismiss = { showsChanges = false })
+    }
+    BoardPrinting(printJob) { printJob = null }
     ErrorDialog(exportError) { exportError = null }
 }
 

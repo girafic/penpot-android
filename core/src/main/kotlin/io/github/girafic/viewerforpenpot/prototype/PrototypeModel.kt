@@ -447,6 +447,9 @@ data class PrototypeTransition(
     companion object {
         val instant = PrototypeTransition(Kind.None, Pt.zero, 0.0, Pt.zero to Pt(1.0, 1.0), false)
 
+        /** The player's "Play automatically": half a second's dissolve, CSS `ease`. */
+        val slideshow = PrototypeTransition(Kind.Dissolve, Pt.zero, 0.5, Pt(0.25, 0.1) to Pt(0.25, 1.0), false)
+
         fun of(animation: PrototypeAnimation?): PrototypeTransition {
             val type = animation?.animationType ?: return instant
             val kind = when (type) {

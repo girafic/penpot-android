@@ -25,6 +25,7 @@
     <string name="n_90_days">90일</string>
     <string name="a_zip_archive_with_a_file_for_each_board">보드마다 파일 하나씩 담긴 ZIP 압축 파일.</string>
     <string name="a_new_photo_may_take_a_moment_to_appear_elsewhere_in_the_app">새 사진이 앱의 다른 곳에 표시되기까지 잠시 시간이 걸릴 수 있습니다.</string>
+    <string name="a_version_was_restored">버전이 복원됨</string>
     <string name="about">정보</string>
     <string name="access_tokens">액세스 토큰</string>
     <string name="account">계정</string>
@@ -89,6 +90,7 @@
     <string name="changed">변경됨</string>
     <string name="changed_pixels_are_marked_in_pink">변경된 픽셀은 분홍색으로 표시됩니다</string>
     <string name="changed_since_this_version">이 버전 이후 변경됨</string>
+    <string name="changes">변경 사항</string>
     <string name="check_your_email">이메일을 확인하세요</string>
     <string name="check_your_inbox">받은편지함을 확인하세요</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">이 기기에서 앱이 표시되는 방식을 선택하세요. “시스템”은 iPhone의 모양 설정을 따릅니다.</string>
@@ -259,6 +261,7 @@
     <string name="keyboard_shortcuts">키보드 단축키</string>
     <string name="language">언어</string>
     <string name="large_text">큰 텍스트</string>
+    <string name="last_board">마지막 보드</string>
     <string name="last_modified">마지막 수정</string>
     <string name="layer_blur">레이어 흐림</string>
     <string name="layers">레이어</string>
@@ -322,6 +325,7 @@
     <string name="no_boards_on_this_page">이 페이지에 보드가 없습니다</string>
     <string name="no_changes_since_this_version">이 버전 이후 변경 사항 없음</string>
     <string name="no_comments_match_the_filters">필터와 일치하는 댓글이 없습니다</string>
+    <string name="no_comments_on_this_board">이 보드에 댓글이 없습니다</string>
     <string name="no_connection">연결 없음</string>
     <string name="no_connection_this_is_the_copy_saved_x">연결되지 않았습니다. %1$s 저장된 사본입니다.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">연결되지 않았습니다. 마지막으로 불러왔을 때의 파일입니다.</string>
@@ -349,6 +353,7 @@
     <string name="not_verified_yet_click_the_link_in_the_email_first">아직 인증되지 않았습니다 — 먼저 이메일의 링크를 클릭하세요.</string>
     <string name="notifications">알림</string>
     <string name="ok">확인</string>
+    <string name="off">끔</string>
     <string name="offline">오프라인</string>
     <string name="one_pdf_with_a_page_for_each_board">보드마다 한 페이지씩 담긴 PDF 하나.</string>
     <string name="only_here_the_file_keeps_its_own_themes">여기에서만: 파일은 자체 테마를 유지합니다.</string>
@@ -374,6 +379,7 @@
     <string name="owner">소유자(Owner)</string>
     <string name="page">페이지</string>
     <string name="pages">페이지</string>
+    <string name="pages_added_renamed_or_deleted">페이지 추가, 이름 변경 또는 삭제</string>
     <string name="passes">통과</string>
     <string name="password">비밀번호</string>
     <string name="password_changed">비밀번호 변경 완료</string>
@@ -393,14 +399,19 @@
     <string name="pin_as_version">버전으로 고정</string>
     <string name="pinned_projects">고정된 프로젝트</string>
     <string name="pinned_projects_will_appear_here">고정된 프로젝트가 여기에 표시됩니다</string>
+    <string name="play_automatically">자동 재생</string>
     <string name="play_prototype">프로토타입 재생</string>
     <string name="post">게시</string>
     <string name="preparing_download">다운로드 준비 중…</string>
+    <string name="preparing_to_print">프린트 준비 중…</string>
+    <string name="presenter_view">발표자 보기</string>
     <string name="preview_unavailable">미리보기를 사용할 수 없음</string>
     <string name="preview_version">버전 미리보기</string>
     <string name="previewing_version_x">버전 미리보기: %1$s</string>
     <string name="previous">이전</string>
     <string name="previous_board">이전 보드</string>
+    <string name="print">프린트</string>
+    <string name="print_2">프린트…</string>
     <string name="privacy_policy">개인정보 처리방침</string>
     <string name="profile">프로필</string>
     <string name="project">프로젝트</string>
@@ -438,6 +449,7 @@
     <string name="resend_available_in">재전송까지 남은 시간</string>
     <string name="resend_email">이메일 재전송</string>
     <string name="reset_filters">필터 초기화</string>
+    <string name="reset_timer">타이머 재설정</string>
     <string name="reset_to_default">기본값으로 초기화</string>
     <string name="reset_your_password">비밀번호 재설정</string>
     <string name="reset_zoom">확대/축소 초기화</string>
@@ -454,6 +466,7 @@
     <string name="save_version">버전 저장</string>
     <string name="saved">저장됨</string>
     <string name="saved_x_x">%1$s 저장됨 · %2$s</string>
+    <string name="saved_by_others_since_you_opened_the_file">파일을 연 뒤 다른 사람이 저장한 변경 사항입니다.</string>
     <string name="saves_the_current_state_of_the_file_as_a_named_version">파일의 현재 상태를 이름이 지정된 버전으로 저장합니다.</string>
     <string name="saving">저장 중…</string>
     <string name="saving_x_x">저장 중… %1$d / %2$d</string>
@@ -516,6 +529,7 @@
     <string name="texts">텍스트</string>
     <string name="that_doesn_t_look_like_a_penpot_link_copy_the_entire_link">Penpot 링크가 아닌 것 같습니다 — 이메일의 링크 전체를 복사하세요.</string>
     <string name="that_link_isn_t_valid_make_sure_you_copied_the_entire_link">유효하지 않은 링크입니다 — 이메일의 링크 전체를 복사했는지 확인하세요.</string>
+    <string name="the_boards_couldn_t_be_drawn_for_printing">프린트할 보드를 그릴 수 없습니다.</string>
     <string name="the_file_was_modified_while_restoring_try_again">복원하는 동안 파일이 수정되었습니다. 다시 시도하세요.</string>
     <string name="the_file_s_current_content_will_be_replaced_by_this_version">파일의 현재 내용이 이 버전으로 대체됩니다. Penpot은 먼저 현재 상태를 자동으로 백업하므로 이 목록에서 복원할 수 있습니다.</string>
     <string name="the_invitation_to_x_will_be_deleted">“%1$s”에게 보낸 초대가 삭제됩니다.</string>

@@ -30,6 +30,7 @@
     <string name="n_90_days">90 dagar</string>
     <string name="a_zip_archive_with_a_file_for_each_board">Eitt ZIP-skjalasavn við einari fílu fyri hvørt borð.</string>
     <string name="a_new_photo_may_take_a_moment_to_appear_elsewhere_in_the_app">Ein nýggj mynd kann taka eina løtu um at síggjast aðrastaðni í appini.</string>
+    <string name="a_version_was_restored">Ein útgáva varð endurstovnað</string>
     <string name="about">Um</string>
     <string name="access_tokens">Atgongdartekin</string>
     <string name="account">Konto</string>
@@ -94,6 +95,7 @@
     <string name="changed">Broytt</string>
     <string name="changed_pixels_are_marked_in_pink">Broyttir pixlar eru merktir við ljósareyðum</string>
     <string name="changed_since_this_version">Broytt síðan hesa útgávuna</string>
+    <string name="changes">Broytingar</string>
     <string name="check_your_email">Hygg í teldupostin</string>
     <string name="check_your_inbox">Hygg í postkassan</string>
     <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Vel, hvussu appin sær út á hesum tólinum. „Kervi“ fylgir útsjóndarstillingini á tínum iPhone.</string>
@@ -264,6 +266,7 @@
     <string name="keyboard_shortcuts">Snarvegir á knappaborðinum</string>
     <string name="language">Mál</string>
     <string name="large_text">Stórur tekstur</string>
+    <string name="last_board">Seinasta borð</string>
     <string name="last_modified">Seinast broytt</string>
     <string name="layer_blur">Lagóskýrleiki</string>
     <string name="layers">Løg</string>
@@ -327,6 +330,7 @@
     <string name="no_boards_on_this_page">Eingi borð á hesi síðuni</string>
     <string name="no_changes_since_this_version">Ongar broytingar síðan hesa útgávuna</string>
     <string name="no_comments_match_the_filters">Ongar viðmerkingar samsvara við síurnar</string>
+    <string name="no_comments_on_this_board">Ongar viðmerkingar á hesum borðinum</string>
     <string name="no_connection">Einki samband</string>
     <string name="no_connection_this_is_the_copy_saved_x">Einki samband. Hetta er avritið, sum varð goymt %1$s.</string>
     <string name="no_connection_this_is_the_file_as_it_was_last_loaded">Einki samband. Hetta er fílan, sum hon seinast varð innlisin.</string>
@@ -354,6 +358,7 @@
     <string name="not_verified_yet_click_the_link_in_the_email_first">Ikki váttað enn — trýst fyrst á leinkið í teldupostinum.</string>
     <string name="notifications">Fráboðanir</string>
     <string name="ok">Ókey</string>
+    <string name="off">Slökt</string>
     <string name="offline">Offline</string>
     <string name="one_pdf_with_a_page_for_each_board">Eitt PDF við einari síðu fyri hvørt borð.</string>
     <string name="only_here_the_file_keeps_its_own_themes">Bara her: fílan varðveitir síni egnu tema.</string>
@@ -379,6 +384,7 @@
     <string name="owner">Eigari</string>
     <string name="page">Síða</string>
     <string name="pages">Síður</string>
+    <string name="pages_added_renamed_or_deleted">Síður lagdar afturat, umdoyptar ella strikaðar</string>
     <string name="passes">Stóðst</string>
     <string name="password">Loyniorð</string>
     <string name="password_changed">Loyniorðið er broytt</string>
@@ -398,14 +404,19 @@
     <string name="pin_as_version">Fest sum útgávu</string>
     <string name="pinned_projects">Festar verkætlanir</string>
     <string name="pinned_projects_will_appear_here">Festar verkætlanir verða víst her</string>
+    <string name="play_automatically">Spæl sjálvvirkandi</string>
     <string name="play_prototype">Spæl frumsnið</string>
     <string name="post">Send</string>
     <string name="preparing_download">Ger niðurtøkuna klára…</string>
+    <string name="preparing_to_print">Fyrireikar prent…</string>
+    <string name="presenter_view">Framløgusýni</string>
     <string name="preview_unavailable">Undanvísing ikki tøk</string>
     <string name="preview_version">Undanvís útgávu</string>
     <string name="previewing_version_x">Undanvísing av útgávu: %1$s</string>
     <string name="previous">Undanfarna</string>
     <string name="previous_board">Undanfarna borð</string>
+    <string name="print">Prenta</string>
+    <string name="print_2">Prenta…</string>
     <string name="privacy_policy">Privat politikkur</string>
     <string name="profile">Vangamynd</string>
     <string name="project">Verkætlan</string>
@@ -443,6 +454,7 @@
     <string name="resend_available_in">Kann sendast aftur um</string>
     <string name="resend_email">Send teldupost aftur</string>
     <string name="reset_filters">Nullstilla síur</string>
+    <string name="reset_timer">Nullstilla tíðarmátaran</string>
     <string name="reset_to_default">Nullstilla til sjálvgildi</string>
     <string name="reset_your_password">Endurset títt loyniorð</string>
     <string name="reset_zoom">Nullstilla stødd</string>
@@ -459,6 +471,7 @@
     <string name="save_version">Goym útgávu</string>
     <string name="saved">Goymt</string>
     <string name="saved_x_x">Goymt %1$s · %2$s</string>
+    <string name="saved_by_others_since_you_opened_the_file">Goymt av øðrum, síðani tú opnaði fíluna.</string>
     <string name="saves_the_current_state_of_the_file_as_a_named_version">Goymir núverandi støðuna hjá fíluni sum eina navngivna útgávu.</string>
     <string name="saving">Goymir…</string>
     <string name="saving_x_x">Goymir… %1$d / %2$d</string>
@@ -521,6 +534,7 @@
     <string name="texts">Tekstir</string>
     <string name="that_doesn_t_look_like_a_penpot_link_copy_the_entire_link">Hetta sær ikki út sum eitt Penpot-leinki — avrita alt leinkið úr teldupostinum.</string>
     <string name="that_link_isn_t_valid_make_sure_you_copied_the_entire_link">Hetta leinkið er ikki gildugt — tryggja tær, at tú avritaði alt leinkið úr teldupostinum.</string>
+    <string name="the_boards_couldn_t_be_drawn_for_printing">Borðini kundu ikki teknast til prentingar.</string>
     <string name="the_file_was_modified_while_restoring_try_again">Fílan varð broytt undir endurstovningini. Royn aftur.</string>
     <string name="the_file_s_current_content_will_be_replaced_by_this_version">Núverandi innihaldið í fíluni verður skift út við hesa útgávuna. Penpot goymir fyrst eitt sjálvvirkandi trygdaravrit av núverandi støðuni, so tú kanst endurstovna hana úr hesum listanum.</string>
     <string name="the_invitation_to_x_will_be_deleted">Innbjóðingin til „%1$s“ verður strikað.</string>

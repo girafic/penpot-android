@@ -36,9 +36,13 @@ object PenpotNotifications {
     sealed interface Event {
         /**
          * Someone saved changes: the pages they touched, the shapes (and their parents) named
-         * in them; [pagesChanged] when pages were added, renamed, moved or deleted.
+         * in them; [pagesChanged] when pages were added, renamed, moved or deleted. [profileID]
+         * is who saved them.
          */
-        data class FileChange(val revn: Int?, val pageIDs: Set<String>, val objectIDs: Set<String>, val pagesChanged: Boolean) : Event
+        data class FileChange(
+            val revn: Int?, val pageIDs: Set<String>, val objectIDs: Set<String>, val pagesChanged: Boolean,
+            val profileID: String? = null,
+        ) : Event
 
         /** Another session has the file open. */
         data class Present(val sessionID: String, val profileID: String) : Event
@@ -126,7 +130,7 @@ object PenpotNotifications {
                         (map["id"] as? String)?.let(pages::add)
                     }
                 }
-                Event.FileChange((message["revn"] as? Number)?.toInt(), pages, objects, pagesChanged)
+                Event.FileChange((message["revn"] as? Number)?.toInt(), pages, objects, pagesChanged, message["profile-id"] as? String)
             }
             "join-file", "presence" -> {
                 val session = message["session-id"] as? String ?: return null

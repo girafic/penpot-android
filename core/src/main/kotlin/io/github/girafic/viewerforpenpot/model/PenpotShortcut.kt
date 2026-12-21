@@ -31,6 +31,7 @@ enum class PenpotShortcut(vararg val keys: Keys) {
     Inspect(Keys("i", afterG = true)),
     Comments(Keys("c", afterG = true)),
     Guides(Keys("'", ctrl = true)),
+    Print(Keys("p", ctrl = true)),
     Cancel(Keys("esc"));
 
     /** Keys to press; [afterG] marks Penpot's two-key shortcuts: "G", then this one. */
