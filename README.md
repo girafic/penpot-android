@@ -9,7 +9,7 @@ design files**: the Android version of
 ## Install
 
 Download the APK from the [latest release](https://github.com/girafic/penpot-android/releases)
-and open it on your phone (Android 9 or later). Android asks you once to allow installs from
+and open it on your phone or tablet (Android 9 or later). Android asks you once to allow installs from
 the app that opens it, such as your browser or file manager.
 
 The APK is signed with the same key as the version that will come to Google Play, so that

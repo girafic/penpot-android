@@ -1,40 +1,44 @@
-Viewer for Penpot bringt Ihre Penpot-Designdateien auf Ihr Android-Smartphone. Durchsuchen Sie Ihre Teams und Projekte, sehen Sie jede Zeichenfläche bis ins Detail an, untersuchen Sie jede Ebene bis zum CSS und nehmen Sie an Design-Reviews teil, wo immer Sie sind.
+Viewer for Penpot bringt Ihre Penpot-Designdateien auf Smartphone und Tablet. Sehen Sie jede Zeichenfläche bis ins Detail an, untersuchen Sie jede Ebene bis zum CSS und nehmen Sie an Design-Reviews teil, wo immer Sie sind.
 
 Penpot ist die Open-Source-Plattform für Design und Prototyping. Die App funktioniert mit design.penpot.app und mit selbst gehosteten Penpot-Servern.
 
 DESIGNS ANSEHEN
-• Zeichenflächen werden auf dem Smartphone gezeichnet und bleiben in jedem Zoom scharf.
+• Zeichenflächen werden auf dem Gerät gezeichnet und bleiben in jedem Zoom scharf.
 • Öffnen Sie eine ganze Seite auf einer zoombaren Arbeitsfläche, jede Zeichenfläche an ihrem Platz.
 • Durchsuchen Sie eine Datei: ihre Seiten, Zeichenflächen und Komponenten, jeden Text und jeden Ebenennamen.
-• Änderungen Ihres Teams in Penpot erscheinen nach wenigen Sekunden, und Sie sehen, wer die Datei gerade noch geöffnet hat.
-• Bereits geöffnete Dateien laden sofort, auch große Designsysteme.
-• Machen Sie Dateien offline verfügbar: Zeichenflächen, Arbeitsfläche, Spezifikation, Prototyp und Assets öffnen sich dann ohne Verbindung.
+• Änderungen Ihres Teams in Penpot erscheinen nach wenigen Sekunden. Sie sehen, wer welche Zeichenfläche geändert hat und wer die Datei gerade noch geöffnet hat.
+• Halten Sie Dateien und Zeichenflächen als Favoriten griffbereit.
+• Auf dem Tablet mit Penpots Seitenleisten und Tastaturkürzeln und mit der Maus.
+• Geöffnete Dateien laden danach sofort.
+• Machen Sie Dateien offline verfügbar, mit Spezifikation, Prototyp und Assets.
 
 SPEZIFIKATION
-• Tippen Sie auf eine Ebene, um Größe, Position und Abstände zu sehen, wie im Ansichtsmodus von Penpot.
-• Dazu Flächen, Rahmen, Schatten, Weichzeichnen und Typografie sowie das CSS. Jeder Wert lässt sich mit einem Tippen kopieren.
-• Die Ebenenliste zeigt den Aufbau der Zeichenfläche, mit Gruppen und Komponenten.
-• Sehen Sie die Komponenten, Farben, Typografien und Design-Tokens einer Datei, aufgelöst für die aktiven Themes.
+• Tippen Sie auf eine Ebene, um Größe, Position und Abstände zu sehen, auch zu einer anderen Ebene.
+• Dazu Flächen, Rahmen, Schatten und Typografie mit ihren Design-Tokens, der Kontrast von Texten nach WCAG sowie CSS, HTML und SVG. Ein Tippen kopiert den Wert.
+• Exportieren Sie einzelne Ebenen und blenden Sie Raster und Hilfslinien ein.
+• Die Ebenenliste zeigt den Aufbau der Zeichenfläche.
+• Sehen Sie die Komponenten, Farben, Typografien und Design-Tokens einer Datei, in jedem Theme.
 
 ABSPIELEN UND PRÄSENTIEREN
-• Prototypen laufen direkt in der App, im Vollbild oder frei von der Kameraaussparung, mit den Übergängen und Overlays aus Penpot.
-• Wischen Sie durch die Zeichenflächen oder wählen Sie eine aus der Übersicht.
-• Präsentieren Sie auf einem angeschlossenen Bildschirm: Dort läuft der Prototyp in voller Größe, während Sie ihn auf dem Smartphone durchtippen. Halten Sie den Finger darauf, um mit einem roten Punkt auf etwas zu zeigen.
+• Prototypen laufen direkt in der App, im Vollbild, mit den Übergängen und Overlays aus Penpot.
+• Wischen Sie durch die Zeichenflächen oder wählen Sie eine aus der Übersicht. Oder lassen Sie den Prototyp von selbst ablaufen.
+• Präsentieren Sie auf einem angeschlossenen Bildschirm: Dort läuft der Prototyp in voller Größe, während Sie ihn auf dem Smartphone durchtippen, mit der nächsten Zeichenfläche, der Uhrzeit und den Kommentaren als Notizen. Mit gehaltenem Finger zeigen Sie per rotem Punkt auf etwas.
 
 PRÜFEN UND KOMMENTIEREN
 • Kommentar-Pins direkt auf der Zeichenfläche, auf der Seite und im Prototyp.
 • Antworten, erledigen und neue Threads beginnen, mit einem Tippen an die richtige Stelle.
 • Teammitglieder mit @ erwähnen und Threads filtern.
 • Ein Eingang sammelt ungelesene Kommentare aus all Ihren Teams.
+• Ohne Verbindung geschriebene Kommentare werden später gesendet.
 
 IM TEAM ARBEITEN
-• Penpot-Links aus E-Mail, Messengern oder dem Browser öffnen: Teilen Sie einen Link mit Viewer oder fügen Sie ihn in der App ein, und die App öffnet die Zeichenfläche, den Kommentar oder den Prototyp, mit dem passenden Konto. Freigabe-Links laufen auch ohne Konto.
+• Penpot-Links aus E-Mail, Messengern oder dem Browser: Teilen Sie einen Link mit Viewer, und die App öffnet die richtige Stelle mit dem passenden Konto. Freigabe-Links laufen auch ohne Konto.
 • Mehrere Konten hinzufügen, auf design.penpot.app oder Ihrem eigenen Server, und zwischen ihnen wechseln.
 • Mitglieder einladen und ihre Rollen verwalten.
 • Freigabe-Links erstellen und widerrufen.
-• Den Versionsverlauf ansehen und frühere Versionen wiederherstellen.
+• Frühere Versionen öffnen, mit dem aktuellen Stand vergleichen und wiederherstellen.
 • Dateien, Projekte, geteilte Bibliotheken und Schriftarten verwalten und gelöschte Dateien zurückholen.
-• Zeichenflächen einzeln oder mehrere auf einmal als PNG, JPEG, WebP, SVG oder PDF exportieren und .penpot-Dateien herunterladen oder importieren.
+• Zeichenflächen einzeln oder mehrere auf einmal als PNG, JPEG, WebP, SVG oder PDF exportieren oder drucken und .penpot-Dateien herunterladen oder importieren.
 
 FÜHLT SICH AN WIE PENPOT
 • Dieselben Symbole, dieselbe Schrift und dieselben Farben wie Penpot, hell und dunkel.
