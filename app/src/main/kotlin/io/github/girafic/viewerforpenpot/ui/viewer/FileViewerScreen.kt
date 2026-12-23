@@ -29,7 +29,6 @@ import io.github.girafic.viewerforpenpot.net.exportBoards
 import io.github.girafic.viewerforpenpot.render.RenderContext
 import io.github.girafic.viewerforpenpot.ui.components.ButtonSize
 import io.github.girafic.viewerforpenpot.ui.components.ButtonRole
-import androidx.compose.foundation.layout.Spacer
 import io.github.girafic.viewerforpenpot.ui.components.ContextMenuBox
 import io.github.girafic.viewerforpenpot.ui.components.ErrorDialog
 import io.github.girafic.viewerforpenpot.ui.components.MenuItem
@@ -75,6 +74,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.SubcomposeLayout
 import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.model.Board
 import io.github.girafic.viewerforpenpot.model.FileListItem
@@ -208,20 +208,15 @@ fun FileViewerScreen(
         },
         bottomBar = {
             if (selecting != null) {
-                Row(
-                    Modifier.fillMaxWidth().background(Penpot.colors.surface).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp)
-                        .penpotReadableWidth(ReadableWidth.Form),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(pluralStringResource(R.plurals.x_boards, selecting.size, selecting.size), Modifier.weight(1f),
-                        style = workSans(TextRole.Subheadline, FontWeight.Medium))
-                    PenpotButton(stringResource(R.string.print), {
-                        print(model.pages.flatMap { it.boards }.filter { it.id in selecting })
-                    }, role = ButtonRole.Secondary, size = ButtonSize.Compact, enabled = selecting.isNotEmpty())
-                    Spacer(Modifier.width(8.dp))
-                    PenpotButton(stringResource(R.string.export), {
-                        exportTargets = model.pages.flatMap { it.boards }.filter { it.id in selecting }
-                    }, size = ButtonSize.Compact, enabled = selecting.isNotEmpty())
+                val picked = model.pages.flatMap { it.boards }.filter { it.id in selecting }
+                Column {
+                    // On the page color: on the surface color, Print's tonal fill would vanish.
+                    Box(Modifier.fillMaxWidth().height(0.5.dp).background(Penpot.colors.foreground.copy(alpha = 0.15f)))
+                    SelectionBar(
+                        selecting.size, onPrint = { print(picked) }, onExport = { exportTargets = picked },
+                        modifier = Modifier.fillMaxWidth().background(Penpot.colors.page).navigationBarsPadding()
+                            .padding(horizontal = 16.dp, vertical = 10.dp).penpotReadableWidth(ReadableWidth.Form),
+                    )
                 }
             }
         },
@@ -433,6 +428,60 @@ private fun PageHeader(
         if (page.boards.isNotEmpty()) PenpotIconButton(AppIcon.Play, stringResource(R.string.play_prototype), onPlay, compact, iconSize = 18.dp)
         // The native canvas shows boards and loose shapes alike.
         if (page.hasContent) PenpotIconButton(AppIcon.Expand, stringResource(R.string.open_canvas), onCanvas, compact, iconSize = 18.dp)
+    }
+}
+
+/**
+ * How many boards are picked, and the way on to printing or exporting them. On one row
+ * "Print" is its icon alone: spelled out beside the count and "Export", the count broke
+ * inside the word on a phone. Where even that doesn't fit (large text), the buttons go
+ * under the count, both spelled out, side by side or one under the other.
+ */
+@Composable
+private fun SelectionBar(count: Int, onPrint: () -> Unit, onExport: () -> Unit, modifier: Modifier = Modifier) {
+    val enabled = count > 0
+    val counted: @Composable (Modifier) -> Unit = {
+        Text(pluralStringResource(R.plurals.x_boards, count, count), it, style = workSans(TextRole.Subheadline, FontWeight.Medium))
+    }
+    val print: @Composable (Modifier) -> Unit = {
+        PenpotButton(stringResource(R.string.print), onPrint, it, ButtonRole.Secondary, ButtonSize.Compact, enabled,
+            fullWidth = true, besidePrimary = true)
+    }
+    val export: @Composable (Modifier) -> Unit = {
+        PenpotButton(stringResource(R.string.export), onExport, it, size = ButtonSize.Compact, enabled = enabled, fullWidth = true)
+    }
+    FirstThatFits(
+        modifier,
+        {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                counted(Modifier.weight(1f))
+                PenpotButton(onPrint, role = ButtonRole.Secondary, size = ButtonSize.Compact, enabled = enabled) {
+                    PenpotIcon(AppIcon.Printer, stringResource(R.string.print), size = 18.dp)
+                }
+                PenpotButton(stringResource(R.string.export), onExport, size = ButtonSize.Compact, enabled = enabled)
+            }
+        },
+        {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                counted(Modifier)
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { print(Modifier.weight(1f)); export(Modifier.weight(1f)) }
+            }
+        },
+        {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { counted(Modifier); print(Modifier); export(Modifier) }
+        },
+    )
+}
+
+/** The first of [layouts] whose ideal width fits, else the last (SwiftUI's `ViewThatFits`). Each is one element. */
+@Composable
+private fun FirstThatFits(modifier: Modifier, vararg layouts: @Composable () -> Unit) {
+    SubcomposeLayout(modifier) { constraints ->
+        val placeable = layouts.indices.firstNotNullOf { index ->
+            subcompose(index, layouts[index]).single()
+                .takeIf { index == layouts.lastIndex || it.maxIntrinsicWidth(Constraints.Infinity) <= constraints.maxWidth }
+        }.measure(constraints.copy(minHeight = 0))
+        layout(placeable.width, placeable.height) { placeable.place(0, 0) }
     }
 }
 

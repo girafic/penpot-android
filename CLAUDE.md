@@ -338,13 +338,13 @@ Favorites (the iOS app's): files and boards kept at hand, per account, in the ap
 `ui/dashboard` makes them observable). Added from a file's menu (`FileMenu`), a board's menu
 in the grid and the board detail's ⋮, and File info's switch; listed under Dashboard →
 Favorites and in the wide dashboard's sidebar, a board with its newest cached preview
-(`BoardImageCache.newestPreview`), opening in its file through a link to it
+(`BoardImageCache.newestPreview`), else Penpot's thumbnail, opening in its file through a link to it
 (`Favorite.boardLink`, `NavController.openFavorite`). An opened file updates its favorites'
 names and boards; forgetting or removing an account deletes them (`onForgetKnownFiles`).
 Printing, the change log, the presenter view and "Play automatically" (the iOS app's, see its
 notes):
 - **Printing** (`BoardPrinting.kt`): a board's menu in the grid, the board detail's ⋮, the
-  selection's "Print" and Ctrl+P hand the detail renders (pictures; Android has no PDF writer
+  selection's printer button and Ctrl+P hand the detail renders (pictures; Android has no PDF writer
   for a web page's vectors) to `PrintManager`. Android puts a finished PDF's page in the
   paper's top left corner, so `BoardPrintAdapter` makes the pages at the paper size the dialog
   asks for (`PrintedPdfDocument`), each board fitted into the printable area and centred.

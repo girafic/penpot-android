@@ -18,7 +18,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import io.github.girafic.viewerforpenpot.R
 import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.model.Board
@@ -46,6 +49,7 @@ import io.github.girafic.viewerforpenpot.ui.components.PenpotCardRow
 import io.github.girafic.viewerforpenpot.ui.components.PenpotIcon
 import io.github.girafic.viewerforpenpot.ui.components.PenpotScaffold
 import io.github.girafic.viewerforpenpot.ui.components.PenpotSwitch
+import io.github.girafic.viewerforpenpot.ui.components.mediaURL
 import io.github.girafic.viewerforpenpot.ui.offline.server
 import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
 import io.github.girafic.viewerforpenpot.ui.viewer.penpotReadableWidth
@@ -129,6 +133,19 @@ fun FavoritesScreen(onOpen: (Favorite) -> Unit, onBack: (() -> Unit)?) {
     val app = ViewerApp.instance
     val appState = app.appState
     val favorites = app.favorites.list(appState.accountID)
+    // Penpot's own thumbnails (media ids by board id) of the files whose favorite boards the
+    // app never drew: where Penpot has one, the file's grid shows that instead. One request
+    // per file, however many of its boards are favorites.
+    val client = appState.client
+    val boardsByFile = favorites.filter { it.board != null }.groupBy({ it.file.id }, { it.board!!.id })
+    val thumbnails by produceState(emptyMap<String, Map<String, String>>(), boardsByFile, client) {
+        if (client == null) return@produceState
+        for ((fileID, boards) in boardsByFile) {
+            val drawn = withContext(Dispatchers.IO) { boards.all { app.boardCache.newestPreview(client.server, fileID, it) != null } }
+            if (drawn) continue
+            value = value + (fileID to (runCatching { client.objectThumbnails(fileID) }.getOrNull() ?: continue))
+        }
+    }
     PenpotScaffold(stringResource(R.string.favorites), subtitle = appState.accountSubtitle, onBack = onBack) { padding ->
         if (favorites.isEmpty()) {
             EmptyStateView(stringResource(R.string.no_favorites), AppIcon.Star, Modifier.padding(padding),
@@ -146,7 +163,7 @@ fun FavoritesScreen(onOpen: (Favorite) -> Unit, onBack: (() -> Unit)?) {
                                 { dismiss(); app.favorites.remove(appState.accountID, favorite.id) }, destructive = true)
                         }) {
                             PenpotCardRow(showsChevron = true) {
-                                FavoritePicture(favorite, Modifier.size(56.dp, 42.dp))
+                                FavoritePicture(favorite, thumbnails[favorite.file.id]?.get(favorite.board?.id), Modifier.size(56.dp, 42.dp))
                                 Column(Modifier.padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(favorite.board?.name ?: favorite.file.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     if (favorite.board != null) {
@@ -163,9 +180,9 @@ fun FavoritesScreen(onOpen: (Favorite) -> Unit, onBack: (() -> Unit)?) {
     }
 }
 
-/** A board's newest preview the app drew (its icon where there is none); a file's cover. */
+/** A board's newest preview the app drew, else Penpot's thumbnail [mediaID] (its icon where there is neither); a file's cover. */
 @Composable
-private fun FavoritePicture(favorite: Favorite, modifier: Modifier) {
+private fun FavoritePicture(favorite: Favorite, mediaID: String?, modifier: Modifier) {
     val server = ViewerApp.instance.appState.client?.server
     // A file: its cover, as the dashboard shows it.
     val board = favorite.board ?: return FileThumbnail(favorite.file, modifier, badgeSize = 18.dp)
@@ -186,7 +203,12 @@ private fun FavoritePicture(favorite: Favorite, modifier: Modifier) {
         if (picture != null) {
             Image(picture, null, Modifier.fillMaxSize().padding(4.dp), contentScale = ContentScale.Fit)
         } else {
-            PenpotIcon(AppIcon.Board, null, tint = Penpot.colors.iconGray)
+            var loaded by remember(mediaID) { mutableStateOf(false) }
+            if (!loaded) PenpotIcon(AppIcon.Board, null, tint = Penpot.colors.iconGray)
+            if (server != null && mediaID != null) {
+                AsyncImage(mediaURL(server, mediaID), null, Modifier.fillMaxSize().padding(4.dp), contentScale = ContentScale.Fit,
+                    onSuccess = { loaded = true })
+            }
         }
     }
 }
