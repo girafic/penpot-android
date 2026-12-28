@@ -98,7 +98,7 @@
     <string name="changes">Endringer</string>
     <string name="check_your_email">Sjekk e-posten din</string>
     <string name="check_your_inbox">Sjekk innboksen din</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Velg hvordan appen ser ut på denne enheten. «System» følger utseendeinnstillingen på iPhonen din.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Velg hvordan appen ser ut på denne enheten. «System» følger utseendeinnstillingen på enheten.</string>
     <string name="circle">Sirkel</string>
     <string name="clear">Tøm</string>
     <string name="clear_image_cache">Tøm bildebufferen</string>
@@ -173,6 +173,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Visningsnavn</string>
     <string name="divider">Skillelinje</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Logger du inn på Penpot med %1$s? Velg et passord med «Glemt passordet?», og logg inn her med det. Kontoen din er den samme.</string>
     <string name="don_t_show_interactions">Ikke vis interaksjoner</string>
     <string name="done">Ferdig</string>
     <string name="download_font_family">Last ned skriftfamilie</string>
@@ -491,6 +492,7 @@
     <string name="send_recovery_email">Send e-post for gjenoppretting</string>
     <string name="separate_multiple_addresses_with_commas">Skill flere adresser med komma.</string>
     <string name="set">Sett</string>
+    <string name="set_a_password">Velg et passord</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Angir språket i denne appen og gjelder umiddelbart. For å endre språket på Penpot-nettstedet og i e-poster, gå til Profil › Kontospråk.</string>
     <string name="settings">Innstillinger</string>
     <string name="shadow">Skygge</string>
@@ -554,6 +556,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Denne Penpot-serveren kan ikke vise tidligere versjoner (krever Penpot 2.16 eller nyere).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Denne Penpot-serveren støtter ikke filstatistikk (krever Penpot 2.17 eller nyere).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Denne Penpot-serveren støtter ikke versjonshistorikk (krever Penpot 2.4 eller nyere).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Denne kontoen logger inn med Google eller en annen tjeneste og har ikke noe passord ennå. Velg et for å logge inn her. Kontoen din er den samme.</string>
     <string name="this_board">Dette tegnebrettet</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Dette kan ikke angres. Kontoen, abonnementet og organisasjonene dine slettes umiddelbart, og du mister tilgangen til prosjektene og filene dine.</string>
     <string name="this_email_address_can_t_receive_our_messages">Denne e-postadressen kan ikke motta meldingene våre.</string>

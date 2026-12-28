@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -66,6 +67,9 @@ fun AuthFlow() {
     var info by rememberSaveable { mutableStateOf<String?>(null) }
     var prefillEmail by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
+    // Coming back from the other screens finds the login form as it was left: the typed
+    // server and email.
+    val form = rememberSaveableStateHolder()
     when {
         register != null -> {
             val (server, config) = register!!
@@ -84,7 +88,7 @@ fun AuthFlow() {
                 recover = null
             })
         }
-        else -> androidx.compose.runtime.key(prefillEmail) {
+        else -> form.SaveableStateProvider("login-${prefillEmail.orEmpty()}") {
             LoginScreen(
                 onRegister = { server, config -> register = server to config },
                 onRecover = { server, email -> recover = server to email },

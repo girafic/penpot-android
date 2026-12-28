@@ -108,7 +108,7 @@
     <string name="changes">Изменения</string>
     <string name="check_your_email">Проверьте почту</string>
     <string name="check_your_inbox">Проверьте входящие</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Выберите, как приложение выглядит на этом устройстве. Вариант «Как в системе» следует настройке оформления iPhone.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Выберите, как приложение выглядит на этом устройстве. Вариант «Как в системе» следует настройке оформления устройства.</string>
     <string name="circle">Круг</string>
     <string name="clear">Очистить</string>
     <string name="clear_image_cache">Очистить кэш изображений</string>
@@ -183,6 +183,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Отображаемое имя</string>
     <string name="divider">Разделитель</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Вы входите в Penpot через %1$s? Задайте пароль через «Забыли пароль?» и войдите с ним здесь. Ваш аккаунт останется тем же.</string>
     <string name="don_t_show_interactions">Не показывать взаимодействия</string>
     <string name="done">Готово</string>
     <string name="download_font_family">Скачать семейство шрифтов</string>
@@ -501,6 +502,7 @@
     <string name="send_recovery_email">Отправить письмо для восстановления</string>
     <string name="separate_multiple_addresses_with_commas">Разделяйте адреса запятыми.</string>
     <string name="set">Набор</string>
+    <string name="set_a_password">Задать пароль</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Задаёт язык этого приложения и применяется сразу. Чтобы изменить язык сайта и писем Penpot, откройте Профиль › Язык аккаунта.</string>
     <string name="settings">Настройки</string>
     <string name="shadow">Тень</string>
@@ -564,6 +566,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Этот сервер Penpot не может показывать предыдущие версии (требуется Penpot 2.16 или новее).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Этот сервер Penpot не поддерживает статистику файлов (требуется Penpot 2.17 или новее).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Этот сервер Penpot не поддерживает историю версий (требуется Penpot 2.4 или новее).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">В этот аккаунт входят через Google или другой сервис, и пароля у него пока нет. Задайте пароль, чтобы войти здесь. Ваш аккаунт останется тем же.</string>
     <string name="this_board">Эта доска</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Это действие необратимо. Ваш аккаунт, подписка и организации будут удалены сразу, и вы потеряете доступ к своим проектам и файлам.</string>
     <string name="this_email_address_can_t_receive_our_messages">Этот адрес эл. почты не может получать наши письма.</string>

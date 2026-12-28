@@ -98,7 +98,7 @@
     <string name="changes">Aldaketak</string>
     <string name="check_your_email">Begiratu zure eposta</string>
     <string name="check_your_inbox">Begiratu zure sarrera-ontzia</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Aukeratu aplikazioak gailu honetan izango duen itxura. «Sistema» aukerak zure iPhonearen itxura-ezarpenari jarraitzen dio.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Aukeratu aplikazioak gailu honetan izango duen itxura. «Sistema» aukerak gailuaren itxura-ezarpenari jarraitzen dio.</string>
     <string name="circle">Borobila</string>
     <string name="clear">Garbitu</string>
     <string name="clear_image_cache">Garbitu irudien cachea</string>
@@ -173,6 +173,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Bistaratzeko izena</string>
     <string name="divider">Zatitzailea</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">%1$s erabiltzen duzu Penpoten saioa hasteko? Ezarri pasahitz bat «Pasahitza ahaztu duzu?» aukerarekin eta hasi saioa hemen harekin. Zure kontua bera izango da.</string>
     <string name="don_t_show_interactions">Ez erakutsi interakzioak</string>
     <string name="done">Eginda</string>
     <string name="download_font_family">Deskargatu letra-tipo familia</string>
@@ -491,6 +492,7 @@
     <string name="send_recovery_email">Bidali berreskuratze-eposta</string>
     <string name="separate_multiple_addresses_with_commas">Bereizi helbideak komaz.</string>
     <string name="set">Multzoa</string>
+    <string name="set_a_password">Ezarri pasahitza</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Aplikazio honen hizkuntza ezartzen du, eta berehala aplikatzen da. Penpoten webgunearen eta mezuen hizkuntza aldatzeko, erabili Profila › Kontuaren hizkuntza.</string>
     <string name="settings">Ezarpenak</string>
     <string name="shadow">Itzala</string>
@@ -554,6 +556,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Penpot zerbitzari honek ezin ditu aurreko bertsioak erakutsi (Penpot 2.16 edo berriagoa behar da).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Penpot zerbitzari honek ez ditu fitxategien estatistikak onartzen (Penpot 2.17 edo berriagoa behar da).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Penpot zerbitzari honek ez du bertsioen historikoa onartzen (Penpot 2.4 edo berriagoa behar da).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Kontu honek Google edo beste zerbitzu bat erabiltzen du saioa hasteko, eta oraindik ez du pasahitzik. Ezarri bat hemen saioa hasteko. Zure kontua bera izango da.</string>
     <string name="this_board">Arbel hau</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Ezin da desegin. Zure kontua, harpidetza eta erakundeak berehala ezabatuko dira, eta zure proiektu eta fitxategietarako sarbidea galduko duzu.</string>
     <string name="this_email_address_can_t_receive_our_messages">Eposta helbide honek ezin ditu gure mezuak jaso.</string>

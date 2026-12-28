@@ -180,7 +180,8 @@ class PenpotClientTest {
         // A failed login, as Penpot's login form words it.
         assertEquals(ServerMessage.WrongCredentials,
             PenpotError.Server(400, """{"type": "validation", "code": "wrong-credentials"}""").serverMessage)
-        assertEquals(ServerMessage.WrongCredentials,
+        // An account that signs in with Google has no password: that is no wrong password.
+        assertEquals(ServerMessage.AccountWithoutPassword,
             PenpotError.Server(400, """{"type": "validation", "code": "account-without-password"}""").serverMessage)
         assertEquals(ServerMessage.ProfileBlocked,
             PenpotError.Server(400, """{"type": "restriction", "code": "profile-blocked"}""").serverMessage)

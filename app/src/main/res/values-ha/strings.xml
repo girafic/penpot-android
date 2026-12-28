@@ -98,7 +98,7 @@
     <string name="changes">Canje-canje</string>
     <string name="check_your_email">Duba imel ɗinka</string>
     <string name="check_your_inbox">Duba akwatin saƙonka</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Zaɓi yadda manhajar za ta bayyana a wannan na\'urar. “Tsarin na\'ura” yana bin saitin kamannin iPhone ɗinka.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Zaɓi yadda manhajar za ta bayyana a wannan na\'urar. “Tsarin na\'ura” yana bin saitin kamannin na\'urar.</string>
     <string name="circle">da\'ira</string>
     <string name="clear">Share</string>
     <string name="clear_image_cache">Share ma\'ajiyar hotuna</string>
@@ -173,6 +173,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Sunan nunawa</string>
     <string name="divider">Mai raba</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Kana shiga Penpot da %1$s? Saita lambar tsaro ta “Ka manta lambar tsaro?”, sannan ka shiga nan da ita. Asusunka zai ci gaba da kasancewa iri ɗaya.</string>
     <string name="don_t_show_interactions">Karka/ki nuna hulda</string>
     <string name="done">An gama</string>
     <string name="download_font_family">Sauke ire-iren font</string>
@@ -491,6 +492,7 @@
     <string name="send_recovery_email">Aika imel na maidowa</string>
     <string name="separate_multiple_addresses_with_commas">Raba adireshi da yawa da waƙafi.</string>
     <string name="set">Saiti</string>
+    <string name="set_a_password">Saita lambar tsaro</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Yana saita harshen wannan manhajar, kuma yana aiki nan take. Don canza harshen gidan yanar gizon Penpot da na imel, yi amfani da Bayanan martaba › Harshen asusu.</string>
     <string name="settings">Saituna</string>
     <string name="shadow">inuwa</string>
@@ -554,6 +556,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Wannan sabar Penpot ba za ta iya nuna sigogin baya ba (tana buƙatar Penpot 2.16 ko sabo).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Wannan sabar Penpot ba ta tallafa wa ƙididdigar kundi ba (tana buƙatar Penpot 2.17 ko sama da haka).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Wannan sabar Penpot ba ta tallafa wa tarihin siga ba (tana buƙatar Penpot 2.4 ko sama da haka).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Ana shiga wannan asusun da Google ko wani sabis, kuma har yanzu ba shi da lambar tsaro. Saita ɗaya don shiga nan. Asusunka zai ci gaba da kasancewa iri ɗaya.</string>
     <string name="this_board">Wannan allo</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Ba za a iya dawo da wannan ba. Za a goge asusunka, biyan kuɗinka da ƙungiyoyinka nan take, kuma za ka rasa damar shiga ayyukanka da kundayenka.</string>
     <string name="this_email_address_can_t_receive_our_messages">Wannan adireshin imel ba zai iya karɓar saƙonninmu ba.</string>

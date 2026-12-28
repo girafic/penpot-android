@@ -93,7 +93,7 @@
     <string name="changes">変更</string>
     <string name="check_your_email">メールを確認してください</string>
     <string name="check_your_inbox">受信トレイを確認してください</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">このデバイスでのアプリの表示を選択します。「システム」はiPhoneの外観設定に従います。</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">このデバイスでのアプリの表示を選択します。「システム」はデバイスの外観設定に従います。</string>
     <string name="circle">円</string>
     <string name="clear">クリア</string>
     <string name="clear_image_cache">画像キャッシュを消去</string>
@@ -168,6 +168,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">表示名</string>
     <string name="divider">分割</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Penpotに%1$sでログインしていますか？「パスワードをお忘れですか？」からパスワードを設定し、そのパスワードでここからログインしてください。アカウントは同じままです。</string>
     <string name="don_t_show_interactions">インタラクションを表示しない</string>
     <string name="done">完了</string>
     <string name="download_font_family">フォントファミリーをダウンロード</string>
@@ -486,6 +487,7 @@
     <string name="send_recovery_email">再設定メールを送信</string>
     <string name="separate_multiple_addresses_with_commas">複数のアドレスはカンマで区切ってください。</string>
     <string name="set">セット</string>
+    <string name="set_a_password">パスワードを設定</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">このアプリの言語を設定します（すぐに適用されます）。PenpotのWebサイトとメールの言語を変更するには、プロフィール › アカウントの言語を使用してください。</string>
     <string name="settings">設定</string>
     <string name="shadow">シャドウ</string>
@@ -549,6 +551,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">この Penpot サーバーでは以前のバージョンを表示できません（Penpot 2.16 以降が必要です）。</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">このPenpotサーバーはファイル統計に対応していません（Penpot 2.17以降が必要です）。</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">このPenpotサーバーはバージョン履歴に対応していません（Penpot 2.4以降が必要です）。</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">このアカウントはGoogleなどのサービスでログインしており、パスワードがまだありません。ここでログインするにはパスワードを設定してください。アカウントは同じままです。</string>
     <string name="this_board">このボード</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">この操作は取り消せません。アカウント、サブスクリプション、組織はただちに削除され、プロジェクトとファイルにアクセスできなくなります。</string>
     <string name="this_email_address_can_t_receive_our_messages">このメールアドレスではメッセージを受信できません。</string>

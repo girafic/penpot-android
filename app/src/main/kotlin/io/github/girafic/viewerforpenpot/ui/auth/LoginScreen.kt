@@ -1,5 +1,7 @@
 package io.github.girafic.viewerforpenpot.ui.auth
 
+import android.icu.text.ListFormatter
+import android.os.Build
 import io.github.girafic.viewerforpenpot.ui.viewer.ReadableWidth
 import io.github.girafic.viewerforpenpot.ui.viewer.penpotReadableWidth
 import androidx.compose.foundation.border
@@ -31,7 +33,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -43,7 +47,9 @@ import io.github.girafic.viewerforpenpot.ViewerApp
 import io.github.girafic.viewerforpenpot.data.Appearance
 import io.github.girafic.viewerforpenpot.model.ServerAddress
 import io.github.girafic.viewerforpenpot.model.StoredAccount
+import io.github.girafic.viewerforpenpot.net.PenpotError
 import io.github.girafic.viewerforpenpot.net.ServerAuthConfig
+import io.github.girafic.viewerforpenpot.net.ServerMessage
 import io.github.girafic.viewerforpenpot.net.fetchAuthConfig
 import io.github.girafic.viewerforpenpot.ui.components.AccountLabel
 import io.github.girafic.viewerforpenpot.ui.components.ButtonRole
@@ -100,6 +106,7 @@ fun LoginScreen(
     val settings = app.settings
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val keyboard = LocalSoftwareKeyboardController.current
 
     var serverString by rememberSaveable {
         mutableStateOf(server ?: if (isAddingAccount) ServerAddress.DEFAULT else appState.lastServer)
@@ -108,6 +115,9 @@ fun LoginScreen(
     var password by rememberSaveable { mutableStateOf("") }
     var submitting by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    // The last login was refused because the account has no password (it signs in with Google,
+    // GitHub, …): the message comes with the way to set one.
+    var needsPassword by remember { mutableStateOf(false) }
     var authConfig by remember { mutableStateOf(ServerAuthConfig.fallback) }
 
     val normalized = ServerAddress.normalize(serverString)
@@ -123,11 +133,15 @@ fun LoginScreen(
     fun run(action: suspend () -> Unit) {
         if (submitting) return
         error = null
+        needsPassword = false
+        // The keyboard would cover the answer, on a phone.
+        keyboard?.hide()
         submitting = true
         scope.launch {
             try {
                 action()
             } catch (failure: Exception) {
+                needsPassword = (failure as? PenpotError.Server)?.serverMessage == ServerMessage.AccountWithoutPassword
                 error = context.errorMessage(failure)
             }
             submitting = false
@@ -182,7 +196,18 @@ fun LoginScreen(
                 )
             }
             // A login failure is rarely about one field (credentials, server, Cloudflare): a banner.
-            error?.let { Text(it, style = workSans(TextRole.Callout), color = Penpot.colors.dangerText) }
+            error?.let { message ->
+                Column {
+                    Text(message, style = workSans(TextRole.Callout), color = Penpot.colors.dangerText)
+                    if (needsPassword) {
+                        PenpotButton(
+                            stringResource(R.string.set_a_password),
+                            onClick = { normalized?.let { onRecover(it, email) } },
+                            role = ButtonRole.Link, enabled = normalized != null && !submitting,
+                        )
+                    }
+                }
+            }
             infoMessage?.let { Text(it, style = workSans(TextRole.Callout), color = Penpot.colors.secondaryText) }
 
             BusyPrimaryButton(stringResource(R.string.log_in), submitting, canSubmit, ::submit)
@@ -209,6 +234,18 @@ fun LoginScreen(
                             role = ButtonRole.Link, enabled = normalized != null && !submitting,
                         )
                     }
+                }
+                // Google refuses to sign in inside an app's web view, and Penpot hands a
+                // browser's session to no app. Its password recovery gives such an account a
+                // password, which is the way in here.
+                if (authConfig.signInServices.isNotEmpty() && !needsPassword) {
+                    Text(
+                        stringResource(
+                            R.string.do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot,
+                            anyOf(authConfig.signInServices, LocalConfiguration.current.locales[0]),
+                        ),
+                        style = workSans(TextRole.Footnote), color = Penpot.colors.secondaryText,
+                    )
                 }
             }
 
@@ -248,6 +285,14 @@ fun LoginScreen(
         }
     }
 }
+
+/** "Google, GitHub or GitLab" in [locale]; before Android 13, which has no "or", with commas. */
+private fun anyOf(names: List<String>, locale: Locale): String =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        ListFormatter.getInstance(locale, ListFormatter.Type.OR, ListFormatter.Width.WIDE).format(names)
+    } else {
+        names.joinToString(", ")
+    }
 
 /** "System" and every language of the app, each named in itself. */
 @Composable

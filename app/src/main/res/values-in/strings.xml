@@ -93,7 +93,7 @@
     <string name="changes">Perubahan</string>
     <string name="check_your_email">Periksa surel Anda</string>
     <string name="check_your_inbox">Periksa kotak masuk Anda</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Pilih tampilan aplikasi di perangkat ini. “Sistem” mengikuti pengaturan tampilan iPhone Anda.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Pilih tampilan aplikasi di perangkat ini. “Sistem” mengikuti pengaturan tampilan perangkat.</string>
     <string name="circle">Lingkaran</string>
     <string name="clear">Bersihkan</string>
     <string name="clear_image_cache">Bersihkan cache gambar</string>
@@ -168,6 +168,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Nama tampilan</string>
     <string name="divider">Pemisah</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Anda masuk ke Penpot dengan %1$s? Buat kata sandi lewat “Lupa kata sandi?”, lalu masuk di sini dengan kata sandi itu. Akun Anda tetap sama.</string>
     <string name="don_t_show_interactions">Jangan tampilkan interaksi</string>
     <string name="done">Selesai</string>
     <string name="download_font_family">Unduh keluarga fon</string>
@@ -486,6 +487,7 @@
     <string name="send_recovery_email">Kirim surel pemulihan</string>
     <string name="separate_multiple_addresses_with_commas">Pisahkan beberapa alamat dengan koma.</string>
     <string name="set">Set</string>
+    <string name="set_a_password">Buat kata sandi</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Mengatur bahasa aplikasi ini dan langsung diterapkan. Untuk mengubah bahasa situs web dan surel Penpot, gunakan Profil › Bahasa akun.</string>
     <string name="settings">Pengaturan</string>
     <string name="shadow">Bayangan</string>
@@ -549,6 +551,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Server Penpot ini tidak dapat menampilkan versi sebelumnya (memerlukan Penpot 2.16 atau lebih baru).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Server Penpot ini tidak mendukung statistik berkas (memerlukan Penpot 2.17 atau yang lebih baru).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Server Penpot ini tidak mendukung riwayat versi (memerlukan Penpot 2.4 atau yang lebih baru).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Akun ini masuk dengan Google atau layanan lain dan belum memiliki kata sandi. Buat kata sandi untuk masuk di sini. Akun Anda tetap sama.</string>
     <string name="this_board">Papan ini</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Tindakan ini tidak dapat dibatalkan. Akun, langganan, dan organisasi Anda akan segera dihapus, dan Anda akan kehilangan akses ke proyek dan berkas Anda.</string>
     <string name="this_email_address_can_t_receive_our_messages">Alamat surel ini tidak dapat menerima pesan kami.</string>

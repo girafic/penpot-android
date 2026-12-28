@@ -93,6 +93,21 @@ class PenpotAuthTest {
     }
 
     @Test
+    fun authConfigNamesTheSignInServices() {
+        fun services(flags: String, rest: String = "") =
+            ServerAuthConfig.parse("var penpotFlags = \"$flags\";\n$rest").signInServices
+        // design.penpot.app: three services; `login-with-custom-sso` has no button.
+        assertEquals(listOf("Google", "GitHub", "GitLab"),
+            services("enable-login-with-gitlab enable-login-with-google enable-login-with-github enable-login-with-custom-sso"))
+        assertEquals(listOf("OpenID"), services("enable-login-with-oidc"))
+        assertEquals(listOf("Acme"), services("enable-login-with-oidc", "var penpotOIDCName = \"Acme\";"))
+        assertEquals(emptyList(), services("enable-login-with-google disable-login-with-google"))
+        assertEquals(emptyList(), services("enable-smtp"))
+        // Without password logins a password is no way in.
+        assertEquals(emptyList(), services("disable-login-with-password enable-login-with-google"))
+    }
+
+    @Test
     fun authConfigFallsBackOnGarbage() {
         assertEquals(ServerAuthConfig.fallback, ServerAuthConfig.parse("<html>nope</html>"))
     }

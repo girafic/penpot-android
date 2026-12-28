@@ -108,7 +108,7 @@
     <string name="changes">Зміни</string>
     <string name="check_your_email">Перевірте поштову скриньку</string>
     <string name="check_your_inbox">Перевірте вхідні</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Виберіть, як застосунок виглядатиме на цьому пристрої. Варіант «Як у системі» відповідає налаштуванню оформлення вашого iPhone.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Виберіть, як застосунок виглядатиме на цьому пристрої. Варіант «Як у системі» відповідає налаштуванню оформлення пристрою.</string>
     <string name="circle">Коло</string>
     <string name="clear">Очистити</string>
     <string name="clear_image_cache">Очистити кеш зображень</string>
@@ -183,6 +183,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Відображуване ім\'я</string>
     <string name="divider">Роздільник</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Ви входите в Penpot через %1$s? Задайте пароль через «Забули пароль?» і увійдіть із ним тут. Ваш обліковий запис залишиться тим самим.</string>
     <string name="don_t_show_interactions">Не показувати взаємодії</string>
     <string name="done">Готово</string>
     <string name="download_font_family">Завантажити сімейство шрифтів</string>
@@ -501,6 +502,7 @@
     <string name="send_recovery_email">Надіслати лист для відновлення</string>
     <string name="separate_multiple_addresses_with_commas">Розділяйте адреси комами.</string>
     <string name="set">Набір</string>
+    <string name="set_a_password">Задати пароль</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Задає мову цього застосунку й застосовується одразу. Щоб змінити мову вебсайту та листів Penpot, відкрийте Профіль › Мова облікового запису.</string>
     <string name="settings">Налаштування</string>
     <string name="shadow">Тінь</string>
@@ -564,6 +566,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Цей сервер Penpot не може показувати попередні версії (потрібен Penpot 2.16 або новіший).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Цей сервер Penpot не підтримує статистику файлів (потрібен Penpot 2.17 або новіший).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Цей сервер Penpot не підтримує історію версій (потрібен Penpot 2.4 або новіший).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">У цей обліковий запис входять через Google або інший сервіс, і пароля він ще не має. Задайте пароль, щоб увійти тут. Ваш обліковий запис залишиться тим самим.</string>
     <string name="this_board">Ця дошка</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Цю дію не можна скасувати. Ваш обліковий запис, підписку й організації буде видалено негайно, і ви втратите доступ до своїх проєктів і файлів.</string>
     <string name="this_email_address_can_t_receive_our_messages">Ця адреса електронної пошти не може отримувати наші листи.</string>

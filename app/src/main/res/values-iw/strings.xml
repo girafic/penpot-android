@@ -103,7 +103,7 @@
     <string name="changes">שינויים</string>
     <string name="check_your_email">נא לבדוק את תיבת הדוא״ל שלך</string>
     <string name="check_your_inbox">נא לבדוק את תיבת הדואר הנכנס</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">אפשר לבחור איך האפליקציה תיראה במכשיר הזה. “מערכת” פועל לפי הגדרת המראה של ה־iPhone שלך.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">אפשר לבחור איך האפליקציה תיראה במכשיר הזה. “מערכת” פועל לפי הגדרת המראה של המכשיר.</string>
     <string name="circle">עיגול</string>
     <string name="clear">ניקוי</string>
     <string name="clear_image_cache">ניקוי מטמון התמונות</string>
@@ -178,6 +178,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">שם תצוגה</string>
     <string name="divider">מפריד</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">נכנסים ל־Penpot עם %1$s? אפשר להגדיר סיסמה דרך “שכחת סיסמה?” ולהיכנס איתה כאן. החשבון נשאר אותו חשבון.</string>
     <string name="don_t_show_interactions">לא להציג אינטראקציות</string>
     <string name="done">בוצע</string>
     <string name="download_font_family">הורדת משפחת גופנים</string>
@@ -496,6 +497,7 @@
     <string name="send_recovery_email">שליחת הודעת שחזור</string>
     <string name="separate_multiple_addresses_with_commas">יש להפריד בין כתובות בפסיקים.</string>
     <string name="set">סט</string>
+    <string name="set_a_password">הגדרת סיסמה</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">קובע את שפת האפליקציה הזאת ומחיל אותה מיד. כדי לשנות את שפת האתר ואת שפת הודעות הדוא״ל של Penpot, יש לעבור אל פרופיל › שפת החשבון.</string>
     <string name="settings">הגדרות</string>
     <string name="shadow">צל</string>
@@ -559,6 +561,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">שרת Penpot זה אינו יכול להציג גרסאות קודמות (נדרש Penpot 2.16 ואילך).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">שרת ה־Penpot הזה לא תומך בסטטיסטיקות קבצים (נדרש Penpot 2.17 ומעלה).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">שרת ה־Penpot הזה לא תומך בהיסטוריית גרסאות (נדרש Penpot 2.4 ומעלה).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">הכניסה לחשבון הזה היא דרך Google או שירות אחר, ועדיין אין לו סיסמה. יש להגדיר סיסמה כדי להיכנס כאן. החשבון נשאר אותו חשבון.</string>
     <string name="this_board">הלוח הזה</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">אי אפשר לבטל את הפעולה הזאת. החשבון, המינוי והארגונים שלך יימחקו מיד, והגישה שלך למיזמים ולקבצים שלך תאבד.</string>
     <string name="this_email_address_can_t_receive_our_messages">כתובת הדוא״ל הזאת לא יכולה לקבל את ההודעות שלנו.</string>

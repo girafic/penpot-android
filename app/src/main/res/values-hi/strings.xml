@@ -98,7 +98,7 @@
     <string name="changes">बदलाव</string>
     <string name="check_your_email">अपने ईमेल की जाँच करें</string>
     <string name="check_your_inbox">अपना इनबॉक्स देखें</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">चुनें कि इस डिवाइस पर ऐप कैसा दिखे। “सिस्टम” आपके iPhone की दिखावट सेटिंग का पालन करता है।</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">चुनें कि इस डिवाइस पर ऐप कैसा दिखे। “सिस्टम” डिवाइस की दिखावट सेटिंग का पालन करता है।</string>
     <string name="circle">चक्र</string>
     <string name="clear">साफ़ करें</string>
     <string name="clear_image_cache">छवि कैश साफ़ करें</string>
@@ -173,6 +173,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">प्रदर्शित नाम</string>
     <string name="divider">विभाजक</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">क्या आप Penpot में %1$s से लॉग इन करते हैं? “पासवर्ड भूल गए?” से एक पासवर्ड सेट करें और यहाँ उसी से लॉग इन करें। आपका खाता वही रहता है।</string>
     <string name="don_t_show_interactions">इंटरैक्शन न दिखाएं</string>
     <string name="done">पूर्ण</string>
     <string name="download_font_family">फ़ॉन्ट परिवार डाउनलोड करें</string>
@@ -491,6 +492,7 @@
     <string name="send_recovery_email">पुनर्प्राप्ति ईमेल भेजें</string>
     <string name="separate_multiple_addresses_with_commas">एक से अधिक पतों को अल्पविराम से अलग करें।</string>
     <string name="set">सेट</string>
+    <string name="set_a_password">पासवर्ड सेट करें</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">इस ऐप की भाषा सेट करता है, जो तुरंत लागू होती है। Penpot वेबसाइट और ईमेल की भाषा बदलने के लिए प्रोफ़ाइल › खाते की भाषा का उपयोग करें।</string>
     <string name="settings">सेटिंग्स</string>
     <string name="shadow">छाया</string>
@@ -554,6 +556,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">यह Penpot सर्वर पुराने संस्करण नहीं दिखा सकता (Penpot 2.16 या बाद का आवश्यक है)।</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">यह Penpot सर्वर फ़ाइल आँकड़ों का समर्थन नहीं करता (Penpot 2.17 या बाद का संस्करण आवश्यक है)।</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">यह Penpot सर्वर संस्करण इतिहास का समर्थन नहीं करता (Penpot 2.4 या बाद का संस्करण आवश्यक है)।</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">यह खाता Google या किसी अन्य सेवा से लॉग इन करता है और इसका अभी कोई पासवर्ड नहीं है। यहाँ लॉग इन करने के लिए एक पासवर्ड सेट करें। आपका खाता वही रहता है।</string>
     <string name="this_board">यह बोर्ड</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">इसे पूर्ववत नहीं किया जा सकता। आपका खाता, सदस्यता और संगठन तुरंत हटा दिए जाएँगे, और आप अपने प्रोजेक्ट और फ़ाइलों तक पहुँच खो देंगे।</string>
     <string name="this_email_address_can_t_receive_our_messages">यह ईमेल पता हमारे संदेश प्राप्त नहीं कर सकता।</string>

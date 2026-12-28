@@ -98,7 +98,7 @@
     <string name="changes">Αλλαγές</string>
     <string name="check_your_email">Ελέγξτε το email σας</string>
     <string name="check_your_inbox">Ελέγξτε τα εισερχόμενά σας</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Επιλέξτε πώς θα εμφανίζεται η εφαρμογή σε αυτή τη συσκευή. Το «Σύστημα» ακολουθεί τη ρύθμιση εμφάνισης του iPhone σας.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Επιλέξτε πώς θα εμφανίζεται η εφαρμογή σε αυτή τη συσκευή. Το «Σύστημα» ακολουθεί τη ρύθμιση εμφάνισης της συσκευής.</string>
     <string name="circle">Κύκλος</string>
     <string name="clear">Εκκαθάριση</string>
     <string name="clear_image_cache">Εκκαθάριση προσωρινής μνήμης εικόνων</string>
@@ -173,6 +173,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Εμφανιζόμενο όνομα</string>
     <string name="divider">Διαχωριστικό</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Συνδέεστε στο Penpot με %1$s; Ορίστε κωδικό πρόσβασης από το «Ξεχάσατε τον κωδικό;» και συνδεθείτε εδώ με αυτόν. Ο λογαριασμός σας παραμένει ο ίδιος.</string>
     <string name="don_t_show_interactions">Μην εμφανίζετε αλληλεπιδράσεις</string>
     <string name="done">Τέλος</string>
     <string name="download_font_family">Λήψη οικογένειας γραμματοσειρών</string>
@@ -491,6 +492,7 @@
     <string name="send_recovery_email">Αποστολή email ανάκτησης</string>
     <string name="separate_multiple_addresses_with_commas">Διαχωρίστε πολλές διευθύνσεις με κόμματα.</string>
     <string name="set">Σύνολο</string>
+    <string name="set_a_password">Ορισμός κωδικού πρόσβασης</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Ορίζει τη γλώσσα αυτής της εφαρμογής, με άμεση εφαρμογή. Για να αλλάξετε τη γλώσσα του ιστότοπου και των email του Penpot, μεταβείτε στο Προφίλ › Γλώσσα λογαριασμού.</string>
     <string name="settings">Ρυθμίσεις</string>
     <string name="shadow">Σκιά</string>
@@ -554,6 +556,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Αυτός ο διακομιστής Penpot δεν μπορεί να εμφανίσει παλαιότερες εκδόσεις (απαιτείται Penpot 2.16 ή νεότερο).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Αυτός ο διακομιστής Penpot δεν υποστηρίζει στατιστικά αρχείων (απαιτείται Penpot 2.17 ή νεότερο).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Αυτός ο διακομιστής Penpot δεν υποστηρίζει ιστορικό εκδόσεων (απαιτείται Penpot 2.4 ή νεότερο).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Αυτός ο λογαριασμός συνδέεται με Google ή άλλη υπηρεσία και δεν έχει ακόμη κωδικό πρόσβασης. Ορίστε έναν για να συνδεθείτε εδώ. Ο λογαριασμός σας παραμένει ο ίδιος.</string>
     <string name="this_board">Αυτό το τραπέζι εργασίας</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Αυτή η ενέργεια δεν αναιρείται. Ο λογαριασμός, η συνδρομή και οι οργανισμοί σας θα διαγραφούν αμέσως και θα χάσετε την πρόσβαση στα έργα και τα αρχεία σας.</string>
     <string name="this_email_address_can_t_receive_our_messages">Αυτή η διεύθυνση email δεν μπορεί να λάβει τα μηνύματά μας.</string>

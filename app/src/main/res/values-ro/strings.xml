@@ -103,7 +103,7 @@
     <string name="changes">Modificări</string>
     <string name="check_your_email">Verifică-ți e-mailul</string>
     <string name="check_your_inbox">Verifică-ți căsuța de e-mail</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Alege cum arată aplicația pe acest dispozitiv. „Sistem” urmează setarea de aspect a iPhone-ului tău.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Alege cum arată aplicația pe acest dispozitiv. „Sistem” urmează setarea de aspect a dispozitivului.</string>
     <string name="circle">Cerc</string>
     <string name="clear">Șterge</string>
     <string name="clear_image_cache">Golește cache-ul de imagini</string>
@@ -178,6 +178,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Nume afișat</string>
     <string name="divider">Separator</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Intri în Penpot cu %1$s? Setează o parolă din „Ai uitat parola?”, apoi intră aici în cont cu ea. Contul tău rămâne același.</string>
     <string name="don_t_show_interactions">Nu afişa interacţiunile</string>
     <string name="done">Terminat</string>
     <string name="download_font_family">Descarcă familia de fonturi</string>
@@ -496,6 +497,7 @@
     <string name="send_recovery_email">Trimite e-mailul de recuperare</string>
     <string name="separate_multiple_addresses_with_commas">Separă mai multe adrese prin virgulă.</string>
     <string name="set">Set</string>
+    <string name="set_a_password">Setează o parolă</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Setează limba acestei aplicații și se aplică imediat. Pentru a schimba limba site-ului Penpot și a e-mailurilor, folosește Profil › Limba contului.</string>
     <string name="settings">Setări</string>
     <string name="shadow">Umbră</string>
@@ -559,6 +561,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Acest server Penpot nu poate afișa versiunile anterioare (necesită Penpot 2.16 sau o versiune ulterioară).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Acest server Penpot nu acceptă statisticile fișierelor (necesită Penpot 2.17 sau o versiune ulterioară).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Acest server Penpot nu acceptă istoricul versiunilor (necesită Penpot 2.4 sau o versiune ulterioară).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Acest cont se conectează cu Google sau cu alt serviciu și nu are încă o parolă. Setează una ca să intri în cont aici. Contul tău rămâne același.</string>
     <string name="this_board">Această planșă de lucru</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Acțiunea nu poate fi anulată. Contul, abonamentul și organizațiile tale vor fi șterse imediat și vei pierde accesul la proiectele și fișierele tale.</string>
     <string name="this_email_address_can_t_receive_our_messages">Această adresă de e-mail nu poate primi mesajele noastre.</string>

@@ -86,10 +86,17 @@ sealed interface ServerMessage {
     data class AccountLocked(val minutes: Int) : ServerMessage
 
     /**
-     * The codes Penpot's login form words itself (`ui/auth/login.cljs`): a wrong password, and
-     * an account that has none (it signs in with Google, GitHub, …), are wrong credentials.
+     * The codes Penpot's login form words itself (`ui/auth/login.cljs`): a wrong password is
+     * wrong credentials.
      */
     data object WrongCredentials : ServerMessage
+
+    /**
+     * An account that has no password: it signs in with Google, GitHub, …. Wrong credentials
+     * in Penpot's form too, beside the buttons of those services. The app has no such
+     * buttons, so it says what helps instead.
+     */
+    data object AccountWithoutPassword : ServerMessage
 
     /** … and a blocked profile, or an admin-only one, is blocked. */
     data object ProfileBlocked : ServerMessage
@@ -117,7 +124,8 @@ sealed interface ServerMessage {
                     return AccountLocked(max(1, ceil(seconds / 60).toInt()))
                 }
                 when (json.string("code")) {
-                    "wrong-credentials", "account-without-password" -> return WrongCredentials
+                    "wrong-credentials" -> return WrongCredentials
+                    "account-without-password" -> return AccountWithoutPassword
                     "profile-blocked", "admin-only-profile" -> return ProfileBlocked
                 }
             }

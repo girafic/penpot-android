@@ -100,7 +100,7 @@
     <string name="changes">Changes</string>
     <string name="check_your_email">Check your email</string>
     <string name="check_your_inbox">Check your inbox</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Choose how the app looks on this device. “System” follows your iPhone’s appearance setting.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Choose how the app looks on this device. “System” follows the device’s appearance setting.</string>
     <string name="circle">Circle</string>
     <string name="clear">Clear</string>
     <string name="clear_image_cache">Clear image cache</string>
@@ -175,6 +175,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Display name</string>
     <string name="divider">Divider</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Do you sign in to Penpot with %1$s? Set a password with “Forgot password?”, then log in here with it. Your account stays the same.</string>
     <string name="don_t_show_interactions">Don\'t show interactions</string>
     <string name="done">Done</string>
     <string name="download_font_family">Download Font Family</string>
@@ -494,6 +495,7 @@
     <string name="send_recovery_email">Send recovery email</string>
     <string name="separate_multiple_addresses_with_commas">Separate multiple addresses with commas.</string>
     <string name="set">Set</string>
+    <string name="set_a_password">Set a password</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Sets this app’s language, applied instantly. To change the Penpot website and email language, use Profile › Account language.</string>
     <string name="settings">Settings</string>
     <string name="shadow">Shadow</string>
@@ -557,6 +559,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">This Penpot server can\'t show earlier versions (requires Penpot 2.16 or later).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">This Penpot server doesn\'t support file statistics (requires Penpot 2.17 or later).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">This Penpot server doesn\'t support version history (requires Penpot 2.4 or later).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">This account signs in with Google or another service and has no password yet. Set one to log in here. Your account stays the same.</string>
     <string name="this_board">This board</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">This can’t be undone. Your account, subscription and organizations will be deleted immediately, and you’ll lose access to your projects and files.</string>
     <string name="this_email_address_can_t_receive_our_messages">This email address can\'t receive our messages.</string>

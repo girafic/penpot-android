@@ -103,7 +103,7 @@
     <string name="changes">Modifications</string>
     <string name="check_your_email">Vérifiez votre e-mail</string>
     <string name="check_your_inbox">Consultez votre boîte de réception</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Choisissez l’apparence de l’application sur cet appareil. « Système » suit le réglage d’apparence de votre iPhone.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Choisissez l’apparence de l’application sur cet appareil. « Système » suit le réglage d’apparence de l’appareil.</string>
     <string name="circle">Cercle</string>
     <string name="clear">Effacer</string>
     <string name="clear_image_cache">Vider le cache d’images</string>
@@ -178,6 +178,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Nom affiché</string>
     <string name="divider">Séparateur</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Vous vous connectez à Penpot avec %1$s ? Définissez un mot de passe via « Mot de passe oublié ? », puis connectez-vous ici avec celui-ci. Votre compte reste le même.</string>
     <string name="don_t_show_interactions">Ne pas afficher les interactions</string>
     <string name="done">Fait</string>
     <string name="download_font_family">Télécharger la famille de polices</string>
@@ -496,6 +497,7 @@
     <string name="send_recovery_email">Envoyer l’e-mail de récupération</string>
     <string name="separate_multiple_addresses_with_commas">Séparez plusieurs adresses par des virgules.</string>
     <string name="set">Ensemble</string>
+    <string name="set_a_password">Définir un mot de passe</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Définit la langue de cette application, appliquée immédiatement. Pour changer la langue du site web et des e-mails Penpot, utilisez Profil › Langue du compte.</string>
     <string name="settings">Configuration</string>
     <string name="shadow">Ombre</string>
@@ -559,6 +561,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Ce serveur Penpot ne peut pas afficher les versions précédentes (Penpot 2.16 ou ultérieur requis).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Ce serveur Penpot ne prend pas en charge les statistiques de fichier (Penpot 2.17 ou ultérieur requis).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Ce serveur Penpot ne prend pas en charge l’historique des versions (Penpot 2.4 ou ultérieur requis).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Ce compte se connecte avec Google ou un autre service et n’a pas encore de mot de passe. Définissez-en un pour vous connecter ici. Votre compte reste le même.</string>
     <string name="this_board">Ce plan de travail</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Cette action est irréversible. Votre compte, votre abonnement et vos organisations seront supprimés immédiatement, et vous perdrez l’accès à vos projets et fichiers.</string>
     <string name="this_email_address_can_t_receive_our_messages">Cette adresse e-mail ne peut pas recevoir nos messages.</string>

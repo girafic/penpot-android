@@ -93,7 +93,7 @@
     <string name="changes">변경 사항</string>
     <string name="check_your_email">이메일을 확인하세요</string>
     <string name="check_your_inbox">받은편지함을 확인하세요</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">이 기기에서 앱이 표시되는 방식을 선택하세요. “시스템”은 iPhone의 모양 설정을 따릅니다.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">이 기기에서 앱이 표시되는 방식을 선택하세요. “시스템”은 기기의 모양 설정을 따릅니다.</string>
     <string name="circle">원</string>
     <string name="clear">지우기</string>
     <string name="clear_image_cache">이미지 캐시 지우기</string>
@@ -168,6 +168,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">표시 이름</string>
     <string name="divider">구분선</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Penpot에 %1$s(으)로 로그인하시나요? “비밀번호를 잊으셨나요?”에서 비밀번호를 설정한 다음 여기에서 그 비밀번호로 로그인하세요. 계정은 그대로 유지됩니다.</string>
     <string name="don_t_show_interactions">인터랙션 숨기기</string>
     <string name="done">완료</string>
     <string name="download_font_family">글꼴 모음 다운로드</string>
@@ -486,6 +487,7 @@
     <string name="send_recovery_email">복구 이메일 보내기</string>
     <string name="separate_multiple_addresses_with_commas">여러 주소는 쉼표로 구분하세요.</string>
     <string name="set">세트</string>
+    <string name="set_a_password">비밀번호 설정</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">이 앱의 언어를 설정하며 즉시 적용됩니다. Penpot 웹사이트와 이메일 언어를 변경하려면 프로필 › 계정 언어를 사용하세요.</string>
     <string name="settings">설정</string>
     <string name="shadow">그림자</string>
@@ -549,6 +551,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">이 Penpot 서버에서는 이전 버전을 표시할 수 없습니다(Penpot 2.16 이상 필요).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">이 Penpot 서버는 파일 통계를 지원하지 않습니다(Penpot 2.17 이상 필요).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">이 Penpot 서버는 버전 히스토리를 지원하지 않습니다(Penpot 2.4 이상 필요).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">이 계정은 Google 또는 다른 서비스로 로그인하며 아직 비밀번호가 없습니다. 여기에서 로그인하려면 비밀번호를 설정하세요. 계정은 그대로 유지됩니다.</string>
     <string name="this_board">이 보드</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">이 작업은 되돌릴 수 없습니다. 계정, 구독 및 조직이 즉시 삭제되며 프로젝트와 파일에 더 이상 액세스할 수 없게 됩니다.</string>
     <string name="this_email_address_can_t_receive_our_messages">이 이메일 주소로는 메시지를 받을 수 없습니다.</string>

@@ -103,7 +103,7 @@
     <string name="changes">Cambios</string>
     <string name="check_your_email">Comprueba tu correo</string>
     <string name="check_your_inbox">Revisa tu bandeja de entrada</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Elige el aspecto de la app en este dispositivo. «Sistema» sigue el ajuste de apariencia de tu iPhone.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Elige el aspecto de la app en este dispositivo. «Sistema» sigue el ajuste de apariencia del dispositivo.</string>
     <string name="circle">Círculo</string>
     <string name="clear">Borrar</string>
     <string name="clear_image_cache">Vaciar caché de imágenes</string>
@@ -178,6 +178,7 @@
     <string name="disc">Disco</string>
     <string name="display_name">Nombre visible</string>
     <string name="divider">Divisor</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">¿Inicias sesión en Penpot con %1$s? Crea una contraseña con «¿Olvidaste tu contraseña?» e inicia sesión aquí con ella. Tu cuenta sigue siendo la misma.</string>
     <string name="don_t_show_interactions">No mostrar interacciones</string>
     <string name="done">Hecho</string>
     <string name="download_font_family">Descargar familia tipográfica</string>
@@ -496,6 +497,7 @@
     <string name="send_recovery_email">Enviar correo de recuperación</string>
     <string name="separate_multiple_addresses_with_commas">Separa varias direcciones con comas.</string>
     <string name="set">Conjunto</string>
+    <string name="set_a_password">Crear una contraseña</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Establece el idioma de esta app y se aplica de inmediato. Para cambiar el idioma del sitio web y los correos de Penpot, usa Perfil › Idioma de la cuenta.</string>
     <string name="settings">Configuración</string>
     <string name="shadow">Sombra</string>
@@ -559,6 +561,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Este servidor de Penpot no puede mostrar versiones anteriores (requiere Penpot 2.16 o posterior).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Este servidor de Penpot no admite estadísticas de archivos (requiere Penpot 2.17 o posterior).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Este servidor de Penpot no admite el histórico de versiones (requiere Penpot 2.4 o posterior).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Esta cuenta inicia sesión con Google u otro servicio y todavía no tiene contraseña. Crea una para iniciar sesión aquí. Tu cuenta sigue siendo la misma.</string>
     <string name="this_board">Este tablero</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">No se puede deshacer. Tu cuenta, tu suscripción y tus organizaciones se eliminarán de inmediato y perderás el acceso a tus proyectos y archivos.</string>
     <string name="this_email_address_can_t_receive_our_messages">Esta dirección de correo no puede recibir nuestros mensajes.</string>

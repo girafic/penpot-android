@@ -103,7 +103,7 @@
     <string name="changes">Измене</string>
     <string name="check_your_email">Проверите е-пошту</string>
     <string name="check_your_inbox">Проверите пријемно сандуче</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Изаберите како апликација изгледа на овом уређају. Опција „Према систему“ прати подешавање изгледа на вашем уређају.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Изаберите како апликација изгледа на овом уређају. Опција „Према систему“ прати подешавање изгледа на уређају.</string>
     <string name="circle">Круг</string>
     <string name="clear">Очисти</string>
     <string name="clear_image_cache">Очисти кеш слика</string>
@@ -178,6 +178,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Име за приказ</string>
     <string name="divider">Разделник</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Пријављујете се на Penpot преко %1$s? Поставите лозинку преко „Заборављена лозинка?“ и пријавите се њом овде. Ваш налог остаје исти.</string>
     <string name="don_t_show_interactions">Не приказуј интеракције</string>
     <string name="done">Готово</string>
     <string name="download_font_family">Преузмите породицу фонта</string>
@@ -496,6 +497,7 @@
     <string name="send_recovery_email">Пошаљи поруку за опоравак</string>
     <string name="separate_multiple_addresses_with_commas">Више адреса раздвојите зарезима.</string>
     <string name="set">Скуп</string>
+    <string name="set_a_password">Постави лозинку</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Поставља језик ове апликације и одмах се примењује. Да бисте променили језик веб-сајта и порука е-поште Penpot-а, идите на Профил › Језик налога.</string>
     <string name="settings">Подешавања</string>
     <string name="shadow">Сенка</string>
@@ -559,6 +561,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Овај Penpot сервер не може да прикаже раније верзије (потребан је Penpot 2.16 или новији).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Овај Penpot сервер не подржава статистику датотека (потребан је Penpot 2.17 или новији).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Овај Penpot сервер не подржава историју верзија (потребан је Penpot 2.4 или новији).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Овај налог се пријављује преко Google-а или друге услуге и још нема лозинку. Поставите је да бисте се пријавили овде. Ваш налог остаје исти.</string>
     <string name="this_board">Ова табла</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Ово се не може опозвати. Ваш налог, претплата и организације биће одмах избрисани и изгубићете приступ својим пројектима и датотекама.</string>
     <string name="this_email_address_can_t_receive_our_messages">Ова адреса е-поште не може да прима наше поруке.</string>

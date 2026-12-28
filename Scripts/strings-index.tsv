@@ -68,7 +68,7 @@ changed_since_this_version	string	Changed since this version
 changes	string	Changes
 check_your_email	string	Check your email
 check_your_inbox	string	Check your inbox
-choose_how_the_app_looks_on_this_device_system_follows_your	string	Choose how the app looks on this device. “System” follows your iPhone’s appearance setting.
+choose_how_the_app_looks_on_this_device_system_follows_the	string	Choose how the app looks on this device. “System” follows the device’s appearance setting.
 circle	string	Circle
 clear	string	Clear
 clear_image_cache	string	Clear image cache
@@ -143,6 +143,7 @@ differences	string	Differences
 disc	string	Disc
 display_name	string	Display name
 divider	string	Divider
+do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot	string	Do you sign in to Penpot with %@? Set a password with “Forgot password?”, then log in here with it. Your account stays the same.
 don_t_show_interactions	string	Don't show interactions
 done	string	Done
 download_files	string	Download files
@@ -466,6 +467,7 @@ send_now	string	Send now
 send_recovery_email	string	Send recovery email
 separate_multiple_addresses_with_commas	string	Separate multiple addresses with commas.
 set	string	Set
+set_a_password	string	Set a password
 sets_this_app_s_language_applied_instantly_to_change_the	string	Sets this app’s language, applied instantly. To change the Penpot website and email language, use Profile › Account language.
 settings	string	Settings
 shadow	string	Shadow
@@ -527,6 +529,7 @@ the_upload_was_interrupted_please_try_again	string	The upload was interrupted �
 the_version_x_will_be_deleted	string	The version “%@” will be deleted.
 theme	string	Theme
 themes	string	Themes
+this_account_signs_in_with_google_or_another_service_and	string	This account signs in with Google or another service and has no password yet. Set one to log in here. Your account stays the same.
 this_board	string	This board
 this_can_t_be_undone_your_account_subscription_and	string	This can’t be undone. Your account, subscription and organizations will be deleted immediately, and you’ll lose access to your projects and files.
 this_email_address_can_t_receive_our_messages	string	This email address can't receive our messages.

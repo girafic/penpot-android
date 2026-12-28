@@ -98,7 +98,7 @@
     <string name="changes">Wijzigingen</string>
     <string name="check_your_email">Controleer je e-mail</string>
     <string name="check_your_inbox">Controleer je inbox</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Kies hoe de app er op dit apparaat uitziet. “Systeem” volgt de weergave-instelling van je iPhone.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Kies hoe de app er op dit apparaat uitziet. “Systeem” volgt de weergave-instelling van het apparaat.</string>
     <string name="circle">Cirkel</string>
     <string name="clear">Wissen</string>
     <string name="clear_image_cache">Afbeeldingscache wissen</string>
@@ -173,6 +173,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Weergavenaam</string>
     <string name="divider">Scheidingslijn</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Log je bij Penpot in met %1$s? Stel via “Wachtwoord vergeten?” een wachtwoord in en log er hier mee in. Je account blijft hetzelfde.</string>
     <string name="don_t_show_interactions">Interacties niet tonen</string>
     <string name="done">Klaar</string>
     <string name="download_font_family">Lettertypefamilie downloaden</string>
@@ -491,6 +492,7 @@
     <string name="send_recovery_email">Herstel-e-mail versturen</string>
     <string name="separate_multiple_addresses_with_commas">Scheid meerdere adressen met komma\'s.</string>
     <string name="set">Set</string>
+    <string name="set_a_password">Wachtwoord instellen</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Stelt de taal van deze app in en wordt direct toegepast. Wil je de taal van de Penpot-website en e-mails wijzigen, ga dan naar Profiel › Accounttaal.</string>
     <string name="settings">Instellingen</string>
     <string name="shadow">Schaduw</string>
@@ -554,6 +556,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Deze Penpot-server kan eerdere versies niet tonen (vereist Penpot 2.16 of nieuwer).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Deze Penpot-server ondersteunt geen bestandsstatistieken (vereist Penpot 2.17 of hoger).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Deze Penpot-server ondersteunt geen versie-geschiedenis (vereist Penpot 2.4 of hoger).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Dit account logt in met Google of een andere dienst en heeft nog geen wachtwoord. Stel er een in om hier in te loggen. Je account blijft hetzelfde.</string>
     <string name="this_board">Dit bord</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Dit kan niet ongedaan worden gemaakt. Je account, abonnement en organisaties worden onmiddellijk verwijderd en je verliest de toegang tot je projecten en bestanden.</string>
     <string name="this_email_address_can_t_receive_our_messages">Dit e-mailadres kan onze berichten niet ontvangen.</string>

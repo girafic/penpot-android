@@ -98,7 +98,7 @@
     <string name="changes">تغییرات</string>
     <string name="check_your_email">ایمیل خود را بررسی کنید</string>
     <string name="check_your_inbox">صندوق ورودی خود را بررسی کنید</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">ظاهر برنامه را در این دستگاه انتخاب کنید. «سیستم» از تنظیم ظاهر iPhone شما پیروی می‌کند.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">ظاهر برنامه را در این دستگاه انتخاب کنید. «سیستم» از تنظیم ظاهر دستگاه پیروی می‌کند.</string>
     <string name="circle">دایره</string>
     <string name="clear">پاک کردن</string>
     <string name="clear_image_cache">پاک کردن حافظهٔ پنهان تصاویر</string>
@@ -173,6 +173,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">نام نمایشی</string>
     <string name="divider">جداکننده</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">با %1$s وارد Penpot می‌شوید؟ از «کلمه‌عبور را فراموش کرده‌اید؟» یک رمزعبور تعیین کنید و اینجا با آن وارد شوید. حساب شما همان می‌ماند.</string>
     <string name="don_t_show_interactions">تعاملات را نشان ندهید</string>
     <string name="done">انجام شد</string>
     <string name="download_font_family">دانلود خانوادهٔ فونت</string>
@@ -491,6 +492,7 @@
     <string name="send_recovery_email">ارسال ایمیل بازیابی</string>
     <string name="separate_multiple_addresses_with_commas">نشانی‌ها را با ویرگول از هم جدا کنید.</string>
     <string name="set">مجموعه</string>
+    <string name="set_a_password">تعیین رمزعبور</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">زبان این برنامه را تنظیم می‌کند و بلافاصله اعمال می‌شود. برای تغییر زبان وب‌سایت و ایمیل‌های Penpot، از پروفایل › زبان حساب کاربری استفاده کنید.</string>
     <string name="settings">تنظیمات</string>
     <string name="shadow">سایه</string>
@@ -554,6 +556,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">این سرور Penpot نمی‌تواند نسخه‌های قبلی را نشان دهد (به Penpot 2.16 یا جدیدتر نیاز دارد).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">این سرور Penpot از آمار فایل پشتیبانی نمی‌کند (به Penpot 2.17 یا جدیدتر نیاز دارد).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">این سرور Penpot از تاریخچهٔ نسخه‌ها پشتیبانی نمی‌کند (به Penpot 2.4 یا جدیدتر نیاز دارد).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">این حساب با Google یا سرویس دیگری وارد می‌شود و هنوز رمزعبور ندارد. برای ورود در اینجا یک رمزعبور تعیین کنید. حساب شما همان می‌ماند.</string>
     <string name="this_board">این آرت‌بورد</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">این کار برگشت‌پذیر نیست. حساب کاربری، اشتراک و سازمان‌های شما فوراً حذف می‌شوند و دسترسی خود را به پروژه‌ها و فایل‌هایتان از دست می‌دهید.</string>
     <string name="this_email_address_can_t_receive_our_messages">این نشانی ایمیل نمی‌تواند پیام‌های ما را دریافت کند.</string>

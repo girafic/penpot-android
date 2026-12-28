@@ -98,7 +98,7 @@
     <string name="changes">Canvis</string>
     <string name="check_your_email">Comproveu el correu</string>
     <string name="check_your_inbox">Reviseu la safata d’entrada</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Trieu l’aspecte de l’aplicació en aquest dispositiu. «Sistema» segueix l’ajust d’aparença de l’iPhone.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Trieu l’aspecte de l’aplicació en aquest dispositiu. «Sistema» segueix l’ajust d’aparença del dispositiu.</string>
     <string name="circle">Cercle</string>
     <string name="clear">Esborra</string>
     <string name="clear_image_cache">Buida la memòria cau d’imatges</string>
@@ -173,6 +173,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Nom visible</string>
     <string name="divider">Divisor</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Inicieu la sessió a Penpot amb %1$s? Definiu una contrasenya amb «Heu oblidat la contrasenya?» i inicieu-hi la sessió aquí. El vostre compte continua sent el mateix.</string>
     <string name="don_t_show_interactions">No mostris les interaccions</string>
     <string name="done">Fet</string>
     <string name="download_font_family">Baixa la família tipogràfica</string>
@@ -491,6 +492,7 @@
     <string name="send_recovery_email">Envia el correu de recuperació</string>
     <string name="separate_multiple_addresses_with_commas">Separeu les adreces amb comes.</string>
     <string name="set">Conjunt</string>
+    <string name="set_a_password">Defineix una contrasenya</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Defineix la llengua d’aquesta aplicació i s’aplica a l’instant. Per canviar la llengua del lloc web i dels correus del Penpot, aneu a Perfil › Llengua del compte.</string>
     <string name="settings">Configuració</string>
     <string name="shadow">Ombra</string>
@@ -554,6 +556,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Aquest servidor de Penpot no pot mostrar versions anteriors (cal Penpot 2.16 o posterior).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Aquest servidor del Penpot no admet estadístiques de fitxers (cal el Penpot 2.17 o posterior).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Aquest servidor del Penpot no admet l’historial de versions (cal el Penpot 2.4 o posterior).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Aquest compte inicia la sessió amb Google o un altre servei i encara no té contrasenya. Definiu-ne una per iniciar la sessió aquí. El vostre compte continua sent el mateix.</string>
     <string name="this_board">Aquest tauler</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Aquesta acció no es pot desfer. El vostre compte, la subscripció i les organitzacions s’eliminaran immediatament i perdreu l’accés als vostres projectes i fitxers.</string>
     <string name="this_email_address_can_t_receive_our_messages">Aquesta adreça de correu no pot rebre els nostres missatges.</string>

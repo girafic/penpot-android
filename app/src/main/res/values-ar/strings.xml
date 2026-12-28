@@ -118,7 +118,7 @@
     <string name="changes">التغييرات</string>
     <string name="check_your_email">راجع بريدك الإلكتروني</string>
     <string name="check_your_inbox">راجع بريدك الوارد</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">اختر مظهر التطبيق على هذا الجهاز. يتبع خيار «النظام» إعداد المظهر في iPhone.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">اختر مظهر التطبيق على هذا الجهاز. يتبع خيار «النظام» إعداد المظهر في الجهاز.</string>
     <string name="circle">دائرة</string>
     <string name="clear">مسح</string>
     <string name="clear_image_cache">مسح ذاكرة الصور المؤقتة</string>
@@ -193,6 +193,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">الاسم المعروض</string>
     <string name="divider">الفاصل</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">هل تسجّل الدخول إلى Penpot باستخدام %1$s؟ عيّن كلمة سر عبر «أنسيت كلمة السر؟»، ثم سجّل الدخول بها هنا. يبقى حسابك كما هو.</string>
     <string name="don_t_show_interactions">لا تطهر التفاعلات</string>
     <string name="done">تم</string>
     <string name="download_font_family">تنزيل عائلة الخط</string>
@@ -511,6 +512,7 @@
     <string name="send_recovery_email">أرسل بريد الاستعادة</string>
     <string name="separate_multiple_addresses_with_commas">افصل بين العناوين المتعددة بفواصل.</string>
     <string name="set">المجموعة</string>
+    <string name="set_a_password">تعيين كلمة سر</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">يضبط لغة هذا التطبيق ويطبّقها فورًا. لتغيير لغة موقع Penpot والبريد الإلكتروني، استخدم الملف الشخصي › لغة الحساب.</string>
     <string name="settings">إعدادات</string>
     <string name="shadow">ظلل</string>
@@ -574,6 +576,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">لا يستطيع خادم Penpot هذا عرض الإصدارات السابقة (يتطلب Penpot 2.16 أو أحدث).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">خادم Penpot هذا لا يدعم إحصاءات الملفات (يتطلب Penpot 2.17 أو أحدث).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">خادم Penpot هذا لا يدعم سجل الإصدارات (يتطلب Penpot 2.4 أو أحدث).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">يسجّل هذا الحساب الدخول باستخدام Google أو خدمة أخرى وليست له كلمة سر بعد. عيّن كلمة سر لتسجيل الدخول هنا. يبقى حسابك كما هو.</string>
     <string name="this_board">هذه اللوحة</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">لا يمكن التراجع عن ذلك. سيتم حذف حسابك واشتراكك ومؤسساتك فورًا، وستفقد الوصول إلى مشاريعك وملفاتك.</string>
     <string name="this_email_address_can_t_receive_our_messages">لا يمكن لعنوان البريد الإلكتروني هذا استلام رسائلنا.</string>

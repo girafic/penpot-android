@@ -98,7 +98,7 @@
     <string name="changes">Änderungen</string>
     <string name="check_your_email">Überprüfen Sie Ihre E-Mail</string>
     <string name="check_your_inbox">Überprüfen Sie Ihren Posteingang</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Legen Sie fest, wie die App auf diesem Gerät aussieht. „System“ folgt der Darstellung Ihres iPhones.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Legen Sie fest, wie die App auf diesem Gerät aussieht. „System“ folgt der Darstellung des Geräts.</string>
     <string name="circle">Kreis</string>
     <string name="clear">Löschen</string>
     <string name="clear_image_cache">Bild-Cache leeren</string>
@@ -173,6 +173,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Anzeigename</string>
     <string name="divider">Trenner</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Melden Sie sich bei Penpot mit %1$s an? Legen Sie über „Passwort vergessen?“ ein Passwort fest und melden Sie sich hier damit an. Ihr Konto bleibt dasselbe.</string>
     <string name="don_t_show_interactions">Interaktionen nicht anzeigen</string>
     <string name="done">Fertig</string>
     <string name="download_font_family">Schriftart herunterladen</string>
@@ -491,6 +492,7 @@
     <string name="send_recovery_email">Wiederherstellungs-E-Mail senden</string>
     <string name="separate_multiple_addresses_with_commas">Mehrere Adressen durch Kommas trennen.</string>
     <string name="set">Set</string>
+    <string name="set_a_password">Passwort festlegen</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Legt die Sprache dieser App fest und gilt sofort. Die Sprache der Penpot-Website und der E-Mails ändern Sie unter Profil › Kontosprache.</string>
     <string name="settings">Einstellungen</string>
     <string name="shadow">Schatten</string>
@@ -554,6 +556,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Dieser Penpot-Server kann frühere Versionen nicht anzeigen (erfordert Penpot 2.16 oder neuer).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Dieser Penpot-Server unterstützt keine Dateistatistiken (erfordert Penpot 2.17 oder neuer).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Dieser Penpot-Server unterstützt keinen Versionsverlauf (erfordert Penpot 2.4 oder neuer).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Dieses Konto meldet sich mit Google oder einem anderen Dienst an und hat noch kein Passwort. Legen Sie eines fest, um sich hier anzumelden. Ihr Konto bleibt dasselbe.</string>
     <string name="this_board">Diese Zeichenfläche</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Dies kann nicht rückgängig gemacht werden. Ihr Konto, Ihr Abonnement und Ihre Organisationen werden sofort gelöscht, und Sie verlieren den Zugriff auf Ihre Projekte und Dateien.</string>
     <string name="this_email_address_can_t_receive_our_messages">Diese E-Mail-Adresse kann unsere Nachrichten nicht empfangen.</string>

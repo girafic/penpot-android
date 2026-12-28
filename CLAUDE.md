@@ -95,6 +95,11 @@ translations.
   (`jsonOf`). Simple API types are `@Serializable` with nullable fields; page and shape
   data are decoded by hand from `JsonObject` (`PenpotPage.decode`), defensively: one odd
   field must never sink a whole file, as in the iOS app's `try?` per field.
+- **No sign-in with Google, GitHub, GitLab or OpenID** (why: the iOS notes). Such an account
+  has no password until Penpot's recovery gives it one, so the login form says that where the
+  server offers these services (`ServerAuthConfig.signInServices`), and a login refused with
+  `account-without-password` leads to `RecoveryScreen` ("Set a password"). `AuthFlow` keeps
+  the login form's state while another of its screens is open (`SaveableStateProvider`).
 - **Large files stream** (`model/FileStream`). A design system's `get-file` is hundreds of
   MB of JSON (Carbon: 217 MB, 121,000 shapes); read as one string and one `JsonElement`
   tree it ran out of heap (`OutOfMemoryError` opening Carbon, at 192 MB) where iOS coped.

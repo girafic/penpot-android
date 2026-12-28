@@ -93,7 +93,7 @@
     <string name="changes">更改</string>
     <string name="check_your_email">请检查你的邮箱</string>
     <string name="check_your_inbox">请查看你的收件箱</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">选择此应用在本设备上的外观。“系统”会跟随你的 iPhone 外观设置。</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">选择此应用在本设备上的外观。“系统”会跟随设备的外观设置。</string>
     <string name="circle">圆</string>
     <string name="clear">清除</string>
     <string name="clear_image_cache">清除图片缓存</string>
@@ -168,6 +168,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">显示名称</string>
     <string name="divider">分割线</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">你是用 %1$s 登录 Penpot 的吗？请通过“忘记密码？”设置密码，然后在此处用该密码登录。你的账户保持不变。</string>
     <string name="don_t_show_interactions">不显示交互</string>
     <string name="done">完成</string>
     <string name="download_font_family">下载字体家族</string>
@@ -486,6 +487,7 @@
     <string name="send_recovery_email">发送恢复邮件</string>
     <string name="separate_multiple_addresses_with_commas">多个地址请用逗号分隔。</string>
     <string name="set">集合</string>
+    <string name="set_a_password">设置密码</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">设置此应用的语言，立即生效。要更改 Penpot 网站和邮件的语言，请前往个人资料 › 账号语言。</string>
     <string name="settings">设置</string>
     <string name="shadow">阴影</string>
@@ -549,6 +551,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">此 Penpot 服务器无法显示早期版本（需要 Penpot 2.16 或更高版本）。</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">此 Penpot 服务器不支持文件统计（需要 Penpot 2.17 或更高版本）。</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">此 Penpot 服务器不支持版本历史（需要 Penpot 2.4 或更高版本）。</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">此账户通过 Google 或其他服务登录，尚未设置密码。请设置密码以在此处登录。你的账户保持不变。</string>
     <string name="this_board">此画板</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">此操作无法撤销。你的账号、订阅和组织将被立即删除，你将无法再访问你的项目和文件。</string>
     <string name="this_email_address_can_t_receive_our_messages">此电子邮件地址无法接收我们的邮件。</string>

@@ -98,7 +98,7 @@
     <string name="changes">Broytingar</string>
     <string name="check_your_email">Hygg í teldupostin</string>
     <string name="check_your_inbox">Hygg í postkassan</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Vel, hvussu appin sær út á hesum tólinum. „Kervi“ fylgir útsjóndarstillingini á tínum iPhone.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Vel, hvussu appin sær út á hesum tólinum. „Kervi“ fylgir útsjóndarstillingini á tólinum.</string>
     <string name="circle">Ringur</string>
     <string name="clear">Rudda</string>
     <string name="clear_image_cache">Tøm myndagoymsluna</string>
@@ -173,6 +173,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Víst navn</string>
     <string name="divider">Skiljilinja</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Ritar tú inn í Penpot við %1$s? Vel eitt loyniorð við „Gloymt loyniorðið?“ og rita inn her við tí. Kontan hjá tær er tann sama.</string>
     <string name="don_t_show_interactions">Vís ikki samvirkan</string>
     <string name="done">Liðugt</string>
     <string name="download_font_family">Heinta stavsniðsfamilju</string>
@@ -491,6 +492,7 @@
     <string name="send_recovery_email">Send teldupost til endurstovning</string>
     <string name="separate_multiple_addresses_with_commas">Skil fleiri adressur sundur við komma.</string>
     <string name="set">Sett</string>
+    <string name="set_a_password">Vel eitt loyniorð</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Setur málið í hesi appini, og tað verður brúkt beinanvegin. Fyri at broyta málið á Penpot-heimasíðuni og í teldupostum, brúka Vangamynd › Kontomál.</string>
     <string name="settings">Stillingar</string>
     <string name="shadow">Skuggi</string>
@@ -554,6 +556,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Henda Penpot-ambætarin kann ikki vísa eldri útgávur (krevur Penpot 2.16 ella nýggjari).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Hesin Penpot-ambætarin stuðlar ikki fíluhagtølum (krevur Penpot 2.17 ella nýggjari).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Hesin Penpot-ambætarin stuðlar ikki útgávusøgu (krevur Penpot 2.4 ella nýggjari).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Henda kontan ritar inn við Google ella eini aðrari tænastu og hevur einki loyniorð enn. Vel eitt fyri at rita inn her. Kontan hjá tær er tann sama.</string>
     <string name="this_board">Hetta borðið</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Hetta kann ikki angrast. Konto tín, haldið og felagsskapir tínir verða strikað beinanvegin, og tú missir atgongdina til verkætlanir og fílur tínar.</string>
     <string name="this_email_address_can_t_receive_our_messages">Henda teldupostadressan kann ikki taka ímóti boðum frá okkum.</string>

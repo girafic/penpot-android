@@ -108,7 +108,7 @@
     <string name="changes">Zmiany</string>
     <string name="check_your_email">Sprawdź pocztę</string>
     <string name="check_your_inbox">Sprawdź skrzynkę odbiorczą</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Wybierz wygląd aplikacji na tym urządzeniu. „Systemowy” stosuje ustawienie wyglądu Twojego iPhone’a.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Wybierz wygląd aplikacji na tym urządzeniu. „Systemowy” stosuje ustawienie wyglądu urządzenia.</string>
     <string name="circle">Okrąg</string>
     <string name="clear">Wyczyść</string>
     <string name="clear_image_cache">Wyczyść pamięć podręczną obrazów</string>
@@ -183,6 +183,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Nazwa wyświetlana</string>
     <string name="divider">Rozdzielacz</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Logujesz się do Penpota przez %1$s? Ustaw hasło za pomocą „Zapomniałeś hasła?” i zaloguj się nim tutaj. Twoje konto pozostaje to samo.</string>
     <string name="don_t_show_interactions">Nie pokazuj interakcji</string>
     <string name="done">Gotowe</string>
     <string name="download_font_family">Pobierz rodzinę czcionek</string>
@@ -501,6 +502,7 @@
     <string name="send_recovery_email">Wyślij email do odzyskiwania</string>
     <string name="separate_multiple_addresses_with_commas">Oddziel adresy przecinkami.</string>
     <string name="set">Zestaw</string>
+    <string name="set_a_password">Ustaw hasło</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Ustawia język tej aplikacji, zmiana działa od razu. Aby zmienić język strony Penpot i wiadomości email, użyj opcji Profil › Język konta.</string>
     <string name="settings">Ustawienia</string>
     <string name="shadow">Cień</string>
@@ -564,6 +566,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Ten serwer Penpot nie może wyświetlić wcześniejszych wersji (wymaga Penpot 2.16 lub nowszego).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Ten serwer Penpot nie obsługuje statystyk plików (wymaga Penpot 2.17 lub nowszego).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Ten serwer Penpot nie obsługuje historii wersji (wymaga Penpot 2.4 lub nowszego).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">To konto loguje się przez Google lub inną usługę i nie ma jeszcze hasła. Ustaw je, aby zalogować się tutaj. Twoje konto pozostaje to samo.</string>
     <string name="this_board">Ten obszar kompozycji</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Tej operacji nie można cofnąć. Twoje konto, subskrypcja i organizacje zostaną natychmiast usunięte, a Ty stracisz dostęp do swoich projektów i plików.</string>
     <string name="this_email_address_can_t_receive_our_messages">Ten adres email nie może odbierać naszych wiadomości.</string>

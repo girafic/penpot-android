@@ -108,6 +108,12 @@ data class ServerAuthConfig(
     val offersNewsletter: Boolean = false,
     /** `export-link-later`: offer "Link matching libraries on import" when downloading. */
     val exportLinkLaterEnabled: Boolean = false,
+    /**
+     * The services Penpot's login page offers besides a password, by the names on its buttons
+     * and in their order. Empty where the server takes no passwords: then setting one is no
+     * way in.
+     */
+    val signInServices: List<String> = emptyList(),
     val termsURL: String? = null,
     val privacyURL: String? = null,
 ) {
@@ -118,6 +124,7 @@ data class ServerAuthConfig(
 
         fun parse(source: String): ServerAuthConfig {
             var config = ServerAuthConfig()
+            fun value(name: String) = Regex("""$name\s*=\s*"([^"]+)"""").find(source)?.groupValues?.get(1)
             flagsPattern.find(source)?.let { match ->
                 val flags = mutableSetOf("registration", "login-with-password")
                 for (token in match.groupValues[1].split(' ').filter { it.isNotEmpty() }) {
@@ -132,10 +139,14 @@ data class ServerAuthConfig(
                     requiresTermsCheckbox = "terms-and-privacy-checkbox" in flags,
                     offersNewsletter = "newsletter-subscription" in flags,
                     exportLinkLaterEnabled = "export-link-later" in flags,
+                    signInServices = if ("login-with-password" in flags || "login" in flags) {
+                        listOf("google" to "Google", "github" to "GitHub", "gitlab" to "GitLab",
+                            "oidc" to (value("penpotOIDCName") ?: "OpenID"))
+                            .filter { (flag, _) -> "login-with-$flag" in flags }.map { it.second }
+                    } else emptyList(),
                 )
             }
-            fun url(name: String) = Regex("""$name\s*=\s*"([^"]+)"""").find(source)?.groupValues?.get(1)
-                ?.takeIf { it.toHttpUrlOrNull() != null }
+            fun url(name: String) = value(name)?.takeIf { it.toHttpUrlOrNull() != null }
             return config.copy(termsURL = url("penpotTermsOfServiceURI"), privacyURL = url("penpotPrivacyPolicyURI"))
         }
     }

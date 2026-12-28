@@ -98,7 +98,7 @@
     <string name="changes">Değişiklikler</string>
     <string name="check_your_email">E-posta kutunuza bakın</string>
     <string name="check_your_inbox">Gelen kutunuzu kontrol edin</string>
-    <string name="choose_how_the_app_looks_on_this_device_system_follows_your">Uygulamanın bu cihazda nasıl görüneceğini seçin. “Sistem”, iPhone\'unuzun görünüm ayarını izler.</string>
+    <string name="choose_how_the_app_looks_on_this_device_system_follows_the">Uygulamanın bu cihazda nasıl görüneceğini seçin. “Sistem”, cihazın görünüm ayarını izler.</string>
     <string name="circle">Daire</string>
     <string name="clear">Temizle</string>
     <string name="clear_image_cache">Görsel önbelleğini temizle</string>
@@ -173,6 +173,7 @@
     <string name="disc">Disc</string>
     <string name="display_name">Görünen ad</string>
     <string name="divider">Ayırıcı</string>
+    <string name="do_you_sign_in_to_penpot_with_x_set_a_password_with_forgot">Penpot\'ta %1$s ile mi oturum açıyorsunuz? “Parolanı mı unuttun?” ile bir parola belirleyin ve burada onunla oturum açın. Hesabınız aynı kalır.</string>
     <string name="don_t_show_interactions">Etkileşimleri gösterme</string>
     <string name="done">Bitti</string>
     <string name="download_font_family">Yazı tipi ailesini indir</string>
@@ -491,6 +492,7 @@
     <string name="send_recovery_email">Kurtarma e-postası gönder</string>
     <string name="separate_multiple_addresses_with_commas">Birden fazla adresi virgülle ayırın.</string>
     <string name="set">Küme</string>
+    <string name="set_a_password">Parola belirle</string>
     <string name="sets_this_app_s_language_applied_instantly_to_change_the">Bu uygulamanın dilini ayarlar ve hemen uygulanır. Penpot web sitesinin ve e-postalarının dilini değiştirmek için Profil › Hesap dili bölümünü kullanın.</string>
     <string name="settings">Ayarlar</string>
     <string name="shadow">Gölge</string>
@@ -554,6 +556,7 @@
     <string name="this_penpot_server_can_t_show_earlier_versions_requires">Bu Penpot sunucusu önceki sürümleri gösteremiyor (Penpot 2.16 veya üstü gerekir).</string>
     <string name="this_penpot_server_doesn_t_support_file_statistics_requires">Bu Penpot sunucusu dosya istatistiklerini desteklemiyor (Penpot 2.17 veya üstü gerekir).</string>
     <string name="this_penpot_server_doesn_t_support_version_history_requires">Bu Penpot sunucusu sürüm geçmişini desteklemiyor (Penpot 2.4 veya üstü gerekir).</string>
+    <string name="this_account_signs_in_with_google_or_another_service_and">Bu hesap Google veya başka bir hizmetle oturum açıyor ve henüz parolası yok. Burada oturum açmak için bir parola belirleyin. Hesabınız aynı kalır.</string>
     <string name="this_board">Bu çalışma yüzeyi</string>
     <string name="this_can_t_be_undone_your_account_subscription_and">Bu işlem geri alınamaz. Hesabınız, aboneliğiniz ve organizasyonlarınız hemen silinecek ve projelerinize ve dosyalarınıza erişiminizi kaybedeceksiniz.</string>
     <string name="this_email_address_can_t_receive_our_messages">Bu e-posta adresi mesajlarımızı alamıyor.</string>
